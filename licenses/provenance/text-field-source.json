@@ -1,0 +1,213 @@
+{
+  "reference": "https://md3.io/components/text-field/",
+  "documentation": "https://md3.io/docs/components/text-field/",
+  "tree": "c36fc3f52be9150ef8a17dbc7079250bbf7e69dc",
+  "license": "MIT; licenses/floor-material-MIT.txt",
+  "files": [
+    {
+      "path": "src/components/text-field/api.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/src/components/text-field/api.ts",
+      "sha256": "54327386568b199591d0e908c64e413992977efed276ae20c70b0e3ce3a9a2c2"
+    },
+    {
+      "path": "src/components/text-field/config.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/src/components/text-field/config.ts",
+      "sha256": "580e9408599626637b932eab88551d06b1ef1d2f5999608c09dec0888877eb78"
+    },
+    {
+      "path": "src/components/text-field/constants.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/src/components/text-field/constants.ts",
+      "sha256": "9a71fcdceeda5f7f50f49a46a085997efaa6c5a07723bbafc2e526d755b392ae"
+    },
+    {
+      "path": "src/components/text-field/features/counter.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/src/components/text-field/features/counter.ts",
+      "sha256": "4e2a2dede00de0789e13cda78e742b29f9dc4e81e75e99c111b40d6c8e58103a"
+    },
+    {
+      "path": "src/components/text-field/features/density.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/src/components/text-field/features/density.ts",
+      "sha256": "3c017cd31bc6c104aec7377cddee731a2b9a90410fbf72702e8873e73ee4615b"
+    },
+    {
+      "path": "src/components/text-field/features/error.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/src/components/text-field/features/error.ts",
+      "sha256": "24a8c745cc5e9da76b79ba72bbc3b4919bc78f8b39842d206e0eb2f31f872062"
+    },
+    {
+      "path": "src/components/text-field/features/field.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/src/components/text-field/features/field.ts",
+      "sha256": "f6f3063ea54d7d938397833e8d4a22d78a5a2cf8b502d4933cb561142bd26154"
+    },
+    {
+      "path": "src/components/text-field/features/index.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/src/components/text-field/features/index.ts",
+      "sha256": "e073aee415ebbb46725c00a708b422b93869be8957509a5b0c2d2162ee75428a"
+    },
+    {
+      "path": "src/components/text-field/features/leading-icon.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/src/components/text-field/features/leading-icon.ts",
+      "sha256": "4b68999bb1720aaa43baaf662594c15deeb8682590d784963fc3ba413d9b688f"
+    },
+    {
+      "path": "src/components/text-field/features/placement.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/src/components/text-field/features/placement.ts",
+      "sha256": "d05d6cf1e03de645057f41c2de87dd6b258fc16d4d5b8d52f1d2a199e3baef3c"
+    },
+    {
+      "path": "src/components/text-field/features/prefix-text.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/src/components/text-field/features/prefix-text.ts",
+      "sha256": "42661b81f47d2728efc76c4587cac7b2f44644bad9494e4c1a6e0a9767c8efc9"
+    },
+    {
+      "path": "src/components/text-field/features/required.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/src/components/text-field/features/required.ts",
+      "sha256": "dcebb4fc817b75a5ae28e801d8d3af0915916ca4e6f5b05b7a8c49f1dd6e8e1b"
+    },
+    {
+      "path": "src/components/text-field/features/suffix-text.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/src/components/text-field/features/suffix-text.ts",
+      "sha256": "7645aab8c5627699ed432b7964a4acd9502ef14e5dbf1d29fa9b99c8c6744260"
+    },
+    {
+      "path": "src/components/text-field/features/supporting-text.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/src/components/text-field/features/supporting-text.ts",
+      "sha256": "04680f2db56b7dae7927cad8f30ae059e6bcedd394f528dec086652c60b2c8dd"
+    },
+    {
+      "path": "src/components/text-field/features/trailing-icon.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/src/components/text-field/features/trailing-icon.ts",
+      "sha256": "37e87862b86928ef5a20d9aac281a47bc7ee31accb7cd640389b8597b731548e"
+    },
+    {
+      "path": "src/components/text-field/index.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/src/components/text-field/index.ts",
+      "sha256": "23b79b83d726b2b4466cbd1672fb36562313b3bb3c50971de71965de2aba997d"
+    },
+    {
+      "path": "src/components/text-field/text-field.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/src/components/text-field/text-field.ts",
+      "sha256": "4062388bd6feabbf346591489d2ff383627815217f1409bd483de93abcdf1480"
+    },
+    {
+      "path": "src/components/text-field/types.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/src/components/text-field/types.ts",
+      "sha256": "33058ffc19fea6e5d3af3aefe86ba8f60c806e9fab25ad4f4f0bbdd501d73f63"
+    },
+    {
+      "path": "src/elements/text-field.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/src/elements/text-field.ts",
+      "sha256": "63667f81b0e645037ebf6b4a727277575d04f258ea9d980c46352343b84df8f7"
+    },
+    {
+      "path": "src/react/text-field.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/src/react/text-field.ts",
+      "sha256": "1b1f8b9d78f93f2f2d729f0814fb878e43ecd88682bcbbae1f0c8198d6733d9b"
+    },
+    {
+      "path": "src/styles/components/_text-field.scss",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/src/styles/components/_text-field.scss",
+      "sha256": "205ca43bf665684a5674341063f1b65993ddffd267b793e82ada9efcd0f93a26"
+    },
+    {
+      "path": "src/styles/elements/_text-field.scss",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/src/styles/elements/_text-field.scss",
+      "sha256": "82811664e1d376a4e932e865ecfa069e9f9f5cd2386142ca93f81afd2137910d"
+    },
+    {
+      "path": "test/components/text-field/accessibility.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/test/components/text-field/accessibility.test.ts",
+      "sha256": "ec115961ee8ee7399c83cce1d4ec870843285b472402ab8838a4c86613706641"
+    },
+    {
+      "path": "test/components/text-field/anatomy.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/test/components/text-field/anatomy.test.ts",
+      "sha256": "68c7f5431e88bd8dd8c00fc64ed05cba86de7b4b142e52dfcd7d5a4014890df2"
+    },
+    {
+      "path": "test/components/text-field/behaviour.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/test/components/text-field/behaviour.test.ts",
+      "sha256": "bb2820dd8aec67e685985fe3b2c26602a517aea44ee8477b55badbbcb4a694d2"
+    },
+    {
+      "path": "test/components/text-field/config-warning.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/test/components/text-field/config-warning.test.ts",
+      "sha256": "9fd4f8a743e468ef6b6f233ee7fc70b1c87765d22fd46bdf0581e60fff47e7c0"
+    },
+    {
+      "path": "test/components/text-field/icons-and-affixes.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/test/components/text-field/icons-and-affixes.test.ts",
+      "sha256": "8ef78373fd39ea051627674dafd7f18baab9a85daf9e1203e4284f651a9561ed"
+    },
+    {
+      "path": "test/components/text-field/lifecycle.fixture.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/test/components/text-field/lifecycle.fixture.ts",
+      "sha256": "a6b7c259ad58fd5c8be739fd9ba3ba9f87f47bc7378001bc02db8242f916eeed"
+    },
+    {
+      "path": "test/components/text-field/lifecycle.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/test/components/text-field/lifecycle.test.ts",
+      "sha256": "c086d657efabab831c1a043ed651b1511d7427db24a0fe8dadbc9ee8c25de18c"
+    },
+    {
+      "path": "test/components/text-field/on-options.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/test/components/text-field/on-options.test.ts",
+      "sha256": "5227e5e48f0b689e74fa379f66523cefd1c1cb8c7a810f258725cec123cffa31"
+    },
+    {
+      "path": "test/components/text-field/placement-setup.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/test/components/text-field/placement-setup.test.ts",
+      "sha256": "984115d50a6c2e61a5889deb4eab1e214bdef9bdb92ac84e62a74f1a09265563"
+    },
+    {
+      "path": "test/components/text-field/rtl.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/test/components/text-field/rtl.test.ts",
+      "sha256": "158421e1ef10a1871d077f01d1216d678f7e6ca0eca48377cf2abb4d0f65ccd5"
+    },
+    {
+      "path": "test/components/text-field/text-field.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/test/components/text-field/text-field.test.ts",
+      "sha256": "60a6bcbce33169d5b37aae137c8d7e06bb1094058e435775a2628399bd0f7dae"
+    },
+    {
+      "path": "test/components/text-field/trailing-warning.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/test/components/text-field/trailing-warning.test.ts",
+      "sha256": "542872965eee0d1d5a819bdf12e28883bcef1b1ec7a0757beabca875d1d68e7a"
+    },
+    {
+      "path": "test/elements/text-field.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/test/elements/text-field.test.ts",
+      "sha256": "ef6020eb4822b31a1678fd14008e102ecb5fd6862a9d57d4441a01522c46386d"
+    },
+    {
+      "path": "test/styles/text-field-autofill.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/test/styles/text-field-autofill.test.ts",
+      "sha256": "7a8bbeb1a1b72e2228da94466138398a93e9a402be9d471e5f3de62ec9aa7aa0"
+    },
+    {
+      "path": "test/styles/text-field-placeholder.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/test/styles/text-field-placeholder.test.ts",
+      "sha256": "b362f169fff8c8325308f6d9e1b72984192d484268ce95dbcf7f8f48b233182c"
+    },
+    {
+      "path": "test/styles/text-field-sass.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/test/styles/text-field-sass.test.ts",
+      "sha256": "a2a9c87084ae41c199235d05bf42c07b576a7b7b53f9e3bbcf497819fc5f080b"
+    },
+    {
+      "path": "test/styles/text-field-trailing.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/test/styles/text-field-trailing.test.ts",
+      "sha256": "3acf005be99ee8085296260a6847d1622cd6ac5836444052a48a421f2c52524f"
+    },
+    {
+      "path": "test/types/text-field-events.fixture.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/test/types/text-field-events.fixture.ts",
+      "sha256": "b82f54230042cc4063ead80458a53500bd8778ab1861e8af95b7b8cc61ed39e0"
+    },
+    {
+      "path": "test/types/text-field-trailing.fixture.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/test/types/text-field-trailing.fixture.ts",
+      "sha256": "5c2aa36856d8053c95071c09f689f8ef251893d2fbc0bd5bd86d067a353b9874"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+.mf-root .mf-dialog-source.mf-side-sheet-source{box-sizing:border-box;height:100dvh;max-height:100dvh;min-height:0;align-self:stretch;transform:translateX(calc(var(--mf-dialog-offset-x,0)*1px));border-radius:0;padding:24px;}
+.mf-root .mf-dialog-source.mf-side-sheet-source[data-sheet-edge="right"]{border-top-left-radius:calc(var(--mf-ui-radius) + 25px);border-bottom-left-radius:calc(var(--mf-ui-radius) + 25px);}
+.mf-root .mf-dialog-source.mf-side-sheet-source[data-sheet-edge="left"]{border-top-right-radius:calc(var(--mf-ui-radius) + 25px);border-bottom-right-radius:calc(var(--mf-ui-radius) + 25px);}
+:is(.mf-dialog-overlay-source,.mf-dialog-layer):has(>.mf-side-sheet-source){padding:0;overflow:clip;}
+

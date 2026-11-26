@@ -1,0 +1,52 @@
+{
+  "reference": "https://md3.io/components/toolbar/",
+  "commit": "22e2eac27c1d61883baa6047f066249f112755c5",
+  "license": "MIT",
+  "status": "complete: shared React/native/Web APIs, configuration, recipes and verified production/installed-package gates",
+  "files": [
+    {
+      "path": "src/components/toolbar/config.ts",
+      "sha256": "c5ae247cbe4850b84d053e7c95245f7b69fe58fae7d1daa1e31c12a009a6739f"
+    },
+    {
+      "path": "src/components/toolbar/constants.ts",
+      "sha256": "5efa6fe861a082854f7e994bdc40276686fb88876ea77eb6e67040e500164cac"
+    },
+    {
+      "path": "src/components/toolbar/index.ts",
+      "sha256": "fea80c6dc6337b8ddcaa185137488e3edc76e22bfe090d3c2ad0ffcb62d7fe9f"
+    },
+    {
+      "path": "src/components/toolbar/toolbar.ts",
+      "sha256": "33de9efb10de7fbf4c99e141ca501f57bd6e20e577493767368ca39bfcae194f"
+    },
+    {
+      "path": "src/components/toolbar/types.ts",
+      "sha256": "f830b5519b189f04b36aac446b3215815ad652aa76507320e731625d97dfea14"
+    },
+    {
+      "path": "src/elements/toolbar.ts",
+      "sha256": "83983b48cc559cd5d01c30c6099114636ebdd7535e0df1e6d48a9ceebf8b048f"
+    },
+    {
+      "path": "src/react/toolbar.ts",
+      "sha256": "82be26d6c8640c99fdda5c63beb822badbbd71422b279a46d0fb4e87890f711d"
+    },
+    {
+      "path": "src/styles/components/_toolbar.scss",
+      "sha256": "684464e99ba340835b398fe891ef1af702e266b14d0f42d9a72826946c4147a5"
+    },
+    {
+      "path": "src/styles/elements/_toolbar.scss",
+      "sha256": "186994fd27622e72eb3180f428ddd888bfb470f6b99409b1f16c87553ecf4b06"
+    },
+    {
+      "path": "test/components/toolbar/toolbar.test.ts",
+      "sha256": "3fac76daabd281f245841351d0fb6d273f44223f7554346bcad4ef0ffea668c1"
+    },
+    {
+      "path": "src/core/dom/roving.ts",
+      "sha256": "5ed4f53c8ab55e8200168de154d1c28553fc0d372eaffe6aea5a2c7889bd9c1d"
+    }
+  ]
+}

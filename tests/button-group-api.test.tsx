@@ -6,17 +6,22 @@ import { MaterialFluidProvider } from "../src/kit/provider";
 import { applyButtonGroupPreset, buttonGroupDefaults, buttonGroupExampleCode, buttonGroupPresets } from "../src/showcase/button-group-playground-model";
 beforeAll(()=>Object.defineProperty(window,"matchMedia",{configurable:true,value:vi.fn(()=>({matches:false,addEventListener:vi.fn(),removeEventListener:vi.fn()}))}));
 afterEach(cleanup);
-const wrap=(children:React.ReactNode)=><MaterialFluidProvider motion="minimal">{children}</MaterialFluidProvider>;
+const wrap=(children:React.ReactNode)=><MaterialFluidProvider motion="expressive">{children}</MaterialFluidProvider>;
 describe("ButtonGroup additive API",()=>{
-  it("keeps emphasis as a toggle behavior independent of appearance",()=>{
-    const {rerender}=render(wrap(<Button variant="filled" toggle emphasize>Favorite</Button>));
-    const button=screen.getByRole("button");expect(button.className).toContain("mf-variant--filled");expect(button.hasAttribute("data-emphasize")).toBe(true);
-    expect(button.getAttribute("aria-pressed")).toBe("false");fireEvent.click(button);expect(button.getAttribute("aria-pressed")).toBe("true");
-    rerender(wrap(<Button variant="outlined" emphasize>Favorite</Button>));expect(button.hasAttribute("data-emphasize")).toBe(false);expect(button.hasAttribute("aria-pressed")).toBe(false);
+  it("allows independent emphasized expanding actions per item",()=>{
+    render(wrap(<ButtonGroup label="Media" kind="standard" variant="tonal" buttons={[{value:"prev",text:"Previous"},{value:"play",text:"Play",toggle:true,emphasize:true,expandOnSelect:true},{value:"next",text:"Next"}]}/>));
+    const play=screen.getByRole("button",{name:"Play"}),previous=screen.getByRole("button",{name:"Previous"});
+    expect(play.hasAttribute("data-emphasize")).toBe(true);expect(play.hasAttribute("data-expand-on-select")).toBe(true);expect(previous.hasAttribute("data-emphasize")).toBe(false);
+    fireEvent.click(play);expect(play.getAttribute("aria-pressed")).toBe("true");fireEvent.click(play);expect(play.getAttribute("aria-pressed")).toBe("false");
   });
-  it("supports single required selection, action-before-change, and a filled appearance",()=>{
+
+  it("does not allow Filled actions to toggle",()=>{
+    render(wrap(<Button variant="filled" toggle>Favorite</Button>));
+    const button=screen.getByRole("button");fireEvent.click(button);expect(button.hasAttribute("aria-pressed")).toBe(false);
+  });
+  it("supports single required selection, action-before-change, and a tonal appearance",()=>{
     const events:string[]=[],changed=vi.fn();
-    render(wrap(<ButtonGroup label="View" kind="connected" variant="filled" selection="single" required defaultValue="week" onAction={()=>events.push("action")} onSelectionChange={detail=>{events.push("change");changed(detail);}}><ButtonGroupItem value="day">Day</ButtonGroupItem><ButtonGroupItem value="week">Week</ButtonGroupItem></ButtonGroup>));
+    render(wrap(<ButtonGroup label="View" kind="connected" variant="tonal" selection="single" required defaultValue="week" onAction={()=>events.push("action")} onSelectionChange={detail=>{events.push("change");changed(detail);}}><ButtonGroupItem value="day">Day</ButtonGroupItem><ButtonGroupItem value="week">Week</ButtonGroupItem></ButtonGroup>));
     const day=screen.getByRole("button",{name:"Day"}),week=screen.getByRole("button",{name:"Week"});
     fireEvent.click(week);expect(changed).not.toHaveBeenCalled();fireEvent.click(day);expect(events).toEqual(["action","action","change"]);
     expect(day.getAttribute("aria-pressed")).toBe("true");expect(week.getAttribute("aria-pressed")).toBe("false");expect(changed.mock.calls[0][0].value).toBe("day");

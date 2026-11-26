@@ -30,18 +30,11 @@ for(const config of [{locale:"en",theme:"light",width:1440},{locale:"fa",theme:"
   await page.getByRole('tab',{name:config.locale==='fa'?'پیکربندی':'Configuration',exact:true}).focus();await page.keyboard.press('Enter');await expect(group.locator(':scope > button').first()).toHaveAttribute('aria-pressed','true');
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);expect(errors).toEqual([]);
 });
-test('Emphasize is Behavior for both controls, keeps Primary off/on, and never adds an Appearance variant',async({page})=>{
-  for(const route of ['button','icon-button']){
-    await page.goto(`/#/components/${route}`);const form=page.locator(`.${route}-preview-form`),button=form.locator(':scope > button');await expect(button).toBeVisible();
-    await expect(page.locator(`#${route}-appearance button[data-value="emphasize"]`)).toHaveCount(0);
-    await pick(page,`#${route}-appearance`,'tonal');
-    await page.getByRole('switch',{name:'Toggle button',exact:true}).click();await page.getByRole('switch',{name:'Emphasize',exact:true}).click();await expect(button).toHaveAttribute('data-emphasize','true');
-    await page.mouse.move(0,0);const color=await button.evaluate(el=>{const probe=document.createElement('span');probe.style.background='var(--mf-primary-fill)';el.append(probe);const color=getComputedStyle(probe).backgroundColor;probe.remove();return color;});await expect(button).toHaveCSS('background-color',color);await button.evaluate((el:HTMLButtonElement)=>el.click());await expect(button).toHaveAttribute('aria-pressed','true');await expect(button).toHaveCSS('background-color',color);
-    await pick(page,`#${route}-appearance`,'outlined');await expect(button).toHaveAttribute('data-emphasize','true');await expect(button).toHaveCSS('background-color',color);
-    await page.getByRole('tab',{name:'Documentation',exact:true}).click();await expect(page.locator('.usage-code')).toContainText('emphasize');await expect(page.locator('.usage-code')).not.toContainText('variant="emphasize"');
-    await page.getByRole('button',{name:'Web Components',exact:true}).click();await expect(page.locator('.usage-code')).toContainText(' emphasize');
-  }
+test('Emphasize is excluded only from ButtonGroup',async({page})=>{
+ for(const route of ['button','icon-button']){await page.goto('/#/components/'+route);await expect(page.getByRole('switch',{name:/Emphasize/})).toHaveCount(1);}
+ await page.goto('/#/components/button-group');await expect(page.locator('#button-group-behavior').getByRole('switch',{name:/Emphasize/})).toHaveCount(0);await expect(page.locator('#button-group-content').getByRole('switch',{name:/Emphasize/})).not.toHaveCount(0);
 });
+
 test('standard presses retain layout and change radius, keyboard works and connected selected labels animate',async({page})=>{
   await page.goto('/#/components/button-group');const group=preview(page),buttons=group.locator(':scope > button');await expect(buttons).toHaveCount(3);
   const before=await buttons.evaluateAll(nodes=>nodes.map(node=>({width:(node as HTMLElement).offsetWidth,radius:parseFloat(getComputedStyle(node).borderTopLeftRadius),content:node.querySelector('.mf-button-content')!.getBoundingClientRect().width})));

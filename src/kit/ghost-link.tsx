@@ -8,7 +8,7 @@ import { cx, setRef } from "./utils";
 
 /** A real link with the same press, radius, and ripple vocabulary as Ghost Button. */
 export const GhostLink = forwardRef<HTMLAnchorElement, AnchorHTMLAttributes<HTMLAnchorElement> & AppearanceProps>(function GhostLink(rawProps, ref) {
-  const { className, children, ...props } = useAppearanceProps({ ...rawProps, variant: "ghost" });
+  const { className, children, ...props } = useAppearanceProps({ ...rawProps, variant: rawProps.variant ?? "ghost" });
   const { motion: mode, reducedMotion, buttonMotion } = useMaterialFluid();
   const expressive = mode === "expressive" && !reducedMotion;
   const node = useRef<HTMLAnchorElement | null>(null);

@@ -1,0 +1,9 @@
+import {test,expect} from '@playwright/test';
+for(const scale of [1,.85])for(const rtl of [false,true])test(`List ripple stays at the pointer through expansion (${rtl?'RTL':'LTR'}, scale=${scale})`,async({page})=>{
+ await page.goto('/#/components/list');await page.evaluate(async({rtl,scale})=>{
+ const {default:React}=await import(/* @vite-ignore */ String('/node_modules/.vite/deps/react.js')),{default:{createRoot}}=await import(/* @vite-ignore */ String('/node_modules/.vite/deps/react-dom_client.js')),{MaterialFluidProvider,List}=await import(/* @vite-ignore */ String('/src/kit/index.ts'));
+ const host=document.createElement('div');host.id='ripple-fixture';host.style.cssText='position:fixed;inset:0;z-index:9999;padding:40px';document.body.append(host);createRoot(host).render(React.createElement(MaterialFluidProvider,{motion:'expressive',dir:rtl?'rtl':'ltr'},React.createElement(List,{variant:'segmented',selection:'single',ariaLabel:'Ripple test',style:{width:520,transform:`scale(${scale})`,transformOrigin:'top left'},items:[{id:'a',headline:'Readable row',supportingText:'Supporting detail'}]})));
+ },{rtl,scale});
+ const row=page.locator('#ripple-fixture .mf-list-row');await expect(row).toBeVisible();const box=(await row.boundingBox())!,point={x:box.x+box.width*.23,y:box.y+box.height*.64};
+ await page.mouse.move(point.x,point.y);await page.mouse.down();const frames=await row.evaluate(async row=>{const samples=[];for(let i=0;i<24;i++){await new Promise(resolve=>requestAnimationFrame(resolve));const ripple=row.querySelector('.mf-button-ripple');if(ripple){const rect=ripple.getBoundingClientRect();samples.push({x:rect.x+rect.width/2,y:rect.y+rect.height/2});}}return samples;});await page.mouse.up();expect(frames.length).toBeGreaterThan(10);for(const frame of frames){expect(Math.abs(frame.x-point.x)).toBeLessThan(.8);expect(Math.abs(frame.y-point.y)).toBeLessThan(.8);}
+});

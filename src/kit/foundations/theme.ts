@@ -20,6 +20,12 @@ export function createFoundationTheme({ seed = "#eedd96", dark = false, colorSch
   const colors = colorDesign === "previous" ? createPreviousTheme(seed, dark, colorBehavior)
     : colorPreset === "neutral" ? createNeutralTheme(seed, dark, colorBehavior, neutralColors, colorScheme)
       : createTheme(seed, dark, colorBehavior, colorScheme);
+  // Keep old token names readable without exposing a third accent family.
+  for (const key of Object.keys(colors)) {
+    if (!key.includes("tertiary")) continue;
+    const secondary = key.replace("tertiary", "secondary");
+    if (colors[secondary] !== undefined) colors[key] = colors[secondary];
+  }
   return { ...shared, ...colors, ...createMiscColorTokens(dark) };
 }
 

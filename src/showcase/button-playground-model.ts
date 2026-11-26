@@ -5,14 +5,14 @@ export interface ButtonExample {
   preset: ButtonPreset; variant: ComponentVariant; size: ButtonSize; text: string; icon: string;
   iconPosition: "start" | "end";
   selectedIcon: string | null;
-  toggle: boolean; selected: boolean; emphasize: boolean; toggleOnClick: boolean; disabled: boolean; active: boolean;
+  toggle: boolean; selected: boolean; emphasize: boolean; expandOnSelect?: boolean;  toggleOnClick: boolean; disabled: boolean; active: boolean;
   loading: boolean; loadingText: string;
   progressMode: "off" | "determinate" | "indeterminate"; progress: number;
   type: "button" | "submit" | "reset"; name: string; value: string;
 }
 export const buttonExampleDefaults: ButtonExample = {
   preset: "default", variant: "filled", size: "md", text: "Filled", icon: "", selectedIcon: null, iconPosition: "start",
-  toggle: false, selected: false, emphasize: false, toggleOnClick: true, disabled: false, active: false, loading: false,
+  toggle: false, selected: false, emphasize: false,  toggleOnClick: true, disabled: false, active: false, loading: false,
   loadingText: "", progressMode: "off", progress: 60, type: "button", name: "action", value: "save",
 };
 export const buttonPresetNames: [ButtonPreset, string, string][] = [
@@ -43,7 +43,8 @@ export function buttonExampleCode(input: ButtonExample, framework: "react" | "we
   const registration = iconNames.length ? `\nregisterMaterialIcons({ ${iconNames.map(name=>`[${JSON.stringify(name)}]: materialIcons[${JSON.stringify(name)}]`).join(", ")} });\n` : "";
   if (framework === "web") {
     const attrs = [`variant="${html(value.variant)}"`, `size="${value.size}"`];
-    if (toggle && value.emphasize) attrs.push("emphasize");
+  if(toggle && value.emphasize) attrs.push("emphasize");
+  if(toggle && value.expandOnSelect) attrs.push(framework === "web" ? "expand-on-select" : "expandOnSelect");
   if (value.icon) { attrs.push(`icon="${html(value.icon)}"`, `icon-position="${value.iconPosition}"`); }
     if (value.selectedIcon) attrs.push(`selected-icon="${html(value.selectedIcon)}"`);
     if (!value.text) attrs.push('aria-label="Action"');

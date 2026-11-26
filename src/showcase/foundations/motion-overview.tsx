@@ -46,7 +46,7 @@ export function FoundationMotionOverview() {
       <div className="section-heading"><ButtonGroup label={fa ? "کنترل پخش" : "Playback controls"} size="sm"><Button onClick={() => playing ? setPlaying(false) : play(false)}>{playing ? (fa ? "مکث" : "Pause") : (fa ? "پخش" : "Play")}</Button><Button variant="outlined" onClick={() => play(true)}>{fa ? "اجرای دوباره" : "Replay curves"}</Button></ButtonGroup><output className="foundation-timecode" aria-live="off" dir="ltr">{Math.round(time)} / {duration} ms</output></div>
       <Slider label={fa ? "موقعیت پخش" : "Playback position"} min={0} max={duration} step={1} showValue={false} value={[Math.round(time)]} aria-valuetext={`${Math.round(time)} milliseconds`} onValueChange={([next]) => { setPlaying(false); clock.current = next; setTime(next); }}/>
       <ToggleGroup label={fa ? "سرعت پخش" : "Playback speed"} value={speed} onValueChange={setSpeed} options={[{value:"0.5",label:"0.5×"},{value:"1",label:"1×"},{value:"2",label:"2×"}]} size="sm"/>
-      {reduced && <p>{fa ? "کاهش حرکت یا حالت کمینه روشن است؛ نشانگر مستقیم به پایان می‌رود." : "Reduced motion or Minimal mode is on; playback goes directly to the endpoint."}</p>}
+      {reduced && <p>{fa ? "کاهش حرکت روشن است؛ نشانگر مستقیم به پایان می‌رود." : "System reduced motion is on; playback goes directly to the endpoint."}</p>}
     </div>
     <div className="foundation-motion-roles">{purposes.map(purpose => {
       const curve = curves[purpose], settings = foundationMotion[purpose];

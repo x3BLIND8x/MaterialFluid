@@ -1,0 +1,19 @@
+import {cardPreviewImage} from './card-playground-model.ts';
+import type {CarouselVariant,CarouselSlide} from '../kit/carousel-types';
+export interface CarouselExample {preset:string;variant:CarouselVariant;itemWidth:number;gap:number;padding:number;snap:boolean;wheel:boolean;captions:boolean;collection:string;index:number;ariaLabel:string;custom:boolean;}
+export const carouselPresets=['multi-browse','uncontained','hero','hero-center','full-screen','custom-content','wheel'] as const;
+export function applyCarouselPreset(preset:string):CarouselExample {const variant:CarouselVariant=preset==='custom-content'||preset==='wheel'?'multi-browse':preset as CarouselVariant;return {preset,variant,itemWidth:280,gap:variant==='full-screen'?16:8,padding:variant==='full-screen'?0:16,snap:variant!=='uncontained',wheel:preset==='wheel',captions:true,collection:'places',index:0,ariaLabel:'Places to explore',custom:preset==='custom-content'};}
+export function carouselSlides(value:CarouselExample,fa=false):CarouselSlide[]{const titles=value.collection==='albums'?['Open spaces','After hours','Daylight','On the road','Quiet days','Home']:['Highlands','Coast','Desert','Forest','Lakeside','Valley'];const persian=value.collection==='albums'?['فضاهای باز','پس از غروب','روشنایی روز','در مسیر','روزهای آرام','خانه']:['ارتفاعات','ساحل','کویر','جنگل','کنار دریاچه','دره'];return titles.map((title,index)=>value.custom?{title:fa?persian[index]:title,content:(fa?'یادداشت‌های سفر: ':'Travel notes: ')+(fa?persian[index]:title)}:{image:cardPreviewImage,alt:fa?'چشم‌انداز کوهستان':'Mountain landscape',title:value.captions?fa?persian[index]:title:undefined,description:value.captions?fa?'کشف یک مقصد تازه':'Discover somewhere new':undefined,...(index===0&&value.variant.startsWith('hero')?{buttonText:fa?'کاوش':'Explore',buttonUrl:'#collection'}:{})});}
+export function localizeCarousel(value:CarouselExample,fa:boolean):CarouselExample{return fa&&value.ariaLabel==='Places to explore'?{...value,ariaLabel:'مقصدهایی برای کشف'}:value;}
+export function carouselExampleCode(value:CarouselExample,framework:'react'|'web',fa=false){const slides=carouselSlides(value,fa),q=JSON.stringify,e=(text:string)=>text.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');if(framework==='react')return `import {useState} from "react";
+import {Carousel,MaterialFluidProvider} from "materialfluid";import "materialfluid/styles.css";
+const slides=${q(slides)};
+export default function Example(){const [index,setIndex]=useState(${value.index});return <MaterialFluidProvider locale="${fa?'fa':'en'}"><Carousel ariaLabel=${q(value.ariaLabel)} variant="${value.variant}" itemWidth={${value.itemWidth}} gap={${value.gap}} padding={${value.padding}} snap={${value.snap}} wheel={${value.wheel}} value={index} onValueChange={setIndex} style={{height:320}} slides={slides}/></MaterialFluidProvider>;}`;
+return `<mf-carousel aria-label="${e(value.ariaLabel)}" locale="${fa?'fa':'en'}" variant="${value.variant}" item-width="${value.itemWidth}" gap="${value.gap}" padding="${value.padding}" snap="${value.snap}" index="${value.index}"${value.wheel?' wheel':''} style="height:320px">
+${value.custom?'':slides.map((slide,index)=>` <mf-carousel-item value="${index}" src="${e(slide.image??'')}" alt="${e(slide.alt??'')}" label="${e(slide.title??'')}" description="${e(slide.description??'')}"${slide.buttonText?` button-text="${e(slide.buttonText)}" button-url="${e(slide.buttonUrl??'')}"`:''}></mf-carousel-item>`).join('\n')}
+</mf-carousel>
+<script type="module">
+import {defineMaterialFluidCarousel} from "materialfluid/elements";import "materialfluid/styles.css";
+defineMaterialFluidCarousel();const carousel=document.querySelector('mf-carousel');${value.custom?`carousel.slides=${q(slides)};`:''}await carousel.updateComplete;
+carousel.addEventListener('change',event=>console.log(event.detail.value));
+</script>`;}

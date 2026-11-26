@@ -1,0 +1,5 @@
+.mf-root hr.mf-divider-source[data-orientation] {display:block;flex-shrink:0;align-self:stretch;min-height:0;min-width:0;box-shadow:none;border-radius:0;}
+.mf-root hr.mf-divider-source[data-orientation="vertical"] {display:inline-block;}
+
+.mf-divider-host:not([hidden]) {display:block;min-width:0;}
+.mf-divider-host[data-orientation="vertical"]:not([hidden]) {display:flex;align-self:stretch;flex-shrink:0;width:var(--mf-divider-host-thickness,1px);}

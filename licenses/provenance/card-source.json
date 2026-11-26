@@ -1,0 +1,68 @@
+{
+  "reference": "https://md3.io/components/card/",
+  "commit": "22e2eac27c1d61883baa6047f066249f112755c5",
+  "license": "MIT",
+  "status": "complete: shared native/React/Web APIs, configuration/recipes and verified browser/production/installed-package gates",
+  "files": [
+    {
+      "path": "src/components/card/config.ts",
+      "sha256": "5b8237b8a24b6a142ed2ac11e6843a36a13c8a3c8176b6a879e47365c7ed8a35"
+    },
+    {
+      "path": "src/components/card/constants.ts",
+      "sha256": "ebe3be6a2f77d3b9b29d11399757e08735bad1c3d92fe23525cb70ebc869a1bd"
+    },
+    {
+      "path": "src/components/card/index.ts",
+      "sha256": "94b6b5bfa96a9dc4ca474c9841ae8373013e684c738fe67bb9ee7db72c39d4ac"
+    },
+    {
+      "path": "src/components/card/card.ts",
+      "sha256": "d3ee8a9e723bca861a8046c57221491bdf866733f9d6ddb0c66d0f513484ab73"
+    },
+    {
+      "path": "src/components/card/types.ts",
+      "sha256": "bed61bf59c6bdecbab20f641cc81c1f41899b2ec98e4c85f63c5bdf7e86c3f26"
+    },
+    {
+      "path": "src/elements/card.ts",
+      "sha256": "56316e00dc971070cbb1cf7c63bc9c39ce7ce060188fd122130b782a280d45d6"
+    },
+    {
+      "path": "src/react/card.ts",
+      "sha256": "fff56c0e8ad52d2d4180d3eab86b59181ffdf44bab5bf0f800c2d87523841041"
+    },
+    {
+      "path": "src/styles/components/_card.scss",
+      "sha256": "2864ad32d22c99bf1d44efc9aad43c9505ade1e832a91205fe87a1e3f81fa22f"
+    },
+    {
+      "path": "src/styles/elements/_card.scss",
+      "sha256": "270df4231aa4d43288514584e39d39fe6dfe5aa58e2251d5f0455cb0897d1046"
+    },
+    {
+      "path": "test/components/card/card.test.ts",
+      "sha256": "8bb87bacf84d416b3c375fc2ed0744cbf73937c1899d3c52e216af16488e00fb"
+    },
+    {
+      "path": "src/components/card/api.ts",
+      "sha256": "72d8956d1e501b4554f77f29e0cb09ec79c0bf397af10a5ca599c2b240cdbc66"
+    },
+    {
+      "path": "src/components/card/content.ts",
+      "sha256": "3337f1fd32884056841f20ae3918fc22f62f7cfc367070881eb399a3bb341a93"
+    },
+    {
+      "path": "src/core/dom/events.ts",
+      "sha256": "309859c6841caac58dc406804cad8f25ac0b74ee887ddce16e02dcf21bfbba8b"
+    },
+    {
+      "path": "src/core/utils/mobile.ts",
+      "sha256": "b049b8fb85b67369621641facb5b1432a90a5ed79d99e01569f1d2cd21731a02"
+    },
+    {
+      "path": "src/core/dom/create.ts",
+      "sha256": "e93a25e3e7ec78c10e6a2792127cb503d2e5e72c169285450e2b9414c535a058"
+    }
+  ]
+}

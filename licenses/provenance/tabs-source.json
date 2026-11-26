@@ -1,0 +1,73 @@
+{
+  "status": "complete",
+  "reference": "https://md3.io/components/tabs/",
+  "files": [
+    {
+      "path": "src/components/tabs/types.ts",
+      "sha256": "f07d3c94356a60353625d89c1b20fbf7374be62e5275db25dce1136f98ca96d4"
+    },
+    {
+      "path": "src/components/tabs/config.ts",
+      "sha256": "13fce8b6a6048108c6e3d335cb381409208a7b05d08f2f7c8e6358ed0d9f1bee"
+    },
+    {
+      "path": "src/components/tabs/tabs.ts",
+      "sha256": "fb1f516c00de7dce30eba0c06c9373edcfb84ffd617c63dfce0d0f4fc38f8361"
+    },
+    {
+      "path": "src/elements/tabs.ts",
+      "sha256": "c2537d22fa019ad982b83a67c8b4417e9d618fb522ce87ffb6437189bbaa75ac"
+    },
+    {
+      "path": "src/react/tabs.ts",
+      "sha256": "fef5cbe10469d3e5bfd0c25acfbc43ca94fd708c7ee113c5283ea7d91cb6aa29"
+    },
+    {
+      "path": "src/styles/components/_tabs.scss",
+      "sha256": "50067a746d0feb26a3f9b60a4c765c2c5d0d5ca8f70e7068fc68dbba8f61845e"
+    },
+    {
+      "path": "src/components/tabs/features.ts",
+      "sha256": "5df573fc7c4e1ebdff9760c39092632eef54dadc1ec5d50073ddcee5d8fdc410"
+    },
+    {
+      "path": "src/components/tabs/utils.ts",
+      "sha256": "5c53ee30be943a7aea2e4c820d76c2a93fe5eafc25cdf56050569ed4c6df9899"
+    },
+    {
+      "path": "src/components/tabs/tab.ts",
+      "sha256": "e3da49d1a97af4183c1361cc0e745ead92276e9da080025f854b0431f6d69ffb"
+    },
+    {
+      "path": "src/components/tabs/api.ts",
+      "sha256": "de83b916d6cfd0a76f1cff17c937996f1c8d4e1376002951610f2bdf92f8c793"
+    },
+    {
+      "path": "test/components/tabs/tabs.test.ts",
+      "sha256": "5a9ca9cfc3c619fa271fef74b740c4982b3315469a5aea847d781bef8f370fd9"
+    },
+    {
+      "path": "test/components/tabs/tab.test.ts",
+      "sha256": "eff41b8c25bf08eabd533d7703ef83e651351168856f48d5f4cd35d6a6c97f12"
+    },
+    {
+      "path": "test/components/tabs/get-active-tab.test.ts",
+      "sha256": "d098c6ec917f3c92cc3e2a4a8a644d505d4e2f40782f22e5bca9bf6b4d069d23"
+    },
+    {
+      "path": "src/components/tabs/indicator.ts",
+      "sha256": "d1f596e90e204fec404a2fe8239adb7bceade9ffd41647c8d126e7cfee899586"
+    },
+    {
+      "path": "test/components/tabs/indicator.test.ts",
+      "sha256": "73ba60c06382556da75bd2737c74377dfe3376c33579ff3717736b18a0a5e8fd"
+    },
+    {
+      "path": "src/components/badge/types.ts",
+      "sha256": "6923fccbc252720b37671b1a466f71ad09c116c05fe90096d7947e1e437dce21"
+    }
+  ],
+  "commit": "8a4635668750ef05a7a6f8b461566ee5bee372e9",
+  "license": "MIT",
+  "repository": "https://github.com/floor/material"
+}

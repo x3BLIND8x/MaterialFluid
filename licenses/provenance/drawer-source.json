@@ -1,0 +1,57 @@
+{
+  "files": [
+    {
+      "path": "src/components/drawer/types.ts",
+      "sha256": "270956a9aa8d0e228ea39b7873c1e60be02eb65e42fcde77694eeb97fd8679db"
+    },
+    {
+      "path": "src/components/drawer/drawer.ts",
+      "sha256": "8417719a06c0f97aba1169cca326b4bd2304f5f14fc605ae9ef15264dc6537ad"
+    },
+    {
+      "path": "src/components/drawer/config.ts",
+      "sha256": "58699f556fd78808fdf06a4fc45fb4718b618dfc10e9e1e1ca956f69d10ee17b"
+    },
+    {
+      "path": "src/elements/drawer.ts",
+      "sha256": "c96a0f077019cf6a0970ec65ac696650e05dbd5ab3c6b05e1b6ed7b0ae236d09"
+    },
+    {
+      "path": "src/react/drawer.ts",
+      "sha256": "93902a374777d5e3209dda8170fd0734e1480eede30a07467f926e1b8fd3709b"
+    },
+    {
+      "path": "src/styles/components/_drawer.scss",
+      "sha256": "075bd4fdaae03800b738859fa7e0029d1ef97cfea9c854b0fb283f123ea13310"
+    },
+    {
+      "sha256": "a59bc2f0fb63c67244c9f12d360bc9da7a1dad7c0685a507d3951e84a8260cb0",
+      "path": "src/components/drawer/features/items.ts"
+    },
+    {
+      "sha256": "543a557b60261ad02d31ce1b94060279db2187988f15e175afe2d78f10b49c2f",
+      "path": "src/components/drawer/features/state.ts"
+    },
+    {
+      "sha256": "b3ed89ee710f3fdbbadb76cf5f7181dc6230171a3d534063260f8bfbf79d1163",
+      "path": "test/components/drawer/api.test.ts"
+    },
+    {
+      "sha256": "284340d3fea7f9d4142a3181d2a7e343c59cd8dd07b1b216b6b79a0e30618ce4",
+      "path": "test/components/drawer/on-options.test.ts"
+    },
+    {
+      "path": "test/components/drawer/accessibility.fixture.ts",
+      "sha256": "f3258fc09c80accc916b721ae6cc21dc7ea75aa1906f00f8711f113375fa15e2"
+    },
+    {
+      "path": "test/components/drawer/expressive.fixture.ts",
+      "sha256": "57cd7b6852bb4d84fc5437d8a26e84865664d31ada71f8269ab6ea5f39c506b6"
+    }
+  ],
+  "commit": "8a4635668750ef05a7a6f8b461566ee5bee372e9",
+  "status": "complete",
+  "license": "MIT",
+  "reference": "https://md3.io/components/drawer/",
+  "repository": "https://github.com/floor/material"
+}

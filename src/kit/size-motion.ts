@@ -39,7 +39,7 @@ export function useSizeDimensions(
   return dimension.get();
 }
 
-const sizeClass = /\bmf-scale--(?:sm|md|lg)\b/;
+const sizeClass = /\bmf-scale--(?:xs|sm|md|lg|xl)\b/;
 const properties = [
   "width",
   "height",
@@ -82,7 +82,7 @@ export function useSizeMotion(
   const { expressive, stiffness, damping, mass } = options;
   useLayoutEffect(() => {
     if (
-      !root ||
+      !root || !expressive ||
       typeof MutationObserver === "undefined" ||
       typeof Element.prototype.animate !== "function"
     )
@@ -194,14 +194,16 @@ export function useSizeMotion(
       const samples = curve.points.map(([, value]) => value);
       const duration = curve.duration;
       for (const { element, metrics } of targets) {
-        const frames = samples.map((progress) =>
+        const frames = samples.map((progress, index) =>
           Object.fromEntries(
-            metrics.map(({ property, from, to }) => [
+            metrics.map(({ property, from, to }) => {
+              const metricProgress = /^(font-size|line-height|letter-spacing)$/.test(property) ? 1 - Math.pow(1 - Math.min(1, index / (samples.length - 1) * duration / 240), 3) : progress;
+              return [
               property.replace(/-([a-z])/g, (_match, letter: string) =>
                 letter.toUpperCase(),
               ),
-              `${property.startsWith("margin") || property === "letter-spacing" ? from + (to - from) * progress : Math.max(0, from + (to - from) * progress)}px`,
-            ]),
+              `${property.startsWith("margin") || property === "letter-spacing" ? from + (to - from) * metricProgress : Math.max(0, from + (to - from) * progress)}px`,
+            ]; }),
           ),
         );
         const animation = element.animate(frames, {

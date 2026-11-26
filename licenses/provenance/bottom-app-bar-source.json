@@ -1,0 +1,68 @@
+{
+  "reference": "https://md3.io/components/bottom-app-bar/",
+  "commit": "283cb39b2f6f72b81a22746fb00ecd9559d77883",
+  "license": "MIT",
+  "status": "adaptation complete; APIs, retained Web slots, family showcase and installed package verified",
+  "files": [
+    {
+      "path": "src/components/bottom-app-bar-toolbar/index.ts",
+      "sha256": "e90b027f3e0df4c7ffd104ecef55d97d4b6a7ea00f5977e161f88e2f1c996e18"
+    },
+    {
+      "path": "src/components/bottom-app-bar-toolbar/structure.ts",
+      "sha256": "110e46421b23421313be93b4d7043d61b58abafbf92222f7dfa1cdd32588b860"
+    },
+    {
+      "path": "src/components/bottom-app-bar/bottom-app-bar.ts",
+      "sha256": "4d9c3f53d5cd5eb67eadd5e60d7ed40ec37d5fdaa79becb7b593c02e623fcd58"
+    },
+    {
+      "path": "src/components/bottom-app-bar/config.ts",
+      "sha256": "53e1ff941efb7a571b91bb9c1541e5bc8738f4f6a1829383f4212074c171c0e2"
+    },
+    {
+      "path": "src/components/bottom-app-bar/constants.ts",
+      "sha256": "135715945cab2870275eaa1411baf823b3306df897e4067208ef0ac6d1d40f77"
+    },
+    {
+      "path": "src/components/bottom-app-bar/index.ts",
+      "sha256": "6b790b3a4a1d86badc62f45c5b2e4ec32c973894176d3cc5739eb57dbaf5b81a"
+    },
+    {
+      "path": "src/components/bottom-app-bar/types.ts",
+      "sha256": "16f91e00440be1a57985aa379a08d266affc2f82924cf20fe73d0ca801468499"
+    },
+    {
+      "path": "src/elements/bottom-app-bar.ts",
+      "sha256": "d88e196d93e33f34f8e377c8f6b311058a164045120d3dfac9a56e396a5b0df1"
+    },
+    {
+      "path": "src/react/bottom-app-bar.ts",
+      "sha256": "34dfd4b3ca72017aa0aac229932d10e8b1167c04906be08428fd2fa8721db73a"
+    },
+    {
+      "path": "src/solid/bottom-app-bar.ts",
+      "sha256": "58a07364666fd406d7ae560959c0b3a7792f6fb2b09629dc0f06d235c5ebbfd1"
+    },
+    {
+      "path": "src/styles/components/_bottom-app-bar.scss",
+      "sha256": "22bbc572e42b2335ebaed486e85df7dc6485578fabbd8c9b144f8c0f63722f07"
+    },
+    {
+      "path": "src/styles/elements/_bottom-app-bar.scss",
+      "sha256": "6636a0c86f67cabf7671f600923deb42e3986d701037989e30edf5c9088c0135"
+    },
+    {
+      "path": "src/vue/bottom-app-bar.ts",
+      "sha256": "e3a434e7512a7e5eea0b4daf79334b56da18561edc1ccfbfffa9af9a94815cdd"
+    },
+    {
+      "path": "test/components/app-bars/bottom-app-bar-toolbar.test.ts",
+      "sha256": "8e2107699eaa68d702e06c09e85f9dae1017794017fefff7f469fb940b125162"
+    },
+    {
+      "path": "test/components/app-bars/bottom-app-bar.test.ts",
+      "sha256": "df8ce7c868bf7ca0171d22eed82071c21a460d6291ff332827196f30a516a215"
+    }
+  ]
+}

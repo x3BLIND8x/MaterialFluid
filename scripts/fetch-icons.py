@@ -30,6 +30,7 @@ CORE = ['play_arrow','pause','bell','check','menu','close','plus','search','sett
  'check-check','sliders','help','download','external','minus','activity']
 # Statically used kit and showcase controls must not depend on the lazy full pack.
 CORE += ['palette', 'arrow_downward', 'arrow_upward', 'category', 'dashboard', 'edit_note', 'filter_list', 'layers', 'more_vert', 'notifications', 'reply', 'tab', 'touch_app', 'undo', 'unfold_more']
+CORE += ['draft', 'folder', 'image', 'info', 'check_circle', 'warning', 'error']
 SIZE = 192
 
 def thin(binary):

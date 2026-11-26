@@ -9,7 +9,7 @@ import {
   lstarFromArgb,
 } from "@material/material-color-utilities";
 export type ThemeMode = "light" | "dark" | "system";
-export type MotionMode = "expressive" | "minimal";
+export type MotionMode = "expressive";
 export type Locale = "en" | "fa";
 export interface ColorBehavior {
   primarySaturation: number;

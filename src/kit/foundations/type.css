@@ -34,5 +34,5 @@
 .mf-type-transition { transition: font-size 240ms ease-out, line-height 240ms ease-out, font-weight 240ms ease-out, letter-spacing 240ms ease-out; }
 .mf-text-highlight { background: var(--mf-secondary-container); color: var(--mf-on-secondary-container); border-radius: 4px; padding: .06em .22em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .mf-kbd { display: inline-block; max-width: 100%; background: var(--mf-on-surface); color: var(--mf-surface); border-radius: 4px; padding: .08em .38em; font-family: var(--mf-font-code); font-size: .85em; line-height: 1.5; font-weight: 750; overflow-wrap: anywhere; vertical-align: baseline; }
-.mf-root[data-motion="minimal"] .mf-type-transition, .mf-root[data-motion="reduced"] .mf-type-transition { transition: none; }
+.mf-root[data-motion="reduced"] .mf-type-transition, .mf-root[data-motion="reduced"] .mf-type-transition { transition: none; }
 @media (prefers-reduced-motion: reduce) { .mf-type-transition { transition: none; } }

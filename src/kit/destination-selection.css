@@ -1,0 +1,4 @@
+.mf-destination-list { position:relative; isolation:isolate; overflow:clip; }
+.mf-destination-selection { position:absolute; inset:0 auto auto 0; z-index:-1; background:var(--mf-primary-fill); pointer-events:none; }
+.mf-rail-hover {position:absolute;inset:0;border-radius:999px;pointer-events:none;z-index:-1;background:color-mix(in srgb,var(--mf-on-surface) 8%,transparent);opacity:0;transition:opacity 140ms ease;}
+.mf-destination-list .mf-rail-item:hover:not([aria-current="page"]):not(:disabled):not([aria-disabled="true"]) .mf-rail-hover {opacity:1;}

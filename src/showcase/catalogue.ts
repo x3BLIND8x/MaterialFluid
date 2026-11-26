@@ -1,4 +1,5 @@
 import { sizesForComponent } from "../kit/component-policy.ts";
+import { breadcrumbProps, breadcrumbNotes } from "./breadcrumb-documentation";
 export type Family =
   | "controls"
   | "forms"
@@ -8,7 +9,7 @@ export type Family =
   | "overlays"
   | "icons";
 export type DemoState =
-  "disabled" | "loading" | "invalid" | "empty" | "selected" | "long" | "filters";
+  "disabled" | "loading" | "invalid" | "empty" | "selected" | "long" | "filters" | "pill";
 export interface PropDoc {
   name: string;
   type: string;
@@ -168,8 +169,9 @@ const existingEntries: Entry[] = [
       prop("icon / leading / trailing", "ReactNode", "Registered icon name or React icon content, with optional leading/trailing slots.", "نام آیکون ثبت‌شده یا محتوای React با جایگاه ابتدا و انتها."),
       prop("selectedIcon", "ReactNode | null", "Optional selected-state icon. Null uses the same Material symbol: outlined off, filled on, with the authored center-fill animation.", "آیکون انتخاب‌شده اختیاری؛ مقدار null همان نماد را در حالت خاموش توخالی و روشن پر، با پویانمایی پرشدن نشان می‌دهد."),
       prop("iconPosition", "start | end", "Logical icon position, mirrored in RTL.", "جای منطقی آیکون، مطابق جهت نوشتن."),
-      prop("toggle / toggleOnClick", "boolean", "Tonal, Outlined and Ghost/Text use their treatment off and Primary on. The emphasize behavior keeps Primary in both states and also allows Filled toggles. Danger does not toggle. A parent can own selection changes.", "تونال، خطی و متنی در حالت روشن رنگ اصلی دارند؛ تأکیدی در هر دو حالت اصلی است. پر و خطر انتخابی نیستند. کنترل والد ممکن است."),
-      prop("emphasize", "boolean", "Toggle behavior independent of Appearance: paired Primary fill/ink in OFF and ON. Requires toggle; ordinary actions are unchanged.", "رفتار مستقل از ظاهر: رنگ اصلی در هر دو حالت انتخاب؛ نیازمند toggle است."),
+      prop("expandOnSelect", "boolean", "Optionally widens the selected action without scaling its content. Also available per ButtonGroup item.", "افزایش عرض دکمه انتخابی بدون تغییر اندازه محتوا؛ مستقل برای هر مورد گروه."),
+      prop("emphasize", "boolean", "Standalone toggle behavior: paired Primary colors in both states, including Filled toggles. Available per ButtonGroup item.", "رفتار تأکید فقط برای دکمه انتخابی مستقل، هر مورد گروه دکمه."),
+      prop("toggle / toggleOnClick", "boolean", "Tonal, Outlined and Ghost/Text use their treatment off and Primary on. The behavior keeps Primary in both states and also allows Filled toggles. Danger does not toggle. A parent can own selection changes.", "تونال، خطی و متنی در حالت روشن رنگ اصلی دارند؛ تأکیدی در هر دو حالت اصلی است. پر و خطر انتخابی نیستند. کنترل والد ممکن است."),
       prop("selected / defaultSelected", "boolean", "Controlled or initial toggle state, exposed as aria-pressed.", "وضعیت کنترل‌شده یا اولیه انتخاب با aria-pressed."),
       prop("onSelectedChange", "(selected: boolean) => void", "Selection change callback.", "تابع تغییر انتخاب."),
       prop("onSelectionChange", "({ selected, value }) => void", "Selection event including the button value.", "رویداد انتخاب همراه با مقدار دکمه."),
@@ -206,11 +208,10 @@ const existingEntries: Entry[] = [
       prop("ariaLabel / aria-label", "string", "Accessible-name alternatives to label; describe the action.", "جایگزین نام دسترس‌پذیر؛ اقدام را توصیف کنید."),
       prop("icon / selectedIcon", "ReactNode | icon name | null", "Optional selected icon, used only in toggle mode. Null keeps one Material symbol and animates its official outline-to-fill transition. Children remain compatible.", "آیکون انتخاب‌شده اختیاری؛ null همان نماد را از توخالی به پر تبدیل می‌کند. children همچنان پشتیبانی می‌شود."),
       prop("selectedLabel", "string", "Optional accessible name for the selected action, such as Pause paired with Play.", "نام اختیاری اقدام در حالت انتخاب‌شده؛ مانند مکث در کنار پخش."),
-      prop("variant", "filled | tonal | outlined | ghost | danger", "Default Ghost. Emphasize is a separate toggle behavior.", "پیش‌فرض شفاف؛ تأکیدی گونه انتخابی با رنگ اصلی در هر دو حالت است."),
+      prop("variant", "filled | tonal | outlined | ghost | danger", "Default Ghost. Standalone emphasize toggles keep Primary in both states.", "پیش‌فرض شفاف؛ تأکیدی گونه انتخابی با رنگ اصلی در هر دو حالت است."),
       prop("size", "xs | sm | md | lg | xl", "Five sizes; icons and progress follow the size. s/m/l aliases remain supported.", "پنج اندازه؛ آیکون و پیشرفت از اندازه پیروی می‌کنند. نام‌های s/m/l پشتیبانی می‌شوند."),
       prop("width", "narrow | default | wide", "Changes the surface width while preserving centered, fixed-size content.", "عرض سطح را تغییر می‌دهد و محتوا در مرکز و با اندازه ثابت می‌ماند."),
-      prop("toggle / toggleOnClick", "boolean", "Tonal, Outlined and Ghost/Text toggles; emphasize also permits Filled. false toggleOnClick lets a parent own selection. Danger remains an ordinary action.", "انتخاب برای تونال، خطی، متنی و تأکیدی؛ امکان کنترل انتخاب توسط والد. پر و خطر اقدام عادی هستند."),
-      prop("emphasize", "boolean", "Toggle behavior independent of Appearance: paired Primary fill/ink in OFF and ON. Requires toggle; ordinary actions are unchanged.", "رفتار مستقل از ظاهر: رنگ اصلی در هر دو حالت انتخاب؛ نیازمند toggle است."),
+      prop("toggle / toggleOnClick", "boolean", "Tonal, Outlined and Ghost/Text toggles; also permits Filled. false toggleOnClick lets a parent own selection. Danger remains an ordinary action.", "انتخاب برای تونال، خطی، متنی و تأکیدی؛ امکان کنترل انتخاب توسط والد. پر و خطر اقدام عادی هستند."),
       prop("selected / defaultSelected", "boolean", "Controlled or initial selection. Selected alone does not enable toggle behavior.", "انتخاب کنترل‌شده یا اولیه؛ selected به‌تنهایی حالت انتخابی را فعال نمی‌کند."),
       prop("onSelectedChange / onSelectionChange", "callbacks", "Next boolean or { selected, value }. Preventing onClick cancels the built-in selection change.", "مقدار منطقی جدید یا { selected, value }؛ لغو onClick تغییر انتخاب را متوقف می‌کند."),
       prop("disabled / active / loading", "boolean", "Disabled or busy activation guard; Active and keyboard focus use the active action background.", "جلوگیری از اجرای غیرفعال یا مشغول؛ حالت فعال و تمرکز صفحه‌کلید رنگ فعال دارند."),
@@ -233,7 +234,7 @@ const existingEntries: Entry[] = [
       prop("ExtendedFAB text / ariaLabel", "ReactNode / string", "Visible text names the control, including compact mode. Only an explicit accessible name sets aria-label. Node content and native projected Web Component labels remain supported.", "متن نام دسترس‌پذیر کنترل است؛ فقط نام صریح aria-label را تنظیم می‌کند."),
       prop("ExtendedFAB collapsed / collapseOnScroll", "boolean", "Controlled or initial compact state; scroll down by more than 10px collapses, up expands, and reaching the top expands. Compact width matches its 56/80/96px height. onCollapsedChange/onCollapse/onExpand report behavior.", "جمع‌شدن کنترل‌شده یا خودکار با پیمایش و رویدادهای باز و جمع‌شدن."),
       prop("ExtendedFAB ref / Web Component", "ExtendedFABHandle / mf-extended-fab", "Native-compatible ref with content, value, size, width, paired color, placement, state, events and lifecycle methods; collapse/expand and isCollapsed. The element projects native label nodes, supports methods/events and native form semantics. Elevation and public motion tuning remain excluded.", "مرجع بومی همراه متدهای محتوا، ظاهر، جای‌گذاری، وضعیت و رویداد؛ عنصر وب با برچسب بومی و فرم سازگار است."),
-      prop("color", "FABColor", "Six paired roles: primary/secondary/tertiary, each with a container treatment. Uses the active theme engine.", "شش نقش رنگ جفت‌شده از موتور رنگ فعال."),
+      prop("color", "FABColor", "Primary and Secondary paired fills, each with an explicit container treatment. Uses the active theme engine.", "رنگ‌های اصلی و ثانویه جفت‌شده از موتور رنگ فعال."),
       prop("size", "default | medium | large", "56/80/96px footprints with 24/28/32px icons. Existing sm/md/lg sizes retain their original geometry.", "اندازه‌های ۵۶/۸۰/۹۶ با آیکون ۲۴/۲۸/۳۲؛ اندازه‌های قدیمی حفظ می‌شوند."),
       prop("placement / position", "FABPlacement / FABPosition", "Logical start/end follows RTL. Physical corner aliases remain physical. Explicit placement, including none, takes precedence. Fixed corners use 16px inset.", "آغاز و پایان با جهت متن تغییر می‌کنند؛ جای‌گذاری منطقی بر فیزیکی اولویت دارد."),
       prop("icon / ariaLabel", "ReactNode / string", "Full optional registered icon catalogue or custom icon, with an accessible action name.", "آیکون انتخابی و نام دسترس‌پذیر اقدام."),
@@ -290,14 +291,16 @@ const existingEntries: Entry[] = [
     "Related actions with standard or connected layouts and optional selection.", "اقدام‌های مرتبط با ساختار جدا یا پیوسته و انتخاب اختیاری.",
     '<ButtonGroup label="Calendar view" kind="connected" variant="tonal" selection="single" required defaultValue="week"><ButtonGroupItem value="day">Day</ButtonGroupItem><ButtonGroupItem value="week">Week</ButtonGroupItem><ButtonGroupItem value="month">Month</ButtonGroupItem></ButtonGroup>',
     [
+      prop("item.emphasize / item.expandOnSelect / item.toggle", "boolean", "Per-item Primary emphasis, selected width growth and independent toggle actions. No group-wide setting.", "تأکید رنگ اصلی و افزایش عرض و انتخاب مستقل برای هر مورد."),
       prop("buttons / children", "ButtonGroupItemProps[] | ButtonGroupItem", "Items with value, text/children, icon, nullable selectedIcon, ariaLabel, selected/defaultSelected, disabled and native button attributes. Icon-only items need a name. Existing arbitrary-child frames remain compatible.", "دکمه‌ها با مقدار، متن، آیکون، نام دسترس‌پذیر و وضعیت؛ قاب‌های ترکیبی قبلی حفظ شده‌اند."),
       prop("kind", "standard | connected", "Standard spaced actions with authored neighbor expansion; Connected uses joined outer/inner corners and a 2px gap.", "جدا با گسترش هنگام فشار یا پیوسته با گوشه‌های مشترک و فاصله ۲ پیکسل."),
       prop("selection / required", "none | single | multi / boolean", "Native actions or pressed selections. Required prevents clearing the final selected item. Tab, Space and Enter remain native; no arrow-key selection.", "اقدام عادی، انتخاب تکی یا چندتایی؛ الزامی از حذف آخرین انتخاب جلوگیری می‌کند. صفحه‌کلید بومی است."),
       prop("value / defaultValue", "string | string[] | null", "Controlled or initial value. Single uses a string/null; multi uses an array. getSelected always returns values in button order.", "مقدار کنترل‌شده یا اولیه؛ تکی رشته و چندتایی آرایه است. ترتیب خروجی ترتیب دکمه‌هاست."),
       prop("variant / size", "filled | tonal | outlined | ghost / xs | sm | md | lg | xl", "Shared MaterialFluid appearance and five action sizes. No Elevated or Square treatment.", "ظاهر مشترک و پنج اندازه اقدام؛ بدون گونه برجسته یا مربع."),
+      prop("align", "left | center | right", "Vertical content alignment; the group and all items always fill their parent width.", "تراز محتوا در حالت عمودی با عرض کامل."),
       prop("orientation / density / equalWidth", "horizontal | vertical / default | comfortable | compact / boolean", "Row/column, 4px/8px density reductions with minimum hit size, and equal button widths.", "ردیف یا ستون، تراکم و عرض یکسان با حفظ اندازه قابل دسترس."),
       prop("labels", "always | selected", "Items with an icon and text can reveal their label only when selected; accessible names remain present.", "نمایش متن همراه آیکون فقط هنگام انتخاب با حفظ نام دسترس‌پذیر."),
-      prop("disabled / emphasize", "boolean", "Group disabled state preserves individually disabled buttons on enable. Emphasize is toggle behavior with Primary in both states.", "غیرفعال‌سازی گروه با حفظ وضعیت مستقل دکمه‌ها؛ تأکید رفتار انتخاب است."),
+      prop("disabled", "boolean", "Group disabled state preserves individually disabled buttons on enable.", "غیرفعال‌سازی گروه با حفظ وضعیت مستقل دکمه‌ها؛ تأکید رفتار انتخاب است."),
       prop("onAction / onValueChange / onSelectionChange", "callbacks", "Action fires before a selection change. Change detail includes value, ordered values, selected native buttons and the originating event when activated.", "اقدام قبل از تغییر انتخاب؛ جزئیات شامل مقدار، ترتیب و رویداد آغازگر است."),
       prop("ref methods", "ButtonGroupHandle", "getSelected/isSelected/select/deselect/toggle, getSelection/getKind, getButton/getButtonById, variant/orientation/density setters, enable/disable and per-button enable/disable.", "متدهای انتخاب، دسترسی به دکمه، ظاهر، جهت، تراکم و فعال‌سازی."),
       prop("Web Components", "mf-button-group / mf-button-group-item", "Optional defineMaterialFluidButtonGroup registration. change emits { value, values }; action emits { value, index }. Methods mirror the React handle; on/off, focus, destroy and updateComplete are available.", "ثبت اختیاری؛ رویدادهای تغییر و اقدام و متدهای همسان با React."),
@@ -327,6 +330,7 @@ const existingEntries: Entry[] = [
       prop("ref", "CheckboxHandle | HTMLButtonElement", "Native button compatibility plus actual input/root, check/uncheck/toggle, selected value and value-attribute methods, indeterminate/error/label/disabled state, change/tap/swipe subscriptions and destroy.", "مرجع بومی همراه ورودی واقعی و متدهای وضعیت، مقدار، برچسب و رویداد."),
       prop("name / value / required / form", "native form attributes", "A real checkbox input handles validation, submission, external forms and reset. Space toggles; Enter submits without toggling.", "ورودی واقعی برای اعتبارسنجی، ارسال، فرم خارجی و بازنشانی؛ فاصله انتخاب و Enter ارسال می‌کند."),
       prop("Web Component", "mf-checkbox", "checked attribute is the default, checked property the live state; indeterminate is property-only. Defaults stop moving a dirty state until form reset. Change carries the selected boolean and separate HTML token.", "ویژگی checked پیش‌فرض و خاصیت آن وضعیت جاری است؛ میانی فقط خاصیت است."),
+      prop("CheckboxGroup / collapsible", "items / value / onValueChange / boolean", "Parent/child selection with the shared Tree guide line. collapsible adds a separate keyboard-accessible disclosure; expanded/defaultExpanded/onExpandedChange control it. Collapsing retains selections and native form entries.", "انتخاب والد و فرزندان با خط راهنمای درخت؛ باز و بسته‌شدن مستقل، بدون حذف انتخاب‌ها و داده فرم."),
       ...checkedProps,
       prop(
         "checked",
@@ -397,20 +401,20 @@ const existingEntries: Entry[] = [
     "حرکت پیوسته یا مقدار گام‌دار با دستگیره قابل لمس.",
     '<Slider label="Volume" defaultValue={[60]} min={0} max={100} />',
     [
-      prop("mode", "'continuous' | 'stepped'", "Free movement by default; stepped mode snaps to step increments. Free movement tracks immediately; stepped values glide smoothly between snap points.", "حرکت پیوسته پیش‌فرض است؛ حالت گام‌دار به فاصله‌های مشخص می‌چسبد. حرکت پیوسته فوری است و حالت گام‌دار بین مقدارها نرم جابه‌جا می‌شود."),
-      prop("step", "number", "Snap interval. Supplying step selects stepped mode unless mode is set explicitly.", "فاصله گام‌ها؛ تعیین آن حالت گام‌دار را فعال می‌کند، مگر اینکه حالت جداگانه تعیین شود."),
-      prop(
-        "value / defaultValue",
-        "number[]",
-        "One handle, or two for a range.",
-        "یک دستگیره یا دو دستگیره برای بازه.",
-      ),
-      prop(
-        "onValueChange",
-        "(value: number[]) => void",
-        "Called during changes.",
-        "هنگام تغییر مقدار فراخوانی می‌شود.",
-      ),
+      prop("value / defaultValue", "number | number[]", "Numeric source values or compatible arrays; range adds a second handle. Default value remains 40.", "مقدار عددی یا آرایه سازگار؛ حالت بازه دستگیره دوم دارد. پیش‌فرض ۴۰ است."),
+      prop("range / secondValue", "boolean / number", "Independent upper endpoint, defaulting to max; handles cannot cross.", "انتهای بالای مستقل با پیش‌فرض بیشینه؛ دستگیره‌ها از هم عبور نمی‌کنند."),
+      prop("min / max / step", "number", "Bounds and min-relative snap intervals; step 0 permits continuous setters. Changing bounds clamps existing values.", "کران‌ها و گام نسبت به کمینه؛ گام صفر مقدار پیوسته را می‌پذیرد."),
+      prop("mode / snapToSteps", "continuous | stepped / boolean", "Owner free/stepped pointer motion; disabling snapping keeps keyboard step behavior.", "حرکت پیوسته یا گام‌دار؛ خاموش کردن چسبندگی، گام صفحه‌کلید را حفظ می‌کند."),
+      prop("centered / orientation / topToBottom", "boolean / horizontal | vertical / boolean", "Centered span follows the actual midpoint; vertical direction defaults to minimum at the bottom.", "بازه مرکزی بر پایه میانه واقعی و جهت عمودی با کمینه در پایین."),
+      prop("color / size", "primary | secondary | error / md | lg | xl", "Paired semantic colors with Medium, Large and Extra Large track/handle metrics.", "رنگ‌های معنایی جفت‌شده با اندازه‌های متوسط، بزرگ و خیلی بزرگ مسیر و دستگیره."),
+      prop("ticks / tickLabels", "boolean / string[] | Record<number,string>", "Bounded tick marks, with optional step-indexed or value-keyed labels.", "نشانه‌های گام با برچسب آرایه‌ای یا بر پایه مقدار."),
+      prop("showValue / valueFormatter", "boolean / (value:number)=>string", "Values remain in the heading; formatting also names the accessible value. No floating tooltip.", "مقادیر در عنوان می‌مانند؛ قالب در مقدار دسترس‌پذیر هم اعمال می‌شود."),
+      prop("label / labelPosition / ariaLabel", "string / start | end / string", "Heading above or below the track, with independent accessible handle naming.", "عنوان بالا یا پایین مسیر، با نام دسترس‌پذیر مستقل."),
+      prop("icon / iconPosition / insetIcon / insetIconAtMin", "ReactNode | catalogue name", "External artwork stays at the start. Standard sliders keep inset artwork anchored at the minimum end and above the approaching handle; an optional minimum-state symbol is supported.", "آیکون بیرونی در آغاز و آیکون درون مسیر در سمت کمینه ثابت می‌ماند و بالاتر از دستگیره رسم می‌شود؛ نماد کمینه اختیاری است."),
+      prop("onInput / onChange / onStart / onEnd", "(SliderEvent)=>void", "Live input, committed change and pointer lifecycle. Payload has slider/value/secondValue/originalEvent and Web-compatible detail. Setters are silent unless explicitly triggered.", "رخداد زنده، تغییر نهایی و چرخه اشاره‌گر؛ روش‌های برنامه‌ای خاموش‌اند مگر درخواست صریح."),
+      prop("onValueChange / onValueCommit / onSecondValueChange", "typed model callbacks", "Compatible array or numeric model updates; commit retains the owner interaction boundary.", "به‌روزرسانی مدل عددی یا آرایه سازگار با مرز ثبت تعامل."),
+      prop("ref / SliderHandle", "native span + source API", "Value/bounds/step, enable/disable, color/size, label/icons, ticks/value visibility, on/off and destroy. The native ref remains usable.", "ارجاع بومی همراه روش‌های مقدار، کران، گام، وضعیت، رنگ، اندازه، برچسب، آیکون، رخداد و پایان."),
+      prop("name / form / mf-slider", "native form support", "React numeric ranges submit name/name-end; legacy arrays preserve their existing names. Web ranges submit repeated names. Live/default properties, canceled reset, fieldset disabling and external forms are supported.", "پشتیبانی فرم بومی، مقدار زنده و پیش‌فرض، بازنشانی قابل لغو، غیرفعال‌سازی و فرم بیرونی."),
     ],
     ["disabled"],
   ),
@@ -421,7 +425,21 @@ const existingEntries: Entry[] = [
     "A labeled input with useful guidance and clear errors.",
     "ورودی برچسب‌دار با راهنما و خطای روشن.",
     '<TextField label="Project name" placeholder="Untitled project" />',
-    fieldProps,
+    [...fieldProps,
+      prop("type / multiline", "native input type / boolean", "Native input types including hidden. Use TextField multiline for multiple lines; the Web adapter uses type=multiline. Owner Outline/passive labels are retained.", "انواع ورودی بومی، از جمله پنهان؛ در React از Textarea و در وب از type=multiline استفاده کنید."),
+      prop("value / defaultValue / native attributes", "InputHTMLAttributes / TextareaHTMLAttributes", "Controlled or initial native text with native validation, forms, external form association, readonly/autocomplete aliases and native events. Hidden presentations retain successful values.", "مقدار کنترل‌شده یا اولیه با اعتبارسنجی و فرم بومی و فرم خارجی؛ فیلد پنهان مقدار خود را در فرم حفظ می‌کند."),
+      prop("supportingText / error", "ReactNode / boolean or ReactNode", "Supporting text aliases hint. Boolean error sets invalid semantics without inventing a message; setError(false) restores helper text displaced by a temporary error.", "متن کمکی معادل hint است؛ خطای بولی وضعیت نامعتبر می‌سازد و پاک کردن خطای موقت راهنمای قبلی را برمی‌گرداند."),
+      prop("validate / countrySelect / country / defaultCountry / onCountryChange", "boolean / CountryCode / callback", "Email, Phone and Website presets enable input validation by default. validate reports localized errors after blur or submit and clears them on valid entry. Phone uses country-aware numbering metadata; countrySelect adds a searchable country input with SVG flags and localized country names. The phone input displays and emits the national number with country-specific spacing; international pastes select the country and remove the calling code. It verifies national lengths and numbering patterns for every supported country, shows errors for overlong numbers immediately, and validates incomplete or invalid numbers on blur or submit. No phone counter is shown. country/defaultCountry and onCountryChange work outside the showcase. The optional Web adapter uses validate, country-select, country/default-country and countrychange.", "نمونه‌های ایمیل، تلفن و وب‌سایت اعتبارسنجی دارند؛ تلفن انتخاب کشور با پرچم و کد تماس و نام محلی دارد و API مستقل از نمایش نمونه است."),
+      prop("prefixText / suffixText", "string", "Decorative affixes stay outside successful native values, including multiline input.", "پیشوند و پسوند جزو مقدار بومی فرم نیستند، حتی در متن چندخطی."),
+      prop("leadingIcon / trailingIcon / trailingIconLabel", "ReactNode or catalogue name / string", "Full optional icon catalogue. A named trailing icon is an independent keyboard-accessible button, disabled with the field. Existing leading/trailing slots remain compatible.", "فهرست کامل آیکون‌ها؛ آیکون انتهایی نام‌دار دکمه‌ای مستقل و قابل استفاده با صفحه‌کلید است؛ اسلات‌های قبلی حفظ شده‌اند."),
+      prop("onTrailingClick", "({value, event: MouseEvent}) => void", "Reports the current value and native event without submitting the form or editing text automatically.", "مقدار جاری و رویداد بومی را بدون ارسال فرم یا تغییر خودکار متن گزارش می‌کند."),
+      prop("maxLength / showCount / noAsterisk", "number / boolean / boolean", "Native maxlength enables an accessible counter by default. noAsterisk only hides the visual required mark; native required remains enforced.", "بیشترین طول شمارنده دسترس‌پذیر می‌سازد؛ پنهان کردن ستاره الزام بومی را حذف نمی‌کند."),
+      prop("density / ariaLabel", "default | compact / string", "Density is a size alias: default maps to Medium, compact to Small; explicit owner size takes precedence. ariaLabel provides an accessible name without changing passive labels.", "تراکم معادل اندازه متوسط یا کوچک است؛ اندازه صریح اولویت دارد. ariaLabel نام دسترس‌پذیر می‌دهد."),
+      prop("onChange / onCommit", "React ChangeEvent / TextFieldValuePayload", "Existing React onChange stays live. onCommit reports native committed change with exactly value, isEmpty and isAutofilled.", "onChange زنده React حفظ می‌شود؛ onCommit تغییر نهایی بومی را همراه مقدار و دو پرچم گزارش می‌کند."),
+      prop("ref / native API", "TextFieldHandle / MultilineTextFieldHandle", "Native input/textarea plus element/field/input, live icon/helper/affix getters, quiet chainable get/setValue, native attributes, variant/density/label/icon/affix/helper/error/required/enabled methods, updatePositions, on/off and destroy. Keyboard listeners stay on input.addEventListener.", "مرجع بومی به همراه دسترسی به ریشه و کنترل و متدهای زنجیره‌پذیر آرام، رویداد و پایان چرخه؛ رویدادهای صفحه‌کلید روی input بومی هستند."),
+      prop("ref.on / ref.off", "input | change | focus | blur | trailing", "Closed event map: input/change have value/isEmpty/isAutofilled; focus/blur have isEmpty; trailing has value/event. Subscriptions deduplicate by identity; callback props register in the same map, so off can remove them. Teardown removes subscriptions.", "نقشه بسته رویدادها با داده‌های مشخص؛ شنونده تکراری با همان مرجع افزوده نمی‌شود و هنگام پایان چرخه حذف می‌شود."),
+      prop("Web Components", "mf-text-field", "Register defineMaterialFluidTextField from materialfluid/elements. Kebab-case attributes mirror props. value is live; the value attribute remains the initial/reset value. default-value/defaultValue independently configures the repeat-click destination. Await updateComplete; native input remains form/validation authority, with form/name/validity, select, setCustomValidity, checkValidity and reportValidity forwarding. Events use CustomEvent.detail; the inner native input/change events are not duplicated.", "ثبت عنصر اختیاری؛ مقدار زنده و پیش‌فرض مستقل و updateComplete. کنترل بومی مرجع فرم و اعتبارسنجی است و رویدادها دارای detail هستند."),
+    ],
     ["disabled", "invalid", "long"],
   ),
   entry(
@@ -471,7 +489,15 @@ const existingEntries: Entry[] = [
     "An outlined field with a scrollable list of choices.",
     "انتخاب مشخص از مجموعه معلوم.",
     '<Select label="Role" options={roles} defaultValue="editor" />',
-    [optionsProp, ...selectionProps],
+    [
+      prop("options / children", "SelectOptionInput[] / SelectOption", "Source options use id/text, disabled, icon, hasSubmenu/submenu and data. Existing value/ReactNode label options remain supported. Declarative SelectOption children use value/label (text is an alias) and nested SelectOption children. A missing value defaults to the label. Icons are catalogue names or React artwork.", "گزینه‌ها با شناسه، متن، آیکون و زیرمنو؛ API قدیمی و فرزندان SelectOption نیز پشتیبانی می‌شوند."),
+      ...selectionProps,
+      prop("supportingText / error / required", "ReactNode / string | boolean / boolean", "Passive field label, supporting/error text and native required validation. Native forms submit option IDs, not displayed labels. Reset restores the default value.", "عنوان ثابت، متن راهنما و خطا و اعتبارسنجی بومی؛ فرم شناسه گزینه را ارسال می‌کند."),
+      prop("menu / placement / layer", "{container?, maxHeight?, autoFlip?} / string / 'top'", "Configure functional popup placement and scrolling; top layer escapes clipping ancestors. Nested options reuse the shared Menu; flat options use listbox semantics.", "جانمایی و ارتفاع فهرست؛ لایه بالا از برش والد جلوگیری می‌کند. زیرمنو از Menu مشترک استفاده می‌کند."),
+      prop("ref", "HTMLButtonElement & SelectHandle", "Keeps the real native button. textField is a button-backed label/helper, density/error, enabled-state and focus bridge; textField.input is the same button. Quiet chainable setValue/clear/setOptions; getValue/getText/getSelectedOption/getOptions; synchronous open/close/isOpen; density, disabled and error methods; typed on/off(change/open/close); destroy. Invalid values clear. Replacing options retains an existing ID and updates its text.", "ارجاع دکمه بومی همراه API؛ تغییرات برنامه‌ای بی‌رویداد و رویدادهای باز و بسته شدن همگام هستند."),
+      prop("Keyboard", "select-only combobox / nested menu", "Flat options retain trigger focus. Arrows skip disabled items without wrapping; Home/End/Page keys and typeahead move the active option. Enter/Space select, Escape cancels, Tab commits and moves onward. Nested options use menu-button keyboard behavior.", "تمرکز فهرست ساده روی محرک می‌ماند؛ کلیدهای جهت، ابتدا و انتها، جستجوی تایپی، تأیید و لغو و Tab پشتیبانی می‌شوند."),
+      prop("Web Components", "mf-select / mf-select-option", "Register defineMaterialFluidSelect from materialfluid/elements. Use options data or declarative nested children. value is live; the value attribute is the reset default. Await updateComplete after rendering. CustomEvent.detail contains selection data; native select owns forms and validation.", "ثبت عنصر اختیاری با گزینه‌های داده‌ای یا فرزندان؛ مقدار زنده و پیش‌فرض مستقل و فرم و اعتبارسنجی بومی."),
+    ],
     ["disabled", "invalid"],
   ),
   entry(
@@ -622,8 +648,8 @@ const existingEntries: Entry[] = [
     "TimePicker",
     "انتخاب زمان",
     "forms",
-    "A native time input with a consistent field frame.",
-    "ورودی بومی زمان با قاب هماهنگ.",
+    "Choose a time on a clock dial or with keyboard entry.",
+    "انتخاب زمان با صفحه ساعت یا ورود با صفحه‌کلید.",
     '<TimePicker label="Meeting time" defaultValue="09:30" />',
     fieldProps,
     ["disabled", "invalid"],
@@ -652,16 +678,10 @@ const existingEntries: Entry[] = [
     "navigation",
     "Show where this page belongs.",
     "جایگاه این صفحه را نشان دهید.",
-    '<Breadcrumbs items={[{ label: "Projects", href: "/" }, { label: "Studio" }]} />',
-    [
-      prop(
-        "items",
-        "{ label: ReactNode; href?: string }[]",
-        "Ordered page ancestry.",
-        "مسیر مرتب صفحات.",
-      ),
-    ],
-    ["long"],
+    '<Breadcrumbs label="Page location" items={[{ label: "Projects", href: "/projects" }, { label: "Studio" }]} />',
+    breadcrumbProps,
+    ["pill", "long"],
+    breadcrumbNotes,
   ),
   entry(
     "Pagination",
@@ -685,8 +705,8 @@ const existingEntries: Entry[] = [
     "TopAppBar",
     "نوار بالای برنامه",
     "navigation",
-    "A title and its essential actions.",
-    "عنوان و اقدامات اصلی مرتبط.",
+    "Screen titles, navigation and essential page actions.",
+    "نوار بالای برنامه با عنوان صفحه، پیمایش و اقدامات اصلی.",
     '<TopAppBar title="Studio" actions={<Button>Save</Button>} />',
     [
       prop(
@@ -708,8 +728,8 @@ const existingEntries: Entry[] = [
     "NavigationRail",
     "ریل پیمایش",
     "navigation",
-    "A narrow home for primary destinations.",
-    "فضای باریک برای مقصدهای اصلی.",
+    "Primary destinations with collapsed, expanded and modal layouts.",
+    "مقصدهای اصلی با چیدمان بسته، گسترده و پنجره‌ای.",
     '<NavigationRail label="Workspace" items={destinations} />',
     [
       prop(
@@ -791,7 +811,7 @@ const existingEntries: Entry[] = [
     "A destination with a visible underline and focus.",
     "مقصدی با خط زیر و تمرکز قابل مشاهده.",
     '<Link href="#button">Explore buttons</Link>',
-    [prop("href", "string", "Link destination.", "مقصد پیوند.")],
+    [prop("href", "string", "Link destination.", "مقصد پیوند."), prop("underline", "boolean = true", "Underlines the link label by default. Disable for branding or icon-only navigation controls.", "متن پیوند به‌صورت پیش‌فرض زیرخط دارد؛ برای نشان تجاری یا پیمایش فقط‌آیکون غیرفعال کنید.")],
     ["long"],
   ),
   entry(
@@ -941,7 +961,7 @@ const existingEntries: Entry[] = [
       prop("title", "string", "Feedback heading.", "عنوان بازخورد."),
       prop(
         "tone",
-        "'info' | 'success' | 'error'",
+        "'info' | 'success' | 'warning' | 'error'",
         "Message urgency.",
         "اهمیت پیام.",
       ),
@@ -952,7 +972,7 @@ const existingEntries: Entry[] = [
     "Toast",
     "اعلان",
     "feedback",
-    "Up to three notifications, with queued overflow and optional Snackbar actions.",
+    "Rich notifications with actions, replies and provider-scoped history.",
     "به‌روزرسانی کوتاه و قابل بستن.",
     '<Toast open={open} onOpenChange={setOpen} title="Project saved" />',
     [
@@ -1080,24 +1100,6 @@ const existingEntries: Entry[] = [
     ],
   ),
   entry(
-    "AlertDialog",
-    "تأیید اقدام",
-    "overlays",
-    "Ask for a deliberate choice before a consequential action.",
-    "انتخاب آگاهانه پیش از اقدام مهم.",
-    '<AlertDialog title="Archive project?" description="You can restore it later." trigger={<Button>Archive</Button>} onConfirm={archive} />',
-    [
-      ...openProps,
-      prop(
-        "onConfirm",
-        "() => void",
-        "Called only after explicit confirmation.",
-        "فقط پس از تأیید صریح فراخوانی می‌شود.",
-      ),
-    ],
-    [],
-  ),
-  entry(
     "Drawer",
     "کشوی کناری",
     "overlays",
@@ -1220,19 +1222,30 @@ function existing(id: string, family: Family, name?: string, newId = id): Entry 
 function added(name: string, fa: string, family: Family, en: string, persian: string, code: string, props: PropDoc[] = []): Entry {
   const details: Record<string, PropDoc[]> = {
     SplitButton: [prop("text / label / children", "ReactNode", "Primary action label; existing label remains supported.", "برچسب اقدام اصلی؛ label قبلی پشتیبانی می‌شود."), prop("icon", "ReactNode | IconName", "Optional primary icon from the full registered catalogue.", "آیکون اختیاری اقدام اصلی از فهرست کامل."), prop("trailingLabel / menuLabel", "string", "Accessible alternatives button name; menuLabel is compatible.", "نام دسترس‌پذیر دکمه گزینه‌ها؛ menuLabel سازگار است."), prop("groupLabel / ariaLabel", "string", "Names the pair and primary action.", "نام‌گذاری گروه و اقدام اصلی."), prop("variant / size", "Button variant / XS–XL", "Shared owner appearance and five sizes; no Elevated or Square.", "ظاهر مشترک و پنج اندازه بدون Elevated یا Square."), prop("items", "SplitButtonItem[]", "Items or SplitButtonItem children with id/value, text/label, icon, disabled, destructive, callbacks, nested items and item/separator/label kind. Omit for external expansion.", "گزینه‌ها با مقدار، متن، آیکون، غیرفعال و تابع؛ بدون گزینه برای بازشدن خارجی."), prop("expanded / defaultExpanded", "boolean", "Controlled or initial menu state; opening keeps the shared treatment.", "وضعیت کنترل‌شده یا اولیه منو."), prop("onExpandedChange / onExpand / onCollapse / onOpen / onClose / onChange", "callback", "Reports opening and dismissal, including keyboard and outside clicks.", "گزارش باز و بسته‌شدن با صفحه‌کلید و کلیک بیرونی."), prop("onClick / onSelect / on", "callback / event map", "Primary action, selected item and reference event subscriptions.", "اقدام اصلی، گزینه انتخاب‌شده و رویدادها."), prop("layer", '"top"', "Optional native top-layer menu; default uses the shared portal.", "منوی اختیاری در لایه بالایی؛ پیش‌فرض پرتال مشترک است."), prop("ref", "SplitButtonHandle", "Native leading-button ref plus element/leadingElement/trailingElement; setText/getText, setIcon, setItems/getItems, expand/collapse/isExpanded, enable/disable/isDisabled, on/off and destroy.", "مرجع بومی اقدام اصلی همراه عناصر، تغییر محتوا، باز و بسته‌شدن، فعال‌سازی و چرخه عمر."), prop("disabled / type / name / value / form", "native button props", "Disables both halves; primary retains submit/reset and external-form semantics.", "غیرفعال‌سازی هر دو بخش و حفظ رفتار بومی فرم.")],
-    FABMenu: [prop("label / ariaLabel / icon / closeIcon", "string / ReactNode", "Named menu trigger and close glyph from the full optional icon catalogue; action labels stay visible.", "دکمه نام‌گذاری‌شده و آیکون بستن؛ برچسب اقدام‌ها همیشه دیده می‌شود."), prop("color / size", "primary | secondary | tertiary / default | medium | large", "Paired role/container colors and 56/80/96px FAB sizes. The expressive open state becomes a round 56px close action. Legacy sizes remain supported.", "رنگ‌های جفت‌شده و اندازه‌های ۵۶/۸۰/۹۶؛ حالت باز به دکمه گرد بستن تبدیل می‌شود."), prop("presentation", "auto | list | menu", "Expressive list below 600px, shared top-layer menu above; locks while open and resolves the latest viewport on close.", "فهرست زیر ۶۰۰ پیکسل و منو در صفحه بزرگ؛ نمایش تا بسته‌شدن ثابت می‌ماند."), prop("placement", "none | bottom-start | bottom-end", "Logical corners of the positioned container: 16px inset, 24px from 1200px. Start/end mirror RTL.", "گوشه منطقی ظرف با فاصله ۱۶ یا ۲۴ پیکسل مطابق جهت نوشتار."), prop("items / FABMenuItem", "FABMenuItem[] / declarations", "Two to six related actions with id/value, text/label, optional icon, disabled and compatible callbacks. Legacy MenuItem arrays remain supported; actions are never silently truncated.", "دو تا شش اقدام با مقدار، متن، آیکون و وضعیت غیرفعال؛ گزینه‌های قدیمی سازگارند."), prop("open / defaultOpen / onOpenChange", "boolean / callback", "Controlled or initial expansion. Arrow keys, Home/End, Escape, Tab, outside dismissal and focus return are shared behaviors.", "بازشدن کنترل‌شده یا اولیه با پشتیبانی صفحه‌کلید و بازگشت تمرکز."), prop("onOpen / onClose / onSelect / on", "callbacks / event map", "Idempotent expansion events; select receives {id, value, item, originalEvent}.", "رویدادهای باز، بسته و انتخاب با شناسه و مقدار."), prop("menu", "(opener, items) => FABMenuSurface", "Optional app-owned menu adapter with open/close/isOpen/on/destroy and element. Selection and dismissal synchronize with the FAB Menu.", "آداپتور اختیاری منوی برنامه با همگام‌سازی انتخاب و بسته‌شدن."), prop("ref", "FABMenuHandle", "element/fab/list; open/close/toggle/isOpen/getPresentation, on/off, addClass/getClass, item/state methods and destroy.", "دسترسی به عناصر و متدهای بازشدن، رویداد، محتوا، وضعیت و چرخه عمر."), prop("Web Components", "mf-fab-menu / mf-fab-menu-item", "Reflected open state; show/hide/toggle emit events, while setting the open property/attribute applies quietly. Declarative actions, methods, updateComplete and reconnection are supported.", "وضعیت بازتاب‌یافته؛ متدها رویداد می‌فرستند ولی تغییر ویژگی آرام اعمال می‌شود.")],
-    Chips: [prop("label", "string", "Accessible name for the choices.", "نام دسترس‌پذیر مجموعه انتخاب‌ها."), optionsProp, prop("value / defaultValue", "string[]", "Controlled or initial selected choices.", "گزینه‌های انتخاب‌شده کنترل‌شده یا اولیه."), prop("onValueChange", "(value: string[]) => void", "Receives the next selected choices.", "دریافت مجموعه انتخاب‌های بعدی.")],
+    FABMenu: [prop("label / ariaLabel / icon / closeIcon", "string / ReactNode", "Named menu trigger and close glyph from the full optional icon catalogue; action labels stay visible.", "دکمه نام‌گذاری‌شده و آیکون بستن؛ برچسب اقدام‌ها همیشه دیده می‌شود."), prop("color / size", "primary | secondary / default | medium | large", "Filled or Tonal treatment and 56/80/96px FAB sizes. The open/active FAB uses Tonal color and becomes a round close action. Legacy sizes remain supported.", "رنگ‌های جفت‌شده و اندازه‌های ۵۶/۸۰/۹۶؛ حالت باز به دکمه گرد بستن تبدیل می‌شود."), prop("presentation", "list", "Always opens the chip-like action list. Legacy auto/menu values resolve to list. The list chooses available space above or below the FAB.", "همیشه فهرست اقدام‌های چیپ‌مانند باز می‌شود؛ مقدارهای قدیمی نیز به فهرست تبدیل می‌شوند و جای کافی بالا یا پایین انتخاب می‌شود."), prop("placement", "none | bottom-start | bottom-end", "Logical corners of the positioned container: 16px inset, 24px from 1200px. Start/end mirror RTL.", "گوشه منطقی ظرف با فاصله ۱۶ یا ۲۴ پیکسل مطابق جهت نوشتار."), prop("items / FABMenuItem", "FABMenuItem[] / declarations", "Two to six related actions with id/value, text/label, optional icon, disabled and compatible callbacks. Legacy MenuItem arrays remain supported; actions are never silently truncated.", "دو تا شش اقدام با مقدار، متن، آیکون و وضعیت غیرفعال؛ گزینه‌های قدیمی سازگارند."), prop("open / defaultOpen / onOpenChange", "boolean / callback", "Controlled or initial expansion. Arrow keys, Home/End, Escape, Tab, outside dismissal and focus return are shared behaviors.", "بازشدن کنترل‌شده یا اولیه با پشتیبانی صفحه‌کلید و بازگشت تمرکز."), prop("onOpen / onClose / onSelect / on", "callbacks / event map", "Idempotent expansion events; select receives {id, value, item, originalEvent}.", "رویدادهای باز، بسته و انتخاب با شناسه و مقدار."), prop("menu (legacy)", "ignored", "Retained for source compatibility. Use Menu with Button or IconButton for a regular menu; FAB Menu only displays its chip-like action list.", "برای سازگاری حفظ شده است؛ منوی معمولی را با Button یا IconButton باز کنید."), prop("ref", "FABMenuHandle", "element/fab/list; open/close/toggle/isOpen/getPresentation, on/off, addClass/getClass, item/state methods and destroy.", "دسترسی به عناصر و متدهای بازشدن، رویداد، محتوا، وضعیت و چرخه عمر."), prop("Web Components", "mf-fab-menu / mf-fab-menu-item", "Reflected open state; show/hide/toggle emit events, while setting the open property/attribute applies quietly. Declarative actions, methods, updateComplete and reconnection are supported.", "وضعیت بازتاب‌یافته؛ متدها رویداد می‌فرستند ولی تغییر ویژگی آرام اعمال می‌شود.")],
+    Chips: [
+      prop("align / setAlign", "left | center | right", "Align vertical chip items within the full group width. React, the Web Component align attribute, and the imperative setter share the same behavior.", "چینش چیپ‌های عمودی در عرض کامل گروه؛ پراپ، ویژگی عنصر وب و متد برنامه‌ای رفتار یکسان دارند."),
+      prop("draggable / onReorder", "chip boolean / (chips: ChipHandle[]) => void", "Direct pointer/touch sorting moves the actual chip and animates neighboring slots. Release commits; Escape cancels. React onReorder receives ordered handles; Web Components emit reorder with detail.values.", "مرتب‌سازی مستقیم با ماوس و لمس؛ رهاکردن ثبت می‌کند و Escape لغو می‌کند. رویداد reorder ترتیب جدید را برمی‌گرداند."),
+      prop("chips / children / options", "ChipConfig[] / Chip declarations / ChoiceOption[]", "Four chip types; legacy options retain array selection and native button semantics.", "چهار نوع تراشه؛ options قدیمی با انتخاب آرایه‌ای سازگار است."),
+      prop("type", "assist | filter | input | suggestion", "Assist and Suggestion are actions; Filter and Input select. Input is always removable.", "کمکی و پیشنهاد کنش هستند؛ فیلتر و ورودی انتخاب می‌شوند. ورودی حذف‌پذیر است."),
+      prop("value / defaultValue", "string | string[] | null", "Single or multiple selection with nullable clearing; programmatic setters stay silent.", "انتخاب تکی یا چندتایی با پاک‌سازی تهی‌پذیر و روش‌های آرام."),
+      prop("selection / multiSelect / selectionRequired", "single | multiple / boolean", "Multiple selection is the default. Required selection refuses the last user deselection.", "انتخاب چندتایی پیش‌فرض است؛ انتخاب الزامی حذف آخرین انتخاب را رد می‌کند."),
+      prop("label / labelPosition / vertical / scrollable", "string / start | end / boolean", "Visible group label and independent layout/scrolling; grid arrows respect orientation and RTL.", "برچسب گروه، چیدمان و پیمایش مستقل با پشتیبانی راست‌به‌چپ."),
+      prop("leadingIcon / trailingIcon / avatar", "ReactNode or catalogue name", "Full optional icons; input avatar is decorative, and Suggestion ignores trailing art.", "آیکون‌های کامل اختیاری؛ نمایه ورودی تزئینی است و پیشنهاد آیکون انتهایی ندارد."),
+      prop("onTrailingClick / trailingMenu / menuItems", "callback / boolean / MenuItem[]", "Filter trailing buttons act independently. Optional Menu items use the shared keyboard-accessible popup.", "کنش انتهایی مستقل است؛ محتوای منوی اختیاری از منوی مشترک استفاده می‌کند."),
+      prop("onChange / onSelect / onRemove / on", "typed events", "User changes carry value, selected values and changed token; input removal runs item listeners before unlisting.", "رویدادها مقدار و انتخاب‌ها را دارند؛ شنونده حذف پیش از خروج تراشه اجرا می‌شود."),
+      prop("ref", "native div / ChipsHandle / ChipHandle", "Selection, content, layout, add/remove, focus, subscriptions and lifecycle APIs; arrow focus never selects.", "رابط انتخاب، محتوا، چیدمان، افزودن، حذف، تمرکز و چرخه عمر؛ جهت‌نماها فقط تمرکز را جابه‌جا می‌کنند."),
+      prop("Web Components", "mf-chips / mf-chip", "Declarations, default/live values, native successful form entries/reset and source methods are supported.", "اعلان‌ها، مقدار اولیه و زنده، داده و بازنشانی فرم بومی پشتیبانی می‌شوند.")],
     NavigationBar: [...selectionProps, prop("items", "NavItem[]", "Destinations with labels and optional icons or links.", "مقصدها با برچسب و آیکون یا پیوند اختیاری.")],
     Toolbar: [prop("label", "string", "Accessible name of this action group.", "نام دسترس‌پذیر گروه ابزارها."), prop("children", "ReactNode", "Actions support Left/Right, Home and End focus navigation.", "پیمایش ابزارها با کلیدهای جهت‌نما، Home و End.")],
     Carousel: [prop("slides", "ReactNode[]", "Slide content; inactive slides are hidden from focus.", "محتوای اسلایدها؛ موارد غیرفعال تمرکز نمی‌گیرند."), prop("label", "string", "Accessible name of the collection.", "نام دسترس‌پذیر مجموعه."), prop("orientation", "horizontal | vertical", "Scroll and arrow-key direction.", "جهت حرکت و کلیدهای پیمایش.")],
     Sidebar: [prop("items", "{ id: string; label: string; icon?: ReactNode }[]", "Workspace destinations.", "مقصدهای فضای کار."), prop("variant", "standard | inset | floating", "Workspace composition.", "چیدمان فضای کار."), prop("children", "ReactNode", "Workspace content.", "محتوای فضای کار.")],
     CodeBlock: [prop("code", "string", "Source to display and copy.", "کد برای نمایش و کپی."), prop("language", "string", "Displayed language caption.", "عنوان زبان کد."), prop("lineNumbers / wrap", "boolean", "Independent line numbering and wrapping.", "شماره‌گذاری و شکست خط مستقل.")],
-    Shape: [prop("form", "circle | square | flower | star | diamond | oval", "Geometric silhouette.", "فرم هندسی."), prop("label", "string", "Accessible name; omit for decorative shapes.", "نام دسترس‌پذیر؛ برای شکل تزئینی حذف شود.")],
     SideSheet: [prop("title", "ReactNode", "Accessible sheet heading.", "عنوان دسترس‌پذیر پنل."), ...openProps, prop("side", "start | end", "Logical viewport edge; follows reading direction.", "لبه منطقی صفحه مطابق جهت نوشتار.")],
   };
   const base = entry(name, fa, family, en, persian, code, props);
   return { ...base, props: [
-    ...base.props.filter(item => item.name === "size" && !["Carousel", "Sidebar", "CodeBlock", "Shape"].includes(name)),
+    ...base.props.filter(item => item.name === "size" && !["Carousel", "Sidebar", "CodeBlock"].includes(name)),
     ...(details[name] ?? props),
   ], custom: true };
 }
@@ -1240,19 +1253,30 @@ export const catalogue: Entry[] = [
   existing("button", "controls"),
   existing("icon-button", "controls"),
   existing("button-group", "controls"),
+  entry("ToggleGroup", "گروه تغییر وضعیت", "controls", "A segmented single-selection control with a moving selection indicator.", "کنترل انتخاب تکی با نشانگر متحرک.", '<ToggleGroup label="Calendar system" defaultValue="gregorian" options={[{value:"gregorian",label:"Gregorian"},{value:"persian",label:"Persian"}]} />', [prop("options", "ChoiceOption[]", "Unique value, label, optional icon (catalogue name or React artwork), ariaLabel and disabled per option.", "مقدار یکتا، عنوان، آیکون، نام دسترس‌پذیر و وضعیت غیرفعال هر گزینه."), ...selectionProps,
+    prop("required", "boolean = true", "Retain selection on repeat activation; false allows clearing. Does not force an initial choice or perform native constraint validation.", "انتخاب را با کلیک دوباره حفظ می‌کند؛ false اجازه لغو می‌دهد. انتخاب اولیه اجباری نیست."),
+    prop("disabled", "boolean", "Disable every option and omit the form value.", "همه گزینه‌ها غیرفعال و مقدار از فرم حذف می‌شود."),
+    prop("align", "left | center | right", "Vertical content alignment; items reserve space for selected bold text.", "تراز محتوای عمودی با رزرو فضای متن پررنگ."),
+    prop("orientation / equalWidth", "horizontal | vertical / boolean", "Vertical items always fill the group width with left/center/right alignment; equalWidth only configures horizontal rows. Arrow keys follow orientation and RTL; Home/End skip disabled options.", "چیدمان و عرض برابر؛ کلیدهای جهت با راست‌به‌چپ و جهت گروه هماهنگ‌اند."),
+    prop("name / form", "string", "Successful hidden form value and optional external form id. Native reset restores the initial selection; cancelled reset is respected.", "نام مقدار فرم و شناسه فرم خارجی؛ بازنشانی بومی انتخاب اولیه را برمی‌گرداند."),
+    prop("iconOnly", "boolean", "Option labels remain accessible when icons replace visible text.", "عنوان هنگام نمایش فقط آیکون همچنان دسترس‌پذیر است."),
+    prop("onChange", "({value, previousValue}) => void", "One event per user selection change, including pointer drag and keyboard. onValueChange remains supported.", "یک رویداد برای هر تغییر انتخاب با اشاره‌گر یا صفحه‌کلید."),
+    prop("ref", "ToggleGroupHandle", "Native div plus element, getValue/setValue, getDefaultValue/setDefaultValue, getOptions/setOptions, setOptionDisabled, setRequired/isRequired, enable/disable/isDisabled, on/off(change) and destroy. Setters are quiet and chainable; options are copied defensively.", "مرجع بومی به همراه روش‌های خواندن و تغییر مقدار و گزینه‌ها، فعال‌سازی و رویداد؛ روش‌ها بدون رویداد و زنجیره‌پذیرند."),
+    prop("Web Components", "mf-toggle-group", "Register defineMaterialFluidToggleGroup from materialfluid/elements. options accepts an array property or JSON attribute. value is live; the value attribute remains the initial/reset value. default-value/defaultValue independently configures the repeat-click destination. Await updateComplete; change is a CustomEvent with detail. Attribute names use kebab-case.", "ثبت عنصر با options آرایه یا JSON، مقدار زنده و مقدار پیش‌فرض مستقل، updateComplete و رویداد change دارای detail.")]),
   added("SplitButton", "دکمه دو‌بخشی", "controls", "A primary action with related alternatives.", "اقدام اصلی همراه با گزینه‌های مرتبط.", '<SplitButton label="Save" onClick={() => console.log("Saved")} menuLabel="Save options" items={[{ id: "copy", label: "Save a copy" }]} />'),
   existing("fab", "controls"),
   added("FABMenu", "فهرست اقدام شناور", "controls", "Related actions opened from a floating button.", "اقدام‌های مرتبط در یک فهرست شناور.", '<FABMenu label="Create" items={[{ id: "document", label: "Document" }, { id: "folder", label: "Folder" }]} />'),
   added("Chips", "تراشه‌ها", "controls", "Compact choices and filters with explicit selection.", "انتخاب‌ها و فیلترهای کوچک با وضعیت روشن.", '<Chips label="Interests" options={[{value:"design",label:"Design"},{value:"music",label:"Music"}]} />'),
-  existing("calendar", "forms"),
   existing("checkbox", "forms"),
   existing("date-picker", "forms"),
   existing("menu", "forms"),
   existing("radio-group", "forms"),
+  existing("search-field", "forms"),
   existing("select", "forms"),
   existing("slider", "forms"),
   existing("switch", "forms"),
   existing("text-field", "forms"),
+  existing("time-picker", "forms"),
   existing("breadcrumbs", "navigation", "Breadcrumb", "breadcrumb"),
   added("NavigationBar", "نوار پیمایش", "navigation", "Primary destinations in a horizontal bar.", "مقصدهای اصلی در نوار افقی.", '<NavigationBar label="Main navigation" items={destinations} />'),
   existing("side-navigation", "navigation", "NavigationDrawer", "navigation-drawer"),
@@ -1271,11 +1295,9 @@ export const catalogue: Entry[] = [
   existing("dialog", "surfaces"),
   existing("divider", "surfaces"),
   existing("list", "surfaces"),
-  added("Shape", "شکل", "surfaces", "Rounded geometric forms using the shared accent roles.", "فرم‌های هندسی نرم با رنگ‌های مشترک.", '<Shape form="flower" label="Flower" />'),
   added("SideSheet", "پنل کناری", "surfaces", "Supporting details beside the main content.", "جزئیات تکمیلی در کنار محتوای اصلی.", '<SideSheet title="Details" trigger={<Button>Open details</Button>}><p>Supporting information.</p></SideSheet>'),
   existing("data-table", "surfaces", "Table", "table"),
   existing("alert", "feedback"),
-  existing("alert-dialog", "feedback"),
   existing("badge", "feedback"),
   existing("spinner", "feedback", "Loading", "loading"),
   existing("progress", "feedback"),
@@ -1283,4 +1305,4 @@ export const catalogue: Entry[] = [
   existing("toast", "feedback"),
   existing("tooltip", "feedback"),
 ];
-export const findEntry = (id: string) => catalogue.find(item => item.id === id) ?? existingEntries.find(item => item.id === id);
+export const findEntry = (id: string) => catalogue.find(item => item.id === (id==="date-range-picker"?"date-picker":id)) ?? existingEntries.find(item => item.id === id);

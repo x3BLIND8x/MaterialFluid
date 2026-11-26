@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 
 for(const config of [{locale:'en',theme:'light',width:1440},{locale:'fa',theme:'dark',width:1440},{locale:'en',theme:'dark',width:390},{locale:'fa',theme:'light',width:390}])test(`Button toggle treatments ${config.locale} ${config.theme} ${config.width}`,async({page})=>{
   await page.setViewportSize({width:config.width,height:1000});
-  await page.addInitScript(prefs=>localStorage.setItem('materialfluid.preferences',JSON.stringify({...prefs,motion:'minimal'})),config);
+  await page.addInitScript(prefs=>localStorage.setItem('materialfluid.preferences',JSON.stringify({...prefs,motion:'expressive'})),config);
   await page.goto('/#/components/button');
   const preview=page.locator('.button-preview-form > button'),toggle=page.getByRole('switch',{name:config.locale==='fa'?'دکمه انتخابی':'Toggle button',exact:true});
   await expect(toggle).toBeDisabled();

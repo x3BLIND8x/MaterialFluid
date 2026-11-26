@@ -10,7 +10,7 @@ for (const config of [
   test(`configuration and documentation are separate: ${config.locale} ${config.theme} ${config.width}`, async ({ page }) => {
     await page.setViewportSize({ width: config.width, height: 900 });
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.addInitScript(value => localStorage.setItem("materialfluid.preferences", JSON.stringify(value)), { ...config, motion: "minimal" });
+    await page.addInitScript(value => localStorage.setItem("materialfluid.preferences", JSON.stringify(value)), { ...config, motion: "expressive" });
     const errors: string[] = [];
     page.on("pageerror", error => errors.push(error.message));
     await page.goto("/#/components/button");

@@ -1,0 +1,64 @@
+{
+  "license": "MIT",
+  "status": "complete",
+  "reference": "https://md3.io/components/loading-indicator/",
+  "commit": "22e2eac27c1d61883baa6047f066249f112755c5",
+  "files": [
+    {
+      "path": "src/components/loading-indicator/constants.ts",
+      "sha256": "fcfee02abc05b13db1632b1e0e3e62f6f94560de7a2672afebfec1534031ab03"
+    },
+    {
+      "path": "src/components/loading-indicator/config.ts",
+      "sha256": "f784bc21d224f08d9b045a4693a18e2de14c64179cca6f9f55054eee2f7e1bb2"
+    },
+    {
+      "path": "src/components/loading-indicator/api.ts",
+      "sha256": "b502f1a9bf7b7384f1fbc8989650a5abe27b359956a54cb4b1ef561c81ae29da"
+    },
+    {
+      "path": "src/components/loading-indicator/features/motion.ts",
+      "sha256": "f4faa9b05a43094de07830dfc6f8a88930f5fb3106fbac7a1d13b0e15ef509b6"
+    },
+    {
+      "path": "src/components/loading-indicator/index.ts",
+      "sha256": "c2574ada6dedfe6cbc3f873a90c34621c3997389b1acc117003a41ed7e95fe93"
+    },
+    {
+      "path": "src/components/loading-indicator/features/renderer.ts",
+      "sha256": "a9ace2f54023350dbc8d044e90de5d17d55ac112bce082f705c15cfd19500bef"
+    },
+    {
+      "path": "src/components/loading-indicator/loading-indicator.ts",
+      "sha256": "79cface612a5606f72dbcdf616d5026db38c1d60c84b8f1e2db412dd26638dc8"
+    },
+    {
+      "path": "src/components/loading-indicator/types.ts",
+      "sha256": "e3f275ea7850f34332268cce564d83ea331c471077a2c02531cf2962cdae8d8c"
+    },
+    {
+      "path": "src/elements/loading-indicator.ts",
+      "sha256": "b724af946a0f15aec5f9a11b35b5aa051e645e7dc65d8b02921a9a9d1bee1e02"
+    },
+    {
+      "path": "src/react/loading-indicator.ts",
+      "sha256": "91c1f5287c03ef08bfd00d07cd48ad8263badcd65543bb13c6b928e8a7157d0d"
+    },
+    {
+      "path": "src/styles/components/_loading-indicator.scss",
+      "sha256": "ad0cdf842849173ef74ab8da69ed6ea6d22aabafa7615a51ca4c89387671d7f9"
+    },
+    {
+      "path": "src/styles/elements/_loading-indicator.scss",
+      "sha256": "c5c4f52830f919fcafc18eb940b91bff49e4b82e6039b6cf8eb48452d339f88b"
+    },
+    {
+      "path": "test/styles/loading-indicator.test.ts",
+      "sha256": "1e730b5da340d66342169b258f74e811cf57ce65694e327cf1b29e2802b59298"
+    },
+    {
+      "path": "test/components/loading-indicator/loading-indicator.test.ts",
+      "sha256": "0ae3e4583f11c043f24dbfac55662ca374b29511277e48b519be49e4d9eae450"
+    }
+  ]
+}

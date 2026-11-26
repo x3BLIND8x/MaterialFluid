@@ -20,6 +20,8 @@ const archiveName = `MaterialFluid-v${version}.zip`;
 const zipPath = join(root, archiveName);
 const omittedDirectories = new Set([
   ".cache",
+  ".work",
+  "reports",
   "backups",
   ".codex",
   ".agents",
@@ -71,7 +73,7 @@ async function copyTree(source, destination, rel = "") {
       await copyTree(from, to, nextRel);
     } else if (
       entry.isFile() &&
-      !/\.(?:tar|tgz|zip|log|tmp)$/i.test(entry.name) &&
+      !/\.(?:tar|tgz|zip|log|tmp|tsbuildinfo)$/i.test(entry.name) &&
       (!/^\.env(?:\.|$)/i.test(entry.name) ||
         entry.name.toLowerCase() === ".env.example")
     ) {

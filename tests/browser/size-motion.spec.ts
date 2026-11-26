@@ -104,7 +104,7 @@ for (const locale of ["en", "fa"])
       (locale) =>
         localStorage.setItem(
           "materialfluid.preferences",
-          JSON.stringify({ locale, motion: "minimal" }),
+          JSON.stringify({ locale, motion: "expressive" }),
         ),
       locale,
     );
@@ -171,7 +171,7 @@ for (const locale of ["en", "fa"])
       (locale) =>
         localStorage.setItem(
           "materialfluid.preferences",
-          JSON.stringify({ locale, motion: "minimal" }),
+          JSON.stringify({ locale, motion: "expressive" }),
         ),
       locale,
     );

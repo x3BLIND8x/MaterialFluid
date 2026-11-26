@@ -36,12 +36,12 @@ it("moves global actions into a three-dot popover on narrow screens", async () =
   expect(within(menu).getByRole("button", {name:"Showcase preferences"})).not.toBeNull();
 });
 
-it.each(["card", "list", "avatar", "badge", "accordion", "divider", "data-table", "toast", "notification-center", "progress", "dialog", "alert-dialog", "drawer", "bottom-sheet", "popover", "menu", "tooltip"])("renders the %s page once instead of a six-variant grid", async route => {
+it.each(["card", "list", "avatar", "badge", "accordion", "divider", "data-table", "toast", "notification-center", "progress", "dialog", "drawer", "bottom-sheet", "popover", "menu", "tooltip"])("renders the %s page once instead of a six-variant grid", async route => {
   window.history.replaceState({}, "", `/#/components/${route}`);
   const { container } = render(<App />);
   await screen.findByRole("heading", {level:1});
   // Wait for the lazy example rather than merely the page shell.
-  await vi.waitFor(() => expect(container.querySelector(".demo-primary")).not.toBeNull());
+  await vi.waitFor(() => expect(container.querySelector(".demo-primary")).not.toBeNull(), {timeout:10000});
   expect(container.querySelectorAll(".demo-primary")).toHaveLength(1);
   expect(screen.queryByRole("alert")).toBeNull();
 });

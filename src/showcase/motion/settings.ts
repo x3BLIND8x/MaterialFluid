@@ -1,6 +1,6 @@
 import { buttonMotionDefaults } from '../../kit/provider';
 import { accordionMotionDefaults } from '../../kit/surfaces';
-import { alertDialogMotionDefaults } from '../../kit/overlays';
+import { dialogMotionDefaults } from '../../kit/motion-engine';
 import { springRest } from '../../kit/motion-engine';
 import { savedMotionPresets } from '../../kit/motion-presets';
 export const examples = [
@@ -63,7 +63,7 @@ export function defaults(id: ExampleId): Settings {
   if(id==='spring')return {...config,...springTransformDefaults,values:{...config.values,...springTransformDefaults.values}};
   if(id==='button'||id==='tabs')Object.assign(config.values,buttonMotionDefaults);
   if(id==='accordion')Object.assign(config.values,accordionMotionDefaults);
-  if(id==='dialog')Object.assign(config.values,alertDialogMotionDefaults);
+  if(id==='dialog')Object.assign(config.values,dialogMotionDefaults);
   if(id in savedMotionPresets) {
     const saved = savedMotionPresets[id as keyof typeof savedMotionPresets];
     return {...config,engine:saved.engine,ease:saved.ease,values:{...config.values,...saved.values}};

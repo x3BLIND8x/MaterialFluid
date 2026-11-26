@@ -1,0 +1,145 @@
+{
+  "status": "adaptation complete; verified shared APIs, adapters, showcase and installed package",
+  "reference": "https://md3.io/components/menu/",
+  "repository": "https://github.com/floor/material",
+  "commit": "283cb39b2f6f72b81a22746fb00ecd9559d77883",
+  "license": "MIT",
+  "files": [
+    {
+      "path": "src/components/menu/api.ts",
+      "sha256": "4cc8eae9daace32b066aac18d5c11d6e4d12e8d3e4e619ae807fe49b8c298d35"
+    },
+    {
+      "path": "src/components/menu/config.ts",
+      "sha256": "a9139f26dfb99508fd1d404d1b2fa321f305ead59e39ed9a7a06a6d8a83f1acd"
+    },
+    {
+      "path": "src/components/menu/constants.ts",
+      "sha256": "e58996fe21a45896f4d7fbdd48e700667e9ba75b6a2c3686b5461a8542d7e651"
+    },
+    {
+      "path": "src/components/menu/deferred.ts",
+      "sha256": "3134f4bb788cf99f27bbd910e31597dec3acefe5c94eab55cc53afe6a67ad0c5"
+    },
+    {
+      "path": "src/components/menu/features/controller.ts",
+      "sha256": "552f0ebbe270086f42041c82dfae19881cf90688deeaae56dff5414b0b5b273c"
+    },
+    {
+      "path": "src/components/menu/features/index.ts",
+      "sha256": "6e52d67d53522d363d5a1f380731d756ddd1178d838a0400cb6c2113d8bfee5f"
+    },
+    {
+      "path": "src/components/menu/features/keyboard.ts",
+      "sha256": "468625b61fd141eb0fbfcbf7d435a0b49dc686afba91772972e7c2ab2709fc3a"
+    },
+    {
+      "path": "src/components/menu/features/layer.ts",
+      "sha256": "c1569ae502e7f0e1f3ea898096ab1e1cbffef9702828d84dc89a6b592ba60395"
+    },
+    {
+      "path": "src/components/menu/features/loader.ts",
+      "sha256": "065ba59f2c091a619ede1ffa040d6174c67f5c5f1e83e8bb5cdfb042f859a2e4"
+    },
+    {
+      "path": "src/components/menu/features/opener.ts",
+      "sha256": "7e5a2755d9c7e17a750b7ae78f81a40b629615a919b57895732ed8c081e85ec7"
+    },
+    {
+      "path": "src/components/menu/features/position.ts",
+      "sha256": "3a7ff43701a899c2b3e850628aa8d75ff71d72418191e44b554121a84c4980da"
+    },
+    {
+      "path": "src/components/menu/features/registry.ts",
+      "sha256": "a99c30c1effcb5d64e097e145f026dd5672ced92060f9dea2d8c66469016fcf7"
+    },
+    {
+      "path": "src/components/menu/features/submenu.ts",
+      "sha256": "c280a0840baadcdc178edff28ac0e58683bab53b1607859d772d1eb0ba2f4e05"
+    },
+    {
+      "path": "src/components/menu/features/tasks.ts",
+      "sha256": "fe131cb592a277364e167ca05d865c0d58b41b37a9d146ace4f20709b8d65c29"
+    },
+    {
+      "path": "src/components/menu/index.ts",
+      "sha256": "234d1bbdff99a05836ebf4c847e5a0c1dae7610086bf2b88a1578f3ecdf9380a"
+    },
+    {
+      "path": "src/components/menu/inner.ts",
+      "sha256": "8969bc0187ab3ffe1acb88cb8dbabb53e2ff9cc7896059d69bb6f2e9b73f1896"
+    },
+    {
+      "path": "src/components/menu/menu.ts",
+      "sha256": "7e7b73e015e892668dcf0a66d72744ea701024c5e661845de238851db73d006f"
+    },
+    {
+      "path": "src/components/menu/on-demand.ts",
+      "sha256": "cdd32638fe96c55cb763f5cdc10d2bb0f48c85a1ffdfe2e15123d11fdd7adff4"
+    },
+    {
+      "path": "src/components/menu/types.ts",
+      "sha256": "ab05309b4053ed571a7add214cd202cd6b5dd25cc51ca4eaf10601cb7c428de2"
+    },
+    {
+      "path": "src/elements/menu.ts",
+      "sha256": "00ac0651f22f8ca3f8ecf845aa2c259d9512cbfc68f9ed2c2a45f88568091538"
+    },
+    {
+      "path": "src/react/menu-item.ts",
+      "sha256": "f56b1f3b50b24ffbbcae4fd0f0a85b0f3b8aeadd4cabad75e258d5389faadeff"
+    },
+    {
+      "path": "src/react/menu.ts",
+      "sha256": "019312c9c2bd19aead2a44923174c537e30ce5c0949a1af912665321acdf6df6"
+    },
+    {
+      "path": "src/styles/components/_menu.scss",
+      "sha256": "b61bffbc61c96c71f23022fbcdbb377c4e0f802d42e74a1f263c74d01d6051a7"
+    },
+    {
+      "path": "test/components/menu/callbacks.test.ts",
+      "sha256": "880c39dbff22bc2fbd27f8753c3e8c3ceb992c4f419eb9c5611dc21053294063"
+    },
+    {
+      "path": "test/components/menu/close-contract.test.ts",
+      "sha256": "847e15da9e16209eb6da08558c21261c2b1e8a64e18b9dd9484008aaa617dece"
+    },
+    {
+      "path": "test/components/menu/deferred.test.ts",
+      "sha256": "bcd225ae18cd3cf31fab6f75009c480f53e0c318960cc46287232a0d10ef19b0"
+    },
+    {
+      "path": "test/components/menu/layer.test.ts",
+      "sha256": "9585716c1bd601c17500b617ac72920d08e51bf467e41a6ed07856b333448497"
+    },
+    {
+      "path": "test/components/menu/lifecycle.test.ts",
+      "sha256": "1f501159ef2092fb8b49dfb11c4864559b43682eccb61d090c715b1a7254a66c"
+    },
+    {
+      "path": "test/components/menu/menu.test.ts",
+      "sha256": "a85ea0ed4e79c2fb31d26bda5fb215935f450a2b448239cfba32e7cdda47fedd"
+    },
+    {
+      "path": "test/components/menu/opener-positioning.test.ts",
+      "sha256": "e2fc902a07ffa6a93233b9bee769c3cef134a1a5c99224a04ba385bc3a77180d"
+    },
+    {
+      "path": "test/components/menu/submenu-ownership.test.ts",
+      "sha256": "df7035d2c993c974b16e800648e679d0e4a92777fbac6d323f09ea6744f61a29"
+    },
+    {
+      "path": "test/components/menu/synchronous-content.test.ts",
+      "sha256": "2122b35c6348017853efee3c6d0615097d4ebe51f6863b345791373bc50e03ed"
+    },
+    {
+      "path": "package.json",
+      "sha256": "f1b4789b55eb39b58f9bf94290cd5a11c69402d83ccbcd4d3453e2ed962d89e6"
+    },
+    {
+      "path": "src/index.ts",
+      "sha256": "820cad5436fa8b2f1834a30b14c2cb6ef3ad2f2864a6f0a58db178eb96cf675e"
+    }
+  ]
+}

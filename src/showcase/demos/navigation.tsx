@@ -71,6 +71,7 @@ export default function NavigationDemo({ id, states, locale }: DemoProps) {
     case "breadcrumbs":
       demo = (
         <Breadcrumbs
+          pill={!!states.pill}
           label={t("Page location", "مسیر صفحه")}
           items={[
             { label: t("Workspace", "فضای کاری"), href: "#button" },

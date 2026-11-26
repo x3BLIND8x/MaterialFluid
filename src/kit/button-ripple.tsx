@@ -27,7 +27,7 @@ export function ButtonRipple({
   const left = useTransform(extent, value => x - value / 2);
   const top = useTransform(extent, value => y - value / 2);
   useLayoutEffect(() => {
-    const button = element.current?.closest("button");
+    const button = element.current?.closest<HTMLElement>("[data-mf-ripple-frame]") ?? element.current?.closest("button");
     if (!button) return;
     // Follow the unscaled layout box; pressing scales the surface separately.
     const measure = () => extent.set(2 * Math.hypot(

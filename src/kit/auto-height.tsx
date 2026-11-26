@@ -33,7 +33,7 @@ export const AutoHeight = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivEleme
     const observer = new ResizeObserver(measure);
     observer.observe(inner);
     return () => observer.disconnect();
-  }, [children, height, mode, reducedMotion]);
+  }, [height, mode, reducedMotion]);
   return <div {...props} ref={node => { element.current = node; setRef(ref, node); }} className={cx("mf-auto-height", className)} style={style}>
     <div ref={content} className="mf-auto-height-content">{children}</div>
   </div>;

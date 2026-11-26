@@ -24,12 +24,18 @@ describe("reference architecture with owner foundation defaults", () => {
       expect(curve.duration-curve.settleAt).toBeCloseTo(120);
     }
   });
-  it("preserves every pre-migration color token in both presets across six seeds and both modes", () => {
-    const baseline = JSON.parse(readFileSync("reports/foundations-2026-11-08/owner-color-baseline.json", "utf8")) as {seed:string; dark:boolean; preset:"standard"|"neutral"; tokens:Record<string,string>}[];
+  it("preserves pre-migration colors except the owner's retired tertiary family", () => {
+    const baseline = JSON.parse(readFileSync("tests/fixtures/owner-color-baseline.json", "utf8")) as {seed:string; dark:boolean; preset:"standard"|"neutral"; tokens:Record<string,string>}[];
     expect(baseline).toHaveLength(24);
     for (const {seed,dark,preset,tokens} of baseline) {
       const current=createFoundationTheme({seed,dark,colorPreset:preset});
-      for (const [role,value] of Object.entries(tokens)) expect(current[role], `${seed} ${dark} ${preset} ${role}`).toBe(value);
+      for (const [role,value] of Object.entries(tokens)) expect(current[role], `${seed} ${dark} ${preset} ${role}`).toBe(role.includes("tertiary") ? current[role.replace("tertiary", "secondary")] : value);
+    }
+  });
+  it("maps every legacy tertiary token to Secondary in both designs and presets", () => {
+    for (const colorDesign of ["material", "previous"] as const) for (const colorPreset of ["standard", "neutral"] as const) for (const dark of [false, true]) {
+      const tokens = createFoundationTheme({ colorDesign, colorPreset, dark, seed: "#6750a4" });
+      for (const [role, value] of Object.entries(tokens)) if (role.includes("tertiary")) expect(value).toBe(tokens[role.replace("tertiary", "secondary")]);
     }
   });
   it("generates all nine complete light/dark schemes and rejects invalid seeds", () => {

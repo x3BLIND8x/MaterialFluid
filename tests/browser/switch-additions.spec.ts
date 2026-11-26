@@ -19,7 +19,7 @@ for (const config of [
       (config) =>
         localStorage.setItem(
           "materialfluid.preferences",
-          JSON.stringify({ ...config, motion: "minimal" }),
+          JSON.stringify({ ...config, motion: "expressive" }),
         ),
       config,
     );
@@ -221,7 +221,7 @@ test("Switch Web Component preserves defaults, rich labels, source events, error
     const form = document.createElement("form");
     form.id = "switch-form";
     form.innerHTML =
-      '<mf-switch id="web-switch" checked required name="sync" value="yes" supporting-text="Uses data" motion="minimal"><em id="rich-switch-label">Sync</em></mf-switch><button type="reset">Reset web switch</button>';
+      '<mf-switch id="web-switch" checked required name="sync" value="yes" supporting-text="Uses data" motion="expressive"><em id="rich-switch-label">Sync</em></mf-switch><button type="reset">Reset web switch</button>';
     document.body.append(form);
     const host = form.querySelector<MaterialFluidSwitchElement>("mf-switch")!;
     await host.updateComplete;

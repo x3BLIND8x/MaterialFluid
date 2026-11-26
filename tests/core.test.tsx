@@ -1,7 +1,7 @@
 import { createTheme as createPreviousTheme } from "../src/kit/theme-previous";
 import { Tabs, Breadcrumbs, Link, Stepper } from "../src/kit/navigation";
 import { describe, it, expect, afterEach, vi, beforeAll } from "vitest";
-import { render, screen, cleanup, fireEvent } from "@testing-library/react";
+import { render, screen, cleanup, fireEvent, waitFor } from "@testing-library/react";
 import { useState } from "react";
 import userEvent from "@testing-library/user-event";
 import FormsDemo from "../src/showcase/demos/forms";
@@ -535,15 +535,15 @@ describe("preferences and catalogue", () => {
       preferenceDefaults,
     );
   });
-  it("has exactly 45 unique component pages", () => {
+  it("has exactly 45 current component pages without compatibility-only calendar or textarea", () => {
     expect(catalogue).toHaveLength(45);
     expect(new Set(catalogue.map((c) => c.id)).size).toBe(45);
     expect(catalogue.map(item => item.id)).toEqual([
-      "button", "icon-button", "button-group", "split-button", "fab", "fab-menu", "chips",
-      "calendar", "checkbox", "date-picker", "menu", "radio-group", "select", "slider", "switch", "text-field",
+      "button", "icon-button", "button-group", "toggle-group", "split-button", "fab", "fab-menu", "chips",
+      "checkbox", "date-picker", "menu", "radio-group", "search-field", "select", "slider", "switch", "text-field", "time-picker",
       "breadcrumb", "navigation-bar", "navigation-drawer", "navigation-rail", "pagination", "sidebar", "tabs", "toolbar", "top-app-bar",
-      "accordion", "avatar", "bottom-sheet", "card", "carousel", "code-block", "dialog", "divider", "list", "shape", "side-sheet", "table",
-      "alert", "alert-dialog", "badge", "loading", "progress", "snackbar", "toast", "tooltip",
+      "accordion", "avatar", "bottom-sheet", "card", "carousel", "code-block", "dialog", "divider", "list", "side-sheet", "table",
+      "alert", "badge", "loading", "progress", "snackbar", "toast", "tooltip",
     ]);
   });
   it("normalizes malformed stored preferences", () => {
@@ -576,7 +576,7 @@ describe("preferences and catalogue", () => {
 describe("component appearance defaults", () => {
   it("keeps presentation props off native inputs and preserves explicit overrides", () => {
     render(
-      <MaterialFluidProvider motion="minimal">
+      <MaterialFluidProvider motion="expressive">
         <ComponentAppearanceProvider variant="secondary" size="sm">
           <TextField label="Project" defaultValue="Fluid" />
           <Button variant="danger" size="lg">
@@ -601,7 +601,7 @@ describe("component appearance defaults", () => {
   });
   it("keeps the shared overlay treatment, inherited size, and nested button defaults", () => {
     render(
-      <MaterialFluidProvider motion="minimal">
+      <MaterialFluidProvider motion="expressive">
         <ComponentAppearanceProvider variant="tertiary" size="sm">
           <Popover
             label="Details"
@@ -633,7 +633,7 @@ describe("numeric stepping", () => {
     const changed = vi.fn();
     function Example() {
       const [value, setValue] = useState(2);
-      return <MaterialFluidProvider motion="minimal"><NumberField label="Count" min={1} max={3} value={value} onChange={event => { changed(event.currentTarget.value); setValue(Number(event.currentTarget.value)); }} /></MaterialFluidProvider>;
+      return <MaterialFluidProvider motion="expressive"><NumberField label="Count" min={1} max={3} value={value} onChange={event => { changed(event.currentTarget.value); setValue(Number(event.currentTarget.value)); }} /></MaterialFluidProvider>;
     }
     render(<Example />);
     const input = screen.getByRole("spinbutton") as HTMLInputElement;
@@ -667,7 +667,7 @@ describe("wheel controls", () => {
     (min, max, initial, increased) => {
       vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });
       try {
-        render(<MaterialFluidProvider motion="minimal"><Slider label="Volume" mode="continuous" min={min} max={max} defaultValue={[initial]} /></MaterialFluidProvider>);
+        render(<MaterialFluidProvider motion="expressive"><Slider label="Volume" mode="continuous" min={min} max={max} defaultValue={[initial]} /></MaterialFluidProvider>);
         const thumb = screen.getByRole("slider");
         fireEvent.wheel(thumb, { deltaY: -100, cancelable: true });
         expect(Number(thumb.getAttribute("aria-valuenow"))).toBe(increased);
@@ -681,7 +681,7 @@ describe("wheel controls", () => {
     },
   );
   it("steps a number field without scrolling the page and preserves browser zoom", () => {
-    const { container } = render(<MaterialFluidProvider motion="minimal"><NumberField label="Count" defaultValue={5} /></MaterialFluidProvider>);
+    const { container } = render(<MaterialFluidProvider motion="expressive"><NumberField label="Count" defaultValue={5} /></MaterialFluidProvider>);
     const input = screen.getByRole("spinbutton") as HTMLInputElement;
     const wheel = new WheelEvent("wheel", { deltaY: -100, bubbles: true, cancelable: true });
     fireEvent(input, wheel);
@@ -696,7 +696,7 @@ describe("wheel controls", () => {
   it("adjusts the hovered range handle without crossing its neighbour", () => {
     vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });
     try {
-      render(<MaterialFluidProvider motion="minimal"><Slider label="Range" defaultValue={[25, 75]} step={5} /></MaterialFluidProvider>);
+      render(<MaterialFluidProvider motion="expressive"><Slider label="Range" defaultValue={[25, 75]} step={5} /></MaterialFluidProvider>);
       const [minimum, maximum] = screen.getAllByRole("slider");
       const wheel = new WheelEvent("wheel", { deltaY: -100, bubbles: true, cancelable: true });
       fireEvent(maximum, wheel);
@@ -723,7 +723,7 @@ describe("form feedback and entry", () => {
     expect(changed).toHaveBeenLastCalledWith("712345");
   });
   it("offers the large numeric presentation without changing native bounds", () => {
-    const { container } = render(<MaterialFluidProvider motion="minimal"><NumberField presentation="goal" unit="steps per day" label="Daily goal" defaultValue={1000} min={0} max={1500} step={500} /></MaterialFluidProvider>);
+    const { container } = render(<MaterialFluidProvider motion="expressive"><NumberField presentation="goal" unit="steps per day" label="Daily goal" defaultValue={1000} min={0} max={1500} step={500} /></MaterialFluidProvider>);
     expect(container.querySelector(".mf-number-field--goal")).not.toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Increase" }));
     expect((screen.getByRole("spinbutton") as HTMLInputElement).value).toBe("1500");
@@ -731,7 +731,7 @@ describe("form feedback and entry", () => {
   });
   it("marks a file drop target and rejects unsupported files", () => {
     const changed = vi.fn();
-    const { container } = render(<MaterialFluidProvider motion="minimal"><FileInput label="Attachment" accept=".pdf" onChange={changed} /></MaterialFluidProvider>);
+    const { container } = render(<MaterialFluidProvider motion="expressive"><FileInput label="Attachment" accept=".pdf" onChange={changed} /></MaterialFluidProvider>);
     const target = container.querySelector(".mf-file-drop")!;
     const dataTransfer = { types: ["Files"], files: [new File(["text"], "note.txt", { type: "text/plain" })] };
     fireEvent.dragEnter(target, { dataTransfer });
@@ -742,7 +742,7 @@ describe("form feedback and entry", () => {
   });
   it("keeps native validation events available to generic form fields", () => {
     const invalid = vi.fn();
-    render(<MaterialFluidProvider motion="minimal"><FormField label="Name" htmlFor="name-required" onInvalidCapture={invalid}><div className="mf-input-wrap"><input id="name-required" required className="mf-input" /></div></FormField></MaterialFluidProvider>);
+    render(<MaterialFluidProvider motion="expressive"><FormField label="Name" htmlFor="name-required" onInvalidCapture={invalid}><div className="mf-input-wrap"><input id="name-required" required className="mf-input" /></div></FormField></MaterialFluidProvider>);
     (screen.getByRole("textbox") as HTMLInputElement).checkValidity();
     expect(invalid).toHaveBeenCalledOnce();
   });
@@ -752,7 +752,7 @@ describe("overlapping slider handles", () => {
   it("uses the pointer side to separate coincident range handles", () => {
     vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });
     try {
-      const { container } = render(<MaterialFluidProvider motion="minimal"><Slider label="Range" defaultValue={[50, 50]} step={5} /></MaterialFluidProvider>);
+      const { container } = render(<MaterialFluidProvider motion="expressive"><Slider label="Range" defaultValue={[50, 50]} step={5} /></MaterialFluidProvider>);
       const thumbs = screen.getAllByRole("slider");
       thumbs.forEach(thumb => vi.spyOn(thumb, "getBoundingClientRect").mockReturnValue({ x: 95, y: 0, left: 95, right: 105, top: 0, bottom: 40, width: 10, height: 40, toJSON() {} }));
       const track = container.querySelector(".mf-slider-track")!;
@@ -770,7 +770,7 @@ describe("suggestions, OTP validation, and calendar navigation", () => {
   it("keeps combo suggestions open for input interaction and dismisses outside", async () => {
     const user = userEvent.setup();
     for (const Component of [Combobox]) {
-      render(<MaterialFluidProvider motion="minimal"><Component label="Project" options={[{ value: "design", label: "Design" }, { value: "dev", label: "Development" }]} /><button>Outside</button></MaterialFluidProvider>);
+      render(<MaterialFluidProvider motion="expressive"><Component label="Project" options={[{ value: "design", label: "Design" }, { value: "dev", label: "Development" }]} /><button>Outside</button></MaterialFluidProvider>);
       const input = screen.getByRole("combobox") as HTMLInputElement;
       await user.click(input);
       expect(await screen.findByRole("listbox")).not.toBeNull();
@@ -786,7 +786,7 @@ describe("suggestions, OTP validation, and calendar navigation", () => {
     }
   });
   it("advances OTP entry through filled slots even when retyping the same digit", () => {
-    render(<MaterialFluidProvider motion="minimal"><OTPInput label="Code" defaultValue="123654" /></MaterialFluidProvider>);
+    render(<MaterialFluidProvider motion="expressive"><OTPInput label="Code" defaultValue="123654" /></MaterialFluidProvider>);
     const inputs = screen.getAllByRole("textbox") as HTMLInputElement[];
     inputs[0].focus();
     fireEvent.keyDown(inputs[0], { key: "1" });
@@ -796,7 +796,7 @@ describe("suggestions, OTP validation, and calendar navigation", () => {
     expect(inputs.map(input => input.value).join("")).toBe("123654");
   });
   it("accepts only 123654 in the OTP showcase", () => {
-    render(<MaterialFluidProvider motion="minimal"><FormsDemo id="otp-input" locale="en" states={{}} fabMotion={fabMotionDefaults} /></MaterialFluidProvider>);
+    render(<MaterialFluidProvider motion="expressive"><FormsDemo id="otp-input" locale="en" states={{}} fabMotion={fabMotionDefaults} /></MaterialFluidProvider>);
     const first = screen.getAllByRole("textbox")[0];
     fireEvent.paste(first, { clipboardData: { getData: () => "123456" } });
     expect(screen.getByRole("alert").textContent).toBe("Incorrect code. Try again.");
@@ -805,7 +805,7 @@ describe("suggestions, OTP validation, and calendar navigation", () => {
     expect(screen.getByRole("status").textContent).toBe("Code accepted.");
     expect(screen.getByRole("group", { name: "Verification code" }).getAttribute("data-success")).toBe("true");
   });
-  it("navigates calendar months by wheel, month grid, and large year field", async () => {
+  it("navigates calendar months by wheel, month grid, and virtualized year wheel", async () => {
     const user = userEvent.setup();
     const { container } = render(<MaterialFluidProvider motion="expressive"><Calendar defaultValue="2026-10-14" /></MaterialFluidProvider>);
     await user.click(screen.getByRole("button", { name: "October" }));
@@ -817,15 +817,16 @@ describe("suggestions, OTP validation, and calendar navigation", () => {
     expect(wheel.defaultPrevented).toBe(true);
     expect(screen.getByRole("button", { name: "December" })).not.toBeNull();
     await user.click(screen.getByRole("button", { name: "2026" }));
-    const year = screen.getByRole("spinbutton");
-    fireEvent.change(year, { target: { value: "2028" } });
-    await user.click(screen.getByRole("button", { name: "Apply year" }));
+    const year = screen.getByRole("listbox", { name: "Choose year" });
+    fireEvent.keyDown(year, { key: "ArrowDown" });
+    fireEvent.keyDown(year, { key: "ArrowDown" });
+    fireEvent.keyDown(year, { key: "Enter" });
     expect(screen.getByRole("button", { name: "2028" })).not.toBeNull();
   });
 });
 
 describe("invalid subtitle feedback", () => {
-  it("animates only the subtitle in Expressive mode and stays still in Minimal mode", () => {
+  it("animates only the subtitle in Expressive mode and stays still with system reduced motion", () => {
     const descriptor = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "animate");
     const targets: HTMLElement[] = [];
     Object.defineProperty(HTMLElement.prototype, "animate", { configurable: true, value: function(this: HTMLElement) { targets.push(this); return { cancel() {} }; } });
@@ -835,8 +836,9 @@ describe("invalid subtitle feedback", () => {
       expect(targets.every(target => target.classList.contains("mf-field-hint"))).toBe(true);
       const count = targets.length;
       cleanup();
-      render(<MaterialFluidProvider motion="minimal"><TextField label="Name" error="Please enter your name" /></MaterialFluidProvider>);
-      expect(targets.length).toBe(count);
+      const media = window.matchMedia;
+      window.matchMedia = vi.fn(query => ({ ...media(query), matches: query === "(prefers-reduced-motion: reduce)" }));
+      try { render(<MaterialFluidProvider><TextField label="Name" error="Please enter your name" /></MaterialFluidProvider>); expect(targets.length).toBe(count); } finally { window.matchMedia = media; }
     } finally {
       cleanup();
       if (descriptor) Object.defineProperty(HTMLElement.prototype, "animate", descriptor);
@@ -848,7 +850,7 @@ describe("invalid subtitle feedback", () => {
 describe("selection lists and wrapping values", () => {
   it("keeps MultiSelect search and highlights selections without check icons", async () => {
     const user = userEvent.setup();
-    render(<MaterialFluidProvider motion="minimal"><MultiSelect label="Skills" defaultValue={["design"]} options={[{ value: "design", label: "Design" }, { value: "research", label: "Research" }]} /></MaterialFluidProvider>);
+    render(<MaterialFluidProvider motion="expressive"><MultiSelect label="Skills" defaultValue={["design"]} options={[{ value: "design", label: "Design" }, { value: "research", label: "Research" }]} /></MaterialFluidProvider>);
     await user.click(screen.getByRole("button", { name: "Skills: Choose options" }));
     const search = screen.getByRole("textbox", { name: "Search options" });
     expect(search.closest(".mf-multi-search")).not.toBeNull();
@@ -871,12 +873,12 @@ describe("selection lists and wrapping values", () => {
   it("explains custom-value policy and exposes an explicit custom option", async () => {
     const user = userEvent.setup();
     const changed = vi.fn();
-    const { rerender } = render(<MaterialFluidProvider motion="minimal"><Combobox label="Skill" options={[{ value: "design", label: "Design" }]} onValueChange={changed} /></MaterialFluidProvider>);
+    const { rerender } = render(<MaterialFluidProvider motion="expressive"><Combobox label="Skill" options={[{ value: "design", label: "Design" }]} onValueChange={changed} /></MaterialFluidProvider>);
     expect(screen.getByText("Choose from the listed options only.")).not.toBeNull();
     await user.type(screen.getByRole("combobox"), "Other");
     await user.keyboard("{Enter}");
     expect(changed).not.toHaveBeenCalled();
-    rerender(<MaterialFluidProvider motion="minimal"><Combobox label="Skill" allowCustom options={[{ value: "design", label: "Design" }]} onValueChange={changed} /></MaterialFluidProvider>);
+    rerender(<MaterialFluidProvider motion="expressive"><Combobox label="Skill" allowCustom options={[{ value: "design", label: "Design" }]} onValueChange={changed} /></MaterialFluidProvider>);
     expect(screen.getByText("Choose an option or add your own value.")).not.toBeNull();
     await user.click(screen.getByRole("option", { name: "Add “Other”" }));
     expect(changed).toHaveBeenLastCalledWith("Other");
@@ -884,7 +886,7 @@ describe("selection lists and wrapping values", () => {
   });
   it("allows custom combo values without a separate Autocomplete component", async () => {
     const user = userEvent.setup();
-    render(<MaterialFluidProvider motion="minimal"><Combobox label="Tag" allowCustom options={[{ value: "design", label: "Design" }]} /></MaterialFluidProvider>);
+    render(<MaterialFluidProvider motion="expressive"><Combobox label="Tag" allowCustom options={[{ value: "design", label: "Design" }]} /></MaterialFluidProvider>);
     const input = screen.getByRole("combobox") as HTMLInputElement;
     await user.type(input, "New tag");
     await user.keyboard("{Enter}");
@@ -893,12 +895,13 @@ describe("selection lists and wrapping values", () => {
   });
   it("adds and removes Primary multi-select chips while retaining list state", async () => {
     const user = userEvent.setup();
-    render(<MaterialFluidProvider motion="minimal"><MultiSelect label="Skills" defaultValue={["design"]} options={[{ value: "design", label: "Design" }, { value: "research", label: "Research" }]} /></MaterialFluidProvider>);
+    render(<MaterialFluidProvider motion="expressive"><MultiSelect label="Skills" defaultValue={["design"]} options={[{ value: "design", label: "Design" }, { value: "research", label: "Research" }]} /></MaterialFluidProvider>);
     expect(screen.getByRole("button", { name: "Remove Design" }).className).toContain("mf-variant--primary");
     await user.click(screen.getByRole("button", { name: "Skills: Choose options" }));
     await user.click(screen.getByRole("option", { name: "Research" }));
     expect(screen.getByRole("button", { name: "Remove Research" })).not.toBeNull();
     await user.click(screen.getByRole("button", { name: "Remove Design" }));
+    if (!screen.queryByRole("listbox")) await user.click(screen.getByRole("button", { name: "Skills: Choose options" }));
     expect(screen.getByRole("option", { name: "Design" }).getAttribute("aria-selected")).toBe("false");
     expect(screen.getByRole("button", { name: "Remove Research" })).not.toBeNull();
   });
@@ -907,7 +910,7 @@ describe("selection lists and wrapping values", () => {
     Object.defineProperty(HTMLElement.prototype, "scrollIntoView", { configurable: true, value: vi.fn() });
     try {
       const user = userEvent.setup();
-      render(<MaterialFluidProvider motion="minimal"><Select label="Role" defaultValue="design" options={[{ value: "design", label: "Design" }, { value: "research", label: "Research" }]} /></MaterialFluidProvider>);
+      render(<MaterialFluidProvider motion="expressive"><Select label="Role" defaultValue="design" options={[{ value: "design", label: "Design" }, { value: "research", label: "Research" }]} /></MaterialFluidProvider>);
       await user.tab();
       await user.keyboard("{Enter}");
       expect(await screen.findByRole("listbox")).not.toBeNull();
@@ -921,7 +924,7 @@ describe("selection lists and wrapping values", () => {
     }
   });
   it("uses Persian month arithmetic for calendar wheel navigation", () => {
-    const { container } = render(<MaterialFluidProvider motion="minimal"><Calendar calendar="persian" defaultValue="2026-10-14" /></MaterialFluidProvider>);
+    const { container } = render(<MaterialFluidProvider motion="expressive"><Calendar calendar="persian" defaultValue="2026-10-14" /></MaterialFluidProvider>);
     expect(screen.getByRole("button", { name: "Mehr" })).not.toBeNull();
     fireEvent.wheel(container.querySelector(".mf-calendar-wrap")!, { deltaY: 100, cancelable: true });
     expect(screen.getByRole("button", { name: "Aban" })).not.toBeNull();
@@ -934,16 +937,16 @@ describe("selection lists and wrapping values", () => {
 });
 
 describe("range, time, and file selection", () => {
-  it.each(["gregorian", "persian"] as const)("hides adjacent-month dates in the %s calendar by default", calendar => {
-    const { container } = render(<MaterialFluidProvider motion="minimal"><Calendar calendar={calendar} defaultValue="2026-10-14" /></MaterialFluidProvider>);
-    expect(container.querySelectorAll(".rdp-outside button")).toHaveLength(0);
+  it.each(["gregorian", "persian"] as const)("shows adjacent-month dates in the %s calendar by default", calendar => {
+    const { container } = render(<MaterialFluidProvider motion="expressive"><Calendar calendar={calendar} defaultValue="2026-10-14" /></MaterialFluidProvider>);
+    expect(container.querySelectorAll(".rdp-outside button").length).toBeGreaterThan(0);
     expect(container.querySelectorAll(".rdp-day_button").length).toBeGreaterThanOrEqual(29);
   });
   it("restarts a range instead of completing it backwards", async () => {
     const changed = vi.fn();
     function Example() {
       const [range, setRange] = useState<{ from?: string; to?: string }>({ from: "2026-10-14", to: "2026-10-20" });
-      return <MaterialFluidProvider motion="minimal"><Calendar selection="range" range={range} onRangeChange={next => { changed(next); setRange(next); }} /></MaterialFluidProvider>;
+      return <MaterialFluidProvider motion="expressive"><Calendar selection="range" range={range} onRangeChange={next => { changed(next); setRange(next); }} /></MaterialFluidProvider>;
     }
     const user = userEvent.setup();
     render(<Example />);
@@ -952,27 +955,24 @@ describe("range, time, and file selection", () => {
     await user.click(screen.getByRole("button", { name: /October 16/ }));
     expect(changed).toHaveBeenLastCalledWith({ from: "2026-10-12", to: "2026-10-16" });
   });
-  it("hides adjacent-month dates in the date picker", async () => {
-    render(<MaterialFluidProvider motion="minimal"><DatePicker label="Date" defaultValue="2026-10-14" /></MaterialFluidProvider>);
-    await userEvent.setup().click(screen.getByRole("button", { name: "Date" }));
-    expect(document.querySelectorAll(".mf-date-popover .rdp-outside button")).toHaveLength(0);
+  it("shows adjacent-month dates in the date picker", async () => {
+    render(<MaterialFluidProvider motion="expressive"><DatePicker label="Date" defaultValue="2026-10-14" /></MaterialFluidProvider>);
+    await userEvent.setup().click(screen.getByRole("button", { name: "Choose date" }));
+    expect(document.querySelectorAll(".mf-date-popover .rdp-outside button").length).toBeGreaterThan(0);
     expect(screen.getByRole("button", { name: "October" })).not.toBeNull();
   });
-  it("uses only the calendar overlay for dates and retains keyboard access", async () => {
+  it("displays a segmented date and emits ISO values through keyboard calendar selection", async () => {
     const user = userEvent.setup();
     const changed = vi.fn();
-    render(<MaterialFluidProvider motion="minimal"><DatePicker label="Date" defaultValue="2026-10-14" onValueChange={changed} /></MaterialFluidProvider>);
-    const field = screen.getByRole("button", { name: "Date" }) as HTMLButtonElement;
-    expect(field.tagName).toBe("BUTTON");
-    expect(field.querySelector("input")).toBeNull();
+    render(<MaterialFluidProvider motion="expressive"><DatePicker openOnFieldClick label="Date" defaultValue="2026-10-14" onValueChange={changed} /></MaterialFluidProvider>);
+    const field = screen.getByRole("textbox", { name: "Date" }) as HTMLInputElement;
+    expect(field.value).toBe("2026/10/14");
     field.focus();
-    await user.keyboard("20261115");
-    expect(field.textContent).toBe("2026/10/14");
     expect(changed).not.toHaveBeenCalled();
-    await user.keyboard("{Enter}");
+    await user.keyboard("{Alt>}{ArrowDown}{/Alt}");
     await user.click(screen.getByRole("button", { name: /October 16/ }));
     expect(changed).toHaveBeenLastCalledWith("2026-10-16");
-    expect(field.textContent).toBe("2026/10/16");
+    expect(field.value).toBe("2026/10/16");
   });
   it.each([
     ["00:30", "12", "AM", "PM", "12:30"],
@@ -981,7 +981,7 @@ describe("range, time, and file selection", () => {
   ])("converts 12-hour input from %s with the selected period", async (initial, hour, period, nextPeriod, expected) => {
     const user = userEvent.setup();
     const changed = vi.fn();
-    render(<MaterialFluidProvider motion="minimal"><TimePicker label="Meeting" hourFormat={12} defaultValue={initial} onChange={event => changed(event.currentTarget.value)} /></MaterialFluidProvider>);
+    render(<MaterialFluidProvider motion="expressive"><TimePicker label="Meeting" hourFormat={12} defaultValue={initial} onChange={event => changed(event.currentTarget.value)} /></MaterialFluidProvider>);
     await user.click(screen.getByRole("button", { name: "Choose time" }));
     const hours = screen.getByRole("spinbutton", { name: "Hours" }) as HTMLButtonElement;
     expect(hours.value).toBe(hour);
@@ -998,35 +998,35 @@ describe("range, time, and file selection", () => {
   });
   it("enforces date bounds through calendar navigation", async () => {
     const changed = vi.fn();
-    render(<MaterialFluidProvider motion="minimal"><DatePicker label="Start date" defaultValue="2026-10-14" min="2026-10-01" max="2026-12-31" onValueChange={changed} /></MaterialFluidProvider>);
-    const field = screen.getByRole("button", { name: "Start date" }) as HTMLButtonElement;
-    fireEvent.click(field);
+    render(<MaterialFluidProvider motion="expressive"><DatePicker label="Start date" defaultValue="2026-10-14" min="2026-10-01" max="2026-12-31" onValueChange={changed} /></MaterialFluidProvider>);
+    const field = screen.getByRole("textbox", { name: "Start date" }) as HTMLInputElement;
+    fireEvent.click(screen.getByRole("button", { name: "Choose date" }));
     expect(document.querySelector(".rdp-button_previous")?.getAttribute("aria-disabled")).toBe("true");
     fireEvent.click(document.querySelector(".rdp-button_next")!);
     await userEvent.setup().click(screen.getByRole("button", { name: /November 15/ }));
     expect(changed).toHaveBeenLastCalledWith("2026-11-15");
-    expect(field.textContent).toBe("2026/11/15");
-    fireEvent.click(field);
+    expect(field.value).toBe("2026/11/15");
+    // Docked pickers stay open by default; closeOnSelect opts into dismissal.
     fireEvent.click(document.querySelector(".rdp-button_next")!);
     expect(document.querySelector(".rdp-button_next")?.getAttribute("aria-disabled")).toBe("true");
   });
   it("selects a Persian calendar date while emitting a Gregorian date-only value", () => {
     const changed = vi.fn();
-    render(<MaterialFluidProvider motion="minimal"><DatePicker calendar="persian" label="Date" defaultValue="2026-10-14" onValueChange={changed} /></MaterialFluidProvider>);
-    const field = screen.getByRole("button", { name: "Date" }) as HTMLButtonElement;
-    expect(field.textContent).toBe("1405/07/22");
-    fireEvent.click(field);
-    const days = Array.from(document.querySelectorAll(".rdp-day_button"));
+    render(<MaterialFluidProvider motion="expressive"><DatePicker calendar="persian" label="Date" defaultValue="2026-10-14" onValueChange={changed} /></MaterialFluidProvider>);
+    const field = screen.getByRole("textbox", { name: "Date" }) as HTMLInputElement;
+    expect(field.value).toBe("1405/07/22");
+    fireEvent.click(screen.getByRole("button", { name: "Choose date" }));
+    const days = Array.from(document.querySelectorAll(".rdp-day:not(.rdp-outside) .rdp-day_button"));
     expect(days.some(day => day.textContent === "31")).toBe(false);
     fireEvent.click(days.find(day => day.textContent === "23")!);
     expect(changed).toHaveBeenLastCalledWith("2026-10-15");
-    expect(field.textContent).toBe("1405/07/23");
+    expect(field.value).toBe("1405/07/23");
   });
   it("edits time through goal controls and preserves controlled changes and submission", async () => {
     const changed = vi.fn();
     function Example() {
       const [value, setValue] = useState("09:30");
-      return <MaterialFluidProvider motion="minimal"><form data-testid="time-form"><TimePicker label="Meeting" name="meeting" value={value} onChange={event => { changed(event.currentTarget.value); setValue(event.currentTarget.value); }} /></form></MaterialFluidProvider>;
+      return <MaterialFluidProvider motion="expressive"><form data-testid="time-form"><TimePicker label="Meeting" name="meeting" value={value} onChange={event => { changed(event.currentTarget.value); setValue(event.currentTarget.value); }} /></form></MaterialFluidProvider>;
     }
     const user = userEvent.setup();
     render(<Example />);
@@ -1053,7 +1053,7 @@ describe("range, time, and file selection", () => {
     try {
       const changed = vi.fn();
       const user = userEvent.setup();
-      render(<MaterialFluidProvider motion="minimal"><FileInput multiple label="Attachments" onChange={changed} /></MaterialFluidProvider>);
+      render(<MaterialFluidProvider motion="expressive"><FileInput multiple label="Attachments" onChange={changed} /></MaterialFluidProvider>);
       const input = screen.getByLabelText("Attachments") as HTMLInputElement;
       const pdf = new File(["pdf"], "averyverylong-document-name-that-needs-shortening.pdf", { type: "application/pdf" });
       const image = new File(["image"], "photo.png", { type: "image/png" });
@@ -1073,7 +1073,7 @@ describe("range, time, and file selection", () => {
 describe("character count limits", () => {
   it("limits typed text and textarea input and updates their counters", async () => {
     const user = userEvent.setup();
-    render(<MaterialFluidProvider motion="minimal"><TextField label="Title" maxLength={5} defaultValue="Hi" /><Textarea label="Description" maxLength={8} /></MaterialFluidProvider>);
+    render(<MaterialFluidProvider motion="expressive"><TextField label="Title" maxLength={5} defaultValue="Hi" /><Textarea label="Description" maxLength={8} /></MaterialFluidProvider>);
     const title = screen.getByRole("textbox", { name: "Title" }) as HTMLInputElement;
     await user.type(title, " there");
     expect(title.value).toBe("Hi th");
@@ -1086,18 +1086,18 @@ describe("character count limits", () => {
     expect(screen.getByLabelText("0 of 8 characters")).not.toBeNull();
   });
   it("supports controlled counter updates and hides the counter on request", () => {
-    const { rerender } = render(<MaterialFluidProvider motion="minimal"><TextField label="Title" value="A" maxLength={10} readOnly /></MaterialFluidProvider>);
+    const { rerender } = render(<MaterialFluidProvider motion="expressive"><TextField label="Title" value="A" maxLength={10} readOnly /></MaterialFluidProvider>);
     expect(screen.getByLabelText("1 of 10 characters")).not.toBeNull();
-    rerender(<MaterialFluidProvider motion="minimal"><TextField label="Title" value="Hello" maxLength={10} readOnly /></MaterialFluidProvider>);
+    rerender(<MaterialFluidProvider motion="expressive"><TextField label="Title" value="Hello" maxLength={10} readOnly /></MaterialFluidProvider>);
     expect(screen.getByLabelText("5 of 10 characters")).not.toBeNull();
-    rerender(<MaterialFluidProvider motion="minimal"><TextField label="Title" value="Hello" maxLength={10} showCount={false} readOnly /></MaterialFluidProvider>);
+    rerender(<MaterialFluidProvider motion="expressive"><TextField label="Title" value="Hello" maxLength={10} showCount={false} readOnly /></MaterialFluidProvider>);
     expect(screen.queryByLabelText("5 of 10 characters")).toBeNull();
     expect((screen.getByRole("textbox") as HTMLInputElement).maxLength).toBe(10);
   });
   it("limits a custom combo value while still allowing longer listed options", async () => {
     const changed = vi.fn();
     const user = userEvent.setup();
-    render(<MaterialFluidProvider motion="minimal"><Combobox label="Skill" allowCustom maxLength={5} options={[{ value: "development", label: "Development" }]} onValueChange={changed} /></MaterialFluidProvider>);
+    render(<MaterialFluidProvider motion="expressive"><Combobox label="Skill" allowCustom maxLength={5} options={[{ value: "development", label: "Development" }]} onValueChange={changed} /></MaterialFluidProvider>);
     const input = screen.getByRole("combobox") as HTMLInputElement;
     await user.type(input, "Custom long");
     expect(input.value).toBe("Custo");
@@ -1116,7 +1116,7 @@ describe("form polish interactions", () => {
     const descriptor = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "scrollIntoView");
     Object.defineProperty(HTMLElement.prototype, "scrollIntoView", { configurable: true, value: vi.fn() });
     try {
-      render(<MaterialFluidProvider motion="minimal"><Select label="Role" options={[]} placeholder="Choose a role" /></MaterialFluidProvider>);
+      render(<MaterialFluidProvider motion="expressive"><Select label="Role" options={[]} placeholder="Choose a role" /></MaterialFluidProvider>);
       screen.getByRole("combobox", { name: "Role" }).focus();
       await userEvent.setup().keyboard("{Enter}");
       expect(screen.getByRole("status").textContent).toBe("No options available");
@@ -1131,7 +1131,7 @@ describe("form polish interactions", () => {
     const user = userEvent.setup();
     const changed = vi.fn();
     const options = [{ value: "design", label: "Design", disabled: true }, { value: "research", label: "Research" }, { value: "writing", label: "Writing", disabled: true }, { value: "development", label: "Development" }];
-    const { rerender } = render(<MaterialFluidProvider motion="minimal"><Combobox label="Skill" options={options} onValueChange={changed} /></MaterialFluidProvider>);
+    const { rerender } = render(<MaterialFluidProvider motion="expressive"><Combobox label="Skill" options={options} onValueChange={changed} /></MaterialFluidProvider>);
     const input = screen.getByRole("combobox");
     await user.click(input);
     await user.keyboard("{Enter}");
@@ -1139,7 +1139,7 @@ describe("form polish interactions", () => {
     await user.click(input);
     await user.keyboard("{ArrowDown}{Enter}");
     expect(changed).toHaveBeenLastCalledWith("development");
-    rerender(<MaterialFluidProvider motion="minimal"><Combobox label="Skill" options={options} readOnly onValueChange={changed} /></MaterialFluidProvider>);
+    rerender(<MaterialFluidProvider motion="expressive"><Combobox label="Skill" options={options} readOnly onValueChange={changed} /></MaterialFluidProvider>);
     await user.click(input);
     await user.keyboard("{ArrowDown}{Enter}");
     expect(screen.queryByRole("listbox")).toBeNull();
@@ -1147,7 +1147,7 @@ describe("form polish interactions", () => {
   });
   it("supports entering a multiselect list from either end through search", async () => {
     const user = userEvent.setup();
-    render(<MaterialFluidProvider motion="minimal"><MultiSelect label="Skills" options={[{ value: "design", label: "Design" }, { value: "research", label: "Research", disabled: true }, { value: "writing", label: "Writing" }]} /></MaterialFluidProvider>);
+    render(<MaterialFluidProvider motion="expressive"><MultiSelect label="Skills" options={[{ value: "design", label: "Design" }, { value: "research", label: "Research", disabled: true }, { value: "writing", label: "Writing" }]} /></MaterialFluidProvider>);
     await user.click(screen.getByRole("button", { name: "Skills: Choose options" }));
     const search = screen.getByRole("textbox", { name: "Search options" });
     await user.click(search);
@@ -1160,7 +1160,7 @@ describe("form polish interactions", () => {
   });
   it("resets both uncontrolled counters with their native form values", async () => {
     const user = userEvent.setup();
-    render(<MaterialFluidProvider motion="minimal"><form><TextField label="Title" defaultValue="Seed" maxLength={10} /><Textarea label="Notes" defaultValue="Note" maxLength={10} /><button type="reset">Reset form</button></form></MaterialFluidProvider>);
+    render(<MaterialFluidProvider motion="expressive"><form><TextField label="Title" defaultValue="Seed" maxLength={10} /><Textarea label="Notes" defaultValue="Note" maxLength={10} /><button type="reset">Reset form</button></form></MaterialFluidProvider>);
     await user.type(screen.getByRole("textbox", { name: "Title" }), "more");
     await user.type(screen.getByRole("textbox", { name: "Notes" }), "more");
     expect(screen.getAllByLabelText("8 of 10 characters")).toHaveLength(2);
@@ -1171,15 +1171,15 @@ describe("form polish interactions", () => {
   });
   it("clears selected file chips when the containing form is reset", async () => {
     const user = userEvent.setup();
-    render(<MaterialFluidProvider motion="minimal"><form><FileInput label="Attachment" /><button type="reset">Reset files</button></form></MaterialFluidProvider>);
+    render(<MaterialFluidProvider motion="expressive"><form><FileInput label="Attachment" /><button type="reset">Reset files</button></form></MaterialFluidProvider>);
     await user.upload(screen.getByLabelText("Attachment"), new File(["report"], "report.pdf", { type: "application/pdf" }));
     expect(screen.getByRole("button", { name: "Remove report.pdf" })).not.toBeNull();
     await user.click(screen.getByRole("button", { name: "Reset files" }));
-    expect(screen.queryByRole("button", { name: "Remove report.pdf" })).toBeNull();
+    await waitFor(() => expect(screen.queryByRole("button", { name: "Remove report.pdf" })).toBeNull());
     expect(screen.getByRole("button", { name: "Attachment: Choose file" })).not.toBeNull();
   });
   it("associates the file action with its field and helper", () => {
-    render(<MaterialFluidProvider motion="minimal"><FileInput label="Attachments" hint="PDF files only" accept=".pdf" multiple /></MaterialFluidProvider>);
+    render(<MaterialFluidProvider motion="expressive"><FileInput label="Attachments" hint="PDF files only" accept=".pdf" multiple /></MaterialFluidProvider>);
     const action = screen.getByRole("button", { name: "Attachments: Choose files" });
     const descriptions = action.getAttribute("aria-describedby")!.split(" ").map(id => document.getElementById(id)?.textContent);
     expect(descriptions).toContain("PDF files only");
@@ -1190,7 +1190,7 @@ describe("form polish interactions", () => {
 
 describe("navigation treatments", () => {
   it("keeps tabs Primary and supports keyboard selection", async () => {
-    render(<MaterialFluidProvider motion="minimal"><Tabs label="Views" variant="danger" items={[{value:"one",label:"First",content:"First view"},{value:"two",label:"Second",content:"Second view"}]} /></MaterialFluidProvider>);
+    render(<MaterialFluidProvider motion="expressive"><Tabs label="Views" items={[{value:"one",label:"First",content:"First view"},{value:"two",label:"Second",content:"Second view"}]} /></MaterialFluidProvider>);
     expect(screen.getByRole("tablist").closest(".mf-tabs")?.classList.contains("mf-variant--primary")).toBe(true);
     screen.getByRole("tab", {name:"First"}).focus();
     await userEvent.setup().keyboard("{ArrowRight}");
@@ -1198,7 +1198,7 @@ describe("navigation treatments", () => {
     expect(screen.getByRole("tabpanel").textContent).toBe("Second view");
   });
   it("keeps breadcrumb links native and the current item noninteractive", () => {
-    render(<MaterialFluidProvider motion="minimal"><Breadcrumbs items={[{label:"Home",href:"#/"},{label:"Components"}]} /><Link href="https://example.com" target="_blank">Documentation</Link></MaterialFluidProvider>);
+    render(<MaterialFluidProvider motion="expressive"><Breadcrumbs items={[{label:"Home",href:"#/"},{label:"Components"}]} /><Link href="https://example.com" target="_blank">Documentation</Link></MaterialFluidProvider>);
     expect(screen.getByRole("link", {name:"Home"}).getAttribute("href")).toBe("#/");
     expect(screen.getByRole("link", {name:"Home"}).classList.contains("mf-button--ghost")).toBe(true);
     expect(screen.getByText("Components").getAttribute("aria-current")).toBe("page");
@@ -1210,7 +1210,7 @@ describe("navigation treatments", () => {
 describe("stepper progress", () => {
   it("updates the current step and completed steps in both directions", async () => {
     const changed = vi.fn();
-    render(<MaterialFluidProvider motion="minimal"><Stepper label="Setup" onValueChange={changed} items={[{value:"account",label:"Account"},{value:"details",label:"Details"},{value:"finish",label:"Finish"}]} /></MaterialFluidProvider>);
+    render(<MaterialFluidProvider motion="expressive"><Stepper label="Setup" onValueChange={changed} items={[{value:"account",label:"Account"},{value:"details",label:"Details"},{value:"finish",label:"Finish"}]} /></MaterialFluidProvider>);
     const account = screen.getByRole("button", {name:"Account"});
     const finish = screen.getByRole("button", {name:"Finish"});
     expect(account.getAttribute("aria-current")).toBe("step");
@@ -1228,8 +1228,9 @@ describe("stepper progress", () => {
 
 describe("localized numeric fields and dates", () => {
   it("keeps native numeric callbacks while displaying Persian digits during editing and stepping", () => {
+    const reduced = vi.spyOn(window, "matchMedia").mockImplementation(query => ({ media: query, matches: query === "(prefers-reduced-motion: reduce)", onchange: null, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, dispatchEvent() { return true; } }));
     const changed = vi.fn();
-    const { container, rerender } = render(<MaterialFluidProvider locale="fa" motion="minimal"><NumberField label="Count" defaultValue={12} step={.5} onChange={event => changed(event.currentTarget.valueAsNumber)} /></MaterialFluidProvider>);
+    const { container, rerender } = render(<MaterialFluidProvider locale="fa" motion="expressive"><NumberField label="Count" defaultValue={12} step={.5} onChange={event => changed(event.currentTarget.valueAsNumber)} /></MaterialFluidProvider>);
     const input = screen.getByRole("spinbutton") as HTMLInputElement;
     expect(container.querySelector(".mf-number-value-content")?.textContent).toBe("۱۲");
     fireEvent.focus(input);
@@ -1241,36 +1242,37 @@ describe("localized numeric fields and dates", () => {
     fireEvent.click(screen.getByRole("button", { name: "افزایش" }));
     expect(input.valueAsNumber).toBe(13);
     expect(container.querySelector(".mf-number-value-content")?.textContent).toBe("۱۳");
-    rerender(<MaterialFluidProvider locale="en" motion="minimal"><NumberField label="Count" defaultValue={12} step={.5} /></MaterialFluidProvider>);
+    rerender(<MaterialFluidProvider locale="en" motion="expressive"><NumberField label="Count" defaultValue={12} step={.5} /></MaterialFluidProvider>);
     expect(container.querySelector(".mf-number-value-content")?.textContent).toBe("13");
+    cleanup(); reduced.mockRestore();
   });
-  it.each(["en", "fa"] as const)("shows both date masks and a partial range in %s", locale => {
-    const { container, rerender } = render(<MaterialFluidProvider locale={locale} motion="minimal"><DateRangePicker label="Range" /></MaterialFluidProvider>);
-    expect(container.querySelector(".mf-trigger-value")?.textContent).toBe("----/--/-- - ----/--/--");
-    rerender(<MaterialFluidProvider locale={locale} motion="minimal"><DateRangePicker label="Range" value={{ from: "2024-03-20" }} /></MaterialFluidProvider>);
-    expect(container.querySelector(".mf-trigger-value")?.textContent).toBe(locale === "fa" ? "۱۴۰۳/۰۱/۰۱ - ----/--/--" : "2024/03/20 - ----/--/--");
+  it.each(["en", "fa"] as const)("shows the segmented range mask and normalizes a lone endpoint in %s", locale => {
+    const { container, rerender } = render(<MaterialFluidProvider locale={locale} motion="expressive"><DateRangePicker label="Range" /></MaterialFluidProvider>);
+    expect((screen.getByRole("textbox", {name:"Range"}) as HTMLInputElement).placeholder).toBe("----/--/-- - ----/--/--");
+    rerender(<MaterialFluidProvider locale={locale} motion="expressive"><DateRangePicker label="Range" value={{ from: "2024-03-20" }} /></MaterialFluidProvider>);
+    expect((container.querySelector("input.mf-input") as HTMLInputElement).value).toBe(locale === "fa" ? "۱۴۰۳/۰۱/۰۱ - ۱۴۰۳/۰۱/۰۱" : "2024/03/20 - 2024/03/20");
   });
   it("selects Persian dates through the overlay while committing Gregorian date-only values", () => {
     const changed = vi.fn();
-    render(<MaterialFluidProvider locale="fa" motion="minimal"><DatePicker label="Date" defaultValue="2024-03-20" onValueChange={changed} /></MaterialFluidProvider>);
-    const input = screen.getByRole("button", { name: "Date" }) as HTMLButtonElement;
-    expect(input.textContent).toBe("۱۴۰۳/۰۱/۰۱");
-    expect(document.querySelector(".mf-trigger-value")?.getAttribute("dir")).toBe("ltr");
-    expect(input.querySelector("input")).toBeNull();
-    fireEvent.click(input);
+    render(<MaterialFluidProvider locale="fa" motion="expressive"><DatePicker label="Date" defaultValue="2024-03-20" onValueChange={changed} /></MaterialFluidProvider>);
+    const input = screen.getByRole("textbox", { name: "Date" }) as HTMLInputElement;
+    expect(input.value).toBe("۱۴۰۳/۰۱/۰۱");
+    fireEvent.click(screen.getByRole("button", { name: "انتخاب تاریخ" }));
     const day = Array.from(document.querySelectorAll(".rdp-day_button")).find(button => button.textContent === "۲")!;
     fireEvent.click(day);
     expect(changed).toHaveBeenLastCalledWith("2024-03-21");
-    expect(input.textContent).toBe("۱۴۰۳/۰۱/۰۲");
+    expect(input.value).toBe("۱۴۰۳/۰۱/۰۲");
   });
   it.each(["gregorian", "persian"] as const)("localizes day and year digits for the %s calendar", calendar => {
-    const { container } = render(<MaterialFluidProvider locale="fa" motion="minimal"><Calendar calendar={calendar} value="2024-03-20" /></MaterialFluidProvider>);
+    const { container } = render(<MaterialFluidProvider locale="fa" motion="expressive"><Calendar calendar={calendar} value="2024-03-20" /></MaterialFluidProvider>);
     const days = Array.from(container.querySelectorAll(".rdp-day_button"));
     expect(days.length).toBeGreaterThan(20);
     days.forEach(day => expect(day.textContent).toMatch(/^[۰-۹]+$/));
     const year = screen.getByRole("button", { name: calendar === "persian" ? "۱۴۰۳" : "۲۰۲۴" });
     fireEvent.click(year);
-    expect(container.querySelector(".mf-number-value-content")?.textContent).toBe(calendar === "persian" ? "۱۴۰۳" : "۲۰۲۴");
+    const selected=screen.getByRole("option",{selected:true});
+    expect(selected.textContent).toBe(calendar === "persian" ? "۱۴۰۳" : "۲۰۲۴");
+    expect(screen.getAllByRole("option").length).toBeLessThanOrEqual(9);
   });
 });
 

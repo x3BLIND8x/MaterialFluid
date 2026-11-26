@@ -1,0 +1,23 @@
+import {test,expect} from '@playwright/test';
+import type {MaterialFluidProgressElement} from '../../src/kit/progress-elements';
+test('Progress Web attributes and properties share normalized native state and survive reconnect',async({page})=>{
+ await page.goto('/#/components/progress');await page.evaluate(async()=>{const {defineMaterialFluidProgress}=await import(/* @vite-ignore */ String('/src/kit/progress-elements.tsx'));defineMaterialFluidProgress();const node=document.createElement('mf-progress');node.id='progress-web-test';node.setAttribute('variant','circular');node.setAttribute('shape','wavy');node.setAttribute('show-label','');node.setAttribute('value','45');node.setAttribute('motion','expressive');document.body.prepend(node);});
+ const host=page.locator('#progress-web-test'),bar=host.getByRole('progressbar');await expect(bar).toHaveAttribute('aria-valuenow','45');await expect(bar).toContainText('45%');
+ await host.evaluate(node=>{(node as MaterialFluidProgressElement).value=200;});await expect(bar).toHaveAttribute('aria-valuenow','100');
+ await host.evaluate(node=>{(node as MaterialFluidProgressElement).indeterminate=true;});await expect(bar).not.toHaveAttribute('aria-valuenow');
+ await host.evaluate(node=>{(node as MaterialFluidProgressElement).indeterminate=false;node.setAttribute('disabled','');node.setAttribute('size','80');});await expect(bar).toHaveAttribute('aria-disabled','true');await expect(bar).toHaveCSS('width','80px');
+ await host.evaluate(node=>{node.remove();document.body.prepend(node);});await expect(bar).toHaveAttribute('aria-valuenow','100');await expect(bar).toHaveCSS('width','80px');
+});
+test('Progress native completion is revision guarded and detached handles stop notifying',async({page})=>{
+ await page.goto('/#/');const result=await page.evaluate(async()=>{const {defineMaterialFluidProgress}=await import(/* @vite-ignore */ String('/src/kit/progress-elements.tsx'));defineMaterialFluidProgress();const node=document.createElement('mf-progress') as MaterialFluidProgressElement;node.setAttribute('motion','expressive');document.body.prepend(node);await node.updateComplete;const handle=node.element!;const completed:number[]=[];handle.on('complete',detail=>completed.push(detail.value));handle.setValue(100,false);handle.setValue(30,false);const before=completed.slice();node.remove();await new Promise(resolve=>setTimeout(resolve,20));handle.setValue(100,false);return {before,after:completed};});expect(result).toEqual({before:[100],after:[100]});
+});
+
+test('Progress indicator uses readable Primary ink in light and dark themes',async({page})=>{
+ await page.goto('/#/');const colors=await page.evaluate(async()=>{const {defineMaterialFluidProgress}=await import(/* @vite-ignore */ String('/src/kit/progress-elements.tsx'));defineMaterialFluidProgress();const results=[];for(const theme of ['light','dark']){const host=document.createElement('mf-progress');host.setAttribute('theme',theme);host.setAttribute('value','45');host.setAttribute('motion','expressive');host.style.width='300px';document.body.append(host);await host.updateComplete;const canvas=host.querySelector('canvas')!;const ctx=canvas.getContext('2d')!;const pixel=Array.from(ctx.getImageData(Math.round(30*devicePixelRatio),Math.round(2*devicePixelRatio),1,1).data).slice(0,3);const root=host.querySelector('.mf-root')!;const probe=document.createElement('span');root.append(probe);probe.style.color='var(--mf-surface)';const background=getComputedStyle(probe).color.match(/[\d.]+/g)!.slice(0,3).map(Number);results.push({theme,pixel,background});host.destroy();host.remove();}return results;});
+ const luminance=(rgb:number[])=>rgb.map(value=>{const channel=value/255;return channel<=.04045?channel/12.92:((channel+.055)/1.055)**2.4;}).reduce((sum,value,index)=>sum+value*[.2126,.7152,.0722][index],0);
+ for(const {theme,pixel,background} of colors){const a=luminance(pixel),b=luminance(background);expect((Math.max(a,b)+.05)/(Math.min(a,b)+.05),theme).toBeGreaterThanOrEqual(3);}
+});
+
+test('Progress Web renderer follows its provider motion setting',async({page})=>{
+ await page.addInitScript(()=>localStorage.setItem('materialfluid.preferences',JSON.stringify({motion:'expressive'})));await page.goto('/#/');await page.evaluate(async()=>{const {defineMaterialFluidProgress}=await import(/* @vite-ignore */ String('/src/kit/progress-elements.tsx'));defineMaterialFluidProgress();const host=document.createElement('mf-progress');host.id='inherited-progress';host.setAttribute('indeterminate','');document.querySelector('.mf-root')!.append(host);await host.updateComplete;});await expect(page.locator('#inherited-progress .mf-root')).toHaveAttribute('data-motion','minimal');
+});

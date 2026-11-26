@@ -1,0 +1,59 @@
+{
+  "commit": "8a4635668750ef05a7a6f8b461566ee5bee372e9",
+  "license": "MIT",
+  "status": "complete",
+  "sources": [
+    "src/components/navigation-bar/navigation-bar.ts",
+    "src/components/navigation-bar/types.ts",
+    "src/components/navigation-bar/config.ts",
+    "src/elements/navigation-bar.ts",
+    "src/styles/components/_navigation-bar.scss",
+    "src/react/navigation-bar.ts",
+    "test/components/navigation-bar/bar.test.ts",
+    "test/components/navigation-bar/on-options.test.ts"
+  ],
+  "repository": "https://github.com/floor/material",
+  "reference": "https://md3.io/components/navigation-bar/",
+  "files": [
+    {
+      "sha256": "c49b36df3c30f5f03a13bea02be2c415bafa686cadb69f44fac48fbef7065b8c",
+      "path": "src/components/navigation-bar/navigation-bar.ts",
+      "url": "https://github.com/floor/material/blob/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/components/navigation-bar/navigation-bar.ts"
+    },
+    {
+      "sha256": "0e17533760f753ccb17c5dcc6a9f024433e9f94e91d6b8fce4a5a85d9d64bb4a",
+      "path": "src/components/navigation-bar/types.ts",
+      "url": "https://github.com/floor/material/blob/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/components/navigation-bar/types.ts"
+    },
+    {
+      "sha256": "0ea36c167b2cdd94f2fa6708ae60a873c5ba8c8eb583c4ad305665eb6e039c3f",
+      "path": "src/components/navigation-bar/config.ts",
+      "url": "https://github.com/floor/material/blob/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/components/navigation-bar/config.ts"
+    },
+    {
+      "sha256": "cb18719890e517214d32e66eb7dbd0e0698f93d1a309e8a757ae2605535cf501",
+      "path": "src/elements/navigation-bar.ts",
+      "url": "https://github.com/floor/material/blob/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/elements/navigation-bar.ts"
+    },
+    {
+      "sha256": "d9f2e6633099cd286513e2e1c11068c5f1d89d218b064bff3b9714284f3edc5a",
+      "path": "src/styles/components/_navigation-bar.scss",
+      "url": "https://github.com/floor/material/blob/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/styles/components/_navigation-bar.scss"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/react/navigation-bar.ts",
+      "sha256": "de1c52d6c01321427fa55e9980ac7f3da7b25ca76cf3b06c73c054931f742735",
+      "path": "src/react/navigation-bar.ts"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/8a4635668750ef05a7a6f8b461566ee5bee372e9/test/components/navigation-bar/bar.test.ts",
+      "sha256": "020f21f0be9b239d01b189c47dfc727edb487b98aaf5676af66add04f3d8d3bd",
+      "path": "test/components/navigation-bar/bar.test.ts"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/8a4635668750ef05a7a6f8b461566ee5bee372e9/test/components/navigation-bar/on-options.test.ts",
+      "sha256": "29f67a2c5d20d1ca85bfe9e2940dd499bf7193a2f45a0163baade995ca0ed0a6",
+      "path": "test/components/navigation-bar/on-options.test.ts"
+    }
+  ]
+}

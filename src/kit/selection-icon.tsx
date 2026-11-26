@@ -11,7 +11,7 @@ export function SelectionIcon({name,selected,className,style}:{name:IconName;sel
   const animated=mode==="expressive"&&!reducedMotion;
   useEffect(()=>{
     if(!animated){fill.jump(selected?1:0);return;}
-    const animation=animate(fill,selected?1:0,{duration:.18,ease:[.2,0,0,1]});
+    const animation=animate(fill,selected?1:0,{duration:.1,ease:[.2,0,0,1]});
     return()=>animation.stop();
   },[selected,animated,fill]);
   return <span className={`mf-animated-icon mf-selection-icon${className?` ${className}`:""}`} style={{width:22,height:22,...style}} aria-hidden="true" data-icon-name={name} data-icon-source="material-symbols-rounded" data-icon-fill={selected?"filled":"outlined"}>

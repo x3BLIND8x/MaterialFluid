@@ -1,0 +1,75 @@
+{
+  "reference": "https://md3.io/components/tooltip/",
+  "documentation": "https://md3.io/docs/components/tooltip/",
+  "documentationStatus": 200,
+  "repository": "https://github.com/floor/material",
+  "commit": "22e2eac27c1d61883baa6047f066249f112755c5",
+  "license": "MIT",
+  "status": "complete",
+  "files": [
+    {
+      "path": "src/components/tooltip/api.ts",
+      "sha256": "d15b2e9e3f5fd9cf26c49b3448b220b445dfa033d2ad71b8af82a7f54fb7fcc3"
+    },
+    {
+      "path": "src/components/tooltip/config.ts",
+      "sha256": "b25c5eaf32baeee933f496342dcafcfb7b36a41fa5810d62567cb15755552884"
+    },
+    {
+      "path": "src/components/tooltip/constants.ts",
+      "sha256": "aa83191f30e2ed4c88bdfe9a6f0d2be5cef2bce9fb1beff27004bf0beb4783ae"
+    },
+    {
+      "path": "src/components/tooltip/index.ts",
+      "sha256": "472088760dcfe4f017594edbbda400a0b2cbe89287227ac27fdedecfa8f002e1"
+    },
+    {
+      "path": "src/components/tooltip/tooltip.ts",
+      "sha256": "3565056444ea17aa0bd6dbe2413664a6d251e35961a5b54c607f8a045ff76c1b"
+    },
+    {
+      "path": "src/components/tooltip/types.ts",
+      "sha256": "c086116254ddb4d9e138ff1aa08f21fc722755720185c865ce1742425ccb42dc"
+    },
+    {
+      "path": "src/elements/tooltip.ts",
+      "sha256": "b28c6baad56b2fe43140014fe7e32459def703f22d79582322c81f835954101d"
+    },
+    {
+      "path": "src/react/tooltip.ts",
+      "sha256": "85bfacab4fbe1fc801c739366c9f426352c653e7c058776f5ffafd3fc18f54f3"
+    },
+    {
+      "path": "src/styles/components/_tooltip.scss",
+      "sha256": "7fb2e10ec66f02bb475168eb728a9c32868f60874d496c7d05fbd7cb31b832a9"
+    },
+    {
+      "path": "src/styles/elements/_tooltip.scss",
+      "sha256": "110bb082e416ee8b0cc4405c4da067d11aabeaa0f0b201e56ac75e526a6337d6"
+    },
+    {
+      "path": "test/components/tooltip/layer.test.ts",
+      "sha256": "cc71e518d59b65678e5b50cf5b23bf7aebc683bc735d078147ba10f1c3c3f800"
+    },
+    {
+      "path": "test/components/tooltip/set-text.test.ts",
+      "sha256": "27c12bc8e3e2b72502b04e2c2761fda94a2912762b483705efe47d560d9fbfb8"
+    },
+    {
+      "path": "test/components/tooltip/tooltip.test.ts",
+      "sha256": "5335c9d46ff1cf72b095706c5b035e4c5e08f011ba4a60766b1532adb6dd2906"
+    },
+    {
+      "path": "test/styles/tooltip-hover.test.ts",
+      "sha256": "2b482a30ed3671304f1054bc7e829621bdc5d2a15fed6f8540e2da52eb534183"
+    },
+    {
+      "path": "test/styles/tooltip-ships.test.ts",
+      "sha256": "bfc480eb730e05ca88d22947daa8c5e008dce23c23eb2df8814a3dc2de1a94d6"
+    },
+    {
+      "path": "test/styles/tooltip-tokens.test.ts",
+      "sha256": "dea3a2b733d9e66c9ca9306e419cad4726d4079b2404ef99296373a61a94ad77"
+    }
+  ]
+}

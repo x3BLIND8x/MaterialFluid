@@ -1,0 +1,48 @@
+{
+  "reference": "https://md3.io/components/top-app-bar/",
+  "commit": "283cb39b2f6f72b81a22746fb00ecd9559d77883",
+  "license": "MIT",
+  "status": "adaptation complete; shared renderer, APIs, Web adapter, showcase and installed package verified",
+  "files": [
+    {
+      "path": "src/components/top-app-bar/config.ts",
+      "sha256": "58421e39e8a6a2d1b26003204a16d0a59fff311413337f7a8b32705d02d2d2f1"
+    },
+    {
+      "path": "src/components/top-app-bar/constants.ts",
+      "sha256": "70c01787a879ea181e16b2d9688d58e24061da51caafe2718282776a352bf6a4"
+    },
+    {
+      "path": "src/components/top-app-bar/index.ts",
+      "sha256": "11753d6a0972bd43fba2009300acc0ca6ba2f14604b7316ad394c5b903f01208"
+    },
+    {
+      "path": "src/components/top-app-bar/top-app-bar.ts",
+      "sha256": "61960a6de4fc8095b18f577cadff522fa7662a8277a7995fcf3b1b46d3f4ca02"
+    },
+    {
+      "path": "src/components/top-app-bar/types.ts",
+      "sha256": "2679dd0a9ec4bf131d2393e1a157ad8314b36059989574d9062d226b0bd65116"
+    },
+    {
+      "path": "src/elements/top-app-bar.ts",
+      "sha256": "2336bf527a1c785ef4edb505d6da4a74a110f7ba526603b96809b46c2c81f91a"
+    },
+    {
+      "path": "src/react/top-app-bar.ts",
+      "sha256": "2054ae7d7b3995100c5f32438b3d70dce935a2c250a9153681fde8c9598fee51"
+    },
+    {
+      "path": "src/styles/components/_top-app-bar.scss",
+      "sha256": "0f0c120eaa7df0796d9659acda9e1846cb0922908fa5add5fe53344b3526dfb3"
+    },
+    {
+      "path": "src/styles/elements/_top-app-bar.scss",
+      "sha256": "38013e2a00cec05004758837ff8fa561eeefc069c0c1d7204313289011795617"
+    },
+    {
+      "path": "test/components/app-bars/top-app-bar.test.ts",
+      "sha256": "945a8227a00a1d206f75b11f9c5523e25d60ea8263fc0b1e8fd297e5bbee36f7"
+    }
+  ]
+}

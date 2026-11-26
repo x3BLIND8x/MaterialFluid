@@ -3,7 +3,7 @@ import {test,expect} from '@playwright/test';
 for(const config of [{locale:'en',theme:'light',width:1440},{locale:'fa',theme:'dark',width:1440},{locale:'en',theme:'dark',width:390},{locale:'fa',theme:'light',width:390}])test(`Button progress sizing and placement ${config.locale} ${config.theme} ${config.width}`,async({page})=>{
   test.setTimeout(60000);
   await page.setViewportSize({width:config.width,height:1000});
-  await page.addInitScript(prefs=>localStorage.setItem('materialfluid.preferences',JSON.stringify({...prefs,motion:'minimal'})),config);
+  await page.addInitScript(prefs=>localStorage.setItem('materialfluid.preferences',JSON.stringify({...prefs,motion:'expressive'})),config);
   await page.goto('/#/components/button');
   const choose=async(value:string)=>page.locator(`.button-configuration .mf-toggle-group button[data-value="${value}"]`).evaluate((node:HTMLButtonElement)=>node.click());
   // An icon exposes the shared start/end control; progress replaces that slot.

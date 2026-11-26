@@ -3,7 +3,7 @@ import {selectSize} from './helpers';
 
 test('pagination numbers, overflow and stepper symbols stay centered at every size',async({page})=>{
  for(const locale of ['en','fa']){
-  await page.goto('/');await page.evaluate(locale=>localStorage.setItem('materialfluid.preferences',JSON.stringify({locale,motion:'minimal'})),locale);await page.reload();
+  await page.goto('/');await page.evaluate(locale=>localStorage.setItem('materialfluid.preferences',JSON.stringify({locale,motion:'expressive'})),locale);await page.reload();
   for(const route of ['pagination','stepper']){
    await page.goto(`/#/components/${route}`);
    for(const size of ['sm','md','lg']){
@@ -44,7 +44,7 @@ test('Size stays inline, keeps short options on one line, and preserves corners 
 
 test('label placement previews preserve field associations in English and Persian',async({page})=>{
  for(const locale of ['en','fa']){
-  await page.goto('/');await page.evaluate(locale=>localStorage.setItem('materialfluid.preferences',JSON.stringify({locale,motion:'minimal'})),locale);await page.reload();await page.goto('/#/components/text-field');
+  await page.goto('/');await page.evaluate(locale=>localStorage.setItem('materialfluid.preferences',JSON.stringify({locale,motion:'expressive'})),locale);await page.reload();await page.goto('/#/components/text-field');
   for(const [value,en,fa] of [['top','Top','بالا'],['start','Start','ابتدا'],['none','None','بدون برچسب']]){
    await page.locator('#component-label-position').click();await page.getByRole('option',{name:locale==='fa'?fa:en,exact:true}).click();
    const field=page.locator('.demo-primary .mf-field').first();await expect(field).toHaveClass(new RegExp(`mf-label--${value}`));

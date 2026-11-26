@@ -1,0 +1,68 @@
+{
+  "files": [
+    {
+      "path": "src/components/bottom-sheet/api.ts",
+      "sha256": "aa28ad767f3ce8979199d1395ca3a76a49c4732f17aadebf992c721506335115"
+    },
+    {
+      "path": "src/components/bottom-sheet/bottom-sheet.ts",
+      "sha256": "398e73c6805d37458428ccfe0becc4a17715c45a44a0193dd923b6bdbe03f789"
+    },
+    {
+      "path": "src/components/bottom-sheet/config.ts",
+      "sha256": "d0307ea515d80fb97b4a87040d895338b56495a8372cf36b5413d30739b85f3c"
+    },
+    {
+      "path": "src/components/bottom-sheet/constants.ts",
+      "sha256": "5019a4626ff9c82d4d85433d717f087eaf41d2b62d10e443a6e96c5ed33c9fd1"
+    },
+    {
+      "path": "src/components/bottom-sheet/features/drag.ts",
+      "sha256": "51b7109f48ab648107b7008e5e7f5cfc64dbf93b00a9a9cc8f561df457ca3840"
+    },
+    {
+      "path": "src/components/bottom-sheet/features/index.ts",
+      "sha256": "f2ca4d8166f47ace02a13cb44de6ec4302e1b62204d5d2b31052194b08a2c5b4"
+    },
+    {
+      "path": "src/components/bottom-sheet/features/state.ts",
+      "sha256": "772658bd80d7b55b8ac153df18e3cfb92ea83a6e5a33f629267911b63ff5d4f9"
+    },
+    {
+      "path": "src/components/bottom-sheet/features/structure.ts",
+      "sha256": "66aaacb281ae130076e84656caa8b26e7bf7334f1085ede79b29feb56b035360"
+    },
+    {
+      "path": "src/components/bottom-sheet/index.ts",
+      "sha256": "c31d9c18b7a0c7c2f80eab20c2118ac446dcaea8a0b6f52de04d7e2f2127ec7e"
+    },
+    {
+      "path": "src/components/bottom-sheet/types.ts",
+      "sha256": "88f8103fe81b589d9445ce9f457f2af9f14cab9766e4a258768c97f72d1fefc2"
+    },
+    {
+      "path": "src/elements/bottom-sheet.ts",
+      "sha256": "54778e5d22bb087fe97b2bf7a7033ea29ff418177157c046f71773506929aa59"
+    },
+    {
+      "path": "src/react/bottom-sheet.ts",
+      "sha256": "886f9300a425dd57e6ba849fbf4f4b58f46ddd13d8a294cb0d91e03438b4dca1"
+    },
+    {
+      "path": "src/styles/components/_bottom-sheet.scss",
+      "sha256": "1161f281083aa39a255234cea09ccd2ff7faa2afe98308cdc20f210f1f309b70"
+    },
+    {
+      "path": "src/styles/elements/_bottom-sheet.scss",
+      "sha256": "f908010b27ec7c1fe0eb116733cbabdc5d6a54aec9e2e4acface7a952048392a"
+    },
+    {
+      "path": "test/components/bottom-sheet/bottom-sheet.test.ts",
+      "sha256": "49c159974de161881d731335417f97e486c9e63d775ba702b8af3e9abcccfbc1"
+    }
+  ],
+  "status": "complete: source/API review, shared native/React/Web behavior, grouped controls/current recipes, full types/lint/529 units, focused browser/catalogue/production and fresh installed-package gates passed",
+  "reference": "https://md3.io/components/bottom-sheet/",
+  "commit": "22e2eac27c1d61883baa6047f066249f112755c5",
+  "license": "MIT"
+}

@@ -1,8 +1,6 @@
 import { useSizePolicy } from "./appearance";
 import {
-  LinearWave,
   CircularWave,
-  type ProgressWaveOptions,
 } from "./wavy-progress";
 export type { ProgressWaveOptions } from "./wavy-progress";
 import { useSizeDimensions } from "./size-motion";
@@ -13,13 +11,10 @@ import {
 } from "./appearance";
 import {
   forwardRef,
-  useEffect,
-  useId,
   useRef,
   type HTMLAttributes,
   type ReactNode,
 } from "react";
-import { useNotifications, type NotificationInput } from "./notifications";
 export { NotificationCenter, useNotifications } from "./notifications";
 export type {
   NotificationInput,
@@ -27,149 +22,18 @@ export type {
   NotificationRecord,
   NotificationCenterProps,
 } from "./notifications";
-import { cx, setRef, useControllable } from "./utils";
+import { cx, setRef } from "./utils";
 import { AnimatedIcon } from "./icons";
 import { useMaterialFluid } from "./provider";
-export interface AlertProps
-  extends HTMLAttributes<HTMLDivElement>, AppearanceProps {
-  title: string;
-  tone?: "info" | "success" | "error";
-}
-export const Alert = forwardRef<HTMLDivElement, AlertProps>(
-  function Alert(rawProps, ref) {
-    const {
-      title,
-      tone = "info",
-      children,
-      className,
-      ...props
-    } = useAppearanceProps({ ...rawProps, variant: "outline" });
-
-    return (
-      <div
-        {...props}
-        ref={ref}
-        role={tone === "error" ? "alert" : "status"}
-        className={cx("mf-alert", `mf-alert--${tone}`, className)}
-      >
-        <AnimatedIcon name={tone === "success" ? "check-check" : "help"} />
-        <div>
-          <strong>{title}</strong>
-          {children && <div>{children}</div>}
-        </div>
-      </div>
-    );
-  },
-);
-export interface ToastProps extends AppearanceProps, NotificationInput {
-  open?: boolean;
-  defaultOpen?: boolean;
-  onOpenChange?: (open: boolean) => void;
-  action?: ReactNode;
-  className?: string;
-}
-export const Toast = forwardRef<HTMLLIElement, ToastProps>(
-  function Toast(rawProps, ref) {
-    const {
-      open,
-      defaultOpen = true,
-      onOpenChange,
-      className,
-      title,
-      description,
-      duration = 5000,
-      action,
-      image,
-      actions,
-      onReply,
-    } = useAppearanceProps({ ...rawProps, variant: "outline" });
-    const [visible, setVisible] = useControllable(
-      open,
-      defaultOpen,
-      onOpenChange,
-    );
-    const id = useId();
-    const { publish, close, update } = useNotifications();
-    const latest = useRef({
-      title,
-      description,
-      duration,
-      action,
-      image,
-      actions,
-      onReply,
-      className,
-      setVisible,
-      ref,
-    });
-    latest.current = {
-      title,
-      description,
-      duration,
-      action,
-      image,
-      actions,
-      onReply,
-      className,
-      setVisible,
-      ref,
-    };
-    useEffect(() => {
-      if (visible) {
-        const current = latest.current;
-        publish({
-          id,
-          ...current,
-          rootRef: current.ref,
-          onDismiss: () => latest.current.setVisible(false),
-        });
-      } else close(id);
-      return () => close(id);
-    }, [visible, id, publish, close]);
-    useEffect(() => {
-      update(id, {
-        title,
-        description,
-        duration,
-        action,
-        image,
-        actions,
-        onReply,
-        className,
-      });
-    }, [
-      id,
-      title,
-      description,
-      duration,
-      action,
-      image,
-      actions,
-      onReply,
-      className,
-      update,
-    ]);
-    return null;
-  },
-);
-/** Compatibility alias. Snackbar actions now use the shared Toast treatment and queue. */
-export const Snackbar = Toast;
-export interface ProgressSegment { value:number; label?:string; }
-export interface ProgressProps extends HTMLAttributes<HTMLDivElement>, AppearanceProps {
- value?:number;max?:number;label:string;presentation?:'wavy'|'segmented';segments?:number|ProgressSegment[];showStatus?:boolean;status?:ReactNode;remaining?:ReactNode;wave?:ProgressWaveOptions;
-}
-export const Progress=forwardRef<HTMLDivElement,ProgressProps>(function Progress(rawProps,ref){
- const {value,max=100,label,presentation='wavy',segments=8,showStatus=false,status,remaining,wave,className,...props}=useAppearanceProps(useSizePolicy('progress',{...rawProps,variant:'outline'}));
- const {motion:mode,reducedMotion,locale}=useMaterialFluid(),animated=mode==='expressive'&&!reducedMotion;
- const bounded=value===undefined?undefined:Math.max(0,Math.min(max,value)),ratio=bounded===undefined?undefined:bounded/Math.max(1,max);
- const percentage=ratio===undefined?'…':new Intl.NumberFormat(locale,{style:'percent',maximumFractionDigits:0}).format(ratio);
- const stages=typeof segments==='number'?Array.from({length:Math.min(100,Math.max(1,Math.floor(segments)||8))},()=>({value:1,label:undefined as string|undefined})):segments.filter(stage=>Number.isFinite(stage.value)&&stage.value>0);
- const total=stages.reduce((sum,stage)=>sum+stage.value,0)||1;let offset=0;
- return <div {...props} ref={ref} role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={max} aria-valuenow={bounded} aria-busy={bounded===undefined||undefined} aria-valuetext={props['aria-valuetext']??[percentage,typeof status==='string'?status:'',typeof remaining==='string'?remaining:''].filter(Boolean).join(', ')} className={cx('mf-progress',`mf-progress--${presentation}`,className)}>
-  {(showStatus||status||remaining)&&<div className="mf-progress-status-row" aria-hidden="true"><span className="mf-progress-percent">{percentage}</span><span className="mf-progress-status-text">{status??label}</span>{remaining&&<span className="mf-progress-remaining">{remaining}</span>}</div>}
-  {presentation==='wavy'?<LinearWave ratio={ratio} animated={animated} options={wave}/>:<div className="mf-progress-wave-segments" aria-hidden="true">{stages.map((stage,index)=>{const length=stage.value/total,start=offset;offset+=length;return <div className="mf-progress-stage" key={index} style={{flex:stage.value}} data-inverted={(index+1)%2===0}><div style={{transform:(index+1)%2===0?'scaleY(-1)':undefined}}><LinearWave ratio={ratio===undefined?undefined:Math.max(0,Math.min(1,(ratio-start)/length))} animated={animated} options={wave} segmentEdges={{first:index===0,last:index===stages.length-1}}/></div>{stage.label&&<span>{stage.label}</span>}</div>;})}</div>}
- </div>;
-});
+export {Alert} from './alert';
+export type {AlertProps,AlertHandle,AlertAction,AlertTone,AlertEvent} from './alert';
+export {Toast} from './toast';
+export type {ToastProps,ToastHandle} from './toast';
+export {Snackbar,clearSnackbars} from './snackbar';
+export type {SnackbarProps,SourceSnackbarProps} from './snackbar';
+export type * from './snackbar-types';
+export {Progress,type ProgressProps,type ProgressHandle,type ProgressVariant,type ProgressShape,type ProgressThickness,type ProgressDetail} from './progress';
+export type {ProgressSegment} from './progress-legacy';
 export interface SpinnerProps
   extends HTMLAttributes<HTMLSpanElement>, Omit<AppearanceProps, "size"> {
   label: string;

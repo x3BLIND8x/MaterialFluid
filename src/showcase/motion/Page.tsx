@@ -6,7 +6,7 @@ import { Tabs } from '../../kit/navigation';
 import { Button, IconButton, Slider } from '../../kit/controls';
 import { TextField, Select } from '../../kit/forms';
 import { Accordion } from '../../kit/surfaces';
-import { AlertDialog, Menu } from '../../kit/overlays';
+import { Dialog, Menu } from '../../kit/overlays';
 import { AnimatedIcon } from '../../kit/icons';
 import { MaterialFluidProvider, buttonMotionDefaults, useMaterialFluid } from '../../kit/provider';
 import { settledSpring, springRest } from '../../kit/motion-engine';
@@ -22,7 +22,7 @@ function transitionFor(config: Settings, disabled: boolean): Transition {
 }
 function Preview({id,config,run,fa}: {id:ExampleId;config:Settings;run:number;fa:boolean}) {
   const env=useMaterialFluid();
-  const disabled=env.reducedMotion||env.motion==='minimal';
+  const disabled=env.reducedMotion;
   const v=config.values;
   const transition=transitionFor(config,disabled);
   const [active,setActive]=useState(false);
@@ -53,7 +53,7 @@ function Preview({id,config,run,fa}: {id:ExampleId;config:Settings;run:number;fa
     {value:'one',title:t('Hold before opening','پیش از باز کردن نگه دارید'),content:<p>{t('A little anticipation, then the full reveal. The title stays still and the preview stays empty.','کمی انتظار، سپس نمایش کامل. عنوان ثابت و پیش‌نمایش خالی می‌ماند.')}</p>},
     {value:'two',title:t('Try closing and reopening','بستن و باز کردن دوباره را امتحان کنید'),content:<p>{t('Content stays clear while closing. Interrupt the spring to feel the continuity.','محتوا هنگام بسته شدن واضح می‌ماند. حرکت فنر را قطع کنید تا پیوستگی را حس کنید.')}</p>},
   ]}/></div></MotionPreviewContext.Provider>;
-  if(id==='dialog')return <MotionPreviewContext.Provider value={{ dialog: {stiffness:v.stiffness,damping:v.damping,mass:v.mass,initialScale:v.initialScale,fadeDuration:v.fadeDuration} }}><AlertDialog open={active} onOpenChange={setActive} title={t('A moment of focus','لحظه‌ای برای تمرکز')} description={t('Tune the entrance, close, and open again. Escape and keyboard focus work as usual.','ورود را تنظیم کنید، ببندید و دوباره باز کنید. Escape و تمرکز صفحه‌کلید فعال‌اند.')} trigger={<Button>{t('Open spring dialog','باز کردن گفت‌وگوی فنری')}</Button>} confirmLabel={t('Looks good','خوب است')}/></MotionPreviewContext.Provider>;
+  if(id==='dialog')return <MotionPreviewContext.Provider value={{ dialog: {stiffness:v.stiffness,damping:v.damping,mass:v.mass,initialScale:v.initialScale,fadeDuration:v.fadeDuration} }}><Dialog open={active} onOpenChange={setActive} title={t('A moment of focus','لحظه‌ای برای تمرکز')} description={t('Tune the entrance, close, and open again. Escape and keyboard focus work as usual.','ورود را تنظیم کنید، ببندید و دوباره باز کنید. Escape و تمرکز صفحه‌کلید فعال‌اند.')} trigger={<Button>{t('Open spring dialog','باز کردن گفت‌وگوی فنری')}</Button>} buttons={[{text:t('Looks good','خوب است')}]}/></MotionPreviewContext.Provider>;
   if(id==='tabs')return <MotionPreviewContext.Provider value={{ buttonMotion: {...buttonMotionDefaults,...v} }}><MaterialFluidProvider className="motion-button-provider" locale={env.locale} theme={env.theme} accentSeed={env.accentSeed} colorDesign={env.colorDesign} colorPreset={env.colorPreset} neutralColors={env.neutralColors} colorScheme={env.colorScheme} colorBehavior={env.colorBehavior} motion={env.motion}><LayoutGroup id={`motion-tabs-${run}`}><Tabs className="motion-selection" value={selected} onValueChange={setSelected} label={t('Motion selection','انتخاب حرکت')} items={['design','motion','code'].map((tab,index)=>({value:tab,label:[t('Design','طراحی'),t('Motion','حرکت'),t('Code','کد')][index],content:<div className="motion-tab-panel"><AnimatedIcon name={tab==='design'?'palette':tab==='motion'?'activity':'copy'}/><p>{tab==='design'?t('Hold or drag across tabs to change the pill depth and radius.','برای تغییر عمق و گردی نشانگر، زبانه را نگه دارید یا میان زبانه‌ها بکشید.'):tab==='motion'?t('Try the arrow keys to move the selection.','با کلیدهای جهت انتخاب را جابه‌جا کنید.'):t('Copy your settings when it feels right.','وقتی حس خوبی داشت، تنظیمات را کپی کنید.')}</p></div>}))}/></LayoutGroup></MaterialFluidProvider></MotionPreviewContext.Provider>;
   if(id==='menu')return <MotionPreviewContext.Provider value={{ menu: {x:v.x,y:v.y,scale:v.scale,rotate:v.rotate,opacity:v.opacity,blur:v.blur,transition} }}><Menu open={active} onOpenChange={setActive} label={t('Motion menu','منوی حرکت')} trigger={<Button variant="outline">{t('Open menu','باز کردن منو')}<AnimatedIcon name="chevron-down" size={18}/></Button>} items={['Save preset','Duplicate','Export settings'].map((name,index)=>({id:name,label:fa?['ذخیره پیش‌تنظیم','تکثیر','خروجی تنظیمات'][index]:name,icon:<AnimatedIcon name={index===0?'check':index===1?'copy':'download'} size={18}/>,onSelect:()=>setActive(false)}))}/></MotionPreviewContext.Provider>;
   if(id==='drag')return <div className="motion-drag-area" ref={dragBounds}><motion.button className="motion-drag-target" drag={!disabled} dragConstraints={dragBounds} dragElastic={disabled?0:v.elastic} dragSnapToOrigin dragMomentum={false} dragTransition={{bounceStiffness:v.returnStiffness,bounceDamping:v.returnDamping,...springRest.pixel}} animate={keyboardPosition} transition={disabled?{duration:0}:{type:'spring',stiffness:v.returnStiffness,damping:v.returnDamping,...springRest.pixel}} onKeyDown={event=>{
@@ -78,7 +78,7 @@ export default function MotionPage({fa,heading}: {fa:boolean;heading:RefObject<H
   const config=saved[settingsId],v=config.values;
   const t=(en:string,persian:string)=>fa?persian:en;
   const example=examples.find(entry=>entry[0]===id)!;
-  const disabled=env.reducedMotion||env.motion==='minimal';
+  const disabled=env.reducedMotion;
   const change=(patch:Partial<Settings>)=>setSaved(old=>({...old,[settingsId]:{...old[settingsId],...patch}}));
   const changeNumber=(key:string,value:number)=>change({values:{...v,[key]:value}});
   useEffect(()=>{try{localStorage.setItem(storageKey,JSON.stringify(saved));}catch{setNotice(fa?'ذخیره محلی در دسترس نیست.':'Local saving is unavailable.');}},[saved,fa]);
@@ -93,7 +93,7 @@ export default function MotionPage({fa,heading}: {fa:boolean;heading:RefObject<H
     <header className="motion-page-heading"><div><h1 ref={heading} tabIndex={-1}>{t('Motion playground','آزمایشگاه حرکت')}</h1><p>{t('Tune the feel. Hold, interrupt, replay. Make the motion yours.','حس حرکت را تنظیم کنید. نگه دارید، قطع کنید و دوباره ببینید.')}</p></div><Button variant="outline" size="sm" onClick={download}><AnimatedIcon name="download" size={18}/>{t('Export all','خروجی همه')}</Button></header>
     <FoundationMotionOverview/>
     <nav className="motion-example-picker" aria-label={t('Motion examples','نمونه‌های حرکت')}>{examples.map(([value,en,persian])=><Button key={value} variant={id===value?'tonal':'ghost'} size="sm" aria-pressed={id===value} onClick={()=>{setId(value);setRun(0);}}>{fa?persian:en}</Button>)}</nav>
-    {disabled&&<p className="motion-notice" role="status">{env.reducedMotion?t('System reduced motion is enabled. Previews remain interactive with motion removed.','کاهش حرکت سیستم فعال است. نمونه‌ها بدون حرکت قابل استفاده‌اند.'):t('Minimal mode is enabled. Choose Fluid in the header to preview springs.','حالت کمینه فعال است. برای دیدن فنرها، حالت روان را از بالای صفحه انتخاب کنید.')}</p>}
+    {disabled&&<p className="motion-notice" role="status">{t('System reduced motion is enabled. Previews remain interactive with motion removed.','کاهش حرکت سیستم فعال است. نمونه‌ها بدون حرکت قابل استفاده‌اند.')}</p>}
     <div className="motion-workspace"><section className="motion-preview-panel" aria-labelledby="motion-preview-heading"><div className="motion-preview-toolbar"><div><h2 id="motion-preview-heading">{fa?example[2]:example[1]}</h2><p>{fa?example[4]:example[3]}</p></div><Button size="sm" variant="outline" onClick={()=>setRun(old=>old+1)}><AnimatedIcon name="activity" size={18}/>{id==='button'||id==='drag'?t('Reset preview','بازنشانی پیش‌نمایش'):t('Replay','اجرای دوباره')}</Button></div>
       <div className="motion-stage"><Preview key={`${id}-${run}`} id={id} config={config} run={run} fa={fa}/></div>
       <div className="motion-preview-footer"><span>{id==='tabs'?t('Shares Button press & ripple depth and radius. Hold a tab, then release.','عمق و گردی مشترک با فشار دکمه و موج. زبانه را نگه دارید و رها کنید.'):t('Settings are saved on this device, separately for each example.','تنظیمات هر نمونه جداگانه در این دستگاه ذخیره می‌شود.')}</span><span>{t('Your other components keep their defaults.','پیش‌فرض دیگر کامپوننت‌ها تغییر نمی‌کند.')}</span></div>

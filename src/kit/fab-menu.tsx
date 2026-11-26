@@ -16,8 +16,8 @@ import {
   type ReactNode,
 } from "react";
 import { Button } from "./controls";
-import { FAB, type FABColor, type FABSize } from "./fab";
-import { Menu, type MenuItem } from "./overlays";
+import { FAB, type FABSize } from "./fab";
+import { Menu, type MenuItem, type MenuPlacementProps } from "./menu";
 import { AnimatedIcon, type IconName } from "./icons";
 import { useMaterialFluid } from "./provider";
 import { ButtonCompositionContext } from "./internal-motion";
@@ -65,7 +65,7 @@ export interface FABMenuSurface {
 export interface FABMenuProps extends Omit<
   HTMLAttributes<HTMLDivElement>,
   "onSelect" | "onChange" | "color"
-> {
+>,MenuPlacementProps {
   label?: string;
   ariaLabel?: string;
   icon?: ReactNode;
@@ -173,7 +173,8 @@ export const FABMenu = forwardRef<FABMenuHandle, FABMenuProps>(
       onSelect,
       on,
       menu,
-      variant: _variant,
+      autoFlip,layer='top',
+      variant: triggerVariant,
       className,
       ...props
     } = { ...raw, ...overrides };
@@ -192,7 +193,7 @@ export const FABMenu = forwardRef<FABMenuHandle, FABMenuProps>(
     ].includes(askedSize)
       ? askedSize
       : "default";
-    const color: FABMenuColor = ["primary", "secondary", "tertiary"].includes(
+    const color: FABMenuColor = askedColor === "tertiary" ? "secondary" : ["primary", "secondary"].includes(
       askedColor,
     )
       ? askedColor
@@ -233,15 +234,9 @@ export const FABMenu = forwardRef<FABMenuHandle, FABMenuProps>(
       fab = useRef<HTMLButtonElement>(null),
       list = useRef<HTMLDivElement>(null),
       popup = useRef<HTMLDivElement>(null);
-    const resolve = () =>
-      presentation === "auto"
-        ? typeof window !== "undefined" &&
-          window.matchMedia?.("(min-width: 600px)").matches
-          ? "menu"
-          : "list"
-        : presentation;
+    const resolve = (): "list" | "menu" => "list";
     const [resolved, setResolved] = useState<"list" | "menu">(
-        presentation === "auto" ? "list" : presentation,
+        "list",
       ),
       [internal, setInternal] = useState(defaultOpen),
       [windowSize, setWindowSize] = useState(0);
@@ -397,9 +392,14 @@ export const FABMenu = forwardRef<FABMenuHandle, FABMenuProps>(
           `${Math.ceil(content?.scrollWidth ?? 0)}px`,
         );
       }
-      const top = root.current?.getBoundingClientRect().top ?? 0;
-      list.current.style.maxHeight =
-        top > 0 ? `${Math.max(0, top - 24)}px` : "";
+      const bounds = root.current?.getBoundingClientRect();
+      const viewport = window.visualViewport?.height ?? window.innerHeight;
+      const above = Math.max(0,(bounds?.top ?? 0) - 24);
+      const below = Math.max(0,viewport - (bounds?.bottom ?? 0) - 24);
+      const contentHeight = list.current.scrollHeight;
+      const down = contentHeight > above && below > above;
+      root.current?.setAttribute("data-list-side",down?"bottom":"top");
+      list.current.style.maxHeight = `${Math.max(0,down?below:above)}px`;
     }, [expandedList, listMode, items, windowSize]);
     useEffect(() => {
       if (!expandedList) return;
@@ -541,8 +541,9 @@ export const FABMenu = forwardRef<FABMenuHandle, FABMenuProps>(
         ref={(node) => {
           fab.current = node;
         }}
-        color={`${color}${expandedList ? "" : "-container"}` as FABColor}
-        size={expandedList ? "default" : size}
+        variant={triggerVariant ?? "filled"}
+        color={color === "secondary" ? "secondary-container" : "primary"}
+        size={size}
         icon={(expandedList ? closeIcon : icon) || null}
         ariaLabel={
           ariaLabel || label || (locale === "fa" ? "اقدام‌ها" : "Actions")
@@ -553,7 +554,7 @@ export const FABMenu = forwardRef<FABMenuHandle, FABMenuProps>(
         )}
         data-fab-menu-close={expandedList || undefined}
         disabled={disabled}
-        active={active}
+        active={open || active}
         aria-haspopup="menu"
         aria-expanded={open}
         {...(listMode || menu
@@ -609,7 +610,7 @@ export const FABMenu = forwardRef<FABMenuHandle, FABMenuProps>(
         data-presentation={resolved}
         data-placement={placement}
         data-open={open || undefined}
-        data-motion={expressive ? "expressive" : "minimal"}
+        data-motion={expressive ? "expressive" : "reduced"}
         style={
           {
             ...props.style,
@@ -644,7 +645,8 @@ export const FABMenu = forwardRef<FABMenuHandle, FABMenuProps>(
               label={ariaLabel || label}
               open={open}
               onOpenChange={(next) => change(next)}
-              layer="top"
+              layer={layer}
+              autoFlip={autoFlip}
               side="top"
               align={placement === "bottom-start" ? "start" : "end"}
               sideOffset={4}

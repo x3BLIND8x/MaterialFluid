@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-test("all 45 pages render without runtime errors or overflow", async ({
+import {catalogue} from "../../src/showcase/catalogue";
+test("all catalogue pages render without runtime errors or overflow", async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -14,7 +15,7 @@ test("all 45 pages render without runtime errors or overflow", async ({
         title: link.textContent!.trim(),
       })),
     );
-  expect(links).toHaveLength(45);
+  expect(links).toHaveLength(catalogue.length);
   for (const link of links) {
     await page.goto("/" + link.href);
     await expect(page.locator("h1")).toHaveText(link.title);

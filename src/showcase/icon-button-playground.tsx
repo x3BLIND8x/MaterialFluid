@@ -26,8 +26,7 @@ export default function IconButtonPlayground({value,onChange,fa}:{value:IconButt
   return <section id="examples" aria-label={t("Live examples","نمونه‌های زنده")}>
     <div className="live-stage"><div className="showcase-canvas"><div className="demo-primary"><form className="demo-stack button-preview-form icon-button-preview-form" onSubmit={event=>{event.preventDefault();setStatus(t("Form submitted","فرم ارسال شد"));}} onReset={()=>setStatus(t("Form reset","فرم بازنشانی شد"))}>
       {value.type!=="button"&&<TextField label={t("Project","پروژه")} name="project" defaultValue="MaterialFluid"/>}
-      <IconButton label={iconButtonExampleLabel(value,fa)||t("Icon action","اقدام آیکون")} selectedLabel={iconButtonSelectedLabel(value,fa)||undefined} icon={available(value.icon)} selectedIcon={available(value.selectedIcon)??null} variant={value.variant} size={value.size} width={value.width}
-        emphasize={value.emphasize} toggle={toggle} selected={value.selected} onSelectedChange={selected=>{update({selected});setStatus(selected?t("On action activated","اقدام روشن اجرا شد"):t("Off action activated","اقدام خاموش اجرا شد"));}} toggleOnClick={value.toggleOnClick} disabled={value.disabled} active={value.active} loading={value.loading}
+      <IconButton label={iconButtonExampleLabel(value,fa)||t("Icon action","اقدام آیکون")} selectedLabel={iconButtonSelectedLabel(value,fa)||undefined} icon={available(value.icon)} selectedIcon={available(value.selectedIcon)??null} variant={value.variant} size={value.size} width={value.width} expandOnSelect={value.expandOnSelect} emphasize={value.emphasize} toggle={toggle} selected={value.selected} onSelectedChange={selected=>{onChange({...value,selected});setStatus(selected?t("On action activated","اقدام روشن اجرا شد"):t("Off action activated","اقدام خاموش اجرا شد"));}} toggleOnClick={value.toggleOnClick} disabled={value.disabled} active={value.active} loading={value.loading}
         progress={value.progressMode==="off"?undefined:value.progressMode==="indeterminate"?null:value.progress} type={value.type} name={value.name} value={value.value}
         onClick={()=>setStatus(t("Action activated","اقدام اجرا شد"))}/>
       <output className="button-preview-status" role="status">{status}</output>
@@ -48,10 +47,10 @@ export default function IconButtonPlayground({value,onChange,fa}:{value:IconButt
       </div></section>
       <section id="icon-button-behavior"><h3>{t("Behavior","رفتار")}</h3><div className="button-behavior-switches">
         <Switch label={t("Toggle button","دکمه انتخابی")} checked={toggle} disabled={!toggleAllowed} onCheckedChange={toggle=>update({toggle})}/>
-        <Switch label={t("Emphasize", "تأکید")} checked={value.emphasize} disabled={value.variant === "danger" || value.variant === "tertiary"} onCheckedChange={emphasize=>update({emphasize})}/>
+        
         <Switch label={t("Selected","انتخاب‌شده")} checked={toggle&&value.selected} disabled={!toggle} onCheckedChange={selected=>update({selected})}/>
         <Switch label={t("Toggle on click","تغییر انتخاب با کلیک")} checked={value.toggleOnClick} disabled={!toggle} onCheckedChange={toggleOnClick=>update({toggleOnClick})}/>
-        <Switch label={t("Disabled","غیرفعال")} checked={value.disabled} onCheckedChange={disabled=>update({disabled})}/>
+        <Switch label={t("Expand when selected", "افزایش عرض هنگام انتخاب")} checked={!!value.expandOnSelect} disabled={!toggle} onCheckedChange={expandOnSelect=>update({expandOnSelect})}/><Switch label={t("Emphasize", "تأکید")} checked={value.emphasize} disabled={value.variant === "danger" || value.variant === "tertiary"} onCheckedChange={emphasize=>update({emphasize})}/><Switch label={t("Disabled","غیرفعال")} checked={value.disabled} onCheckedChange={disabled=>update({disabled})}/>
         <Switch label={t("Active","فعال")} checked={value.active} onCheckedChange={active=>update({active})}/>
         <Switch label={t("Loading","در حال بارگذاری")} checked={value.loading} onCheckedChange={loading=>update({loading})}/>
       </div><div className="button-configuration-fields">

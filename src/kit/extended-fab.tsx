@@ -1,5 +1,6 @@
 import {
   forwardRef,
+  useContext,
   useEffect,
   useLayoutEffect,
   useMemo,
@@ -17,6 +18,7 @@ import {
   type FABPosition,
 } from "./fab";
 import { cx, setRef } from "./utils";
+import { RailHeaderCompactContext } from "./internal-motion";
 export const extendedFABSizes = ["small", "medium", "large"] as const;
 export type ExtendedFABSize = (typeof extendedFABSizes)[number];
 export type ExtendedFABWidth = "fixed" | "fluid";
@@ -98,7 +100,7 @@ export const ExtendedFAB = forwardRef<
     [available, setAvailable] = useState(0);
   const {
     size: askedSize = "small",
-    variant = "primary-container",
+    variant = "primary",
     color: askedColor,
     width: askedWidth = "fixed",
     placement,
@@ -121,14 +123,27 @@ export const ExtendedFAB = forwardRef<
       ? askedSize
       : "small",
     width: ExtendedFABWidth = askedWidth === "fluid" ? "fluid" : "fixed",
-    color: FABColor = fabColors.includes(askedColor ?? variant)
+    color: FABColor = (askedColor ?? variant) === "tertiary" ? "secondary"
+      : (askedColor ?? variant) === "tertiary-container" ? "secondary-container"
+      : fabColors.some(color => color === (askedColor ?? variant))
       ? (askedColor ?? variant)
-      : "primary-container";
+      : "primary";
   const collapsed = controlled ?? internal,
     content = children ?? text;
+  const railCompact = useContext(RailHeaderCompactContext), [inheritedCompact, setInheritedCompact] = useState(false);
+  const layoutCollapsed = collapsed || (railCompact ?? inheritedCompact);
   const button = useRef<HTMLButtonElement>(null),
     lastButton = useRef<HTMLButtonElement | null>(null),
     alive = useRef(true);
+  useLayoutEffect(() => {
+    if (railCompact !== null || destroyed) return;
+    const node = button.current;
+    const rail = node?.closest(".mf-rail-header")?.closest<HTMLElement>(".mf-rail");
+    const sync = () => setInheritedCompact(!!rail && node?.closest(".mf-rail-header")?.closest(".mf-rail") === rail && rail.dataset.expanded === "false");
+    sync(); if (!rail) return;
+    const observer = new MutationObserver(sync); observer.observe(rail, { attributes: true, attributeFilter: ["data-expanded"] });
+    return () => observer.disconnect();
+  });
   const current = useRef({
     size,
     width,
@@ -405,7 +420,7 @@ export const ExtendedFAB = forwardRef<
         "mf-extended-fab",
         `mf-extended-fab--${size}`,
         `mf-extended-fab--${width}`,
-        collapsed && "mf-extended-fab--collapsed",
+        layoutCollapsed && "mf-extended-fab--collapsed",
         className,
         ...extras,
       )}

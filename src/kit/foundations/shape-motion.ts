@@ -20,7 +20,7 @@ export function morphFoundationShape(path: SVGPathElement, target: MaterialShape
   const visible = rendered.get(path);
   // Built-in outlines are sampled at build time. Interrupted morphs reuse their
   // actual visible points, avoiding expensive SVG geometry reads on activation.
-  const from = enabled && !reduce && mode !== "minimal" && mode !== "reduced"
+  const from = enabled && !reduce && mode !== "reduced"
     ? (visible?.d === current ? visible.points : outlines.get(current) ?? samplePath(current)) : null;
   const sampled = from ? shapeSamples[target] : null;
   if (!from || !sampled) {

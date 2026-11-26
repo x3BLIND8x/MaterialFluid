@@ -7,7 +7,7 @@ const pick=async(page:Page,section:string,value:string)=>page.locator(`${section
 for(const config of [{locale:'en',theme:'light',width:1440},{locale:'fa',theme:'dark',width:1440},{locale:'en',theme:'dark',width:390},{locale:'fa',theme:'light',width:390}])test(`IconButton configuration ${config.locale} ${config.theme} ${config.width}`,async({page})=>{
   test.setTimeout(90000);
   await page.setViewportSize({width:config.width,height:1000});await page.emulateMedia({reducedMotion:'reduce'});
-  await page.addInitScript(prefs=>localStorage.setItem('materialfluid.preferences',JSON.stringify({...prefs,motion:'minimal'})),config);
+  await page.addInitScript(prefs=>localStorage.setItem('materialfluid.preferences',JSON.stringify({...prefs,motion:'expressive'})),config);
   const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));await page.goto('/#/components/icon-button');
   const button=preview(page);await expect(button).toBeVisible();await expect(page.locator('#component-size')).toHaveCount(0);await expect(page.locator('.icon-button-configuration')).not.toContainText(/Square|Elevated|Playback|Scenarios/);
   for(const [size,height,glyph] of [['xs',24,16],['sm',28,20],['md',48,24],['lg',58,28],['xl',96,40]] as const){
@@ -23,14 +23,14 @@ for(const config of [{locale:'en',theme:'light',width:1440},{locale:'fa',theme:'
   }
   await pick(page,'#icon-button-appearance','md');await pick(page,'#icon-button-appearance','default');
   expect((await new AxeBuilder({page}).include('.showcase-frame').withTags(['wcag2a','wcag2aa']).analyze()).violations).toEqual([]);
-  await pick(page,'#example-presets','emphasize');const off=await button.evaluate(node=>getComputedStyle(node).backgroundColor);
-  await button.evaluate((node:HTMLButtonElement)=>node.click());await expect(button).toHaveAttribute('aria-pressed','true');await expect(button.locator('[data-icon-name="pause"]')).toHaveCount(1);
-  await expect(button).toHaveCSS('background-color',off);
-  await button.evaluate((node:HTMLButtonElement)=>node.click());await expect(button).toHaveAttribute('aria-pressed','false');await expect(button.locator('[data-icon-name="play_arrow"]')).toHaveCount(1);
+  await pick(page,'#example-presets','favorite');
+  await button.evaluate((node:HTMLButtonElement)=>node.click());await expect(button).toHaveAttribute('aria-pressed','true');await expect(button.locator('[data-icon-name="check"]')).toHaveCount(1);
+
+  await button.evaluate((node:HTMLButtonElement)=>node.click());await expect(button).toHaveAttribute('aria-pressed','false');await expect(button.locator('[data-icon-name="heart"]')).toHaveCount(1);
   expect((await new AxeBuilder({page}).include('.showcase-frame').withTags(['wcag2a','wcag2aa']).analyze()).violations).toEqual([]);
   if(!process.env.MF_SKIP_SCREENSHOTS)await page.screenshot({path:`reports/icon-button-2026-11-09/config-${config.locale}-${config.theme}-${config.width}.png`,fullPage:true});
   await page.getByRole('tab',{name:config.locale==='fa'?'مستندات':'Documentation',exact:true}).click();
-  await expect(page.locator('.usage-code')).toContainText('variant="tonal"');await expect(page.locator('.usage-code')).toContainText(' emphasize');await expect(page.locator('.usage-code')).toContainText('selectedIcon');
+  await expect(page.locator('.usage-code')).toContainText('variant="tonal"');await expect(page.locator('.usage-code')).not.toContainText('emphasize');await expect(page.locator('.usage-code')).toContainText('selectedIcon');
   await page.getByRole('button',{name:'Web Components',exact:true}).click();await expect(page.locator('.usage-code')).toContainText('<mf-icon-button');
   expect((await new AxeBuilder({page}).include('.showcase-frame').withTags(['wcag2a','wcag2aa']).analyze()).violations).toEqual([]);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);expect(errors).toEqual([]);
@@ -60,7 +60,7 @@ test('null selected icon crossfades real outline and filled artwork in Button an
 });
 
 test('all-icon selection, nullable selected icon, state preservation and native form actions',async({page})=>{
-  await page.addInitScript(()=>localStorage.setItem('materialfluid.preferences',JSON.stringify({locale:'en',motion:'minimal'})));await page.goto('/#/components/icon-button');
+  await page.addInitScript(()=>localStorage.setItem('materialfluid.preferences',JSON.stringify({locale:'en',motion:'expressive'})));await page.goto('/#/components/icon-button');
   const button=preview(page);await page.getByRole('group',{name:'Icon',exact:true}).getByRole('button').click();await page.getByRole('searchbox',{name:'Search all icons',exact:true}).fill('rocket_launch');await page.getByRole('dialog').getByRole('button',{name:'rocket_launch',exact:true}).click();
   await expect(button.locator('[data-icon-name="rocket_launch"]')).toHaveCount(1);await page.getByRole('textbox',{name:'Accessible label',exact:true}).fill('Launch "draft"');
   await pick(page,'#icon-button-appearance','tonal');await page.getByRole('switch',{name:'Toggle button',exact:true}).click();await button.evaluate((node:HTMLButtonElement)=>node.click());await expect(button).toHaveAttribute('aria-pressed','true');
@@ -84,7 +84,7 @@ test('IconButton Web Component exposes selected-icon/width/state methods and nat
   await button.click();await expect(button).toHaveAttribute('aria-pressed','true');await expect(host.locator('[data-icon-name="check"]')).toHaveCount(1);
   await expect(page.locator('#icon-element-form')).toHaveAttribute('data-changed',JSON.stringify({selected:true,value:'favorite'}));
   await host.evaluate(async node=>{const element=node as MaterialFluidIconButtonElement;element.setSelectedIcon(null).setWidth('wide').setSize('xl').deselect();await element.updateComplete;});await expect(button.locator('[data-icon-fill="outlined"]')).toHaveCount(1);
-  await host.evaluate(async node=>{const element=node as MaterialFluidIconButtonElement;element.setVariant('tonal').setEmphasize(true).setIcon('play_arrow').setSelectedIcon('pause').setAriaLabel('Play').setSelectedLabel('Pause').select();await element.updateComplete;});await expect(button).toHaveAccessibleName('Pause');
+  await host.evaluate(async node=>{const element=node as MaterialFluidIconButtonElement;element.setVariant('tonal').setIcon('play_arrow').setSelectedIcon('pause').setAriaLabel('Play').setSelectedLabel('Pause').select();await element.updateComplete;});await expect(button).toHaveAccessibleName('Pause');
   await host.evaluate(async node=>{const element=node as MaterialFluidIconButtonElement;element.toggleSelected().disable();await element.updateComplete;});await expect(button).toBeDisabled();await expect(button).toHaveAccessibleName('Play');
   await host.evaluate(async node=>{const element=node as MaterialFluidIconButtonElement;element.enable();element.toggle=false;element.type='submit';element.name='action';element.value='save';await element.updateComplete;});await button.click();await expect(page.locator('#icon-element-form')).toHaveAttribute('data-submitted','save');
   await page.locator('#icon-element-form input').fill('Changed');await host.evaluate(async node=>{const element=node as MaterialFluidIconButtonElement;element.type='reset';await element.updateComplete;});await button.click();await expect(page.locator('#icon-element-form input')).toHaveValue('Original');

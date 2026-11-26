@@ -1,0 +1,157 @@
+{
+  "reference": "https://md3.io/components/datepicker/",
+  "sha": "8a4635668750ef05a7a6f8b461566ee5bee372e9",
+  "license": "MIT; licenses/floor-material-MIT.txt",
+  "files": [
+    {
+      "path": "scripts/check-datepicker-browser.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/scripts/check-datepicker-browser.ts",
+      "sha256": "bc7baf374a2aaa6bbbb8d0e71b8caa6a7a235be4088ec2a59cd0354aad988c4e"
+    },
+    {
+      "path": "scripts/check-datepicker-deferred.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/scripts/check-datepicker-deferred.ts",
+      "sha256": "6f951c6e83a43a90d073eccce06e8315df6b7db4807eed287587fbc7967d5c20"
+    },
+    {
+      "path": "scripts/check-datepicker-enter.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/scripts/check-datepicker-enter.ts",
+      "sha256": "a5cad02139e439a8e92f104f10574f4c5ac3b7be8a27ebecbf4dd33ce0923641"
+    },
+    {
+      "path": "scripts/check-datepicker-locale.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/scripts/check-datepicker-locale.ts",
+      "sha256": "3fe2d717296abb83943364a9551dc385d021fd5bbfba28cfb95db4dcafb9344d"
+    },
+    {
+      "path": "scripts/check-datepicker-range-outside-days.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/scripts/check-datepicker-range-outside-days.ts",
+      "sha256": "1275b577fd487325fed090b263716b25a6d4f937afadf96fbfa266960a52972b"
+    },
+    {
+      "path": "src/components/datepicker/api.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/components/datepicker/api.ts",
+      "sha256": "f2bd550dae198764baea009bbd6d8c743545f17dd38aef21274c71d555c39cd8"
+    },
+    {
+      "path": "src/components/datepicker/config.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/components/datepicker/config.ts",
+      "sha256": "5ffff9979a0cb35b3b392b0412bff89e1efee9d0895700acc71de07a6ca318ff"
+    },
+    {
+      "path": "src/components/datepicker/constants.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/components/datepicker/constants.ts",
+      "sha256": "463e824329352b572038361bb3dd3bec7daaca8fafa1be8e15dc4789b87e6fdb"
+    },
+    {
+      "path": "src/components/datepicker/datepicker.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/components/datepicker/datepicker.ts",
+      "sha256": "1536733a3ccb53e5316cba8678563d72c1319eed3023f0e54c1b6e4763e06c0d"
+    },
+    {
+      "path": "src/components/datepicker/deferred.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/components/datepicker/deferred.ts",
+      "sha256": "f4becd231c3389a60c1975cf19f93a8a5d10ba1664e73661ee59fbe54fed7936"
+    },
+    {
+      "path": "src/components/datepicker/field-format.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/components/datepicker/field-format.ts",
+      "sha256": "ae1917828a28a2c384ae763e6712ccffe8ace737baf200b733df651b694c78a4"
+    },
+    {
+      "path": "src/components/datepicker/index.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/components/datepicker/index.ts",
+      "sha256": "56a7db0fe49324e19a144e7994ce545286e4d75212c5da8b03b6fa2c8f06d533"
+    },
+    {
+      "path": "src/components/datepicker/render.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/components/datepicker/render.ts",
+      "sha256": "de73845e9c1a7f084a81528cd49bbcbb9fd06f720b7ff4765cc4962a09181cd2"
+    },
+    {
+      "path": "src/components/datepicker/shell.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/components/datepicker/shell.ts",
+      "sha256": "25764b97a65e1a12bd0cebbd19b2a9fe30cf2a54aa35cb477b2192e0244db529"
+    },
+    {
+      "path": "src/components/datepicker/surface.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/components/datepicker/surface.ts",
+      "sha256": "99c1dbf6b3dfa1944bbe07bfc7a649ced97d69cd67014e316ea66474192f86c1"
+    },
+    {
+      "path": "src/components/datepicker/types.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/components/datepicker/types.ts",
+      "sha256": "399f64dd7c2acb8be4572f8034c2d8b7543fa1e5a1298da01e8b07c85011dfaf"
+    },
+    {
+      "path": "src/components/datepicker/utils.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/components/datepicker/utils.ts",
+      "sha256": "4657a82833017d759875fc2e317803f7188ed2c318fad58526d9d8cc7e02c27a"
+    },
+    {
+      "path": "src/elements/datepicker.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/elements/datepicker.ts",
+      "sha256": "e3a31aca3533175678904c94446206f5bc526e02c76f0342d36f43e8b2b33e16"
+    },
+    {
+      "path": "src/react/datepicker.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/react/datepicker.ts",
+      "sha256": "80ea20828aefbfb6d075171c60bdd519fd30ae2d58f00500972aa808142965e2"
+    },
+    {
+      "path": "src/styles/components/_datepicker.scss",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/styles/components/_datepicker.scss",
+      "sha256": "79e112d22d347a293da6071327f00f151b80f4293cfbce802967608f9dc791b5"
+    },
+    {
+      "path": "src/styles/elements/_datepicker.scss",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/styles/elements/_datepicker.scss",
+      "sha256": "3c6a26166762485c04913b10ea8ae841d5509894b7426a03250cdace6d1e47ab"
+    },
+    {
+      "path": "test/components/datepicker/calendar-dates.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/test/components/datepicker/calendar-dates.test.ts",
+      "sha256": "b47ac7c61869dc0c9922bf8bf6afe3e6a8c0c1927851834be917b1cac26eaef2"
+    },
+    {
+      "path": "test/components/datepicker/datepicker.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/test/components/datepicker/datepicker.test.ts",
+      "sha256": "ce9bd2b0db66e19ad733845ab1ce855d01b1ef749db10a577c6be3c680e6938d"
+    },
+    {
+      "path": "test/components/datepicker/deferred.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/test/components/datepicker/deferred.test.ts",
+      "sha256": "ef060f71bc4be557dc972e6c719b084aa45daf304843e96be246fc80448e6fd6"
+    },
+    {
+      "path": "test/components/datepicker/events.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/test/components/datepicker/events.test.ts",
+      "sha256": "22201415bdaab167919b9e7ca9546103ff11ab79fc548413f997953dd74b8c51"
+    },
+    {
+      "path": "test/components/datepicker/format-date.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/test/components/datepicker/format-date.test.ts",
+      "sha256": "9c942b9b7c0c1454d853f600c630c2b8b405199effefd8d7964caef29930e49d"
+    },
+    {
+      "path": "test/components/datepicker/input.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/test/components/datepicker/input.test.ts",
+      "sha256": "fe675fd40892cffb7b5480d9e3caf9991dc83257b38927e986fcc5f4a43df2e7"
+    },
+    {
+      "path": "test/components/datepicker/outside-click.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/test/components/datepicker/outside-click.test.ts",
+      "sha256": "a63dfbf8fb3113f2bba55935cd550d3c7958be9d23c958f319fe0371102696ba"
+    },
+    {
+      "path": "test/elements/datepicker-change.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/test/elements/datepicker-change.test.ts",
+      "sha256": "d3b9cce9d920f5020aceba48f917f98df20c50ebae8a8c216e65fc7e3880c5d1"
+    },
+    {
+      "path": "test/types/datepicker-events.fixture.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/test/types/datepicker-events.fixture.ts",
+      "sha256": "900bb69895c59671be04d355f554dc5c0196fa1a10cef42fc4133a9f5e5e0d1e"
+    }
+  ]
+}

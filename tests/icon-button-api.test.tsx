@@ -5,7 +5,7 @@ import {MaterialFluidProvider} from "../src/kit/provider";
 import {applyIconButtonPreset,iconButtonExampleDefaults,iconButtonExampleCode,iconButtonPresetNames} from "../src/showcase/icon-button-playground-model";
 afterEach(cleanup);
 beforeAll(()=>Object.defineProperty(window,"matchMedia",{configurable:true,value:vi.fn(()=>({matches:false,addEventListener:vi.fn(),removeEventListener:vi.fn()}))}));
-const wrap=(node:React.ReactNode)=><MaterialFluidProvider motion="minimal">{node}</MaterialFluidProvider>;
+const wrap=(node:React.ReactNode)=><MaterialFluidProvider motion="expressive">{node}</MaterialFluidProvider>;
 describe("additive IconButton API",()=>{
   it("uses official outline/fill geometry when selectedIcon is null and keeps Emphasize a normal toggle",()=>{
     const changed=vi.fn();const {rerender}=render(wrap(<IconButton label="Favorite" variant="tonal" icon="heart" selectedIcon={null} toggle onSelectedChange={changed}/>));

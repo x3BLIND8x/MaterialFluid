@@ -1,0 +1,52 @@
+{
+  "commit": "22e2eac27c1d61883baa6047f066249f112755c5",
+  "license": "MIT",
+  "reference": "https://md3.io/components/divider/",
+  "status": "complete: shared native/React/Web APIs, grouped showcase/current recipes, source hashes, full types/lint/500 units, eight browser cases, production build and fresh installed-package verification passed",
+  "files": [
+    {
+      "path": "src/components/divider/config.ts",
+      "sha256": "851612d611f3ebf35d034377b744882db721ecd20dcb2b19d4314b5b98dd58de"
+    },
+    {
+      "path": "src/components/divider/constants.ts",
+      "sha256": "f32917f38ca00fca3b7cef13cb345e852f12ac0ee4a1016548c717717cf3a075"
+    },
+    {
+      "path": "src/components/divider/divider.ts",
+      "sha256": "2d99f0d8516f332db49f704c7280a713a22ea24f0b510c065c99dae8c6b9ec4b"
+    },
+    {
+      "path": "src/components/divider/features.ts",
+      "sha256": "f4b8a0f5c822536236b63cc297da7ed7618fe17a05d65631ee54ca590248491b"
+    },
+    {
+      "path": "src/components/divider/index.ts",
+      "sha256": "49008d9d9bf9b350e7cba688607169e902e36b74f2e8e81fee7f6793047ae488"
+    },
+    {
+      "path": "src/components/divider/types.ts",
+      "sha256": "fefe5d35335db107f28deb5b638abc2a31e3f39c0b7d04a1c958706a665580bf"
+    },
+    {
+      "path": "src/elements/divider.ts",
+      "sha256": "8c3f521321451fea174da4f79d20f4c7934d8cc1592bcc502c0364eaac1b9c32"
+    },
+    {
+      "path": "src/react/divider.ts",
+      "sha256": "dd8683afc52711affcca59f4fac9316783dbf66789a1eef2578fa4c4d591dee7"
+    },
+    {
+      "path": "src/styles/components/_divider.scss",
+      "sha256": "e3edcb59830b11e77ab109818bfcb86af503bbcf21e79a3e05e817b78f142667"
+    },
+    {
+      "path": "src/styles/elements/_divider.scss",
+      "sha256": "5c4cdcb60c1e72220e75171fe2033eca702ec8ad01dfee422463e1919e3b3f34"
+    },
+    {
+      "path": "test/components/divider/divider.test.ts",
+      "sha256": "cb502188d6bd0932353cf9f41e61602a83960a97dfb322ae91b08d473f14d7c3"
+    }
+  ]
+}

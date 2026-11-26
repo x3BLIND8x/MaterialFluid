@@ -28,7 +28,6 @@ export {
 } from "../feedback";
 export {
   Dialog,
-  AlertDialog,
   BottomSheet as Drawer,
   Drawer as Sheet,
   Popover,

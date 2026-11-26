@@ -512,34 +512,115 @@ The ButtonGroup additions adapt the public API, selection semantics and neighbor
 
 ## Material split-button behavior reference
 
-SplitButton adapts API, paired shapes, expansion semantics, chevron feedback and usage cases from Floor IO Material, https://github.com/floor/material/tree/main/src/components/split-button and its MIT-licensed React/element adapters and split-button styles. MaterialFluid keeps its own Buttons, Menus, palettes, fonts, dimensions, finite motion and reduced-motion behavior. Source URLs and reviewed SHA-256 hashes are recorded in reports/split-button-2026-11-10/source.json. The full notice remains in licenses/floor-material-MIT.txt.
+SplitButton adapts API, paired shapes, expansion semantics, chevron feedback and usage cases from Floor IO Material, https://github.com/floor/material/tree/main/src/components/split-button and its MIT-licensed React/element adapters and split-button styles. MaterialFluid keeps its own Buttons, Menus, palettes, fonts, dimensions, finite motion and reduced-motion behavior. Source URLs and reviewed SHA-256 hashes are recorded in licenses/provenance/split-button-source.json. The full notice remains in licenses/floor-material-MIT.txt.
 
 
 ## Material FAB behavior reference
 
-FAB adds color, size, placement, native form, event and imperative API cases adapted from Floor IO Material, https://github.com/floor/material/tree/main/src/components/fab and its React/element adapters and FAB styles, under MIT. MaterialFluid retains its shared Button, owner radii, palettes and finite motion; source elevation and public motion tuning are excluded. Reviewed source hashes are recorded in reports/fab-2026-11-10/source.json. The complete notice remains in licenses/floor-material-MIT.txt.
+FAB adds color, size, placement, native form, event and imperative API cases adapted from Floor IO Material, https://github.com/floor/material/tree/main/src/components/fab and its React/element adapters and FAB styles, under MIT. MaterialFluid retains its shared Button, owner radii, palettes and finite motion; source elevation and public motion tuning are excluded. Reviewed source hashes are recorded in licenses/provenance/fab-source.json. The complete notice remains in licenses/floor-material-MIT.txt.
 
 
 ## Material FAB Menu behavior reference
 
-FABMenu adapts the list/menu presentations, placements, keyboard policy, event/API semantics, declarative item adapters and reveal ordering from Floor IO Material, https://github.com/floor/material/tree/main/src/components/fab-menu and its MIT-licensed adapters/styles/tests. MaterialFluid retains shared Button/FAB/Menu primitives, semantic role pairs, owner fonts/radii/finite curves and reduced motion. Source URLs and reviewed SHA-256 hashes are in reports/fab-menu-2026-11-10/source.json. Source spring/timing constants and elevation are not imported. The full MIT notice remains in licenses/floor-material-MIT.txt.
+FABMenu adapts the list/menu presentations, placements, keyboard policy, event/API semantics, declarative item adapters and reveal ordering from Floor IO Material, https://github.com/floor/material/tree/main/src/components/fab-menu and its MIT-licensed adapters/styles/tests. MaterialFluid retains shared Button/FAB/Menu primitives, semantic role pairs, owner fonts/radii/finite curves and reduced motion. Source URLs and reviewed SHA-256 hashes are in licenses/provenance/fab-menu-source.json. Source spring/timing constants and elevation are not imported. The full MIT notice remains in licenses/floor-material-MIT.txt.
 
 
 ## Material Extended FAB behavior reference
 
-ExtendedFAB adapts the API, sizing, label semantics, width modes, logical/physical placement, scroll-collapse and event cases from Floor IO Material, https://github.com/floor/material/tree/main/src/components/extended-fab and its MIT-licensed React/element adapters and styles/tests. MaterialFluid preserves its Button/FAB role pairs, authored fonts/radii and finite motion. Reviewed source URLs/hashes and upstream tree identity are recorded in reports/extended-fab-2026-11-10/source.json. Elevation and public timing/icon/ripple overrides are excluded. The full upstream notice remains in licenses/floor-material-MIT.txt.
+ExtendedFAB adapts the API, sizing, label semantics, width modes, logical/physical placement, scroll-collapse and event cases from Floor IO Material, https://github.com/floor/material/tree/main/src/components/extended-fab and its MIT-licensed React/element adapters and styles/tests. MaterialFluid preserves its Button/FAB role pairs, authored fonts/radii and finite motion. Reviewed source URLs/hashes and upstream tree identity are recorded in licenses/provenance/extended-fab-source.json. Elevation and public timing/icon/ripple overrides are excluded. The full upstream notice remains in licenses/floor-material-MIT.txt.
 
 
 ## Material Checkbox behavior reference
 
-Checkbox adapts state, native forms, parent/child usage and imperative API cases from Floor IO Material's MIT-licensed checkbox source and adapters. Reviewed URLs and SHA-256 hashes are in reports/checkbox-2026-11-10/source.json. MaterialFluid retains its authored tick/mixed motion, semantic colors and sizes. The full notice is retained in licenses/floor-material-MIT.txt.
+Checkbox adapts state, native forms, parent/child usage and imperative API cases from Floor IO Material's MIT-licensed checkbox source and adapters. Reviewed URLs and SHA-256 hashes are in licenses/provenance/checkbox-source.json. MaterialFluid retains its authored tick/mixed motion, semantic colors and sizes. The full notice is retained in licenses/floor-material-MIT.txt.
 
 
 ## Material Switch behavior reference
 
-Switch adapts the state, supporting text/error, native form, icon and imperative/event API cases from Floor IO Material, https://github.com/floor/material/tree/main/src/components/switch and its MIT-licensed adapters, styles and tests. MaterialFluid retains owner geometry, color roles, existing connection/state icons, drag interaction and finite motion. Reviewed source hashes are in reports/switch-2026-11-10/source.json. The full MIT notice remains in licenses/floor-material-MIT.txt.
+Switch adapts the state, supporting text/error, native form, icon and imperative/event API cases from Floor IO Material, https://github.com/floor/material/tree/main/src/components/switch and its MIT-licensed adapters, styles and tests. MaterialFluid retains owner geometry, color roles, existing connection/state icons, drag interaction and finite motion. Reviewed source hashes are in licenses/provenance/switch-source.json. The full MIT notice remains in licenses/floor-material-MIT.txt.
 
 
 ## Material Radio Buttons behavior reference
 
-Radios/RadioGroup adapt selection, dynamic options, disable controls, labels, native forms, typed event/API and declarative adapter cases from Floor IO Material, https://github.com/floor/material/tree/main/src/components/radios and its MIT-licensed React/Web adapters, styles and tests. MaterialFluid retains its authored ChoiceFill motion, owner sizes/colors and compatible RadioGroup API. Reviewed source URLs/hashes are in reports/radios-2026-11-10/source.json. The full notice remains in licenses/floor-material-MIT.txt.
+Radios/RadioGroup adapt selection, dynamic options, disable controls, labels, native forms, typed event/API and declarative adapter cases from Floor IO Material, https://github.com/floor/material/tree/main/src/components/radios and its MIT-licensed React/Web adapters, styles and tests. MaterialFluid retains its authored ChoiceFill motion, owner sizes/colors and compatible RadioGroup API. Reviewed source URLs/hashes are in licenses/provenance/radios-source.json. The full notice remains in licenses/floor-material-MIT.txt.
+
+## Material Chips behavior reference
+
+Chip/Chips adapt the four chip types, selection, source event/API contracts, removal, trailing actions, grid keyboard navigation and declarative adapter cases from Floor IO Material, https://github.com/floor/material/tree/main/src/components/chips. Reviewed source URLs and SHA-256 hashes are in licenses/provenance/chips-source.json. MaterialFluid retains its shared Button surfaces, authored motion and owner color/size roles. Icon strings are catalogue names and avatar content uses React artwork rather than parsing unsanitized markup. Elevated and public motion configuration remain excluded. The full MIT notice remains in licenses/floor-material-MIT.txt.
+
+## Material Slider behavior reference
+
+Slider adapts centered/range state, event/API contracts, tick labels, content and axis rules from Floor IO Material, https://github.com/floor/material/tree/main/src/components/slider and its MIT-licensed adapters, styles and tests. Reviewed source URLs and SHA-256 hashes are in licenses/provenance/slider-source.json. MaterialFluid retains its split-track geometry, owner Small/Medium/Large metrics, heading values and physical pointer motion. No floating value bubble or public motion overrides are introduced. The full notice remains in licenses/floor-material-MIT.txt.
+
+
+## Material Text Field behavior reference
+
+Text Field adapts content, icon-action, supporting/error, native input and public API cases from Floor IO Material, https://github.com/floor/material/tree/main/src/components/text-field and its MIT-licensed adapters/styles/tests. Source URLs and SHA-256 hashes are in licenses/provenance/text-field-source.json. MaterialFluid retains owner Outline-only surfaces, passive labels, existing sizes, safe catalogue/React artwork and authored focus motion. The full notice remains in licenses/floor-material-MIT.txt.
+
+## Material Select behavior reference
+
+Select adapts Floor IO Material, https://github.com/floor/material/tree/7ab0a9ed541dbe1c1f5427c33865ea9afbdcda70/src/components/select and its MIT-licensed adapters/styles/tests. Source URLs and SHA-256 hashes are in licenses/provenance/select-source.json. MaterialFluid retains owner Outline-only fields, native button refs, shared Menu submenus, expansion motion, safe icon artwork and native form values. The full notice remains in licenses/floor-material-MIT.txt. Completion is recorded in COMPONENT_PROGRESS.md.
+
+## Material Search behavior reference
+
+Search state/events/suggestion behavior is adapted from Floor IO Material, https://github.com/floor/material/tree/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/components/search and its MIT-licensed adapters/styles/tests. Source URLs and SHA-256 hashes are in licenses/provenance/search-source.json. MaterialFluid retains owner field surfaces, native input refs, safe artwork and authored motion. The full notice remains in licenses/floor-material-MIT.txt.
+
+
+## Material Date Picker behavior reference
+
+Date Picker value/format/draft/commit behavior is adapted from Floor IO Material under MIT, https://github.com/floor/material/tree/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/components/datepicker . Thirty pinned source, adapter, style and test URLs and SHA-256 hashes are recorded in licenses/provenance/datepicker-source.json. The retained notice is licenses/floor-material-MIT.txt. MaterialFluid preserves its authored calendar/field design and adds Persian-calendar entry while keeping Gregorian ISO values.
+
+## Material Time Picker behavior reference
+
+Time Picker state, clock dial, draft/commit and accessibility behavior is adapted from Floor IO Material under MIT: https://github.com/floor/material/tree/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/components/timepicker . Thirty-five pinned component, adapter, style and test URLs/hashes are recorded in licenses/provenance/timepicker-source.json. The retained notice is licenses/floor-material-MIT.txt. MaterialFluid uses its authored semantic colors, finite curves, native input compatibility and shared controls.
+
+
+## Material Navigation Rail behavior reference
+
+Navigation Rail adapts Floor IO Material under MIT, https://github.com/floor/material/tree/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/components/navigation-rail and its React/Web adapters, styles, destination helpers and tests. Pinned source URLs and SHA-256 hashes are recorded in licenses/provenance/navigation-rail-source.json; the complete notice remains in licenses/floor-material-MIT.txt. MaterialFluid retains owner sizes, paired colors, finite curves, press/ripple geometry and fixed artwork. Safe catalogue/React artwork replaces source HTML; elevation and public ripple/motion options remain excluded.
+
+
+## Phone validation and country flags
+
+Phone validation and calling-code metadata use libphonenumber-js 1.13.16 (MIT code, Apache-2.0 metadata), https://github.com/catamphetamine/libphonenumber-js . Real country SVG flags use country-flag-icons 1.6.20 (MIT), https://github.com/catamphetamine/country-flag-icons . They are distributed as package dependencies with their original licenses. The complete flag selector loads only when phone country selection is rendered; country names come from Intl.DisplayNames.
+
+Navigation Bar adapts destination state, API/events, responsive item layouts and hide-on-scroll behavior from Floor IO Material's MIT-licensed navigation-bar component, Web adapter and styles. Source pin and hashes are retained in licenses/provenance/navigation-bar-source.json. MaterialFluid retains its shared destination renderer, authored finite motion, owner geometry and paired color roles. The full MIT notice is retained in licenses/floor-material-MIT.txt.
+
+NavigationDrawer adapts destination/section/divider state, API/events, standard/modal layout, keyboard behavior and optional Web/React adapter cases from Floor IO Material's MIT-licensed drawer source. Pinned source files and hashes are recorded in licenses/provenance/drawer-source.json; the full MIT notice remains in licenses/floor-material-MIT.txt. MaterialFluid retains its existing content-overlay Drawer and SideNavigation exports, shared destination renderer, owner colors/radii and finite motion. Native dialog containment supplies modal accessibility.
+
+Tabs adapts Floor IO Material's MIT-licensed selection, per-tab APIs/events, indicator geometry, keyboard and adapter contracts. Source commit and file hashes are retained in licenses/provenance/tabs-source.json; the full notice remains in licenses/floor-material-MIT.txt. MaterialFluid preserves its authored press/drag/pill motion and adds source primary/secondary hierarchy with safe catalogue or React artwork.
+
+Menu state, API/events, nested keyboard behavior, grouped surfaces, optional deferred delivery and React/Web declaration contracts adapt Floor IO Material under MIT, pinned at commit 283cb39b2f6f72b81a22746fb00ecd9559d77883. Source URLs and file hashes are recorded in licenses/provenance/menu-source.json; the full notice remains in licenses/floor-material-MIT.txt. Shared renderer, adapters and completion evidence are tracked in the accompanying REVIEW.md.
+
+TopAppBar adapts Floor IO Material MIT-licensed layout types, scrolling/compression policy, imperative methods and React/Web slot contracts. Source commit and hashes are retained in licenses/provenance/top-app-bar-source.json; the full notice remains in licenses/floor-material-MIT.txt. MaterialFluid retains flat paired surfaces, owner rounding and finite layout motion, with smooth non-spring typography metrics.
+
+BottomAppBar adapts Floor IO Material MIT-licensed actions/FAB placement, visibility/scroll policy, native methods, retained Web slots and opt-in docked facade. Source pin and SHA-256 hashes are retained in licenses/provenance/bottom-app-bar-source.json; the full MIT notice remains in licenses/floor-material-MIT.txt. MaterialFluid preserves flat paired surfaces, owner radius and finite motion, and shared Toolbar keyboard navigation.
+
+Toolbar adapts Floor IO Material MIT-licensed docked/floating configuration, owned/retained item APIs, scroll exit/collapse, overflow ownership and core roving-focus contracts. Current commit and SHA-256 hashes are retained in licenses/provenance/toolbar-source.json; the full MIT notice remains in licenses/floor-material-MIT.txt. MaterialFluid retains shared controls, authored finite motion, paired semantic roles and legacy frame appearance; source elevation is excluded.
+
+
+Card adapts Floor IO Material MIT-licensed section configurations/helpers, native methods, activation/drag/child-action contracts and retained Web slots. Source pin and15 SHA256 entries are retained in licenses/provenance/card-source.json; the full MIT notice remains in licenses/floor-material-MIT.txt. MaterialFluid preserves paired neutral surfaces, owner concentric geometry and finite press/ripple motion. Elevated treatments and drag/hover elevation are excluded.
+
+List adapts Floor IO Material MIT-licensed anatomy, static collection/selection APIs, listbox enhancement and retained React/Web declarations. The source pin and nineteen SHA256 entries are retained in licenses/provenance/list-source.json; the full notice remains in licenses/floor-material-MIT.txt. MaterialFluid preserves legacy list APIs, paired semantic colors, rounded owner rows and finite press/ripple motion. Square and Elevated treatments are excluded.
+
+Carousel geometry adapts Floor IO Material MIT-licensed arrangement, keyline and strategy code, which documents its Compose Material3 mathematical provenance. Source pin and nineteen file hashes are in licenses/provenance/carousel-source.json; the Floor IO notice remains in licenses/floor-material-MIT.txt. Shared native/React/Web APIs, static collection methods, scroll/keyline rendering and retained declarations adapt the source contracts while preserving legacy node-array callers. Owner radius, paired surfaces, finite motion and reduced motion remain authoritative.
+
+Divider adapts Floor IO Material MIT-licensed native separator layout, fluent API and React/Web contracts. Source pin and eleven SHA256 entries are retained in licenses/provenance/divider-source.json; the full notice remains in licenses/floor-material-MIT.txt. MaterialFluid preserves native HR refs, legacy appearance, logical RTL insets and paired boundary roles.
+
+Dialog adapts Floor IO Material MIT-licensed lifecycle, content/action APIs, confirmation helper and React/Web contracts. Source pin and fifteen hashes are retained in licenses/provenance/dialog-source.json; the full notice remains in licenses/floor-material-MIT.txt. MaterialFluid preserves legacy frames, native refs, owner paired surfaces and finite motion, with no elevation or public motion timing overrides.
+
+BottomSheet adapts Floor IO Material MIT-licensed state/gesture policy, methods/events, anatomy and React/Web contracts, pinned with fifteen file hashes in licenses/provenance/bottom-sheet-source.json. The full notice remains in licenses/floor-material-MIT.txt. MaterialFluid keeps legacy callers, native refs, paired owner surfaces and finite authored motion; elevation and public motion timing knobs are excluded.
+
+SideSheet adapts Floor IO Material MIT-licensed anatomy, logical positioning, native content methods/events and React/Web contracts. Source pin and fourteen SHA256 hashes are in licenses/provenance/side-sheet-source.json; the full notice remains in licenses/floor-material-MIT.txt. MaterialFluid reuses its shared Dialog lifecycle/focus controller, owner edge motion, paired surfaces and native refs while preserving legacy Drawer callers. Elevation and public timing knobs remain excluded.
+
+Badge reference adaptation: Floor IO material MIT source, pinned22e2eac27c1d61883baa6047f066249f112755c5. Source file hashes and review: licenses/provenance/badge-source.json. Existing retained Material MIT notice applies.
+
+Progress reference adaptation: Floor IO material MIT source, pinned 22e2eac27c1d61883baa6047f066249f112755c5. Reference canvas geometry and motion helpers retain MIT attribution. Source hashes and review: licenses/provenance/progress-source.json. Existing retained Material MIT notice applies.
+
+Loading indicator reference adaptation: Floor IO material MIT source pinned22e2eac27c1d61883baa6047f066249f112755c5; API, radial morph anatomy and cadence. Existing owner Material outlines retain Grenish/expressive MIT and Android/Meta Apache-2.0 notices. Source hashes: licenses/provenance/loading-indicator-source.json.
+
+Snackbar adapts Floor IO Material's MIT-licensed queue, lifecycle, countdown, focus shortcut and React/Web contracts, pinned at22e2eac27c1d61883baa6047f066249f112755c5. Source hashes are retained in licenses/provenance/snackbar-source.json; the full notice remains in licenses/floor-material-MIT.txt. MaterialFluid preserves title-based notifications, shared action controls, paired owner surfaces and finite motion; source elevation is excluded.
+
+Tooltip geometry and source API adaptation use Floor IO Material's MIT-licensed source pinned at22e2eac27c1d61883baa6047f066249f112755c5. File hashes are retained in licenses/provenance/tooltip-source.json; the full notice remains in licenses/floor-material-MIT.txt. MaterialFluid's authored tooltip reveal and existing compatibility APIs remain owned by MaterialFluid; source rich elevation is excluded.
+
+Calendar arithmetic: @internationalized/date (Adobe React Spectrum), Apache-2.0, supplies the Hebrew calendar conversion used by the shared DateLib adapter. The retained license and attribution are packaged in licenses/adobe-internationalized-date-Apache-2.0.txt.

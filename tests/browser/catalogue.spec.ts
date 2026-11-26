@@ -1,13 +1,16 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-const newPages = ["split-button", "fab-menu", "chips", "navigation-bar", "sidebar", "toolbar", "carousel", "code-block", "shape", "side-sheet"];
+const newPages = ["card", "split-button", "fab-menu", "chips", "navigation-bar", "sidebar", "toolbar", "carousel", "code-block", "side-sheet"];
 
 test("catalogue has one ordered list and working new interactions", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".reference-tree")).toHaveCount(0);
   await expect(page.locator(".catalogue-tree a[role=treeitem]")).toHaveCount(45);
-  await expect(page.locator(".catalogue-tree")).not.toContainText(/shadcn|Notification Center|Time Picker|OTP Input/);
+  await expect(page.locator(".catalogue-tree")).not.toContainText(/shadcn|Notification Center|OTP Input/);
+  for (const id of ["time-picker", "date-picker", "search-field"]) {
+    await expect(page.locator(`.catalogue-tree a[href="#/components/${id}"]`)).toHaveCount(1);
+  }
   await page.goto("/#/components/split-button");
   await page.locator(".demo-primary").getByRole("button", { name: "Save", exact: true }).click();
   await expect(page.locator(".demo-primary").getByRole("status")).toHaveText("Saved");
@@ -19,19 +22,22 @@ test("catalogue has one ordered list and working new interactions", async ({ pag
   await page.getByRole("menuitem", { name: "Folder", exact: true }).click();
   await expect(page.locator(".demo-primary").getByRole("status")).toHaveText("Folder created");
   await page.goto("/#/components/chips");
-  const music = page.locator(".demo-primary").getByRole("button", { name: "Music", exact: true });
+  const music = page.locator(".demo-primary").getByRole("gridcell", { name: "Music", exact: true });
   await music.click();
-  await expect(music).toHaveAttribute("aria-pressed", "true");
+  await expect(music).toHaveAttribute("aria-selected", "true");
   await music.press("Space");
-  await expect(music).toHaveAttribute("aria-pressed", "false");
+  await expect(music).toHaveAttribute("aria-selected", "false");
   await page.goto("/#/components/toolbar");
-  const toolbar = page.getByRole("toolbar", { name: "Document tools" });
-  await toolbar.getByRole("button", { name: "Undo", exact: true }).focus();
+  const toolbar = page.getByRole("toolbar", { name: "Toolbar actions" });
+  await toolbar.getByRole("button", { name: "Search", exact: true }).focus();
   await page.keyboard.press("ArrowRight");
-  await expect(toolbar.getByRole("button", { name: "Redo", exact: true })).toBeFocused();
+  await expect(toolbar.getByRole("button", { name: "Favorite", exact: true })).toBeFocused();
   await page.goto("/#/components/carousel");
-  await page.getByRole("button", { name: "Next slide" }).click();
-  await expect(page.locator('.mf-carousel-slide[aria-hidden="false"]')).toContainText("Make room");
+  const carouselItems=page.locator(".carousel-preview .mf-carousel-item");
+  await carouselItems.first().focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(carouselItems.nth(1)).toBeFocused();
+  await expect(carouselItems.nth(1)).toHaveAttribute("aria-label","Coast");
   await page.goto("/#/components/side-sheet");
   await page.getByRole("button", { name: "Open details", exact: true }).click();
   await expect(page.getByRole("dialog", { name: "Details", exact: true })).toBeVisible();
@@ -50,7 +56,7 @@ for (const config of [
     page.on("pageerror", error => errors.push(error.message));
     await page.setViewportSize({ width: config.width, height: 900 });
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.addInitScript(value => localStorage.setItem("materialfluid.preferences", JSON.stringify(value)), { ...config, motion: "minimal" });
+    await page.addInitScript(value => localStorage.setItem("materialfluid.preferences", JSON.stringify(value)), { ...config, motion: "expressive" });
     for (const id of newPages) {
       await page.goto(`/#/components/${id}`);
       await expect(page.locator(".demo-primary")).toBeVisible();
@@ -66,3 +72,5 @@ for (const config of [
     expect(errors).toEqual([]);
   });
 }
+
+test("Shape is only available in Foundations",async({page})=>{await page.goto('/#/foundations/shape');await expect(page.getByRole('toolbar',{name:'Shape library',exact:true})).toBeVisible();await expect(page.locator('.catalogue-tree a[href="#/components/shape"]')).toHaveCount(0);expect(await page.evaluate(async()=>Object.hasOwn(await import(/* @vite-ignore */ String('/src/kit/index.ts')),'Shape'))).toBe(false);await page.goto('/#/components/shape');await expect(page.getByRole('toolbar',{name:'Shape library',exact:true})).toBeVisible();});

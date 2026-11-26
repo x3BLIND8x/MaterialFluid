@@ -1,0 +1,56 @@
+{
+  "license": "MIT",
+  "files": [
+    {
+      "sha256": "ce90405f8ae602a4e425fb6de90974e36bdab6e4cb4227582b727cb443933e50",
+      "path": "src/components/badge/api.ts"
+    },
+    {
+      "sha256": "123d510e845bc91446ea993eeb62422332f5371bf6434baeb212ccf1d06af518",
+      "path": "src/components/badge/badge.ts"
+    },
+    {
+      "sha256": "07cf0d1040478026f727c7af1651a0b6583762108f203368179ed3068328f86c",
+      "path": "src/components/badge/config.ts"
+    },
+    {
+      "sha256": "5eb2a69cc8b88f0f68411f58cdadbbae06a9eeaa744414131760eff7eabbdfca",
+      "path": "src/components/badge/constants.ts"
+    },
+    {
+      "sha256": "8ca4eda40b7ca0ff65112e71e853a151bc655a0cf73ebd143abd63ae993883b7",
+      "path": "src/components/badge/features.ts"
+    },
+    {
+      "sha256": "f4a6700dd1eead269733702aac56baeb9d5d5bafda50e33e02657f040f64ba3a",
+      "path": "src/components/badge/index.ts"
+    },
+    {
+      "sha256": "6923fccbc252720b37671b1a466f71ad09c116c05fe90096d7947e1e437dce21",
+      "path": "src/components/badge/types.ts"
+    },
+    {
+      "sha256": "9da22b7fc2ef6ca1a243ad86cb6d2f61c70976e5a5a0ca17a8be0a2b7cf64a23",
+      "path": "test/components/badge/badge.test.ts"
+    },
+    {
+      "path": "src/elements/badge.ts",
+      "sha256": "4c7b2176f3a903f239bf8e7533ca6a3f1c4229cf356e10805a5a2870a743e181"
+    },
+    {
+      "path": "src/react/badge.ts",
+      "sha256": "012d1b346d38d189e54347a742642c1d9462b26c43125a3a4af0ccd097ca40dc"
+    },
+    {
+      "path": "src/styles/components/_badge.scss",
+      "sha256": "d2001ffa56e1e74a75bc4267cc4810a1f61ec75bd8375f80a6c94230dd297c68"
+    },
+    {
+      "path": "src/styles/elements/_badge.scss",
+      "sha256": "e873ae9787c6af714e21fd917a0dc0b30255097b76172bc9355ff0a7275bd646"
+    }
+  ],
+  "status": "complete: shared React/native/Web APIs, configuration and recipes; 544 tests/58 files, 8 focused browser cases, 5 catalogue cases, lint, recovered production build and fresh installed-package validation passed",
+  "commit": "22e2eac27c1d61883baa6047f066249f112755c5",
+  "reference": "https://md3.io/components/badge/"
+}

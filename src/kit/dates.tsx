@@ -1,49 +1,38 @@
+import {createCalendarMath,calendarIntlId,calendarBounds,type CalendarSystem} from "./calendar-engine";
+import { resolvePickerLocale } from "./datepicker-values";
 import { ButtonCompositionContext } from "./internal-motion";
 import { useAppearanceProps, type AppearanceProps, type ComponentSize } from "./appearance";
 import {
   forwardRef,
+  Children,
+  cloneElement,
+  isValidElement,
   memo,
-  useCallback,
+  type MouseEvent,
+  type KeyboardEvent,
+  type FocusEvent,
   createContext,
   useContext,
+  useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   type RefObject,
-  type ComponentPropsWithoutRef,
   useId,
   useState,
   type HTMLAttributes,
-  type ReactNode,
   type ButtonHTMLAttributes,
 } from "react";
-import { DateLib, DayPicker, type MonthCaptionProps, type DayButtonProps, type WeekProps } from "react-day-picker";
-import {
-  getDateLib as getPersianDateLib,
-  faIR as jalaliFa,
-  enUS as jalaliEn,
-} from "react-day-picker/persian";
+import { DateLib, DayPicker, Day as DayPickerDay, type DayProps, type MonthCaptionProps, type DayButtonProps, type WeeksProps, type WeekProps } from "react-day-picker";
+
 import { enUS, faIR } from "react-day-picker/locale";
-import * as Pop from "@radix-ui/react-popover";
-import { motion } from "motion/react";
-import { motionEngine } from "./motion-engine";
 import { useMaterialFluid } from "./provider";
-import { useControllable, useLatest, cx, setRef } from "./utils";
-import { FormField, TextField, NumberField, type TextFieldProps, type FieldAppearanceProps } from "./forms";
+import { useControllable, cx, setRef } from "./utils";
 import { AnimatedIcon } from "./icons";
 import { AutoHeight } from "./auto-height";
-import { Button, IconButton, ToggleGroup } from "./controls";
-import { Portal } from "./portal";
-import { FieldTriggerIcon } from "./field-trigger-icon";
+import { Button, IconButton } from "./controls";
 import { localizeDigits } from "./numerals";
-const PickerContent = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<typeof Pop.Content>>(
-  function PickerContent({ children, className, ...props }, ref) {
-    const { motion: mode, reducedMotion } = useMaterialFluid();
-    return <Pop.Content {...props} ref={ref} className={cx(className, "mf-motion-popup")} asChild>
-      <motion.div {...motionEngine.popup(mode === "expressive" && !reducedMotion)}>{children}</motion.div>
-    </Pop.Content>;
-  },
-);
 function CalendarNavButton(props: ButtonHTMLAttributes<HTMLButtonElement>) {
   const navigation = useContext(CalendarNavigation);
   const { dir } = useMaterialFluid();
@@ -55,7 +44,7 @@ type CalendarView = "days" | "months" | "year";
 const CalendarNavigation = createContext<{
   library: DateLib; view: CalendarView; openView: (view: CalendarView) => void;
   monthButton: RefObject<HTMLButtonElement | null>; yearButton: RefObject<HTMLButtonElement | null>; disabled?: boolean;
-  size: ComponentSize; showOutsideDays: boolean;
+  size: ComponentSize; showOutsideDays: boolean; specialDates?: CalendarProps["specialDates"];
 } | null>(null);
 function CalendarCaption({ date }: { date: Date }) {
   const navigation = useContext(CalendarNavigation);
@@ -67,44 +56,88 @@ function CalendarCaption({ date }: { date: Date }) {
 }
 // Keep DayPicker's animation lifecycle marker, without cloning interactive captions.
 function CalendarCaptionMarker({calendarMonth:_month,displayIndex:_index,children:_children,...props}:MonthCaptionProps){return <div {...props}/>;}
-function CalendarDayButton({day:_day,modifiers,...props}:DayButtonProps){
-  const ref=useRef<HTMLButtonElement>(null),navigation=useContext(CalendarNavigation);
-  useEffect(()=>{if(modifiers.focused)ref.current?.focus();},[modifiers.focused]);
-  return <ButtonCompositionContext.Provider value={{ size: false, color: false, press: true, ripple: true }}><Button {...props} ref={ref} size={navigation?.size??"md"} variant="ghost"/></ButtonCompositionContext.Provider>;
+const CalendarDayAction=memo(IconButton);
+const calendarActionComposition={size:false,color:false,press:true,ripple:true};
+function CalendarDayButton({day,modifiers,children,...props}:DayButtonProps){
+ const ref=useRef<HTMLButtonElement>(null),navigation=useContext(CalendarNavigation);
+ useEffect(()=>{if(modifiers.focused)ref.current?.focus();},[modifiers.focused]);
+ const latest=useRef(props);latest.current=props;
+ const handlers=useMemo(()=>({
+ onClick:(event:MouseEvent<HTMLButtonElement>)=>latest.current.onClick?.(event),
+ onFocus:(event:FocusEvent<HTMLButtonElement>)=>latest.current.onFocus?.(event),
+ onBlur:(event:FocusEvent<HTMLButtonElement>)=>latest.current.onBlur?.(event),
+ onKeyDown:(event:KeyboardEvent<HTMLButtonElement>)=>latest.current.onKeyDown?.(event),
+ onMouseEnter:(event:MouseEvent<HTMLButtonElement>)=>latest.current.onMouseEnter?.(event),
+ onMouseLeave:(event:MouseEvent<HTMLButtonElement>)=>latest.current.onMouseLeave?.(event),
+ onMouseDown:(event:MouseEvent<HTMLButtonElement>)=>{latest.current.onMouseDown?.(event);if(event.detail>1)event.preventDefault();},
+ onDoubleClick:(event:MouseEvent<HTMLButtonElement>)=>{event.preventDefault();latest.current.onDoubleClick?.(event);}
+ }),[]);
+ const special=navigation?.specialDates?.find(item=>item.date===toDateOnly(day.date));
+ return <ButtonCompositionContext.Provider value={calendarActionComposition}><CalendarDayAction {...props} {...handlers} ref={ref} variant="ghost" size={navigation?.size??"md"} label={props['aria-label']??String(children)} data-date={toDateOnly(day.date)} data-outside={modifiers.outside||undefined} data-highlight={special?.highlight||undefined} title={special?.tooltip}
+ className={cx(props.className,'mf-calendar-day')}>{children}</CalendarDayAction></ButtonCompositionContext.Provider>;
+}
+function CalendarDayCell({day,modifiers,children,...props}:DayProps){
+ const active=!!(modifiers.range_start||modifiers.range_middle||modifiers.range_end),single=modifiers.range_start&&modifiers.range_end;
+ return <DayPickerDay {...props} day={day} modifiers={modifiers}><span aria-hidden="true" className="mf-calendar-range-trail" data-active={active&&!single||undefined} data-kind={modifiers.range_start?'start':modifiers.range_end?'end':'middle'}/>{children}</DayPickerDay>;
 }
 function CalendarChevron({ orientation = "left" }: { orientation?: "up" | "down" | "left" | "right" }) {
   const { dir } = useMaterialFluid();
   const direction = dir === "rtl" ? orientation === "left" ? "right" : orientation === "right" ? "left" : orientation : orientation;
   return <AnimatedIcon name={`chevron-${direction}`} size={20} animated={false} />;
 }
-function CalendarWeek({ week, ...props }: WeekProps) {
+// The grid is a fixed viewport: retain its row/cell controls across month changes.
+// DatePicker still supplies fresh dates, modifiers and event handlers to each slot.
+function calendarSlots(children: HTMLAttributes<HTMLElement>["children"]) {
+  return Children.toArray(children).map((child,index) =>
+    isValidElement(child) ? cloneElement(child,{key:`slot-${index}`}) : child);
+}
+function CalendarWeeks({children,...props}:WeeksProps) {
+  return <tbody {...props}>{calendarSlots(children)}</tbody>;
+}
+function CalendarWeek({ week, children, ...props }: WeekProps) {
   const navigation = useContext(CalendarNavigation);
   if (!navigation?.showOutsideDays && week.days.every(day => day.outside)) return <></>;
-  return <tr {...props} />;
+  return <tr {...props}>{calendarSlots(children)}</tr>;
 }
-const calendarComponents = { MonthCaption: CalendarCaptionMarker, DayButton: CalendarDayButton, PreviousMonthButton: CalendarNavButton, NextMonthButton: CalendarNavButton, Chevron: CalendarChevron, Week: CalendarWeek };
+
+const calendarComponents = { MonthCaption: CalendarCaptionMarker, DayButton: CalendarDayButton, Day:CalendarDayCell, PreviousMonthButton: CalendarNavButton, NextMonthButton: CalendarNavButton, Chevron: CalendarChevron, Week: CalendarWeek, Weeks:CalendarWeeks };
 
 /** Format and localize once; DayPicker must not wrap the Jalali formatter again. */
-function createCalendarLibrary(calendar: CalendarSystem, locale: "en" | "fa") {
-  const library = calendar === "persian"
-    ? getPersianDateLib({ locale: locale === "fa" ? jalaliFa : jalaliEn, numerals: "latn" })
-    : new DateLib({ locale: locale === "fa" ? faIR : enUS, numerals: "latn" });
+function createCalendarLibrary(calendar: CalendarSystem, locale: string) {
+  const tag = resolvePickerLocale(locale), fa = tag.startsWith("fa"), numberingLocale = fa ? "fa" : "en";
+  const base = fa ? faIR : enUS;
+  const math = createCalendarMath(calendar);
+  const formats = new Map<string, Intl.DateTimeFormat>();
+  const names = (kind: "month" | "weekday", index: number, width?: string) => {
+    const resolved = width === "wide" ? "long" : width === "narrow" ? "narrow" : "short";
+    const key = `${kind}:${resolved}`;
+    if (!formats.has(key)) formats.set(key, new Intl.DateTimeFormat(tag, { calendar: calendarIntlId[calendar], [kind]: resolved }));
+    return formats.get(key)!.format(kind === "month" ? math.newDate(math.getYear(new Date(2026,0,1)), index, 1) : new Date(2026, 0, 4 + index));
+  };
+  const intlLocale = new Intl.Locale(tag) as Intl.Locale & { getWeekInfo?: () => { firstDay: number }; weekInfo?: { firstDay: number } };
+  const first = (intlLocale.getWeekInfo?.() ?? intlLocale.weekInfo)?.firstDay;
+  const dateLocale = { ...base, code: tag, options: { ...base.options, weekStartsOn: (calendar === "persian" ? 6 : first === undefined ? base.options?.weekStartsOn ?? 0 : first % 7) as 0 | 1 | 2 | 3 | 4 | 5 | 6 }, localize: {
+    ...base.localize,
+    month: (...args: Parameters<typeof base.localize.month>) => names("month", args[0], args[1]?.width),
+    day: (...args: Parameters<typeof base.localize.day>) => names("weekday", args[0], args[1]?.width),
+  } };
+  const library = createCalendarMath(calendar,{ locale: dateLocale, numerals: "latn",weekStartsOn:dateLocale.options.weekStartsOn });
   const format = library.format;
   const labels = new Map<string, string>();
   library.format = (...args: Parameters<typeof format>) => {
     const key = `${args[0].getTime()}:${args[1]}`;
     const cached = labels.get(key);
     if (cached !== undefined) return cached;
-    const text = localizeDigits(format(...args), locale);
+    const text = localizeDigits(format(...args), numberingLocale);
     if (labels.size >= 512) labels.delete(labels.keys().next().value!);
     labels.set(key, text);
     return text;
   };
-  library.formatNumber = value => localizeDigits(String(value), locale);
+  library.formatNumber = value => localizeDigits(String(value), numberingLocale);
   return library;
 }
 
-export type CalendarSystem = "gregorian" | "persian";
+export type {CalendarSystem} from "./calendar-engine";
 export type DateOnly = string;
 export interface DateRangeValue {
   from?: DateOnly;
@@ -135,7 +168,7 @@ export function formatDateOnly(
   const date = parseDateOnly(value);
   if (!date) return "";
   return new Intl.DateTimeFormat(locale === "fa" ? "fa-IR" : "en-US", {
-    calendar: calendar === "persian" ? "persian" : "gregory",
+    calendar: calendarIntlId[calendar],
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -146,41 +179,87 @@ export interface CalendarProps
     Omit<HTMLAttributes<HTMLDivElement>, "defaultValue" | "onChange">,
     Omit<AppearanceProps, "variant"> {
   calendar?: CalendarSystem;
+  locale?: string;
   value?: DateOnly;
   defaultValue?: DateOnly;
   onValueChange?: (value: DateOnly | undefined) => void;
-  selection?: "single" | "range";
+  selection?: "single" | "range" | "multiple";
+  dates?:DateOnly[];onDatesChange?:(dates:DateOnly[])=>void;
   range?: DateRangeValue;
   onRangeChange?: (range: DateRangeValue) => void;
   min?: DateOnly;
   max?: DateOnly;
   disabled?: boolean;
   showOutsideDays?: boolean;
+  initialView?: "day" | "month" | "year";
+  initialMonth?: DateOnly;
+  hideNavigation?: boolean;
+  hideWeekdays?: boolean;
+  specialDates?: { date: DateOnly; highlight?: boolean; disabled?: boolean; tooltip?: string }[];
+  onDaySelect?: (date: DateOnly, event: import("react").MouseEvent | import("react").KeyboardEvent) => void;
 }
-function CalendarYearEditor({ year, min, max, disabled, locale, onApply }: { year: number; min: number; max: number; disabled?: boolean; locale: string; onApply: (year: number) => void }) {
-  const [draft, setDraft] = useState(String(year));
-  const valid = /^\d+$/.test(draft) && Number(draft) >= min && Number(draft) <= max;
-  const apply = () => { if (valid && !disabled) onApply(Number(draft)); };
-  return <div className="mf-calendar-year-editor">
-    <NumberField presentation="goal" label={locale === "fa" ? "سال" : "Year"} value={draft} min={min} max={max} disabled={disabled} onChange={event => setDraft(event.currentTarget.value)}
-      onKeyDown={event => { if (event.key === "Enter") { event.preventDefault(); apply(); } }} />
-    <Button size="sm" disabled={disabled || !valid} onClick={apply}>{locale === "fa" ? "تأیید سال" : "Apply year"}</Button>
+export type CalendarHandle = HTMLDivElement & {
+  goToDate(date: Date | string): void;
+  nextMonth(): void; prevMonth(): void; nextYear(): void; prevYear(): void;
+  showDayView(): void; showMonthView(): void; showYearView(): void;
+  getCurrentView(): "day" | "month" | "year";
+};
+function CalendarYearList({ year, min, max, disabled, locale, onSelect }: { year: number; min: number; max: number; disabled?: boolean; locale: "en" | "fa"; onSelect: (year: number) => void }) {
+  const rowHeight = 48, initial = Math.max(min, Math.min(max, year));
+  const [center, setCenter] = useState(initial), root = useRef<HTMLDivElement>(null), id = useId();
+  const drag = useRef<{ y: number; top: number; moved: boolean } | null>(null);
+  const snapTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined), suppressClick = useRef(false);
+  useEffect(() => () => clearTimeout(snapTimer.current), []);
+  useLayoutEffect(() => { if (root.current) root.current.scrollTop = (initial - min) * rowHeight; }, [initial, min]);
+  const move = (value: number) => {
+    const next = Math.max(min, Math.min(max, value)); setCenter(next);
+    if (root.current) root.current.scrollTop = (next - min) * rowHeight;
+  };
+  const start = Math.max(min, center - 4), end = Math.min(max, center + 4);
+  return <div className="mf-calendar-year-wheel">
+    <div className="mf-calendar-year-wheel-focus" aria-hidden="true" />
+    <div ref={root} className="mf-calendar-years" role="listbox" aria-label={locale === "fa" ? "انتخاب سال" : "Choose year"} aria-disabled={disabled || undefined} aria-activedescendant={`${id}-${center}`} tabIndex={disabled ? -1 : 0}
+      onScroll={event => {
+        const element = event.currentTarget;
+        setCenter(Math.max(min, Math.min(max, min + Math.round(element.scrollTop / rowHeight))));
+        clearTimeout(snapTimer.current);
+        snapTimer.current = setTimeout(() => { if (!drag.current || !drag.current.moved) element.scrollTop = Math.round(element.scrollTop / rowHeight) * rowHeight; }, 120);
+      }}
+      onPointerDown={event => { suppressClick.current = false; if (!disabled && event.pointerType === "mouse" && event.button === 0) drag.current = { y: event.clientY, top: event.currentTarget.scrollTop, moved: false }; }}
+      onPointerMove={event => { const state = drag.current; if (!state || event.buttons !== 1) return; if (Math.abs(event.clientY - state.y) > 4) { state.moved = true; event.currentTarget.setPointerCapture(event.pointerId); } if (state.moved) { event.preventDefault(); event.currentTarget.scrollTop = state.top + state.y - event.clientY; } }}
+      onPointerUp={event => { if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId); suppressClick.current = !!drag.current?.moved; if (drag.current?.moved) move(min + Math.round(event.currentTarget.scrollTop / rowHeight)); drag.current = null; }}
+      onPointerCancel={() => { drag.current = null; }}
+      onClickCapture={event => { if (suppressClick.current) { event.preventDefault(); event.stopPropagation(); } suppressClick.current = false; }}
+      onKeyDown={event => {
+        if (disabled) return;
+        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onSelect(center); return; }
+        const delta = { ArrowUp: -1, ArrowDown: 1, PageUp: -10, PageDown: 10 }[event.key];
+        if (delta || event.key === "Home" || event.key === "End") { event.preventDefault(); move(event.key === "Home" ? min : event.key === "End" ? max : center + delta!); }
+      }}>
+      <div className="mf-calendar-year-wheel-track" style={{ height: (max - min + 1) * rowHeight + 192 }}>
+        {Array.from({ length: end - start + 1 }, (_, index) => { const value = start + index, distance = value - center; return <div key={value} className="mf-calendar-year-wheel-row" style={{ top: (value - min) * rowHeight + 96, opacity: Math.max(.86, 1 - Math.abs(distance) * .035), transform: `perspective(400px) rotateX(${-distance * 16}deg) scale(${1 - Math.min(4, Math.abs(distance)) * .06})` }}>
+          <button className={cx("mf-button mf-scale--sm", value === center ? "mf-button--filled mf-variant--primary" : "mf-variant--ghost")} id={`${id}-${value}`} role="option" type="button" disabled={disabled} aria-selected={value === center} aria-posinset={value - min + 1} aria-setsize={max - min + 1} tabIndex={-1} onClick={() => onSelect(value)}><span>{localizeDigits(String(value), locale)}</span></button>
+        </div>; })}
+      </div>
+    </div>
   </div>;
 }
 export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
   function Calendar(rawProps, ref) {
     const {
       calendar: givenCalendar,
+      locale: givenLocale,
       value,
       defaultValue,
       onValueChange,
       selection = "single",
       range,
-      onRangeChange,
+      onRangeChange, dates=[],onDatesChange,
       min,
       max,
       disabled,
-      showOutsideDays = false,
+      showOutsideDays = true,
+      initialView = "day", initialMonth, hideNavigation = false, hideWeekdays = false, specialDates, onDaySelect,
       className,
       ...props
     } = useAppearanceProps({ ...rawProps, variant: "outline" });
@@ -199,22 +278,55 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
       from: parseDateOnly(range?.from),
       to: parseDateOnly(range?.to),
     };
-    const minimum = parseDateOnly(min),
-      maximum = parseDateOnly(max);
-    const library = useMemo(() => createCalendarLibrary(calendar, locale), [calendar, locale]);
-    const [month, setMonth] = useState(() => library.startOfMonth(selectedDate ?? selectedRange.from ?? new Date()));
-    const [view, setView] = useState<CalendarView>("days");
+    const bounds = useMemo(()=>calendarBounds(calendar),[calendar]);
+    const requestedMin=parseDateOnly(min),requestedMax=parseDateOnly(max);
+    const minimum = requestedMin&&requestedMin>bounds.min?requestedMin:bounds.min,
+      maximum = requestedMax&&requestedMax<bounds.max?requestedMax:bounds.max;
+    const library = useMemo(() => createCalendarLibrary(calendar, givenLocale ?? locale), [calendar, givenLocale, locale]);
+    const [month, setMonth] = useState(() => library.startOfMonth(new Date(Math.max(minimum.getTime(),Math.min(maximum.getTime(),(parseDateOnly(initialMonth) ?? selectedDate ?? selectedRange.from ?? new Date()).getTime())))));
+    const [view, setView] = useState<CalendarView>(initialView === "month" ? "months" : initialView === "year" ? "year" : "days");
     const container = useRef<HTMLDivElement | null>(null);
     const monthButton = useRef<HTMLButtonElement | null>(null);
     const yearButton = useRef<HTMLButtonElement | null>(null);
     const wheelDelta = useRef(0);
-    useEffect(() => { setMonth(current => { const next = library.startOfMonth(current); return next.getTime() === current.getTime() ? current : next; }); setView("days"); }, [library]);
-    const navigate = (date: Date) => {
+    const priorMonth = useRef(month.getTime());
+    const outgoingMonth = useRef<HTMLElement | null>(null);
+    const priorInitialMonth=useRef(initialMonth);
+    useLayoutEffect(()=>{if(priorInitialMonth.current===initialMonth)return;priorInitialMonth.current=initialMonth;const date=parseDateOnly(initialMonth);if(date){const next=library.startOfMonth(new Date(Math.max(minimum.getTime(),Math.min(maximum.getTime(),date.getTime()))));setMonth(current=>current.getTime()===next.getTime()?current:next);}},[initialMonth,library,minimum.getTime(),maximum.getTime()]);
+    useLayoutEffect(() => {
+      const previous = priorMonth.current;
+      priorMonth.current = month.getTime();
+      if (previous === month.getTime() || mode !== "expressive" || reducedMotion) return;
+      const grid = container.current?.querySelector<HTMLElement>(".rdp-weeks");
+      if (!grid) return;
+      const direction=month.getTime()>previous?1:-1;
+      const outgoing=outgoingMonth.current;outgoingMonth.current=null;
+      if(!outgoing)return;
+      const root=container.current!;const bounds=grid.getBoundingClientRect(),origin=root.getBoundingClientRect();
+      const viewport=document.createElement("div");viewport.className="mf-calendar-slide-viewport";
+      Object.assign(viewport.style,{position:"absolute",left:(bounds.left-origin.left)+"px",top:(bounds.top-origin.top)+"px",width:bounds.width+"px",height:bounds.height+"px",overflow:"hidden",pointerEvents:"none",zIndex:"2"});
+      viewport.setAttribute("aria-hidden","true");viewport.inert=true;
+      const snapshot=(body:HTMLElement)=>{const frame=document.createElement("div");frame.className="mf-calendar";Object.assign(frame.style,{position:"absolute",inset:"0",padding:"0",margin:"0"});const table=document.createElement("table");table.className="rdp-month_grid";table.style.cssText="width:100%;table-layout:fixed;border-collapse:collapse;border-spacing:0";body.style.visibility="visible";body.querySelectorAll("[id],[data-date],[tabindex]").forEach(node=>{node.removeAttribute("id");node.removeAttribute("data-date");node.setAttribute("tabindex","-1");});table.append(body);frame.append(table);viewport.append(frame);return frame;};
+      const oldFrame=snapshot(outgoing);
+      root.append(viewport);
+      const options={duration:280,easing:"cubic-bezier(.2,0,0,1)",fill:"both" as const};
+      const oldAnimation=oldFrame.animate([{transform:"translateY(0)"},{transform:"translateY("+(-direction*100)+"%)"}],options);
+      // Clip the moving live rows to their resting viewport; keep them interactive.
+      const entryClip=direction>0?"inset(0 0 100% 0)":"inset(100% 0 0 0)";
+      const newAnimation=grid.animate([{transform:"translateY("+(direction*100)+"%)",clipPath:entryClip},{transform:"translateY(0)",clipPath:"inset(0)"}],options);
+      let cleaned=false;
+      const clean=()=>{if(cleaned)return;cleaned=true;oldAnimation.cancel();newAnimation.cancel();viewport.remove();};
+      void Promise.allSettled([oldAnimation.finished,newAnimation.finished]).then(clean);
+      return()=>{oldAnimation.cancel();newAnimation.cancel();clean();};
+    }, [month, mode, reducedMotion, dir]);
+    useEffect(() => { setMonth(current => { const next = library.startOfMonth(new Date(Math.max(minimum.getTime(),Math.min(maximum.getTime(),current.getTime())))); return next.getTime() === current.getTime() ? current : next; }); setView(initialView === "month" ? "months" : initialView === "year" ? "year" : "days"); }, [library]);
+    const navigate = useCallback((date: Date) => {
       let next = library.startOfMonth(date);
       if (minimum && next < library.startOfMonth(minimum)) next = library.startOfMonth(minimum);
       if (maximum && next > library.startOfMonth(maximum)) next = library.startOfMonth(maximum);
+      if(next.getTime()!==month.getTime()&&mode==="expressive"&&!reducedMotion&&view==="days") outgoingMonth.current=(container.current?.querySelector<HTMLElement>(".rdp-weeks")?.cloneNode(true) as HTMLElement)??null;
       setMonth(current => current.getTime() === next.getTime() ? current : next);
-    };
+    },[library,minimum.getTime(),maximum.getTime(),month,mode,reducedMotion,view]);
     const openView = (next: CalendarView) => {
       if (view === "days" && container.current) {
         const width = container.current.querySelector<HTMLElement>(".mf-calendar")?.offsetWidth;
@@ -229,9 +341,10 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
     };
     useEffect(() => {
       const element = container.current;
-      if (!element || disabled) return;
+      wheelDelta.current = 0;
+      if (!element || disabled || hideNavigation || view !== "days") return;
       const wheel = (event: WheelEvent) => {
-        if (event.defaultPrevented || event.ctrlKey || !event.deltaY || (event.target as Element).closest(".mf-calendar-year-editor")) return;
+        if (event.defaultPrevented || event.ctrlKey || !event.deltaY) return;
         event.preventDefault();
         const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? element.clientHeight : 1);
         if (Math.sign(delta) !== Math.sign(wheelDelta.current)) wheelDelta.current = 0;
@@ -240,27 +353,34 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
       };
       element.addEventListener("wheel", wheel, { passive: false });
       return () => element.removeEventListener("wheel", wheel);
-    });
+    },[disabled,hideNavigation,view,library,month,navigate]);
+    const monthOptions=useMemo(()=>{const options:Date[]=[];if(view!=="months")return options;for(let date=library.startOfYear(month),i=0;i<14&&library.getYear(date)===library.getYear(month);i++,date=library.addMonths(date,1))options.push(date);return options;},[library,month,view]);
     const minimumYear = minimum ? library.getYear(minimum) : 1;
     const maximumYear = maximum ? library.getYear(maximum) : calendar === "persian" ? 3000 : 9999;
     const formatters = useMemo(() => ({
+      formatDay: (date: Date) => library.format(date, "d"),
       formatWeekdayName: (date: Date) => library.format(date, calendar === "persian" && locale === "fa" ? "ccccc" : "cccccc"),
     }), [library, calendar, locale]);
+    const labels = useMemo(() => {
+      const formatter = new Intl.DateTimeFormat(resolvePickerLocale(givenLocale ?? locale), { calendar: calendarIntlId[calendar], dateStyle: "full" });
+      const names=new Map<number,string>();
+      return { labelDayButton: (date: Date) => {
+        const key=date.getTime(),cached=names.get(key);if(cached!==undefined)return cached;
+        const name=formatter.format(date);if(names.size>=128)names.clear();names.set(key,name);return name;
+      } };
+    }, [givenLocale, locale, calendar]);
     const common = {
       dir,
-      animate: mode === "expressive" && !reducedMotion,
-      disableNavigation: disabled,
-      locale:
-        calendar === "persian"
-          ? locale === "fa"
-            ? jalaliFa
-            : jalaliEn
-          : locale === "fa"
-            ? faIR
-            : enUS,
+      // Keep one interactive month. DayPicker's outgoing clone mounted a second
+      // full set of fluid buttons on every page change.
+      animate: false,
+      disableNavigation: disabled || hideNavigation,
+      locale: library.options.locale,
+      weekStartsOn:library.options.weekStartsOn,
       numerals: "latn" as const,
       dateLib: library,
       formatters,
+      labels,
       month,
       onMonthChange: navigate,
       startMonth: minimum ? library.startOfMonth(minimum) : undefined,
@@ -270,18 +390,30 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
         : [
             ...(minimum ? [{ before: minimum }] : []),
             ...(maximum ? [{ after: maximum }] : []),
+            ...(specialDates?.filter(item => item.disabled).map(item => parseDateOnly(item.date)).filter((date): date is Date => !!date) ?? []),
           ],
       className: "mf-calendar",
       navLayout: "around" as const,
       fixedWeeks: false,
       showOutsideDays,
+      hideWeekdays,
       components: calendarComponents,
     };
     return (
-      <CalendarNavigation.Provider value={{ library, view, openView, monthButton, yearButton, disabled, size, showOutsideDays }}>
-      <div {...props} ref={node => { container.current = node; if (typeof ref === "function") ref(node); else if (ref) ref.current = node; }} className={cx("mf-calendar-wrap", className)} data-calendar-view={view}
+      <CalendarNavigation.Provider value={{ library, view, openView, monthButton, yearButton, disabled, size, showOutsideDays, specialDates }}>
+      <div {...props} ref={node => {
+        container.current = node;
+        if (node) Object.assign(node, {
+          goToDate: (date: Date | string) => { const next = typeof date === "string" ? parseDateOnly(date) : date; if (next && !Number.isNaN(next.getTime())) navigate(next); },
+          nextMonth: () => navigate(library.addMonths(month, 1)), prevMonth: () => navigate(library.addMonths(month, -1)),
+          nextYear: () => navigate(library.addYears(month, 1)), prevYear: () => navigate(library.addYears(month, -1)),
+          showDayView: () => setView("days"), showMonthView: () => setView("months"), showYearView: () => setView("year"),
+          getCurrentView: () => view === "days" ? "day" : view === "months" ? "month" : "year",
+        });
+        setRef(ref, node);
+      }} className={cx("mf-calendar-wrap", className)} data-calendar-view={view} data-calendar-motion={mode==="expressive"&&!reducedMotion||undefined} data-calendar-selection={selection}
         onKeyDown={event => { props.onKeyDown?.(event); if (event.key === "Escape" && view !== "days") { event.preventDefault(); event.stopPropagation(); closeView(); } }}>
-        <div className="mf-calendar-header">
+        <div className="mf-calendar-header" hidden={hideNavigation}>
           <CalendarNavButton className="rdp-button_previous" aria-label={locale==="fa"?"ماه قبل":"Go to the Previous Month"} aria-disabled={disabled||!!(minimum&&month<=library.startOfMonth(minimum))} disabled={disabled||!!(minimum&&month<=library.startOfMonth(minimum))} onClick={()=>navigate(library.addMonths(month,-1))}/>
           <CalendarCaption date={month}/>
           <CalendarNavButton className="rdp-button_next" aria-label={locale==="fa"?"ماه بعد":"Go to the Next Month"} aria-disabled={disabled||!!(maximum&&month>=library.startOfMonth(maximum))} disabled={disabled||!!(maximum&&month>=library.startOfMonth(maximum))} onClick={()=>navigate(library.addMonths(month,1))}/>
@@ -292,14 +424,15 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
             {...common}
             mode="single"
             selected={selectedDate}
-            onSelect={(date) => set(date ? toDateOnly(date) : undefined)}
+            onSelect={(date, clicked, _modifiers, event) => { if(!library.isSameMonth(clicked,month)){navigate(clicked);return;}onDaySelect?.(toDateOnly(clicked), event); set(date ? toDateOnly(date) : undefined); }}
           />
-        ) : (
+        ) : selection === "multiple" ? <DayPicker {...common} mode="multiple" selected={dates.map(parseDateOnly).filter((date):date is Date=>!!date)} onSelect={(next,clicked,_modifiers,event)=>{if(!library.isSameMonth(clicked,month)){navigate(clicked);return;}onDaySelect?.(toDateOnly(clicked),event);onDatesChange?.((next??[]).map(toDateOnly));}}/> : (
           <DayPicker
             {...common}
             mode="range"
             selected={selectedRange}
-            onSelect={(next, clicked) => {
+            onSelect={(next, clicked, _modifiers, event) => {
+              if(!library.isSameMonth(clicked,month)){navigate(clicked);return;}onDaySelect?.(toDateOnly(clicked), event);
               if (range?.from && toDateOnly(clicked) < range.from) {
                 onRangeChange?.({ from: toDateOnly(clicked), to: undefined });
               } else onRangeChange?.({
@@ -310,209 +443,26 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
           />
         )}
         {view === "months" && <div className="mf-calendar-month-grid" role="group" aria-label={locale === "fa" ? "انتخاب ماه" : "Choose month"}>
-          {Array.from({ length: 12 }, (_, i) => {
-            const date = library.startOfMonth(library.setMonth(month, i));
+          {monthOptions.map((date,i) => {
             const unavailable = !!((minimum && library.endOfMonth(date) < minimum) || (maximum && date > maximum));
             return <button type="button" key={i} className={cx("mf-button mf-scale--sm mf-calendar-month", library.getMonth(month) === i ? "mf-button--filled mf-variant--primary" : "mf-variant--ghost")} aria-label={`${library.format(date, "LLLL")}, ${localizeDigits(String(i + 1), locale)}`} disabled={disabled || unavailable} aria-pressed={library.getMonth(month) === i} onClick={() => { navigate(date); closeView(); }}>
               <span>{library.format(date, "LLLL")}<small>{new Intl.NumberFormat(locale === "fa" ? "fa-IR" : "en-US").format(i + 1)}</small></span>
             </button>;
           })}
         </div>}
-        {view === "year" && <CalendarYearEditor year={library.getYear(month)} min={minimumYear} max={maximumYear} disabled={disabled} locale={locale}
-          onApply={year => { navigate(library.setYear(month, year)); closeView(); }} />}
+        {view === "year" && <>
+          <CalendarYearList year={library.getYear(month)} min={minimumYear} max={maximumYear} disabled={disabled} locale={locale} onSelect={year => { navigate(library.setYear(month, year)); setView("months"); }} />
+        </>}
         </AutoHeight>
       </div>
       </CalendarNavigation.Provider>
     );
   },
 );
-export interface DatePickerProps extends FieldAppearanceProps {
-  label: string;
-  value?: DateOnly;
-  defaultValue?: DateOnly;
-  onValueChange?: (value: DateOnly | undefined) => void;
-  calendar?: CalendarSystem;
-  min?: DateOnly;
-  max?: DateOnly;
-  disabled?: boolean;
-  hint?: ReactNode;
-  error?: ReactNode;
-  className?: string;
-}
-const PickerCalendar = memo(Calendar);
-const emptyDateMask = "----/--/--";
-export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
-  function DatePicker(rawProps, ref) {
-    const { label, value, defaultValue, onValueChange, calendar: givenCalendar, min, max, disabled, hint, error, className } =
-      useAppearanceProps({ ...rawProps, variant: "outline" });
-    const [selected, set] = useControllable<DateOnly | undefined>(value, defaultValue, onValueChange);
-    const [open, setOpen] = useState(false);
-    const { locale } = useMaterialFluid();
-    const calendar = givenCalendar ?? (locale === "fa" ? "persian" : "gregorian");
-    const library = useMemo(() => createCalendarLibrary(calendar, locale), [calendar, locale]);
-    const trigger = useRef<HTMLButtonElement | null>(null);
-    const id = useId();
-    const latestSet = useLatest(set);
-    const chooseDate = useCallback((date: DateOnly | undefined) => { latestSet.current(date); setOpen(false); }, [latestSet]);
-    const selectedDate = parseDateOnly(selected);
-    const displayed = selectedDate ? library.format(selectedDate, "yyyy/MM/dd") : "";
-    return <FormField label={label} htmlFor={id} hint={hint} error={error} descriptionId={`${id}-help`} className={cx(className, "mf-choice-field mf-date-field")}>
-      <Pop.Root open={open} onOpenChange={setOpen}>
-        <Pop.Trigger ref={node => { trigger.current = node; setRef(ref, node); }} id={id} disabled={disabled} className="mf-select-trigger"
-          aria-invalid={!!error || undefined} aria-describedby={hint || error ? `${id}-help` : undefined}
-          onKeyDown={event => { if (event.key === "ArrowDown" && !disabled) { event.preventDefault(); setOpen(true); } }}>
-          <span className="mf-trigger-value" dir="ltr">{displayed || emptyDateMask}</span>
-          <FieldTriggerIcon />
-        </Pop.Trigger>
-      <Portal className={className}>
-        <PickerContent aria-label={label} className="mf-floating mf-date-popover" sideOffset={8} align="start"
-          onCloseAutoFocus={event => { event.preventDefault(); trigger.current?.focus(); }}>
-          <PickerCalendar showOutsideDays={false} key={`${calendar}-${selected?.slice(0, 7) ?? "empty"}`} calendar={calendar} min={min} max={max} disabled={disabled} value={selected} onValueChange={chooseDate} />
-        </PickerContent>
-      </Portal>
-      </Pop.Root>
-    </FormField>;
-  },
-);
-export interface DateRangePickerProps extends Omit<
-  DatePickerProps,
-  "value" | "defaultValue" | "onValueChange"
-> {
-  value?: DateRangeValue;
-  defaultValue?: DateRangeValue;
-  onValueChange?: (value: DateRangeValue) => void;
-}
-export const DateRangePicker = forwardRef<
-  HTMLButtonElement,
-  DateRangePickerProps
->(function DateRangePicker(rawProps, ref) {
-  const {
-    label,
-    value,
-    defaultValue = {},
-    onValueChange,
-    calendar: givenCalendar,
-    min,
-    max,
-    disabled,
-    hint,
-    error,
-    className,
-  } = useAppearanceProps({ ...rawProps, variant: "outline" });
+export { DatePicker, DateRangePicker, type DatePickerProps, type DateRangePickerProps, type DatePickerHandle, type DatePickerEvents } from "./datepicker";
+export type { DatePickerSpecialDate, DatePickerChange } from "./datepicker-state";
+export type { DatePickerInput, DatePickerValue, DatePickerVariant, DatePickerSelectionMode, DatePickerView } from "./datepicker-values";
+export { TimePicker, type TimePickerProps, type TimePickerHandle, type TimePickerEvents } from "./timepicker";
+export type { TimeValue, TimePickerType, TimePickerFormat, TimePickerOrientation, TimePickerUnit } from "./timepicker-state";
 
-  const [range, set] = useControllable(value, defaultValue, onValueChange);
-  const { locale } = useMaterialFluid();
-  const calendar = givenCalendar ?? (locale === "fa" ? "persian" : "gregorian");
-  const library = useMemo(() => createCalendarLibrary(calendar, locale), [calendar, locale]);
-  const rangeDate = (value?: DateOnly) => {
-    const date = parseDateOnly(value);
-    return date ? localizeDigits(library.format(date, "yyyy/MM/dd"), locale) : emptyDateMask;
-  };
-  const id = useId();
-  return (
-    <FormField
-      label={label}
-      htmlFor={id}
-      hint={hint}
-      error={error}
-      descriptionId={`${id}-help`}
-      className={className}
-    >
-      <Pop.Root>
-        <Pop.Trigger
-          ref={ref}
-          id={id}
-          disabled={disabled}
-          className="mf-select-trigger"
-          aria-invalid={!!error || undefined}
-          aria-describedby={hint || error ? `${id}-help` : undefined}
-        >
-          <span className="mf-trigger-value" dir="ltr">{`${rangeDate(range.from)} - ${rangeDate(range.to)}`}</span>
-          <FieldTriggerIcon />
-        </Pop.Trigger>
-        <Portal className={className}>
-          <PickerContent
-            aria-label={label} className="mf-floating mf-date-popover"
-            sideOffset={8}
-            align="start"
-          >
-            <Calendar
-              showOutsideDays={false}
-              calendar={calendar}
-              min={min}
-              max={max}
-              selection="range"
-              range={range}
-              onRangeChange={set}
-            />
-          </PickerContent>
-        </Portal>
-      </Pop.Root>
-    </FormField>
-  );
-});
-export interface TimePickerProps extends TextFieldProps { hourFormat?: 12 | 24; }
-export const TimePicker = forwardRef<HTMLInputElement, TimePickerProps>(
-  function TimePicker({ hourFormat = 24, ...props }, ref) {
-    const [internal, setInternal] = useState(String(props.defaultValue ?? ""));
-    const value = props.value === undefined ? internal : String(props.value ?? "");
-    const [open, setOpen] = useState(false);
-    const [hours, setHours] = useState("00");
-    const [period, setPeriod] = useState("AM");
-    const [minutes, setMinutes] = useState("00");
-    const [seconds, setSeconds] = useState("00");
-    const input = useRef<HTMLInputElement | null>(null);
-    const anchor = useRef<HTMLDivElement | null>(null);
-    const panelId = useId();
-    const { locale } = useMaterialFluid();
-    const t = (en: string, fa: string) => locale === "fa" ? fa : en;
-    const hasSeconds = value.split(":").length > 2 || props.step === "any" || (props.step !== undefined && Number(props.step) % 60 !== 0);
-    const timeValue = (text: string) => text.split(":").reduce((total, part, index) => total + Number(part) * (index === 0 ? 3600 : index === 1 ? 60 : 1), 0);
-    const canonicalHour = hourFormat === 12 ? Number(hours) % 12 + (period === "PM" ? 12 : 0) : Number(hours);
-    const displayValue = value ? `${hourFormat === 12 ? String(Number(value.split(":")[0]) % 12 || 12).padStart(2, "0") : value.split(":")[0]}:${value.split(":").slice(1).join(":")}${hourFormat === 12 ? Number(value.split(":")[0]) >= 12 ? " PM" : " AM" : ""}` : "";
-    const candidate = `${String(canonicalHour).padStart(2, "0")}:${minutes.padStart(2, "0")}${hasSeconds ? `:${seconds.padStart(2, "0")}` : ""}`;
-    const valid = /^\d{2}:\d{2}(?::\d{2})?$/.test(candidate) && hours !== "" && minutes !== "" && (hourFormat === 12 ? Number(hours) >= 1 && Number(hours) <= 12 : Number(hours) >= 0 && Number(hours) < 24) && Number(minutes) < 60 && (!hasSeconds || (seconds !== "" && Number(seconds) < 60))
-      && (!props.min || timeValue(candidate) >= timeValue(String(props.min))) && (!props.max || timeValue(candidate) <= timeValue(String(props.max)))
-      && (props.step === "any" || (timeValue(candidate) - timeValue(String(props.min ?? "00:00"))) % Number(props.step ?? 60) === 0);
-    const changeOpen = (next: boolean) => {
-      if (next && (props.disabled || props.readOnly)) return;
-      if (next) {
-        const parts = (value || "00:00").split(":");
-        setPeriod(Number(parts[0]) >= 12 ? "PM" : "AM");
-        setHours(hourFormat === 12 ? String(Number(parts[0]) % 12 || 12).padStart(2, "0") : parts[0] ?? "00"); setMinutes(parts[1] ?? "00"); setSeconds(parts[2] ?? "00");
-      }
-      setOpen(next);
-    };
-    const apply = () => {
-      if (!valid || !input.current || props.disabled || props.readOnly) return;
-      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(input.current, candidate);
-      input.current.dispatchEvent(new Event("input", { bubbles: true }));
-      setOpen(false);
-    };
-    return <Pop.Root open={open} onOpenChange={changeOpen}>
-      <Pop.Anchor virtualRef={anchor} /><div>
-        <TextField {...props} controlRef={anchor} className={cx(props.className, "mf-time-field mf-choice-field")} ref={node => { input.current = node; setRef(ref, node); }} type="time" value={value} defaultValue={undefined}
-          valueOverlay={<span className="mf-time-display">{localizeDigits(displayValue, locale)}</span>} valueOverlayActive={!!value}
-          aria-haspopup="dialog" aria-expanded={open} aria-controls={panelId}
-          onChange={event => { setInternal(event.currentTarget.value); props.onChange?.(event); }}
-          onClick={event => { props.onClick?.(event); if (!event.defaultPrevented && !props.disabled && !props.readOnly) { event.preventDefault(); changeOpen(true); } }}
-          onKeyDown={event => { props.onKeyDown?.(event); if (!event.defaultPrevented && ["Enter", " ", "ArrowDown"].includes(event.key)) { event.preventDefault(); changeOpen(true); } }}
-          trailing={<IconButton variant="ghost" size="sm" label={t("Choose time", "انتخاب زمان")} disabled={props.disabled || props.readOnly} onClick={() => changeOpen(!open)}><AnimatedIcon name="chevron-down" size={28} /></IconButton>} />
-      </div>
-      <Portal className={props.className}>
-        <PickerContent id={panelId} role="dialog" aria-label={t("Set time", "تنظیم زمان")} className="mf-floating mf-time-popover" sideOffset={8} align="start"
-          onInteractOutside={event => { if (anchor.current?.contains(event.target as Node)) event.preventDefault(); }}
-          onCloseAutoFocus={event => { event.preventDefault(); input.current?.focus(); }}>
-          <div className="mf-time-goal-grid" data-seconds={hasSeconds || undefined} dir="ltr">
-            <NumberField presentation="goal" label={t("Hours", "ساعت")} value={hours} min={hourFormat === 12 ? 1 : 0} max={hourFormat === 12 ? 12 : 23} onChange={event => { const next = event.currentTarget.value; if (next === "" || (/^\d{1,2}$/.test(next) && Number(next) <= (hourFormat === 12 ? 12 : 23) && (hourFormat !== 12 || Number(next) >= 1))) setHours(next); else event.currentTarget.value = hours; }} />
-            <span className="mf-time-separator" aria-hidden="true">:</span>
-            <NumberField presentation="goal" label={t("Minutes", "دقیقه")} value={minutes} min={0} max={59} step={!hasSeconds && props.step !== "any" ? Math.max(1, Number(props.step ?? 60) / 60) : 1} onChange={event => { const next = event.currentTarget.value; if (next === "" || (/^\d{1,2}$/.test(next) && Number(next) <= 59)) setMinutes(next); else event.currentTarget.value = minutes; }} />
-            {hasSeconds && <><span className="mf-time-separator" aria-hidden="true">:</span><NumberField presentation="goal" label={t("Seconds", "ثانیه")} value={seconds} min={0} max={59} step={props.step === "any" ? 1 : Math.max(1, Number(props.step ?? 1) % 60)} onChange={event => { const next = event.currentTarget.value; if (next === "" || (/^\d{1,2}$/.test(next) && Number(next) <= 59)) setSeconds(next); else event.currentTarget.value = seconds; }} /></>}
-          </div>
-          {hourFormat === 12 && <ToggleGroup className="mf-time-period" label={t("Period", "بازه زمانی")} value={period} onValueChange={setPeriod} options={[{ value: "AM", label: "AM" }, { value: "PM", label: "PM" }]} />}
-          <div className="mf-time-actions"><Button variant="ghost" size="sm" onClick={() => setOpen(false)}>{t("Cancel", "انصراف")}</Button><Button variant="primary" size="sm" disabled={!valid || props.disabled || props.readOnly} onClick={apply}>{t("Apply time", "تأیید زمان")}</Button></div>
-        </PickerContent>
-      </Portal>
-    </Pop.Root>;
-  },
-);
+export type { DatePickerShortcut } from "./datepicker-shortcuts";

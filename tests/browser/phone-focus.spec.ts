@@ -1,0 +1,28 @@
+import {test,expect} from '@playwright/test';
+for(const config of [{locale:'en',theme:'light',width:1280},{locale:'fa',theme:'dark',width:390}])test(`phone editing verification and country scrolling ${config.locale}`,async({page})=>{
+ await page.setViewportSize({width:config.width,height:900});
+ await page.addInitScript(config=>localStorage.setItem('materialfluid.preferences',JSON.stringify(config)),config);
+ await page.goto('/#/components/text-field');await page.locator('#example-presets button[data-value="phone"]').click();
+ const form=page.locator('.text-field-preview'),phone=form.locator('input[type="tel"]'),country=form.getByRole('combobox');
+ await phone.fill('+12025550123');await expect(phone).toHaveValue('202 555 0123');
+ await expect(form.locator('.mf-character-count')).toHaveCount(0);
+ expect(await country.evaluate(e=>getComputedStyle(e).fontSize)).toBe(await phone.evaluate(e=>getComputedStyle(e).fontSize));
+ const art=await form.locator('[data-field-leading-icon]').boundingBox(),flag=await form.locator('.mf-phone-country-flag').boundingBox();
+ expect(config.locale==='fa'?art!.x>flag!.x:art!.x<flag!.x).toBe(true);
+ await country.click();await expect(country).toHaveValue('+1');await expect(phone).toHaveValue('202 555 0123');
+ expect(await form.locator('.mf-phone-country-flag').evaluate(e=>({border:getComputedStyle(e).borderWidth,outline:getComputedStyle(e).outlineWidth}))).toEqual({border:'0px',outline:'0px'});
+ const list=page.locator('.mf-phone-country-options');
+ expect(await list.evaluate(e=>e.scrollHeight>e.clientHeight)).toBe(true);
+ await list.hover();await page.mouse.wheel(0,400);await expect.poll(()=>list.evaluate(e=>e.scrollTop)).toBeGreaterThan(100);
+ await country.fill('Iran');await expect(page.getByRole('option')).toHaveCount(1);await page.keyboard.press('Enter');
+ await expect(country).toHaveValue('+98');expect((await phone.inputValue()).replace(/\D/g,'')).toBe('2025550123');
+ await phone.fill('+989121234567');await expect(phone).toHaveValue('912 123 4567');await phone.blur();expect(await phone.evaluate(e=>(e as HTMLInputElement).checkValidity())).toBe(true);
+ await phone.fill('2222222222');await phone.blur();expect(await phone.evaluate(e=>(e as HTMLInputElement).checkValidity())).toBe(false);
+ await phone.fill('91212345678');await expect(phone).toHaveAttribute('aria-invalid','true');expect(await phone.evaluate(e=>(e as HTMLInputElement).validationMessage)).toMatch(/10/);
+ await phone.fill('9121234567');await phone.blur();expect(await phone.evaluate(e=>(e as HTMLInputElement).checkValidity())).toBe(true);
+ await phone.focus();await phone.evaluate(e=>(e as HTMLInputElement).setSelectionRange(4,4));await phone.press('Backspace');
+ expect((await phone.inputValue()).replace(/\D/g,'')).toBe('911234567');
+ await country.click();await expect(country).toHaveValue('+98');await country.fill('zzzzz');await expect(page.getByRole('option')).toHaveCount(0);await page.keyboard.press('Escape');await expect(country).toHaveValue('+98');
+ await form.screenshot({path:`.work/phone-final-${config.locale}.png`});
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+});

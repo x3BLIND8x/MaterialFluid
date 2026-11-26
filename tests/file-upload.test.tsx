@@ -15,7 +15,7 @@ function choose() {
   return input;
 }
 function setup(onUpload?: (file: File, options: FileUploadOptions) => Promise<void>) {
-  return render(<MaterialFluidProvider motion="minimal"><form><FileInput label="Attachment" onUpload={onUpload} /></form></MaterialFluidProvider>);
+  return render(<MaterialFluidProvider motion="expressive"><form><FileInput label="Attachment" onUpload={onUpload} /></form></MaterialFluidProvider>);
 }
 describe("file upload lifecycle", () => {
   it("reports actual progress and only marks success after the upload resolves", async () => {
@@ -54,7 +54,7 @@ describe("file upload lifecycle", () => {
     expect(options.signal.aborted).toBe(true);
     expect(input.files?.length).toBe(0);
     await act(async () => { options.onProgress(70); finish(); });
-    expect(screen.queryByRole("progressbar")).toBeNull();
+    await waitFor(() => expect(screen.queryByRole("progressbar")).toBeNull());
     expect(screen.queryByText("Uploaded")).toBeNull();
   });
   it("aborts uploads on reset and unmount", async () => {
@@ -64,7 +64,7 @@ describe("file upload lifecycle", () => {
     await waitFor(() => expect(signals.length).toBe(1));
     await act(async () => { fireEvent.reset(container.querySelector("form")!); });
     expect(signals[0].aborted).toBe(true);
-    expect(screen.queryByRole("listitem")).toBeNull();
+    await waitFor(() => expect(screen.queryByRole("listitem")).toBeNull());
     choose();
     await waitFor(() => expect(signals.length).toBe(2));
     unmount();
@@ -98,7 +98,7 @@ describe("file selection limits", () => {
   it("enforces the combined limit for browsing and dropping without losing existing files", async () => {
     transferStub();
     const upload = vi.fn().mockResolvedValue(undefined);
-    const { container } = render(<MaterialFluidProvider motion="minimal"><FileInput multiple maxFiles={2} label="Attachment" onUpload={upload} /></MaterialFluidProvider>);
+    const { container } = render(<MaterialFluidProvider motion="expressive"><FileInput multiple maxFiles={2} label="Attachment" onUpload={upload} /></MaterialFluidProvider>);
     const input = choose();
     await waitFor(() => expect(upload).toHaveBeenCalledTimes(1));
     const extra = [new File(["a"], "a.pdf"), new File(["b"], "b.pdf")];
@@ -118,7 +118,7 @@ describe("file selection limits", () => {
     expect(Array.from(input.files ?? [])).toEqual([file, extra[0]]);
   });
   it("exposes the default maximum and Persian digits", () => {
-    render(<MaterialFluidProvider locale="fa" motion="minimal"><FileInput multiple label="پیوست" /></MaterialFluidProvider>);
+    render(<MaterialFluidProvider locale="fa" motion="expressive"><FileInput multiple label="پیوست" /></MaterialFluidProvider>);
     expect(screen.getByText("حداکثر ۵ فایل")).toBeTruthy();
   });
   it("retries only the failed file and preserves completed uploads", async () => {
@@ -130,7 +130,7 @@ describe("file selection limits", () => {
       attempts.set(item, count);
       return item === other && count === 1 ? Promise.reject(new Error("offline")) : Promise.resolve();
     });
-    render(<MaterialFluidProvider motion="minimal"><FileInput multiple label="Attachment" onUpload={upload} /></MaterialFluidProvider>);
+    render(<MaterialFluidProvider motion="expressive"><FileInput multiple label="Attachment" onUpload={upload} /></MaterialFluidProvider>);
     const input = screen.getByLabelText("Attachment");
     Object.defineProperty(input, "files", { configurable: true, writable: true, value: [file, other] });
     fireEvent.change(input);

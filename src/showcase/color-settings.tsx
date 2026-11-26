@@ -197,7 +197,7 @@ export function ColorSettings({
     <div className="color-setting" key={key}>
       <Slider
         label={fa ? persian : en}
-        size="sm"
+        size="md"
         value={[value[key]]}
         min={colorBehaviorRanges[key][0]}
         max={colorBehaviorRanges[key][1]}
@@ -232,7 +232,7 @@ export function ColorSettings({
         options={[{value:'neutral',label:fa?'خنثی + رنگ پایه':'Neutral + seed'},{value:'standard',label:fa?'پالت اصلی':'Original palette'}]} />
       {colorPreset === 'neutral' && colorDesign === 'material' && <>
         <p className="settings-note">{fa ? "سطوح خنثی، رنگ اصلی روشن و متن تیره. اشباع رنگ تأکیدی و ته‌رنگ سطح را جدا تنظیم کنید." : "Neutral surfaces with light primary fills and dark text. Tune accent strength and surface tint independently."}</p>
-        {(['surfaceTint','accentStrength'] as const).map(key => <div className="color-setting" key={key}><Slider size="sm" label={key === 'surfaceTint' ? (fa?'ته‌رنگ سطوح خنثی':'Surface tint') : (fa?'شدت رنگ تأکیدی':'Accent strength')} min={0} max={100} step={1} value={[neutralColors[key]]} showValue={false} onValueChange={([next])=>onNeutralColorsChange({...neutralColors,[key]:next})}/><output dir="ltr">{neutralColors[key]}%</output></div>)}
+        {(['surfaceTint','accentStrength'] as const).map(key => <div className="color-setting" key={key}><Slider size="md" label={key === 'surfaceTint' ? (fa?'ته‌رنگ سطوح خنثی':'Surface tint') : (fa?'شدت رنگ تأکیدی':'Accent strength')} min={0} max={100} step={1} value={[neutralColors[key]]} showValue={false} onValueChange={([next])=>onNeutralColorsChange({...neutralColors,[key]:next})}/><output dir="ltr">{neutralColors[key]}%</output></div>)}
       </>}
       <div className="color-design-control">
         <span>{fa ? "طراحی رنگ کامپوننت‌ها" : "Component colors"}</span>

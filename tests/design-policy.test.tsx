@@ -80,7 +80,7 @@ describe("shared design policy", () => {
   });
   it("renders four weeks for February 2026 without adding a blank row", () => {
     const { container } = render(
-      <MaterialFluidProvider motion="minimal">
+      <MaterialFluidProvider motion="expressive">
         <Calendar calendar="gregorian" defaultValue="2026-02-14" />
       </MaterialFluidProvider>,
     );
@@ -91,7 +91,7 @@ describe("shared design policy", () => {
   });
   it("fills separated progress segments proportionally", () => {
     const { container } = render(
-      <MaterialFluidProvider motion="minimal">
+      <MaterialFluidProvider motion="expressive">
         <Progress
           label="Upload"
           value={50}
@@ -120,7 +120,7 @@ describe("shared design policy", () => {
   });
   it("exposes status and remaining time with the actual percentage", () => {
     render(
-      <MaterialFluidProvider motion="minimal">
+      <MaterialFluidProvider motion="expressive">
         <Progress
           label="Update"
           value={30}

@@ -55,22 +55,27 @@ test("toggle pill and checkbox also restart on repeated quick clicks", async ({ 
     await control.hover();
     const samplesPromise = artwork.evaluate(async element => {
       const samples: { time: number; scale: number }[] = [];
-      const until = performance.now() + 650;
+      const starts: number[] = [];
+      const down = () => starts.push(performance.now());
+      document.addEventListener("pointerdown", down, true);
+      element.setAttribute("data-press-sampler-ready", "true");
+      const until = performance.now() + 3000;
       while (performance.now() < until) {
         samples.push({ time: performance.now(), scale: new DOMMatrixReadOnly(getComputedStyle(element).transform).a });
         await new Promise(requestAnimationFrame);
       }
-      return samples;
+      document.removeEventListener("pointerdown", down, true);
+      return {samples, starts};
     });
-    const starts: number[] = [];
+    await expect(artwork).toHaveAttribute("data-press-sampler-ready", "true");
     for (let i = 0; i < 3; i++) {
-      starts.push(await page.evaluate(() => performance.now()));
       await page.mouse.down();
       await page.waitForTimeout(10);
       await page.mouse.up();
       if (i < 2) await page.waitForTimeout(45);
     }
-    const samples = await samplesPromise;
+    const {samples, starts} = await samplesPromise;
+    expect(starts).toHaveLength(3);
     for (const start of starts.slice(1)) {
       const after = samples.filter(sample => sample.time >= start + 10 && sample.time <= start + 100);
       expect(Math.max(...after.map(sample => sample.scale)), target.route).toBeGreaterThan(.975);
@@ -119,15 +124,15 @@ test("resize springs real dimensions and surrounding layout", async ({page}) => 
   await expect.poll(async () => (await button.boundingBox())!.height).toBeCloseTo(28, 1);
 });
 
-test("hover fades in both modes without replaying the center color reveal", async ({page}) => {
+test("hover fades with and without reduced motion without replaying the center color reveal", async ({page}) => {
   await page.goto("/#/components/button");
   const button = page.locator(".live-stage").getByRole("button", { name: "Filled",exact:true});
   await button.hover();
   await expect(button).toHaveCSS("transition-property", "background-color, color, border-color");
   await expect(button.locator(".mf-button-color-reveal")).toHaveCount(0);
-  await page.getByRole("button", {name:"Fluid",exact:true}).click();
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await button.hover();
-  await expect(button).toHaveCSS("transition-property", "background-color, color, border-color");
+  await expect(button).toHaveCSS("transition-duration", "0s");
   await expect(button.locator(".mf-button-color-reveal")).toHaveCount(0);
 });
 
@@ -223,33 +228,6 @@ test("button spring timing stays symmetric and preserves corners on long holds",
     .poll(async () => (await measure()).width)
     .toBeCloseTo(initial.width, 1);
 
-  await page.getByRole("button", { name: "Fluid", exact: true }).click();
-  await button.hover();
-  await page.mouse.down();
-  await page.waitForTimeout(300);
-  expect((await measure()).width).toBeCloseTo(initial.width, 1);
-  expect(parseFloat((await measure()).radius)).toBeLessThan(
-    parseFloat(initial.radius),
-  );
-  const rippleProgress = await button
-    .locator(".mf-button-ripple")
-    .evaluate(
-      (element) =>
-        (new DOMMatrix(getComputedStyle(element).transform).a *
-          parseFloat(getComputedStyle(element).opacity)) /
-        0.2,
-    );
-  expect(parseFloat((await measure()).radius)).toBeCloseTo(
-    parseFloat(initial.radius) * (1 - defaultRadiusReduction * rippleProgress),
-    0,
-  );
-  await expect(button.locator(".mf-button-ripple")).toHaveCSS("opacity", "0.2");
-  await button.screenshot({
-    path: ".impeccable/review/button-minimal-ripple.png",
-  });
-  await page.mouse.up();
-  await expect(button.locator(".mf-button-ripple")).toHaveCount(0);
-  await expect.poll(async () => (await measure()).radius).toBe(initial.radius);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await button.hover();
   await page.mouse.down();
@@ -299,55 +277,12 @@ test("quick release finishes the ripple before fading it out", async ({
   await expect(ripple).toHaveCount(0);
 });
 
-test("minimal rapid clicks preserve the existing radius progress", async ({
-  page,
-}) => {
-  await page.goto("/#/components/button");
-  await page.getByRole("button", { name: "Fluid", exact: true }).click();
-  const button = page.locator(".live-stage").getByRole("button", { name: "Filled",
-    exact: true,
-  });
-  const radius = () =>
-    button.evaluate((el) => parseFloat(getComputedStyle(el).borderRadius));
-  await button.hover();
-  await page.mouse.down();
-  await page.waitForTimeout(400);
-  const before = await radius();
-  await page.mouse.up();
-  await page.waitForTimeout(20);
-  const continuity = button.evaluate(async (el) => {
-    const frames: number[] = [];
-    const start = performance.now();
-    while (performance.now() - start < 180) {
-      frames.push(parseFloat(getComputedStyle(el).borderRadius));
-      await new Promise(requestAnimationFrame);
-    }
-    return frames;
-  });
-  await page.mouse.down();
-  await page.waitForTimeout(30);
-  await expect(button.locator(".mf-button-ripple")).toHaveCount(2);
-  await page.mouse.up();
-  const frames = await continuity;
-  expect(
-    Math.max(...frames.slice(1).map((value, i) => Math.abs(value - frames[i]))),
-  ).toBeLessThan(3);
-  for (let i = 0; i < 3; i++) {
-    await page.mouse.down();
-    await page.waitForTimeout(25);
-    await page.mouse.up();
-  }
-  await expect(button.locator(".mf-button-ripple")).toHaveCount(0);
-  await expect.poll(radius).toBeGreaterThan(before + 4);
-});
-
-for (const minimal of [false, true]) {
-  test(`Enter and Space activate once with centered feedback (${minimal ? "minimal" : "fluid"})`, async ({
+for (const reduced of [false, true]) {
+  test(`Enter and Space activate once with centered feedback (${reduced ? "reduced motion" : "fluid"})`, async ({
     page,
   }) => {
     await page.goto("/#/components/button");
-    if (minimal)
-      await page.getByRole("button", { name: "Fluid", exact: true }).click();
+    if (reduced) await page.emulateMedia({ reducedMotion: "reduce" });
     const button = page.locator(".live-stage").getByRole("button", { name: "Filled",
       exact: true,
     });
@@ -395,6 +330,13 @@ test.describe("touch press", () => {
       exact: true,
     });
     await button.scrollIntoViewIfNeeded();
+    await page.evaluate(() => document.fonts.ready);
+    await expect.poll(async () => {
+      const first = (await button.boundingBox())!;
+      await page.waitForTimeout(100);
+      const next = (await button.boundingBox())!;
+      return Math.abs(first.width - next.width) + Math.abs(first.height - next.height);
+    }).toBeLessThan(.05);
     const initial = (await button.boundingBox())!;
     const touch = await page.context().newCDPSession(page);
     await touch.send("Input.dispatchTouchEvent", {

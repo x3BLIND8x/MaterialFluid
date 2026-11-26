@@ -30,7 +30,7 @@ for (const config of [
     test.setTimeout(120000);
     await page.setViewportSize({ width: config.width, height: 900 });
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.addInitScript(value => localStorage.setItem("materialfluid.preferences", JSON.stringify(value)), { ...config, motion: "minimal" });
+    await page.addInitScript(value => localStorage.setItem("materialfluid.preferences", JSON.stringify(value)), { ...config, motion: "expressive" });
     const errors: string[] = []; page.on("pageerror", error => errors.push(error.message));
     for (const route of routes) {
       await page.goto(`/#/${route}`);

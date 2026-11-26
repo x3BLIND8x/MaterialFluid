@@ -1,0 +1,119 @@
+.mf-root .mf-datepicker-field { display:flex; align-items:center; gap:4px; padding-inline:8px 3px; }
+.mf-datepicker-field > .mf-input { flex:1; min-width:0; width:0; }
+.mf-root .mf-datepicker-surface { display:none; box-sizing:border-box; flex-direction:column; gap:12px; padding:12px; border:1px solid var(--mf-outline-stroke); border-radius:calc(var(--mf-ui-radius,24px) + 13px); background:var(--mf-outline-surface); color:var(--mf-on-outline-surface); font:inherit; max-height:calc(100dvh - 16px); overflow:auto; }
+.mf-root .mf-datepicker-surface:is([open],:popover-open) { display:flex; }
+.mf-root .mf-datepicker-surface[data-presentation="docked"] { position:fixed; inset:var(--mf-picker-top) auto auto var(--mf-picker-left); margin:0; max-width:calc(100vw - 16px); }
+.mf-datepicker-surface::backdrop { background:rgb(0 0 0 / .32); }
+.mf-root .mf-datepicker-surface[data-presentation="docked"]::backdrop { background:transparent; }
+.mf-root .mf-datepicker-surface[data-presentation="fullscreen"] { position:fixed; inset:0; margin:0; width:100%; max-width:none; height:100dvh; max-height:none; padding:16px; border-radius:calc(var(--mf-ui-radius,24px) + 17px); overflow:hidden; }
+.mf-datepicker-heading { display:flex; align-items:center; gap:8px; }
+.mf-datepicker-heading > div { flex:1; min-width:0; }
+.mf-datepicker-heading p { margin:0 0 8px; }
+.mf-datepicker-heading strong { display:block; font-size:1.35em; overflow-wrap:anywhere; }
+.mf-datepicker-footer { display:flex; justify-content:flex-end; gap:8px; }
+.mf-datepicker-entries { display:flex; flex-wrap:wrap; gap:12px; }
+.mf-datepicker-entries > * { flex:1; min-width:min(160px,100%); }
+.mf-datepicker-full-calendar { display:flex; flex-direction:column; flex:1; min-height:0; align-items:center; overflow:auto; }
+.mf-root .mf-datepicker-surface[data-presentation="fullscreen"] .mf-datepicker-full-calendar > .mf-calendar-wrap { flex:none; width:min(calc(7 * var(--mf-calendar-cell) + 16px),100%); }
+.mf-root .mf-calendar-header[hidden] { display:none; }
+.mf-calendar-year-wheel { position:relative; height:240px; overflow:hidden; }
+.mf-calendar-years { position:relative; height:240px; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; touch-action:pan-y; scrollbar-width:none; user-select:none; }
+.mf-calendar-years::-webkit-scrollbar { display:none; }
+.mf-calendar-year-wheel-track { position:relative; }
+.mf-calendar-year-wheel-row { position:absolute; inset-inline:12px; height:48px; display:flex; align-items:center; justify-content:center; }
+.mf-calendar-year-wheel-row > .mf-button { width:100%; height:44px; min-height:44px; font-size:24px; line-height:1.2; font-weight:600; }
+.mf-calendar-year-wheel-focus { position:absolute; inset:96px 12px auto; height:48px; border-block:1px solid var(--mf-outline-stroke); pointer-events:none; }
+@media (prefers-reduced-motion:reduce) { .mf-calendar-year-wheel-row { transform:none !important; } }
+.mf-root .mf-calendar [data-highlight] { text-decoration:underline; text-underline-offset:4px; }
+.mf-root .mf-datepicker-surface[data-animate]:is([open],:popover-open) { animation:mf-datepicker-open var(--mf-datepicker-duration) var(--mf-datepicker-ease); transform-origin:top center; }
+@keyframes mf-datepicker-open { from { opacity:0; scale:.97; } to { opacity:1; scale:1; } }
+@media (prefers-reduced-motion:reduce) { .mf-root .mf-datepicker-surface { animation:none !important; } }
+
+.mf-datepicker-field > .mf-icon-button[hidden] { display:none !important; }
+.mf-datepicker-entry-toolbar { display:flex;justify-content:flex-end; }
+.mf-datepicker-field > .mf-input[readonly] { cursor:text;user-select:text;-webkit-user-select:text; }
+
+.mf-datepicker-field[hidden] { display:none; }
+/* Shared calendar anatomy: circular actions, monotonic color and range motion. */
+.mf-root .mf-calendar { --mf-calendar-day-size:calc(var(--mf-calendar-cell,42px) - 4px); --mf-calendar-range:var(--mf-primary-container); --mf-on-calendar-range:var(--mf-on-primary-container); }
+.mf-root .mf-calendar .rdp-month_grid { table-layout:fixed; border-spacing:0; }
+.mf-root .mf-calendar .rdp-day { position:relative; padding:0; height:var(--mf-calendar-cell,42px); border-radius:0; isolation:isolate; }
+.mf-root .mf-calendar .rdp-day .rdp-day_button.mf-calendar-day { position:relative; z-index:1; display:flex; align-items:center; justify-content:center; flex:none; width:var(--mf-calendar-day-size); height:var(--mf-calendar-day-size); min-width:0; min-height:0; padding:0; margin-inline:auto; border-radius:50%; aspect-ratio:1; color:var(--mf-primary); border:0; background:transparent; transition:background-color 160ms cubic-bezier(.2,0,0,1),color 160ms cubic-bezier(.2,0,0,1),border-color 160ms cubic-bezier(.2,0,0,1); user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent; }
+.mf-root .mf-calendar .rdp-day .mf-calendar-day * { user-select:none; -webkit-user-select:none; }
+.mf-root .mf-calendar .rdp-day .mf-calendar-day .mf-button-content { font-size:14px; line-height:1; font-weight:500; }
+.mf-root .mf-calendar .rdp-day .mf-calendar-day:hover { background:var(--mf-surface-high); }
+.mf-root .mf-calendar .rdp-outside { opacity:1; }
+.mf-root .mf-calendar .rdp-outside:not(.rdp-selected) .mf-calendar-day { color:var(--mf-on-surface-variant); }
+.mf-root .mf-calendar .rdp-selected:not(.rdp-range_middle) .rdp-day_button.mf-calendar-day { background:var(--mf-primary-fill); color:var(--mf-on-primary-fill); border:0; }
+.mf-root .mf-calendar .rdp-today:not(.rdp-selected) .rdp-day_button.mf-calendar-day { outline:1px solid var(--mf-primary); outline-offset:-1px; }
+.mf-root .mf-calendar .rdp-range_middle .rdp-day_button.mf-calendar-day { background:transparent; color:var(--mf-on-calendar-range); }
+.mf-root .mf-calendar :is(.rdp-range_start,.rdp-range_middle,.rdp-range_end) { background:none; border-radius:0; }
+.mf-calendar-range-trail { position:absolute; z-index:0; inset-inline:0; top:50%; height:var(--mf-calendar-day-size); translate:0 -50%; pointer-events:none; opacity:0; background:var(--mf-calendar-range); transition:opacity 160ms cubic-bezier(.2,0,0,1); }
+.mf-calendar-range-trail[data-kind="start"] { mask-image:linear-gradient(to right,transparent 40%,black 60%); }
+.mf-calendar-range-trail[data-kind="end"] { mask-image:linear-gradient(to right,black 40%,transparent 60%); }
+.mf-root[dir="rtl"] .mf-calendar-range-trail[data-kind="start"] { mask-image:linear-gradient(to left,transparent 40%,black 60%); }
+.mf-root[dir="rtl"] .mf-calendar-range-trail[data-kind="end"] { mask-image:linear-gradient(to left,black 40%,transparent 60%); }
+.rdp-range_middle:first-child .mf-calendar-range-trail { mask-image:linear-gradient(to right,transparent,black 18%); }
+.rdp-range_middle:last-child .mf-calendar-range-trail { mask-image:linear-gradient(to right,black 82%,transparent); }
+.mf-calendar-wrap:not([data-calendar-motion]) .mf-calendar-range-trail { animation:none; transition:none; }
+@media(prefers-reduced-motion:reduce){.mf-calendar-range-trail{animation:none!important;transition:none!important;}}
+
+/* Material date-picker headers use a supporting label above the selected date. */
+.mf-root .mf-datepicker-surface { padding:16px; gap:16px; width:min(calc(7 * var(--mf-calendar-cell,42px) + 48px),calc(100vw - 16px)); max-height:calc(100dvh - 16px); }
+.mf-datepicker-heading { align-items:flex-start; padding:4px 0 8px; gap:8px; }
+.mf-datepicker-heading > div { padding-top:4px; }
+.mf-datepicker-heading p { margin:0 0 8px; font-size:14px; line-height:20px; font-weight:500; color:var(--mf-on-surface-variant); }
+.mf-datepicker-heading strong { font-size:28px; line-height:36px; font-weight:500; text-align:start; }
+.mf-root .mf-datepicker-surface[data-presentation="docked"] .mf-datepicker-heading strong { font-size:22px; line-height:28px; }
+.mf-root .mf-datepicker-surface[data-presentation="fullscreen"] { width:100%; padding:16px 24px; }
+.mf-root .mf-datepicker-surface[data-presentation="fullscreen"] .mf-datepicker-heading { width:100%; max-width:720px; align-self:center; }
+.mf-root .mf-datepicker-surface[data-presentation="fullscreen"] .mf-datepicker-heading .mf-datepicker-close { order:-1; }
+.mf-root .mf-datepicker-surface[data-presentation="fullscreen"] .mf-datepicker-heading strong { font-size:32px; line-height:40px; }
+.mf-root .mf-datepicker-surface[data-presentation="fullscreen"] .mf-datepicker-footer { width:100%; max-width:720px; align-self:center; padding-block-start:8px; }
+.mf-root .mf-datepicker-surface[data-presentation="docked"] { max-height:min(calc(100dvh - 16px),var(--mf-picker-available-height,calc(100dvh - 16px))); }
+.mf-root .mf-datepicker-surface[data-side="top"] { transform-origin:bottom center; }
+.mf-root .mf-calendar .rdp-outside:not(.rdp-selected) .rdp-day_button.mf-calendar-day { color:var(--mf-on-surface-variant); }
+.mf-root .mf-calendar .rdp-outside.rdp-selected:not(.rdp-range_middle) .rdp-day_button.mf-calendar-day { color:var(--mf-on-primary-fill); }
+.mf-root[dir="rtl"] .rdp-range_middle:first-child .mf-calendar-range-trail { mask-image:linear-gradient(to left,transparent,black 18%); }
+.mf-root[dir="rtl"] .rdp-range_middle:last-child .mf-calendar-range-trail { mask-image:linear-gradient(to left,black 82%,transparent); }
+.mf-datepicker-heading { padding-block-end:0; }
+.mf-root .mf-datepicker-surface[data-presentation="fullscreen"] .mf-datepicker-heading { display:grid;grid-template-columns:40px minmax(0,1fr) 40px;row-gap:8px;align-items:center; }
+.mf-root .mf-datepicker-surface[data-presentation="fullscreen"] .mf-datepicker-heading > div { display:contents; }
+.mf-root .mf-datepicker-surface[data-presentation="fullscreen"] .mf-datepicker-heading p { grid-column:2;grid-row:1;margin:0;font-size:16px; }
+.mf-root .mf-datepicker-surface[data-presentation="fullscreen"] .mf-datepicker-heading strong { grid-column:1/-1;grid-row:2; }
+.mf-root .mf-datepicker-surface[data-presentation="fullscreen"] .mf-datepicker-heading .mf-datepicker-entry-toolbar { grid-column:3;grid-row:1; }
+.mf-root .mf-datepicker-surface[data-presentation="fullscreen"] .mf-datepicker-heading .mf-datepicker-close { grid-column:1;grid-row:1; }
+/* Range bands meet at cell boundaries; only the day buttons have breathing room. */
+.mf-calendar-wrap { position:relative; }
+.mf-root .mf-calendar .rdp-month_grid { border-collapse:collapse; border-spacing:0; }
+.mf-root .mf-calendar .rdp-day { padding:0; border:0; position:relative; }
+.mf-root .mf-calendar .rdp-outside:not(.rdp-selected) .rdp-day_button.mf-calendar-day,
+.mf-root .mf-calendar .rdp-outside:not(.rdp-selected) .rdp-day_button.mf-calendar-day .mf-button-content { color:var(--mf-on-surface-variant); }
+.mf-root .mf-calendar .rdp-outside:not(.rdp-selected) .rdp-day_button.mf-calendar-day { background:transparent; }
+.mf-calendar-slide-viewport .mf-calendar-range-trail { animation:none!important; }
+.mf-root .mf-calendar .mf-calendar-range-trail { inset-inline:0; }
+.mf-root .mf-calendar .rdp-day:not(.rdp-selected) .rdp-day_button.mf-calendar-day[data-outside],
+.mf-root .mf-calendar .rdp-day:not(.rdp-selected) .rdp-day_button.mf-calendar-day[data-outside] .mf-button-content { color:var(--mf-on-surface-variant); }
+/* Ghost actions have a global important foreground; calendar availability owns its ink. */
+.mf-root .mf-calendar .rdp-day:not(.rdp-selected) .rdp-day_button.mf-calendar-day[data-outside] {
+  --mf-calendar-outside-ink:color-mix(in srgb,var(--mf-on-surface-variant) 80%,var(--mf-outline-surface));
+  --mf-variant-on-fill:var(--mf-calendar-outside-ink);
+  --mf-icon-ink:var(--mf-calendar-outside-ink);
+  color:var(--mf-calendar-outside-ink)!important;
+}
+.mf-root .mf-calendar .rdp-day:not(.rdp-selected) .rdp-day_button.mf-calendar-day[data-outside] .mf-button-content { color:inherit; }
+
+/* Range changes use a single monotonic fade in both directions. */
+.mf-calendar-range-trail { animation:none; transition:opacity 140ms ease-out; }
+.mf-calendar-range-trail[data-active] { opacity:1; }
+
+/* Selection takes precedence over adjacent-month muting and Ghost action ink. */
+.mf-root .mf-calendar .rdp-selected:not(.rdp-range_middle) .rdp-day_button.mf-calendar-day {
+  color:var(--mf-on-primary-fill)!important;
+}
+.mf-root .mf-calendar .rdp-selected.rdp-range_middle .rdp-day_button.mf-calendar-day {
+  color:var(--mf-on-calendar-range)!important;
+}
+.mf-root .mf-calendar .rdp-selected .rdp-day_button.mf-calendar-day .mf-button-content { color:inherit; }
+
+.mf-datepicker-shortcuts { display:flex;flex-wrap:wrap;gap:6px;flex-shrink:0; }

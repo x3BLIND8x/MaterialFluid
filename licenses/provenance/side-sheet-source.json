@@ -1,0 +1,64 @@
+{
+  "status": "complete: shared React/Web APIs, configuration, recipes; 536 units/56 files, 18 focused SideSheet browser cases, 5 Dialog regressions, 5 catalogue cases, lint, production and final installed-package smoke passed",
+  "commit": "22e2eac27c1d61883baa6047f066249f112755c5",
+  "license": "MIT",
+  "files": [
+    {
+      "sha256": "021423b571c7ecd6816647789f67b3b66347445d212ea85e8705795b0f984ddf",
+      "path": "src/components/side-sheet/api.ts"
+    },
+    {
+      "sha256": "627ee8df471a2f7d272f4428b4c7c3b8d738b23d3adf603f4339ccb60e8cee59",
+      "path": "src/components/side-sheet/config.ts"
+    },
+    {
+      "sha256": "8d62ef07aa5875d5cdd3faf215af58a6fd21b46fa821e229c086aaada543450a",
+      "path": "src/components/side-sheet/constants.ts"
+    },
+    {
+      "sha256": "2c2b660df0b5f96e0d44ca21c5655a1c7cf3cc1aa4829d9139d05379d64f1b54",
+      "path": "src/components/side-sheet/features/index.ts"
+    },
+    {
+      "sha256": "63a56e3e7fd44d672c7bf659efa7ebe7f3b4cc6f787329a851ed4f641da0738a",
+      "path": "src/components/side-sheet/features/state.ts"
+    },
+    {
+      "sha256": "3f71158b73f5b21430f11d69d524e24ab10eba507f9efb1527f73fbd664fbe57",
+      "path": "src/components/side-sheet/features/structure.ts"
+    },
+    {
+      "sha256": "9d35f98a77b50d3370e91bb5ffcc7b8780fb119c99396129312e7d9c20bb6a7a",
+      "path": "src/components/side-sheet/index.ts"
+    },
+    {
+      "sha256": "95ddfaaa845c14d4451f70b564e95d9e6f0555acda40725f52028a33ee7acf07",
+      "path": "src/components/side-sheet/side-sheet.ts"
+    },
+    {
+      "sha256": "807be6ca2049eb07669efa065c1763bf5ccb8352ec96f9ff724e6a14c30125e7",
+      "path": "src/components/side-sheet/types.ts"
+    },
+    {
+      "sha256": "83be9d13e3d8e07156314e7b6c28dfc421849373d26c8f441325dd1b2f02a35b",
+      "path": "src/elements/side-sheet.ts"
+    },
+    {
+      "sha256": "6730e1c535d0f92ff86ed96d29b195425ae53bba5c2028aa2d02b7a54111ce80",
+      "path": "src/react/side-sheet.ts"
+    },
+    {
+      "sha256": "cb6b70d26540ee3c7b7875b0baa5086cb23196a810f132537f8a4a972fe5c3f7",
+      "path": "src/styles/components/_side-sheet.scss"
+    },
+    {
+      "sha256": "267290c659097361f253887cde0da0dbf13bf9faf0c0df34249cb5ba2769f229",
+      "path": "src/styles/elements/_side-sheet.scss"
+    },
+    {
+      "sha256": "313d0639f20ee6e2518e6b16687a2ea97b085e43e70e8d8744c543d12f119e4a",
+      "path": "test/components/side-sheet/side-sheet.test.ts"
+    }
+  ],
+  "reference": "https://md3.io/components/side-sheet/"
+}

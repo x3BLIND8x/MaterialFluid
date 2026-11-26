@@ -1,4 +1,12 @@
 import { selectionTransition } from "./selection-motion";
+import {useTabsController,type TabsControllerProps,type TabsHandle,type TabsIndicatorConfig} from './tabs-api';
+import {Badge,type BadgeProps} from './surfaces';
+import {miscColors,type MiscColor} from './misc-colors';
+import {tabIdFor,tabPanelIdFor,tabBadgeIsDot,tabBadgeText} from './tabs-state';
+import {localizeDigits} from './numerals';
+import './tabs.css';
+export {Tab} from './tabs-api';
+export type {TabsHandle,TabHandle,TabProps,TabsChangeEvent,TabConfig,TabEvents,TabsVariant,TabState,TabBadgeConfig,TabsIndicatorConfig,TabsIndicatorHandle,TabBadgeHandle} from './tabs-api';
 import { useSizePolicy } from "./appearance";
 import { Tree, type TreeItem } from "./tree";
 import { useAppearanceProps, appearanceClasses, type AppearanceProps } from "./appearance";
@@ -7,6 +15,7 @@ import {
   useId,
   useEffect,
   useRef,
+  useState,
   useLayoutEffect,
   type HTMLAttributes,
   type AnchorHTMLAttributes,
@@ -16,17 +25,17 @@ import * as TabsPrimitive from "@radix-ui/react-tabs";
 import { AnimatePresence, motion, useMotionValue, useTransform, type MotionValue } from "motion/react";
 import { useMaterialFluid } from "./provider";
 import { useControllable, cx } from "./utils";
-import { IconButton } from "./controls";
 import { GhostLink } from "./ghost-link";
 import { useButtonPressAnimation } from "./button-press";
-import { AnimatedIcon } from "./icons";
-function NavigationSelection({ id, className, keepPill = false, pressScale }: { id: string; className?: string; keepPill?: boolean; pressScale?: MotionValue<number> }) {
+import { AnimatedIcon,type IconName } from "./icons";
+function NavigationSelection({ id, className, keepPill = false, pressScale,tabIndicator }: { id: string; className?: string; keepPill?: boolean; pressScale?: MotionValue<number>;tabIndicator?:{line:boolean;config:TabsIndicatorConfig;visible:boolean;color?:string;instant:boolean;revision:number} }) {
   const { motion: mode, reducedMotion, buttonMotion } = useMaterialFluid();
   const animated = mode === "expressive" && !reducedMotion;
   const element = useRef<HTMLSpanElement>(null);
   const ownScale = useMotionValue(1);
   const scale = pressScale ?? ownScale;
   const radius = useMotionValue(24);
+  const [indicatorGeometry,setIndicatorGeometry]=useState<{left:number;width:number}|null>(null);
   const { press, release } = useButtonPressAnimation(ownScale, animated && !pressScale, { scale: 1 - buttonMotion.pressDepth / 100, stiffness: buttonMotion.stiffness, damping: buttonMotion.damping, mass: buttonMotion.mass });
   useEffect(() => {
     if (pressScale) return;
@@ -63,9 +72,24 @@ function NavigationSelection({ id, className, keepPill = false, pressScale }: { 
     const observer = new ResizeObserver(measure); observer.observe(node);
     return () => observer.disconnect();
   }, [radius]);
-  return <motion.span ref={element} className={cx("mf-selection", className)} aria-hidden="true" initial={false}
-    layoutId={animated ? id : undefined} style={{ scale: boundedScale, borderRadius: keepPill ? "var(--mf-ui-radius)" : pressedRadius }}
-    transition={animated ? selectionTransition : { duration: 0 }} />;
+  useLayoutEffect(()=>{
+    const node=element.current,parent=node?.parentElement;if(!node||!parent||!tabIndicator?.line){setIndicatorGeometry(null);return;}
+    const label=parent.querySelector<HTMLElement>('.mf-tab-text');
+    const measure=()=>{const box=parent.getBoundingClientRect(),text=label?.getBoundingClientRect(),strategy=tabIndicator.config.widthStrategy??'auto';let width:number;
+      if(strategy==='fixed')width=tabIndicator.config.fixedWidth??40;
+      else if(strategy==='dynamic')width=Math.max(box.width/2,30);
+      else if(strategy==='content')width=text?Math.max(text.width,30):tabIndicator.config.fixedWidth??40;
+      else width=text?Math.max(text.width-4,24):Math.max(box.width/2,30);
+      const centeredOnText=!!text&&(strategy==='content'||strategy==='auto'),left=centeredOnText?text!.left-box.left+(text!.width-width)/2:(box.width-width)/2;
+      setIndicatorGeometry(previous=>previous&&Math.abs(previous.left-left)<.1&&Math.abs(previous.width-width)<.1?previous:{left,width});
+    };
+    measure();parent.addEventListener('mf-tab-layout',measure);const observer=typeof ResizeObserver==='undefined'?null:new ResizeObserver(measure);observer?.observe(parent);if(label)observer?.observe(label);
+    return()=>{parent.removeEventListener('mf-tab-layout',measure);observer?.disconnect();};
+  },[tabIndicator?.line,tabIndicator?.config.widthStrategy,tabIndicator?.config.fixedWidth,tabIndicator?.revision]);
+  const indicatorStyle=tabIndicator?{opacity:tabIndicator.visible?1:0,backgroundColor:tabIndicator.color??(tabIndicator.line?'var(--mf-primary-plain-ink)':undefined),...(tabIndicator.line?{inset:'auto',top:'auto',bottom:0,left:indicatorGeometry?.left??0,right:'auto',width:indicatorGeometry?.width??'100%',height:tabIndicator.config.height??3}:{})}:{};
+  return <motion.span ref={element} className={cx("mf-selection", className)} data-mf-tabs-indicator={tabIndicator?true:undefined} aria-hidden="true" initial={false}
+    layoutId={animated ? id : undefined} style={{ scale: boundedScale, borderRadius: keepPill ? "var(--mf-ui-radius)" : pressedRadius,...indicatorStyle }}
+    transition={animated&&!tabIndicator?.instant ? selectionTransition : { duration: 0 }} />;
 }
 
 export interface NavItem {
@@ -88,45 +112,49 @@ export interface NavigationProps
   /** Share the moving indicator across visually grouped navigation lists. */
   selectionId?: string;
 }
-export interface TabsProps extends Omit<NavigationProps, "items"> {
+export interface TabsProps extends Omit<NavigationProps, "items"|"label"|"value"|"defaultValue"|"variant">,TabsControllerProps {
+  variant?:"cards"|"ghost"|"primary";
+  label?:string;ariaLabel?:string;autoActivate?:boolean;scrollable?:boolean;
   orientation?:"horizontal"|"vertical";
-  items: (NavItem & { content: ReactNode })[];
 }
-export const Tabs = forwardRef<HTMLDivElement, TabsProps>(
+export const Tabs = forwardRef<HTMLDivElement|TabsHandle, TabsProps>(
   function Tabs(rawProps, ref) {
+    const controller=useTabsController(rawProps,ref);
     const {
-      items,
+      items:_items,tabs:_tabs,children:_children,groupId:_groupId,on:_on,onChange:_change,indicator:_indicator,responsive:_responsive,
+      ariaLabel,autoActivate,scrollable=true,
       selectionId,
       orientation="horizontal",
       label,
-      value,
-      defaultValue,
-      onValueChange,
+      value:_value,
+      defaultValue:_defaultValue,
+      onValueChange:_onValueChange,
       className,
       ...props
     } = useAppearanceProps({ ...rawProps, variant: "primary" });
 
-    const [selected, set] = useControllable(
-      value,
-      defaultValue ?? items[0]?.value ?? "",
-      onValueChange,
-    );
-    const { dir, motion: mode, reducedMotion, buttonMotion } = useMaterialFluid();
+    const items=controller.tabs.map(tab=>{const config=tab.getConfig();return {...config,tab,value:tab.getValue(),label:config.text,disabled:tab.isDisabled()};});
+    const selected=controller.selected,set=controller.select;
+    const variant = rawProps.variant === "primary" || rawProps.variant === "ghost" ? rawProps.variant : "cards";
+    const cardTabs = variant !== "primary";
+    const { dir, locale, motion: mode, reducedMotion, buttonMotion } = useMaterialFluid();
     const pressScale = useMotionValue(1);
-    const drag = useRef<{ id: number; startX: number; startY: number; initial: string; list: HTMLElement } | null>(null);
+    const [previewValue, setPreviewValue] = useState<string | null>(null);
+    const indicatorTarget = previewValue === null ? controller.indicator.target : items.find(item => item.value === previewValue)?.tab;
+    const drag = useRef<{ id: number; startX: number; startY: number; list: HTMLElement } | null>(null);
     const tabAt = (list: HTMLElement, x: number, y: number) => Array.from(list.querySelectorAll<HTMLButtonElement>('[role="tab"]')).find(tab => {
       const box = tab.getBoundingClientRect();
       return !tab.disabled && x >= box.left && x <= box.right && y >= box.top && y <= box.bottom;
     });
-    const { press, release } = useButtonPressAnimation(pressScale, mode === "expressive" && !reducedMotion, {
+    const { press, release } = useButtonPressAnimation(pressScale, !cardTabs && mode === "expressive" && !reducedMotion, {
       scale: 1 - buttonMotion.pressDepth / 100, stiffness: buttonMotion.stiffness, damping: buttonMotion.damping, mass: buttonMotion.mass,
     });
     const finishDrag = (root: HTMLElement, cancel: boolean, x?: number, y?: number) => {
       const pointer = drag.current;
       if (!pointer) return;
       drag.current = null;
-      if (cancel) set(pointer.initial);
-      else if (x !== undefined && y !== undefined) {
+      setPreviewValue(null);
+      if (!cancel && x !== undefined && y !== undefined) {
         const tab = tabAt(pointer.list, x, y);
         if (tab) { set(tab.dataset.mfTabValue!); tab.focus({ preventScroll: true }); }
       }
@@ -139,23 +167,63 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(
       return () => { window.removeEventListener("pointerup", release); window.removeEventListener("pointercancel", release); };
     }, [release]);
     const id = useId();
+    useLayoutEffect(() => {
+      const list = controller.root.current?.querySelector<HTMLElement>(':scope > [role="tablist"]');
+      if (!list) return;
+      const tabs = Array.from(list.querySelectorAll<HTMLElement>(':scope > [role="tab"]'));
+      const measure = () => {
+        const style = getComputedStyle(list), vertical = orientation === 'vertical';
+        // Resting layout determines scrolling; spring transforms must not create scrollbars.
+        const content = tabs.reduce((total, tab) => total + (vertical ? tab.offsetHeight : tab.offsetWidth), 0)
+          + Math.max(0, tabs.length - 1) * (parseFloat(vertical ? style.rowGap : style.columnGap) || 0)
+          + (parseFloat(vertical ? style.paddingTop : style.paddingLeft) || 0)
+          + (parseFloat(vertical ? style.paddingBottom : style.paddingRight) || 0);
+        list.dataset.contentOverflow = String(content > (vertical ? list.clientHeight : list.clientWidth) + 1);
+      };
+      measure();
+      const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure);
+      observer?.observe(list);
+      tabs.forEach(tab => observer?.observe(tab));
+      return () => observer?.disconnect();
+    });
+    const ids=(item:typeof items[number])=>{const suffix=items.filter(other=>other.value===item.value).length>1?`-${item.tab.key}`:'';return {tab:tabIdFor(controller.groupId,item.value)+suffix,panel:tabPanelIdFor(controller.groupId,item.value)+suffix};};
+    useLayoutEffect(()=>{
+      const root=controller.root.current;if(!root)return;
+      const document=root.ownerDocument;
+      const linkPanels=()=>{const panels=Array.from(document.querySelectorAll<HTMLElement>('[role="tabpanel"]')),elements=new Map(Array.from(root.querySelectorAll<HTMLElement>('[data-mf-tab-key]')).map(element=>[element.dataset.mfTabKey,element]));
+      for(const item of items){const element=elements.get(item.tab.key);if(!element)continue;const names=ids(item);
+        const panel=panels.find(panel=>panel.getAttribute('aria-labelledby')===names.tab)??document.getElementById(names.panel);
+        if(panel?.getAttribute('role')==='tabpanel'){if(!panel.id)panel.id=names.panel;element.setAttribute('aria-controls',panel.id);panel.hidden=controller.model.getActiveTab()!==item.tab;}
+        else element.removeAttribute('aria-controls');
+      }};
+      linkPanels();
+      const observer=new MutationObserver(records=>{if(records.some(record=>[...record.addedNodes,...record.removedNodes].some(node=>node instanceof Element&&(node.matches('[role="tabpanel"]')||node.querySelector('[role="tabpanel"]')))))linkPanels();});
+      observer.observe(document.documentElement,{childList:true,subtree:true});return()=>observer.disconnect();
+    });
+    if(controller.destroyed)return null;
     return (
       <TabsPrimitive.Root
         orientation={orientation}
         {...props}
-        ref={ref}
-        dir={dir}
+        ref={controller.root}
+        activationMode={(autoActivate??controller.legacy)?'automatic':'manual'}
+        dir={rawProps.dir==='rtl'||rawProps.dir==='ltr'?rawProps.dir:dir}
         value={selected}
         onValueChange={set}
         className={cx("mf-tabs", className)}
+        data-hierarchy={cardTabs?"cards":"primary"}
+        data-variant={variant}
+        data-modern={!controller.legacy||undefined}
+        data-scrollable={scrollable}
+        data-indicator-line={!cardTabs&&controller.indicator.line||undefined}
         onPointerDownCapture={event => {
           props.onPointerDownCapture?.(event);
           const target = (event.target as HTMLElement).closest<HTMLButtonElement>('[role="tab"]');
           const list = target?.closest<HTMLElement>('[role="tablist"]');
           if (!event.defaultPrevented && event.button === 0 && event.isPrimary && target && !target.disabled && list === event.currentTarget.querySelector(':scope > [role="tablist"]')) {
-            drag.current = { id: event.pointerId, startX: event.clientX, startY: event.clientY, initial: selected, list: list! };
+            drag.current = { id: event.pointerId, startX: event.clientX, startY: event.clientY, list: list! };
             event.currentTarget.setPointerCapture(event.pointerId);
-            set(target.dataset.mfTabValue!);
+            setPreviewValue(target.dataset.mfTabValue!);
             press();
           }
         }}
@@ -167,11 +235,11 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(
             finishDrag(event.currentTarget, true); return;
           }
           const tab = tabAt(pointer.list, event.clientX, event.clientY);
-          if (tab) set(tab.dataset.mfTabValue!);
+          setPreviewValue(tab?.dataset.mfTabValue ?? null);
         }}
         onPointerUp={event => { props.onPointerUp?.(event); finishDrag(event.currentTarget, false, event.clientX, event.clientY); }}
         onPointerCancel={event => { props.onPointerCancel?.(event); finishDrag(event.currentTarget, true); }}
-        onLostPointerCapture={event => { props.onLostPointerCapture?.(event); if (drag.current?.id === event.pointerId) { drag.current = null; release(); } }}
+        onLostPointerCapture={event => { props.onLostPointerCapture?.(event); if (drag.current?.id === event.pointerId) { drag.current = null; setPreviewValue(null); release(); } }}
         onPointerLeave={event => { props.onPointerLeave?.(event); if (!drag.current) release(); }}
         onBlurCapture={event => { props.onBlurCapture?.(event); if (!event.currentTarget.contains(event.relatedTarget)) release(); }}
         onKeyDownCapture={event => {
@@ -180,28 +248,41 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(
         }}
         onKeyUpCapture={event => { props.onKeyUpCapture?.(event); if (["Enter", " ", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) release(); }}
       >
-        <TabsPrimitive.List aria-label={label} className="mf-tab-list">
+        <TabsPrimitive.List aria-label={ariaLabel??label??(locale==='fa'?'برگه‌ها':'Tabs')} className="mf-tab-list">
+          {!indicatorTarget&&!controller.indicator.destroyed&&<span data-mf-tabs-indicator="" className="mf-tabs-indicator-empty" style={{opacity:controller.indicator.visible?1:0,backgroundColor:controller.indicator.color}} hidden aria-hidden="true"/>}
           {items.map((item) => (
             <TabsPrimitive.Trigger
-              key={item.value}
+              key={item.tab.key}
+              id={ids(item).tab}
               value={item.value}
               data-mf-tab-value={item.value}
+              data-mf-tab-key={item.tab.key}
+              data-has-icon={!!item.icon||undefined}
+              data-has-text={!!item.tab.getText()||undefined}
+              data-indicator-active={controller.indicator.visible&&!controller.indicator.destroyed&&indicatorTarget===item.tab}
               disabled={item.disabled}
-              className="mf-tab"
+              className={cx('mf-tab',item.className,item.class)}
+              aria-label={`${item.ariaLabel??(item.tab.getText()||item.value)}${item.tab.isBadgeVisible()?`, ${tabBadgeIsDot(item.badgeConfig)?(locale==='fa'?'اعلان جدید':'New notification'):localizeDigits(tabBadgeText(item.tab.getBadge(),item.badgeConfig),locale)}`:''}`||item.value}
+              aria-controls={item.content!==undefined?ids(item).panel:undefined}
+              onMouseDown={event=>{if(event.button===0&&!event.ctrlKey)event.preventDefault();}}
+              onClick={event=>{if(!event.defaultPrevented)set(item.value);}}
             >
-              {selected === item.value && (
-                <NavigationSelection id={selectionId ?? id} pressScale={pressScale} />
+              {indicatorTarget===item.tab&&!controller.indicator.destroyed && (
+                <NavigationSelection id={selectionId ?? id} pressScale={pressScale} tabIndicator={{...controller.indicator,line:cardTabs?false:controller.indicator.line}} />
               )}
               <span>
-                {item.icon}
-                {item.label}
+                {item.icon&&<span className="mf-tab-icon" aria-hidden="true">{typeof item.icon==='string'?<AnimatedIcon name={item.icon as IconName} size={24}/>:item.icon}</span>}
+                {item.label!==undefined&&<span className="mf-tab-text">{item.label}</span>}
+                {item.tab.hasBadge()&&<Badge className="mf-tab-badge" data-badge-position={item.badgeConfig?.position??"top-right"} tone={(["primary","success","warning","info","error","neutral"].includes(item.badgeConfig?.color??"")?item.badgeConfig?.color:"error") as BadgeProps["tone"]} style={item.badgeConfig?.color==="secondary"?{background:"var(--mf-secondary-fill)",color:"var(--mf-on-secondary-fill)"}:undefined} color={item.badgeConfig?.color&&miscColors.includes(item.badgeConfig.color as MiscColor)?item.badgeConfig.color as MiscColor:undefined} presentation={tabBadgeIsDot(item.badgeConfig)?'dot':'label'} hidden={!item.tab.isBadgeVisible()} aria-hidden="true">{tabBadgeIsDot(item.badgeConfig)?'':localizeDigits(tabBadgeText(item.tab.getBadge(),item.badgeConfig),locale)}</Badge>}
               </span>
             </TabsPrimitive.Trigger>
           ))}
         </TabsPrimitive.List>
-        {items.map((item) => (
+        {items.filter(item=>item.content!==undefined).map((item) => (
           <TabsPrimitive.Content
-            key={item.value}
+            key={item.tab.key}
+            id={ids(item).panel}
+            aria-labelledby={ids(item).tab}
             value={item.value}
             className="mf-tab-content"
           >
@@ -216,15 +297,20 @@ export interface BreadcrumbsProps
   extends HTMLAttributes<HTMLElement>, AppearanceProps {
   items: { label: ReactNode; href?: string }[];
   label?: string;
+  /** Give ancestors a pill surface; the current page stays plain. */
+  pill?: boolean;
 }
 export const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(
   function Breadcrumbs(rawProps, ref) {
     const {
       items,
       label = "Breadcrumb",
+      pill = false,
       className,
       ...props
     } = useAppearanceProps(useSizePolicy("breadcrumbs", { ...rawProps, variant: "ghost" }));
+
+    const pillVariant = rawProps.variant ?? "tonal";
 
     return (
       <nav
@@ -238,9 +324,9 @@ export const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(
             <li key={i}>
               {i > 0 && <AnimatedIcon name="chevron-right" size={12} />}{" "}
               {item.href ? (
-                <GhostLink href={item.href} aria-current={i === items.length - 1 ? "page" : undefined}>{item.label}</GhostLink>
+                <GhostLink className={pill && i < items.length - 1 ? "mf-breadcrumb-pill" : undefined} variant={pill && i < items.length - 1 ? pillVariant : "ghost"} href={item.href} aria-current={i === items.length - 1 ? "page" : undefined}>{item.label}</GhostLink>
               ) : (
-                <span className="mf-breadcrumb-current" aria-current={i === items.length - 1 ? "page" : undefined}>{item.label}</span>
+                <span className={cx("mf-breadcrumb-current", pill && i < items.length - 1 && `mf-breadcrumb-pill mf-variant--${pillVariant}`)} aria-current={i === items.length - 1 ? "page" : undefined}>{item.label}</span>
               )}
             </li>
           ))}
@@ -249,99 +335,10 @@ export const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(
     );
   },
 );
-export interface PaginationProps
-  extends HTMLAttributes<HTMLElement>, AppearanceProps {
-  page?: number;
-  defaultPage?: number;
-  onPageChange?: (page: number) => void;
-  totalPages: number;
-  label?: string;
-}
-export const Pagination = forwardRef<HTMLElement, PaginationProps>(
-  function Pagination(rawProps, ref) {
-    const {
-      page,
-      defaultPage = 1,
-      onPageChange,
-      totalPages,
-      label,
-      className,
-      ...props
-    } = useAppearanceProps({ ...rawProps, variant: "primary" });
-
-    const [selected, set] = useControllable(page, defaultPage, onPageChange);
-    const { locale, dir } = useMaterialFluid();
-    const id = useId();
-    const count = Math.max(1, totalPages);
-    const current = Math.min(count, Math.max(1, selected));
-    return (
-      <nav
-        {...props}
-        ref={ref}
-        aria-label={label ?? (locale === "fa" ? "صفحه‌بندی" : "Pagination")}
-        className={cx("mf-pagination", className)}
-      >
-        <IconButton
-          variant="ghost"
-          label={locale === "fa" ? "صفحه قبل" : "Previous page"}
-          disabled={current === 1}
-          onClick={() => set(current - 1)}
-        >
-          <AnimatedIcon name={dir === "rtl" ? "arrow-right" : "arrow-left"} />
-        </IconButton>
-        {Array.from({ length: count }, (_, i) => i + 1)
-          .filter((p) => p === 1 || p === count || Math.abs(p - current) < 2)
-          .map((p, i, visible) => (
-            <span key={p} className="mf-page-slot">
-              {i > 0 && p - visible[i - 1] > 1 && (
-                <span className="mf-pagination-gap" aria-hidden="true"><AnimatedIcon name="more_vert" size={20} style={{ rotate: "90deg" }} /></span>
-              )}
-              <motion.button
-                type="button"
-                className="mf-page-button mf-nav-item"
-                aria-current={current === p ? "page" : undefined}
-                aria-label={`${locale === "fa" ? "صفحه" : "Page"} ${p}`}
-                onClick={() => set(p)}
-              >
-                {current === p && <NavigationSelection id={id} />}
-                <span>{p.toLocaleString(locale)}</span>
-              </motion.button>
-            </span>
-          ))}
-        <IconButton
-          variant="ghost"
-          label={locale === "fa" ? "صفحه بعد" : "Next page"}
-          disabled={current === count}
-          onClick={() => set(current + 1)}
-        >
-          <AnimatedIcon name={dir === "rtl" ? "arrow-left" : "arrow-right"} />
-        </IconButton>
-      </nav>
-    );
-  },
-);
-export interface TopAppBarProps
-  extends Omit<HTMLAttributes<HTMLElement>, "title">, AppearanceProps {
-  title: ReactNode;
-  leading?: ReactNode;
-  actions?: ReactNode;
-}
-export const TopAppBar = forwardRef<HTMLElement, TopAppBarProps>(
-  function TopAppBar(rawProps, ref) {
-    const { title, leading, actions, className, ...props } =
-      useAppearanceProps(useSizePolicy("top-app-bar", { ...rawProps, variant: "ghost" }));
-
-    return (
-      <header {...props} ref={ref} className={cx("mf-appbar", className)}>
-        <div>
-          {leading}
-          <div className="mf-appbar-title">{title}</div>
-        </div>
-        <div>{actions}</div>
-      </header>
-    );
-  },
-);
+export { Pagination } from "./pagination";
+export type { PaginationProps, PaginationHandle, PaginationChangeEvent, PaginationEvents } from "./pagination";
+export {TopAppBar} from './top-app-bar';
+export type {TopAppBarProps,TopAppBarHandle,TopAppBarType} from './top-app-bar';
 function NavBase(rawProps: NavigationProps & { kind: string }) {
   const {
     items,
@@ -382,15 +379,8 @@ function NavBase(rawProps: NavigationProps & { kind: string }) {
     </nav>
   );
 }
-export const NavigationRail = forwardRef<HTMLElement, NavigationProps>(
-  function NavigationRail(props, ref) {
-    return (
-      <div ref={ref as React.Ref<HTMLDivElement>}>
-        <NavBase {...props} kind="rail" />
-      </div>
-    );
-  },
-);
+export { NavigationRail, NavigationRailItem } from "./navigation-rail";
+export type { NavigationRailProps, NavigationRailHandle, NavigationRailMethods, NavigationRailItemProps, NavigationRailItemConfig, NavigationRailLayout, NavigationRailBadge, NavigationRailSelectEvent, NavigationRailEvents, NavigationRailListeners } from "./navigation-rail";
 export const SideNavigation = forwardRef<HTMLElement, NavigationProps>(
   function SideNavigation(props, ref) {
     return (
@@ -488,11 +478,15 @@ export const Stepper = forwardRef<HTMLOListElement, StepperProps>(
     );
   },
 );
-export const Link = forwardRef<HTMLAnchorElement, AnchorHTMLAttributes<HTMLAnchorElement> & AppearanceProps>(function Link(props, ref) {
-  return <GhostLink {...props} ref={ref} />;
+export interface LinkProps extends AnchorHTMLAttributes<HTMLAnchorElement>, AppearanceProps {
+  underline?: boolean;
+}
+export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link({ underline = true, className, ...props }, ref) {
+  return <GhostLink {...props} className={cx(underline && "mf-text-link", className)} ref={ref} />;
 });
 
-export const NavigationBar = forwardRef<HTMLElement, NavigationProps>(function NavigationBar(props, ref) {
-  return <div ref={ref as React.Ref<HTMLDivElement>}><NavBase {...props} kind="bottom" /></div>;
-});
-export { Breadcrumbs as Breadcrumb, SideNavigation as NavigationDrawer };
+export {NavigationBar,NavigationBarItem} from "./navigation-bar";
+export type {NavigationBarProps,NavigationBarHandle,NavigationBarItemProps,NavigationBarItemConfig,NavigationBarItemLayout,NavigationBarEvents} from "./navigation-bar";
+export { Breadcrumbs as Breadcrumb };
+export {NavigationDrawer,NavigationDrawerItem} from './navigation-drawer';
+export type {NavigationDrawerProps,NavigationDrawerHandle,NavigationDrawerItemProps,NavigationDrawerItemConfig,NavigationDrawerEvents,NavigationDrawerSelectEvent,NavigationDrawerVariant,NavigationDrawerPosition} from './navigation-drawer';

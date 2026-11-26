@@ -1,0 +1,92 @@
+{
+  "license": "MIT",
+  "reference": "https://md3.io/components/snackbar/",
+  "files": [
+    {
+      "sha256": "6cc45a642f086e40cf9cee295e9161ff52a35495a56ba984b23f1b01f5f0d257",
+      "path": "src/components/snackbar/constants.ts"
+    },
+    {
+      "sha256": "05a5561c00a9935a22530a8c7377276c64a2474d1bb0ee2e3e61c43ee7bf0c93",
+      "path": "src/components/snackbar/config.ts"
+    },
+    {
+      "sha256": "3f47c4021c188395966160243a2eb9de1e4fd571f51038e34335df77df281bc8",
+      "path": "src/components/snackbar/features.ts"
+    },
+    {
+      "sha256": "31b4f948f54af7e9d439f9700051c74223f22449b9e1a432c193bdb880b44388",
+      "path": "src/components/snackbar/api.ts"
+    },
+    {
+      "sha256": "86d2f7658eba12584d4df4c2d112de76d57f5f3c1b6d5cfd9f6520099c237b68",
+      "path": "src/components/snackbar/index.ts"
+    },
+    {
+      "sha256": "bd0baf990eb53549b75f3db48468637872a9bb992668f793b49c3b7805c4fd24",
+      "path": "src/components/snackbar/position.ts"
+    },
+    {
+      "sha256": "fdcace8f988900994d657d903796971f6ea9ff37764c120c44a1db3bdfdaca1d",
+      "path": "src/components/snackbar/layer.ts"
+    },
+    {
+      "sha256": "372f908fb83cbc09896a461a8348bdd914defb29cffb7c10ef705013963cefbf",
+      "path": "src/components/snackbar/queue.ts"
+    },
+    {
+      "sha256": "48e3f06717ec32ebe5747fcc94ef4cf7e00f6fe091ec3d3442bc3d9110160473",
+      "path": "src/components/snackbar/snackbar.ts"
+    },
+    {
+      "sha256": "d694ab4c27ed395946b1113f028f471a2fa1af8c8ad61f66ff222c1e6d40c135",
+      "path": "src/elements/snackbar.ts"
+    },
+    {
+      "sha256": "f0bf8eb7a1c4ab8ac5d385fa42cdf4bfe62df11124143b3866ca8ecbf820a474",
+      "path": "src/react/snackbar.ts"
+    },
+    {
+      "sha256": "c457dc337786f979fdb100954c412a5f35cb68ac7b84c13b02ee14ea66304f77",
+      "path": "src/components/snackbar/types.ts"
+    },
+    {
+      "sha256": "9d30965464d22842be59a5e890cec9969830ff087268500996f682d59194bf8c",
+      "path": "src/styles/elements/_snackbar.scss"
+    },
+    {
+      "sha256": "c6bda301bbc6b6247b045ead0b30cd8338dcf2633126c9055a16abb1f86256a8",
+      "path": "src/styles/components/_snackbar.scss"
+    },
+    {
+      "sha256": "61169a0a4dc78e413e61cb2f0b86c772553d465a75dd9161c3835f193fa0db0c",
+      "path": "test/components/snackbar-queue.test.ts"
+    },
+    {
+      "sha256": "729f0167f0a5c2d4323803611926937f8b04168847de470491c83265ab5a413f",
+      "path": "test/components/snackbar/layer.test.ts"
+    },
+    {
+      "sha256": "b1a902d0049db97604545b45e7537cdf2fd3ab1bd253fb4f1ad70df8327fa19c",
+      "path": "test/components/snackbar/open-contract.test.ts"
+    },
+    {
+      "sha256": "bf6b0a5b21c4f036290bd0f9a5b41cbeab97a3c7b435244e0402e66e9f513f1b",
+      "path": "test/elements/snackbar.test.ts"
+    },
+    {
+      "sha256": "9d1fb802affcceb73f38217975433bb6e0d8fddd8b31a08f384d236995b2a2a7",
+      "path": "test/components/snackbar/snackbar.test.ts"
+    },
+    {
+      "sha256": "89d29893932de5cd583470c833fab41a7f98aca86492e34e15f3122c95aca5ea",
+      "path": "test/styles/snackbar.test.ts"
+    },
+    {
+      "sha256": "d87b28cbb149132be9591d19b75125b89182c95c4e2460f87abb5f457d0ac2ad",
+      "path": "test/types/snackbar-events.fixture.ts"
+    }
+  ],
+  "status": "complete",
+  "commit": "22e2eac27c1d61883baa6047f066249f112755c5"
+}

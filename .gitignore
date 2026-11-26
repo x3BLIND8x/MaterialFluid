@@ -21,6 +21,11 @@ playwright-report/
 coverage/
 __pycache__/
 .DS_Store
+*.tsbuildinfo
+
+# Local QA output and historical reports are not source files.
+/.work/
+/reports/
 
 # Owner design snapshots, kept locally for restoration.
 /backups/

@@ -22,7 +22,7 @@ for (const config of [
       (config) =>
         localStorage.setItem(
           "materialfluid.preferences",
-          JSON.stringify({ ...config, motion: "minimal" }),
+          JSON.stringify({ ...config, motion: "expressive" }),
         ),
       config,
     );
@@ -178,7 +178,7 @@ test("Radios Web Component declarative updates, silent APIs, nullable values and
     const form = document.createElement("form");
     form.id = "web-radios-form";
     form.innerHTML =
-      '<mf-radios id="web-radios" aria-label="Plan" name="plan" value="b" required motion="minimal"><mf-radio value="a">Alpha</mf-radio><mf-radio value="b">Beta</mf-radio><mf-radio value="c" disabled>Gamma</mf-radio></mf-radios><button type="reset">Reset web radios</button>';
+      '<mf-radios id="web-radios" aria-label="Plan" name="plan" value="b" required motion="expressive"><mf-radio value="a">Alpha</mf-radio><mf-radio value="b">Beta</mf-radio><mf-radio value="c" disabled>Gamma</mf-radio></mf-radios><button type="reset">Reset web radios</button>';
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       form.dataset.submitted = "yes";

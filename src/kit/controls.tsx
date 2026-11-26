@@ -1,6 +1,8 @@
 import { motionTransition } from "./bounded-motion";
+import { CheckboxResetContext } from "./checkbox-reset-context";
+import { useToggleGroupApi, type ToggleGroupChange } from "./toggle-group-api";
+export type { ToggleGroupHandle, ToggleGroupChange, ToggleGroupEvents } from "./toggle-group-api";
 import { SelectionIcon } from "./selection-icon";
-import { useCurveValue } from "./curve-value";
 import { ButtonCompositionContext } from "./internal-motion";
 import {
   isButtonToggleVariant,
@@ -35,12 +37,14 @@ import {
   useEffect,
   useCallback,
   useId,
+  type CSSProperties,
   type ButtonHTMLAttributes,
   type InputHTMLAttributes,
   type ReactNode,
 } from "react";
 import {
   animate,
+  AnimatePresence,
   motion,
   useMotionValue,
   useTransform,
@@ -49,11 +53,9 @@ import {
 } from "motion/react";
 import * as Check from "@radix-ui/react-checkbox";
 import type * as RadioPrimitive from "@radix-ui/react-radio-group";
-import * as Slide from "@radix-ui/react-slider";
 import { useMaterialFluid } from "./provider";
 import { cx, useControllable, setRef } from "./utils";
 import { AnimatedIcon, type IconName } from "./icons";
-import { RollingNumber } from "./rolling-number";
 import { useButtonGeometry } from "./button-geometry";
 import { CircularWave } from "./wavy-progress";
 
@@ -73,11 +75,12 @@ export interface ButtonProps
   text?: string;
   icon?: ReactNode;
   selectedIcon?: ReactNode;
+  emphasize?: boolean;
+  expandOnSelect?: boolean;
   iconPosition?: "start" | "end";
   ariaLabel?: string;
   toggle?: boolean;
   /** Keep a toggle Primary in both states, independently of its appearance. */
-  emphasize?: boolean;
   selected?: boolean;
   defaultSelected?: boolean;
   toggleOnClick?: boolean;
@@ -103,6 +106,12 @@ export interface ButtonProps
 function buttonTransform(_values: unknown, transform: string) {
   return transform === "none" ? "translateZ(0)" : `translateZ(0) ${transform}`;
 }
+type ButtonNativeCallbacks = Pick<ButtonHTMLAttributes<HTMLButtonElement>, "onAnimationStart" | "onDrag" | "onDragStart" | "onDragEnd">;
+const NativeButtonSurface = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLButtonElement> & { nativeCallbacks: ButtonNativeCallbacks }>(function NativeButtonSurface({nativeCallbacks, ...props}, ref) {
+  return <button {...props} {...nativeCallbacks} ref={ref} />;
+});
+// Motion owns gesture callbacks; native React events use a separate forwarding path.
+const ButtonSurface = /* @__PURE__ */ motion.create(NativeButtonSurface);
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   function Button(rawProps, ref) {
     const defaults = useComponentAppearance();
@@ -133,6 +142,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       ariaLabel,
       toggle: toggleRequested = false,
       emphasize = false,
+      expandOnSelect = false,
       selected: controlledSelected,
       defaultSelected = false,
       toggleOnClick = true,
@@ -248,7 +258,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const node = useRef<HTMLButtonElement | null>(null);
     const geometry = useButtonGeometry(node, {
       expressive,
-      enabled: sizeMotion !== false,
+      enabled: sizeMotion !== false || expandOnSelect,
       stiffness: effectivePressMotion.stiffness,
       damping:
         (effectiveSizeMotion === false
@@ -262,12 +272,14 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const restRadius = useMotionValue(999);
     const [radiusMeasured, setRadiusMeasured] = useState(false);
     const pressScale = useMotionValue(1);
+    const { press: startPressMotion, release: releasePressMotion, targetScale } =
+      useButtonPressAnimation(pressScale, expressive, effectivePressMotion, node);
     // Keep the content's final transform at identity while the surface compresses.
     const contentScale = useTransform(pressScale, (value) =>
       value > 0 ? 1 / value : 1,
     );
     const pressProgress = useTransform(pressScale, (value) => {
-      const pressedScale = effectivePressMotion?.scale ?? 0.94;
+      const pressedScale = targetScale.get();
       return Math.max(
         0,
         Math.min(1, (1 - value) / Math.max(0.001, 1 - pressedScale)),
@@ -320,15 +332,13 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const linkedRadius = useTransform(() => {
       const radius =
         composition.radius === undefined
-          ? restRadius.get()
+          ? (geometry.ready ? geometry.radius.get() : restRadius.get())
           : typeof composition.radius === "number"
             ? composition.radius
             : composition.radius.get();
       const depth = reducedMotion
         ? 0
-        : mode === "minimal"
-          ? (1 - (effectivePressMotion?.scale ?? 0.94)) * rippleProgress.get()
-          : 1 - pressScale.get();
+        : 1 - pressScale.get();
       const reduction = Math.max(
         0,
         Math.min(1, depth * (effectivePressMotion?.radiusDepthRatio ?? 5)),
@@ -337,17 +347,20 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     });
     const shapeRadius = useTransform(() => {
       const radius = linkedRadius.get(),
-        depth = pressProgress.get();
+        depth = reducedMotion ? 0 : pressProgress.get();
       const corners = composition.corners;
       if (!corners) return String(radius);
       const outer = parseFloat(String(radius)),
-        inner = Math.max(
+        baseInner = Math.max(
           4,
           (typeof corners.inner === "number"
             ? corners.inner
             : corners.inner.get()) *
             (1 - Number(depth) * 0.5),
-        );
+        ),
+        // Pressed connected corners reach the same radius as an ordinary Button.
+        rounding = 1 - (1 - depth) * (1 - (corners.rounded?.get() ?? 0)),
+        inner = baseInner + (outer - baseInner) * rounding;
       const first =
         corners.vertical || dir !== "rtl" ? corners.first : corners.last;
       const last =
@@ -369,8 +382,6 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     });
     const successRippleEnabled = useRef(effectiveRipple !== false);
     successRippleEnabled.current = effectiveRipple !== false;
-    const { press: startPressMotion, release: releasePressMotion } =
-      useButtonPressAnimation(pressScale, expressive, effectivePressMotion);
     const rippleId = useRef(0);
     const [ripples, setRipples] = useState<
       {
@@ -385,8 +396,9 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       if (!success || loading) return;
       const button = node.current;
       if (!button) return;
-      startPressMotion();
-      const releaseTimer = window.setTimeout(releasePressMotion, 80);
+      startPressMotion("success");
+      const releaseSuccess = () => releasePressMotion("success");
+      const releaseTimer = window.setTimeout(releaseSuccess, 80);
       if (successRippleEnabled.current) {
         const x = button.offsetWidth / 2;
         const y = button.offsetHeight / 2;
@@ -401,16 +413,18 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           { id: ++rippleId.current, x, y, diameter, released: true },
         ]);
       }
-      return () => window.clearTimeout(releaseTimer);
+      return () => {
+        window.clearTimeout(releaseTimer);
+        releaseSuccess();
+      };
     }, [success, loading, startPressMotion, releasePressMotion]);
     useLayoutEffect(() => {
       const button = node.current;
       if (!button) return;
       const measure = () => {
-        const computed = getComputedStyle(button);
         const authoredRadius = button.classList.contains("mf-icon-button")
           ? Number.POSITIVE_INFINITY
-          : parseFloat(computed.getPropertyValue("--mf-ui-radius")) || 24;
+          : parseFloat(getComputedStyle(button).getPropertyValue("--mf-ui-radius")) || 24;
         restRadius.set(
           Math.min(
             authoredRadius,
@@ -448,7 +462,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       );
     };
     return (
-      <motion.button
+      <ButtonSurface
         {...props}
         ref={(element) => {
           node.current = element;
@@ -469,6 +483,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         aria-pressed={toggle ? selected : props["aria-pressed"]}
         data-toggle={toggle || undefined}
         data-emphasize={(toggle && emphasize) || undefined}
+        data-expand-on-select={(toggle && expandOnSelect) || undefined}
         data-active={active || undefined}
         onClick={(event) => {
           props.onClick?.(event);
@@ -578,6 +593,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         onDrag={undefined}
         onDragStart={undefined}
         onDragEnd={undefined}
+        nativeCallbacks={{onAnimationStart: props.onAnimationStart, onDrag: props.onDrag, onDragStart: props.onDragStart, onDragEnd: props.onDragEnd}}
       >
         <ButtonPressProgressContext.Provider value={pressProgress}>
           {ripples.map((ripple) => (
@@ -616,7 +632,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
             {selectionContent(trailing)}
           </motion.span>
         </ButtonPressProgressContext.Provider>
-      </motion.button>
+      </ButtonSurface>
     );
   },
 );
@@ -754,37 +770,56 @@ export interface ChoiceOption {
   label: ReactNode;
   ariaLabel?: string;
   disabled?: boolean;
+  icon?: ReactNode;
 }
 export interface ToggleGroupProps extends Omit<AppearanceProps, "variant"> {
   iconOnly?: boolean;
   options: ChoiceOption[];
   value?: string;
+  /** Initial selection and the destination when the active option is activated again. */
   defaultValue?: string;
   onValueChange?: (value: string) => void;
   label: string;
   className?: string;
+  disabled?: boolean;
+  /** Require selection; an enabled defaultValue can still receive repeat activation. Defaults to true. */
+  required?: boolean;
+  orientation?: "horizontal" | "vertical";
+  equalWidth?: boolean;
+  align?: "left" | "center" | "right";
+  name?: string;
+  form?: string;
+  dir?: "ltr" | "rtl";
+  onChange?: (detail: ToggleGroupChange) => void;
 }
 export const ToggleGroup = forwardRef<HTMLDivElement, ToggleGroupProps>(
   function ToggleGroup(rawProps, ref) {
+    const controller = useToggleGroupApi(rawProps, ref);
     const {
       iconOnly = false,
       options,
-      value,
-      defaultValue = "",
-      onValueChange,
       label,
       className,
       size,
+      disabled,
+      required = true,
+      orientation = "horizontal",
+      align = "left",
+      equalWidth: requestedEqualWidth,
+      name,
+      form,
+      dir,
     } = useAppearanceProps(
       {
-        ...rawProps,
+        ...controller.props,
         variant: "primary",
       },
       { preserveSize: true },
     );
 
-    const [selected, set] = useControllable(value, defaultValue, onValueChange);
-    const { motion: mode, reducedMotion, buttonMotion } = useMaterialFluid();
+    const selected = controller.selected;
+    const equalWidth = orientation === "vertical" || requestedEqualWidth;
+    const { motion: mode, reducedMotion, buttonMotion, dir: providerDir } = useMaterialFluid();
     const [preview, setPreview] = useState<string | null>(null);
     const pillPress = useMotionValue(1);
     const pillScale = useTransform(pillPress, (value) => Math.min(1, value));
@@ -816,16 +851,14 @@ export const ToggleGroup = forwardRef<HTMLDivElement, ToggleGroupProps>(
     } | null>(null);
     const suppressClickUntil = useRef(0);
     const displayed = preview ?? selected;
-    const resetValue = useRef(rawProps.defaultValue ?? rawProps.value ?? "");
-    const choose = (next: string) =>
-      set(next === selected ? resetValue.current : next);
+    const choose = controller.choose;
     const groupElement = useRef<HTMLDivElement | null>(null);
     const attachGroup = useCallback(
       (element: HTMLDivElement | null) => {
         groupElement.current = element;
-        setRef(ref, element);
+        controller.attach(element);
       },
-      [ref],
+      [controller.attach],
     );
     const [pillBounds, setPillBounds] = useState<{
       x: number;
@@ -876,13 +909,13 @@ export const ToggleGroup = forwardRef<HTMLDivElement, ToggleGroupProps>(
       observer.observe(group);
       items.forEach((item) => observer.observe(item));
       return () => observer.disconnect();
-    }, [displayed, options, size]);
+    }, [displayed, options, size, orientation, equalWidth, dir, providerDir]);
     const optionAt = (group: HTMLDivElement, x: number, y: number) =>
       Array.from(group.querySelectorAll<HTMLButtonElement>(".mf-segment")).find(
         (button) => {
           const bounds = button.getBoundingClientRect();
           return (
-            !button.disabled &&
+            !button.matches(":disabled") &&
             x >= bounds.left &&
             x <= bounds.right &&
             y >= bounds.top &&
@@ -902,7 +935,7 @@ export const ToggleGroup = forwardRef<HTMLDivElement, ToggleGroupProps>(
       if (!cancel && x !== undefined && y !== undefined) {
         const next = optionAt(group, x, y);
         if (next !== undefined) {
-          if (active.moved) set(next);
+          if (active.moved) choose(next, false);
           else choose(next);
         }
       }
@@ -912,15 +945,25 @@ export const ToggleGroup = forwardRef<HTMLDivElement, ToggleGroupProps>(
       if (group.hasPointerCapture(active.id))
         group.releasePointerCapture(active.id);
     };
+    if (controller.destroyed) return null;
+    const enabledOptions = options.filter(option => !disabled && !option.disabled);
+    const tabValue = enabledOptions.find(option => option.value === selected)?.value ?? enabledOptions[0]?.value;
     return (
       <motion.div
         ref={attachGroup}
         role="group"
         aria-label={label}
+        aria-disabled={disabled || undefined}
+        data-orientation={orientation}
+        data-equal-width={equalWidth || undefined}
+        data-required={required || undefined}
+        data-previewing={preview !== null || undefined}
+        dir={dir}
         className={cx("mf-toggle-group", className)}
+        style={{"--mf-group-align":align} as CSSProperties}
         onPointerDown={(event) => {
           // Button's keyboard press animation emits pointer events without a pointer type.
-          if (!event.pointerType || !event.isPrimary || event.button !== 0)
+          if (disabled || !event.pointerType || !event.isPrimary || event.button !== 0)
             return;
           const next = optionAt(
             event.currentTarget,
@@ -950,8 +993,7 @@ export const ToggleGroup = forwardRef<HTMLDivElement, ToggleGroupProps>(
             active.moved = true;
           if (
             event.pointerType === "touch" &&
-            Math.abs(event.clientY - active.startY) >
-              Math.max(8, Math.abs(event.clientX - active.startX))
+            (orientation === "vertical" ? Math.abs(event.clientX - active.startX) > Math.max(8, Math.abs(event.clientY - active.startY)) : Math.abs(event.clientY - active.startY) > Math.max(8, Math.abs(event.clientX - active.startX)))
           ) {
             finish(event.currentTarget, true);
             return;
@@ -973,12 +1015,15 @@ export const ToggleGroup = forwardRef<HTMLDivElement, ToggleGroupProps>(
             releasePillPress();
         }}
       >
-        {pillBounds && (
+        {name && <input data-toggle-group-value="" type="hidden" name={name} form={form} value={selected} disabled={disabled || !selected} />}
+        <AnimatePresence initial={false}>{pillBounds && (
           <motion.span
+            key="selection"
             className="mf-selection mf-toggle-group-selection"
             aria-hidden="true"
             initial={false}
-            animate={pillBounds}
+            animate={{ ...pillBounds, opacity: 1 }}
+            exit={{ opacity: 0, transition: { duration: mode === "expressive" && !reducedMotion ? .16 : 0, ease: [.2, 0, 0, 1] } }}
             style={{
               borderRadius: pressedRadius,
               scale: pillScale,
@@ -990,9 +1035,9 @@ export const ToggleGroup = forwardRef<HTMLDivElement, ToggleGroupProps>(
                 : { duration: 0 }
             }
           />
-        )}
+        )}</AnimatePresence>
         <ButtonCompositionContext.Provider
-          value={{ size: true, color: false, press: false, ripple: false }}
+          value={{ size: orientation !== "vertical" && !equalWidth, color: false, press: false, ripple: false }}
         >
           {options.map((option) => (
             <Button
@@ -1000,9 +1045,11 @@ export const ToggleGroup = forwardRef<HTMLDivElement, ToggleGroupProps>(
               variant="ghost"
               size={size}
               type="button"
-              disabled={option.disabled}
-              aria-pressed={displayed === option.value}
-              aria-label={option.ariaLabel}
+              disabled={disabled || option.disabled}
+              aria-pressed={selected === option.value}
+              data-preview-selected={displayed === option.value}
+              aria-label={option.ariaLabel ?? (iconOnly && typeof option.label === "string" ? option.label : undefined)}
+              tabIndex={option.value === tabValue ? 0 : -1}
               title={iconOnly ? option.ariaLabel : undefined}
               data-icon-only={iconOnly || undefined}
               data-value={option.value}
@@ -1014,6 +1061,18 @@ export const ToggleGroup = forwardRef<HTMLDivElement, ToggleGroupProps>(
                   choose(option.value);
               }}
               onKeyDown={(event) => {
+                const forward = orientation === "vertical" ? "ArrowDown" : (dir ?? providerDir) === "rtl" ? "ArrowLeft" : "ArrowRight";
+                const backward = orientation === "vertical" ? "ArrowUp" : (dir ?? providerDir) === "rtl" ? "ArrowRight" : "ArrowLeft";
+                if ([forward, backward, "Home", "End"].includes(event.key)) {
+                  event.preventDefault();
+                  const index = enabledOptions.findIndex(item => item.value === option.value);
+                  const target = event.key === "Home" ? enabledOptions[0] : event.key === "End" ? enabledOptions.at(-1) : enabledOptions[(index + (event.key === forward ? 1 : -1) + enabledOptions.length) % enabledOptions.length];
+                  if (target) {
+                    choose(target.value, false);
+                    Array.from(groupElement.current?.querySelectorAll<HTMLButtonElement>(".mf-segment") ?? []).find(button => button.dataset.value === target.value)?.focus();
+                  }
+                  return;
+                }
                 if (
                   !event.repeat &&
                   (event.key === " " || event.key === "Enter")
@@ -1026,7 +1085,8 @@ export const ToggleGroup = forwardRef<HTMLDivElement, ToggleGroupProps>(
               }}
               className="mf-segment"
             >
-              <span className="mf-segment-label">{option.label}</span>
+              {option.icon && <span className="mf-action-icon" aria-hidden="true">{typeof option.icon === "string" ? <AnimatedIcon name={option.icon as IconName} /> : option.icon}</span>}
+              {(!iconOnly || !option.icon) && <span className="mf-segment-label" data-label={typeof option.label === "string" ? option.label : undefined}><span>{option.label}</span></span>}
             </Button>
           ))}
         </ButtonCompositionContext.Provider>
@@ -1053,6 +1113,10 @@ function ChoiceFill({
   const pressed = useMotionValue(0);
   const outerScale = useMotionValue(1);
   const radioEmphasis = useMotionValue(1);
+  const markRevealed = useRef(active);
+  const fillHeld = useRef(false);
+  const activeRef = useRef(active);
+  activeRef.current = active;
   const partialRef = useRef(partial);
   partialRef.current = partial;
   const { motion: mode, reducedMotion, buttonMotion } = useMaterialFluid();
@@ -1095,9 +1159,18 @@ function ChoiceFill({
     );
     return () => animation.stop();
   }, [radioPreview, radio, fluid, outerScale, buttonMotion]);
-  useMotionValueEvent(radius, "change", (value) => {
-    onReadyChange?.(active && value >= Math.SQRT1_2 * 100);
-  });
+  const revealMark = useCallback(() => {
+    // Reveal once per activation/released press. Spring undershoot must not
+    // undo that reveal; the next physical press or uncheck explicitly resets it.
+    if (activeRef.current && !fillHeld.current && !markRevealed.current &&
+        pressed.get() <= .001 && radius.get() >= Math.SQRT1_2 * 100) {
+      markRevealed.current = true;
+      onReadyChange?.(true);
+    }
+  }, [onReadyChange, pressed, radius]);
+  useMotionValueEvent(radius, "change", revealMark);
+  // Radius clamps at 75%, so its last change can precede press settling.
+  useMotionValueEvent(pressed, "change", revealMark);
   useEffect(() => {
     if (
       !fluid ||
@@ -1105,17 +1178,21 @@ function ChoiceFill({
       (selected.get() === (active ? 1 : 0) && pressed.get() === 0)
     ) {
       selected.set(active ? 1 : 0);
+      markRevealed.current = active;
       onReadyChange?.(active);
       return;
     }
-    onReadyChange?.(active && radius.get() >= Math.SQRT1_2 * 100);
+    if (!active) {
+      markRevealed.current = false;
+      onReadyChange?.(false);
+    } else revealMark();
     const animation = animate(
       selected,
       active ? 1 : 0,
       fluid && !partial ? motionTransition("resize") : { duration: 0 },
     );
     return () => animation.stop();
-  }, [active, fluid, partial, selected, pressed, radius, onReadyChange, radio]);
+  }, [active, fluid, partial, selected, pressed, radius, onReadyChange, radio, revealMark]);
   useEffect(() => {
     const button = element.current?.closest<HTMLButtonElement>("button");
     if (!button) return;
@@ -1143,12 +1220,15 @@ function ChoiceFill({
         (event.repeat || ![" ", "Enter"].includes(event.key))
       )
         return;
-      if (event instanceof PointerEvent && event.button !== 0) return;
+      if (typeof PointerEvent !== "undefined" && event instanceof PointerEvent && event.button !== 0) return;
       sequence++;
       clearTimeout(releaseTimer);
       pressedAt = performance.now();
       holding = true;
-      pointerHeld = event instanceof PointerEvent;
+      fillHeld.current = true;
+      markRevealed.current = false;
+      onReadyChange?.(false);
+      pointerHeld = typeof PointerEvent !== "undefined" && event instanceof PointerEvent;
       const outerFrom = outerScale.get();
       outerAnimation?.stop();
       outerAnimation =
@@ -1178,6 +1258,7 @@ function ChoiceFill({
         return;
       if (!holding) return;
       holding = false;
+      fillHeld.current = false;
       pointerHeld = false;
       const current = sequence;
       const elapsed = performance.now() - pressedAt;
@@ -1188,7 +1269,7 @@ function ChoiceFill({
         if (!partialRef.current) {
           animation?.stop();
           animation = animate(pressed, 0, motionTransition("resize"));
-        }
+        } else revealMark();
       };
       if (elapsed < QUICK_PRESS_THRESHOLD_MS) {
         releaseTimer = setTimeout(
@@ -1197,6 +1278,8 @@ function ChoiceFill({
         );
       } else release();
     };
+    const delegatedPress = (event: Event) => (event as CustomEvent<boolean>).detail ? down(event) : up(event);
+    button.addEventListener("mf-control-press", delegatedPress);
     pressTarget.addEventListener("pointerdown", down);
     button.addEventListener("keydown", down);
     button.addEventListener("blur", up);
@@ -1207,10 +1290,12 @@ function ChoiceFill({
       animation?.stop();
       outerAnimation?.stop();
       clearTimeout(releaseTimer);
+      fillHeld.current = false;
       sequence++;
       unsubscribeOuter();
       outerScale.set(1);
       button.style.transform = originalTransform;
+      button.removeEventListener("mf-control-press", delegatedPress);
       pressTarget.removeEventListener("pointerdown", down);
       button.removeEventListener("keydown", down);
       button.removeEventListener("blur", up);
@@ -1218,7 +1303,7 @@ function ChoiceFill({
       window.removeEventListener("pointercancel", up);
       window.removeEventListener("keyup", up);
     };
-  }, [fluid, pressed, radio, buttonMotion, outerScale]);
+  }, [fluid, pressed, radio, buttonMotion, outerScale, onReadyChange, revealMark]);
   if (radio)
     return (
       <svg
@@ -1409,6 +1494,15 @@ export const Checkbox = forwardRef<
     if (!snapshot.current.controlled) snapshot.current.selected = next;
     callbacks.current.setChecked(next);
   }
+  function activate(nativeEvent: Event, next = !snapshot.current.selected) {
+    if (!alive.current || snapshot.current.disabled) return;
+    update(next);
+    const payload: CheckboxChangePayload = {
+      checked: next, value: next, valueAttribute: String(snapshot.current.value), nativeEvent,
+    };
+    callbacks.current.onChange?.(payload);
+    emit("change", payload);
+  }
   useLayoutEffect(() => {
     if (input.current) {
       input.current.defaultChecked = initial.current.state === true;
@@ -1416,16 +1510,19 @@ export const Checkbox = forwardRef<
       input.current.indeterminate = current === "indeterminate";
     }
   }, [selected, current]);
-  useEffect(() => {
-    const owner = input.current?.form;
+    const groupOwnsReset = useContext(CheckboxResetContext);
+    useEffect(() => {
+      const owner = input.current?.form;
+      if (groupOwnsReset) return;
     if (!owner) return;
-    const reset = () => {
+      const reset = (event: Event) => queueMicrotask(() => {
+        if (event.defaultPrevented || !alive.current) return;
       setMarker(initial.current.mixed);
       callbacks.current.setChecked(initial.current.state);
-    };
+      });
     owner.addEventListener("reset", reset);
     return () => owner.removeEventListener("reset", reset);
-  }, [form]);
+    }, [form, groupOwnsReset]);
   useLayoutEffect(() => {
     alive.current = true;
     return () => {
@@ -1440,14 +1537,10 @@ export const Checkbox = forwardRef<
       className={cx("mf-choice", className)}
       data-checkbox=""
       data-label-position={labelPosition}
-      data-error={error || undefined}
-      onClick={(event) => {
-        if (
-          !(event.target as Element).closest("button,input,a,select,textarea")
-        ) {
-          event.preventDefault();
-          if (!disabled) input.current?.click();
-        }
+      data-error={error && !selected || undefined}
+      onClick={event => {
+        // Keep the label as an accessible name without forwarding text clicks.
+        if (!event.defaultPrevented && !(event.target as Element).closest("button,input,a,select,textarea")) event.preventDefault();
       }}
     >
       <CheckboxSurface
@@ -1550,7 +1643,7 @@ export const Checkbox = forwardRef<
         role="checkbox"
         aria-checked={current === "indeterminate" ? "mixed" : selected}
         aria-required={required || undefined}
-        aria-invalid={error || props["aria-invalid"]}
+        aria-invalid={!selected && (error || props["aria-invalid"]) || undefined}
         aria-label={props["aria-label"] ?? ariaLabel}
         disabled={disabled}
         data-state={
@@ -1570,7 +1663,7 @@ export const Checkbox = forwardRef<
           if (!event.defaultPrevented && !disabled) {
             // Cancel the label's implicit activation, including clicks on SVG marks.
             event.preventDefault();
-            input.current?.click();
+            activate(event.nativeEvent);
           }
         }}
         onKeyDown={(event) => {
@@ -1581,7 +1674,7 @@ export const Checkbox = forwardRef<
             input.current?.form?.requestSubmit();
           } else if (event.key === " ") {
             event.preventDefault();
-            if (!event.repeat && !disabled) input.current?.click();
+            if (!event.repeat && !disabled) activate(event.nativeEvent);
           }
         }}
         onPointerDown={(event) => {
@@ -1643,7 +1736,7 @@ export const Checkbox = forwardRef<
               : undefined
           }
         >
-          {current === true && fillReady && (
+          {current === true && (
             <svg
               className="mf-checkbox-tick"
               data-icon-name="check"
@@ -1700,23 +1793,14 @@ export const Checkbox = forwardRef<
         checked={selected}
         disabled={disabled}
         required={required}
-        aria-invalid={error || undefined}
+        aria-invalid={error && !selected || undefined}
         onInvalid={(event) => {
           event.preventDefault();
           button.current?.focus();
         }}
         onChange={(event) => {
           if(!alive.current)return;
-          const next = event.currentTarget.checked;
-          update(next);
-          const payload: CheckboxChangePayload = {
-            checked: next,
-            value: next,
-            valueAttribute: event.currentTarget.value,
-            nativeEvent: event.nativeEvent,
-          };
-          callbacks.current.onChange?.(payload);
-          emit("change", payload);
+          activate(event.nativeEvent, event.currentTarget.checked);
         }}
       />
       {label !== undefined || children !== undefined ? (
@@ -1971,10 +2055,11 @@ const RadioGroupImpl = forwardRef<
   useEffect(() => {
     const owner = inputs.current.values().next().value?.form;
     if (!owner) return;
-    const reset = () => {
+    const reset = (event: Event) => queueMicrotask(() => {
+      if (event.defaultPrevented || !alive.current) return;
       apply(initial.current);
       setPreview(null);
-    };
+    });
     owner.addEventListener("reset", reset);
     return () => owner.removeEventListener("reset", reset);
   }, [form, options.length, destroyed]);
@@ -2180,7 +2265,7 @@ const RadioGroupImpl = forwardRef<
               )
             ) {
               event.preventDefault();
-              activate(option.value);
+
             }
           }}
           onPointerDown={(event) => {
@@ -2188,7 +2273,6 @@ const RadioGroupImpl = forwardRef<
               "a,button,input,select,textarea",
             );
             if (
-              interactive &&
               interactive !== buttons.current.get(option.value)
             )
               return;
@@ -2201,7 +2285,7 @@ const RadioGroupImpl = forwardRef<
               setPreview(option.value);
           }}
           onPointerUp={(event) => {
-            if (event.button === 0 && preview === option.value) {
+            if (event.button === 0 && preview === option.value && (event.target as Element).closest("button") === buttons.current.get(option.value)) {
               activate(option.value);
               setPreview(null);
             }
@@ -2321,650 +2405,7 @@ export const Radios = forwardRef<HTMLDivElement, RadiosProps>(function Radios(
   );
 });
 export {Switch,type SwitchProps,type SwitchHandle,type SwitchChangePayload,type SwitchEvents,type SwitchTapPayload,type SwitchSwipePayload} from './switch';
-export interface SliderProps
-  extends
-    Slide.SliderProps,
-    Omit<AppearanceProps, "variant" | "labelPosition"> {
-  labelPosition?: "top";
-  label: string;
-  showValue?: boolean;
-  mode?: "continuous" | "stepped";
-}
-export const Slider = forwardRef<HTMLSpanElement, SliderProps>(
-  function Slider(rawProps, ref) {
-    const {
-      label,
-      showValue = true,
-      mode: requestedMode,
-      "aria-valuetext": ariaValueText,
-      value,
-      defaultValue = [40],
-      onValueChange,
-      className,
-      ...props
-    } = useAppearanceProps({
-      ...rawProps,
-      labelPosition: "top",
-      variant: "outline",
-    });
-
-    const [current, set] = useControllable(value, defaultValue, onValueChange);
-    const [positionReady, setPositionReady] = useState(false);
-    useEffect(() => {
-      let second = 0;
-      const first = requestAnimationFrame(() => {
-        second = requestAnimationFrame(() => setPositionReady(true));
-      });
-      return () => {
-        cancelAnimationFrame(first);
-        cancelAnimationFrame(second);
-      };
-    }, []);
-    const { dir, motion: mode, reducedMotion } = useMaterialFluid();
-    const fluid = mode === "expressive" && !reducedMotion;
-    const sliderMode =
-      requestedMode ?? (props.step === undefined ? "continuous" : "stepped");
-    const step =
-      sliderMode === "stepped"
-        ? (props.step ?? 1)
-        : ((props.max ?? 100) - (props.min ?? 0)) / 10000;
-    const sliderElement = useRef<HTMLSpanElement | null>(null);
-    const attachSlider = useCallback(
-      (node: HTMLSpanElement | null) => {
-        sliderElement.current = node;
-        setRef(ref, node);
-      },
-      [ref],
-    );
-    const [usableLength, setUsableLength] = useState(0);
-    useLayoutEffect(() => {
-      const element = sliderElement.current;
-      if (!element) return;
-      const thumbs = Array.from(
-        element.querySelectorAll<HTMLElement>(".mf-slider-thumb"),
-      );
-      const measure = () => {
-        const vertical = props.orientation === "vertical";
-        const length = vertical ? element.clientHeight : element.clientWidth;
-        const handle = Math.max(
-          0,
-          ...thumbs.map((thumb) =>
-            vertical ? thumb.offsetHeight : thumb.offsetWidth,
-          ),
-        );
-        setUsableLength(Math.max(0, length - handle));
-      };
-      measure();
-      const observer = new ResizeObserver(measure);
-      observer.observe(element);
-      thumbs.forEach((thumb) => observer.observe(thumb));
-      return () => observer.disconnect();
-    }, [props.orientation, current.length]);
-    const intervals = Math.ceil(((props.max ?? 100) - (props.min ?? 0)) / step);
-    const snapMotion =
-      sliderMode === "stepped" &&
-      intervals > 0 &&
-      Number.isFinite(intervals) &&
-      usableLength / intervals >= 14;
-    const [dragging, setDragging] = useState(false);
-    const [pointerFocused, setPointerFocused] = useState(false);
-    const [wheelMotion, setWheelMotion] = useState(false);
-    const [keyboardHeld, setKeyboardHeld] = useState(false);
-    const [keyboardMotion, setKeyboardMotion] = useState(false);
-    const [pointerMotion, setPointerMotion] = useState(false);
-    const [pointerDisplay, setPointerDisplay] = useState<{
-      index: number;
-      value: number;
-    } | null>(null);
-    const pointerVisual = useRef<{ index: number; value: number } | null>(null);
-    const showPointer = useCallback(
-      (display: { index: number; value: number } | null) => {
-        pointerVisual.current = display;
-        setPointerDisplay(display);
-      },
-      [],
-    );
-    // Damping ratio .7 gives the reference demo's .3 bounce, with physical
-    // parameters so retargeting preserves velocity instead of restarting a tween.
-    const pointerSpring = useCurveValue(0);
-    const pointerSpringRange = useRef<{
-      index: number;
-      low: number;
-      high: number;
-      target: number;
-    } | null>(null);
-    const wheelMotionTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
-      undefined,
-    );
-    const keyboardMotionTimer = useRef<
-      ReturnType<typeof setTimeout> | undefined
-    >(undefined);
-    useEffect(
-      () => () => {
-        clearTimeout(wheelMotionTimer.current);
-        clearTimeout(keyboardMotionTimer.current);
-        pointerSpring.stop();
-      },
-      [pointerSpring],
-    );
-    const clearPointerAnimation = () => {
-      pointerSpringRange.current = null;
-      pointerSpring.jump(pointerSpring.get());
-      showPointer(null);
-      setPointerMotion(false);
-    };
-    useEffect(() => {
-      if (!fluid) {
-        pointerSpringRange.current = null;
-        pointerSpring.jump(pointerSpring.get());
-        showPointer(null);
-        setPointerMotion(false);
-      }
-    }, [fluid, showPointer, pointerSpring]);
-    const wheelDelta = useRef(0);
-    const activeThumb = useRef(0);
-    const minimum = props.min ?? 0;
-    const maximum = props.max ?? 100;
-    // Values stay quantized for consumers; the held handle follows the pointer freely.
-    const displayValues = current.map((value, index) =>
-      pointerDisplay?.index === index ? pointerDisplay.value : value,
-    );
-    const orderedPositions = displayValues.map((value) =>
-      maximum === minimum
-        ? 0
-        : Math.max(
-            0,
-            Math.min(100, ((value - minimum) / (maximum - minimum)) * 100),
-          ),
-    );
-    const positions = props.inverted
-      ? orderedPositions.map((position) => 100 - position).reverse()
-      : orderedPositions;
-    const stops = [0, ...positions, 100];
-    const vertical = props.orientation === "vertical";
-    const pointerDrag = useRef<{
-      id: number;
-      index: number;
-      values: number[];
-      initial: number[];
-      display: number;
-    } | null>(null);
-    useMotionValueEvent(pointerSpring, "change", (value) => {
-      const range = pointerSpringRange.current;
-      if (range)
-        showPointer({
-          index: range.index,
-          value: Math.max(range.low, Math.min(range.high, value)),
-        });
-    });
-    useMotionValueEvent(pointerSpring, "animationComplete", () => {
-      const range = pointerSpringRange.current;
-      if (
-        !pointerDrag.current &&
-        range &&
-        Math.abs(pointerSpring.get() - range.target) < 0.001
-      ) {
-        pointerSpringRange.current = null;
-        showPointer(null);
-        setPointerMotion(false);
-      }
-    });
-    const pressedIndex = dragging
-      ? pointerDrag.current?.index
-      : keyboardHeld
-        ? activeThumb.current
-        : undefined;
-    const pressedPosition =
-      pressedIndex === undefined
-        ? undefined
-        : props.inverted
-          ? current.length - 1 - pressedIndex
-          : pressedIndex;
-    const updatePointer = (x: number, y: number, follow = true) => {
-      const drag = pointerDrag.current;
-      const track = sliderElement.current?.querySelector(".mf-slider-track");
-      if (!drag || !track) return;
-      const rect = track.getBoundingClientRect();
-      let fraction = vertical
-        ? (rect.bottom - y) / rect.height
-        : (x - rect.left) / rect.width;
-      if (!vertical && (props.dir ?? dir) === "rtl") fraction = 1 - fraction;
-      if (props.inverted) fraction = 1 - fraction;
-      const gap = step * (props.minStepsBetweenThumbs ?? 0);
-      const low = drag.index > 0 ? drag.values[drag.index - 1] + gap : minimum;
-      const high =
-        drag.index < drag.values.length - 1
-          ? drag.values[drag.index + 1] - gap
-          : maximum;
-      const raw =
-        minimum + Math.max(0, Math.min(1, fraction)) * (maximum - minimum);
-      const snapped = minimum + Math.round((raw - minimum) / step) * step;
-      const allowedLow =
-        minimum + Math.ceil((low - minimum) / step - 1e-8) * step;
-      const allowedHigh =
-        minimum + Math.floor((high - minimum) / step + 1e-8) * step;
-      const next = Number(
-        Math.min(high, allowedHigh, Math.max(low, allowedLow, snapped)).toFixed(
-          8,
-        ),
-      );
-      if (!Number.isFinite(next)) return;
-      drag.display = fluid ? Math.min(high, Math.max(low, raw)) : next;
-      if (follow && fluid) springPointer(drag, drag.display);
-      if (next === drag.values[drag.index]) return;
-      drag.values = drag.values.map((value, index) =>
-        index === drag.index ? next : value,
-      );
-      set(drag.values);
-    };
-    const springPointer = (
-      drag: NonNullable<typeof pointerDrag.current>,
-      target: number,
-    ) => {
-      const gap = step * (props.minStepsBetweenThumbs ?? 0);
-      const low = drag.index > 0 ? drag.values[drag.index - 1] + gap : minimum;
-      const high =
-        drag.index < drag.values.length - 1
-          ? drag.values[drag.index + 1] - gap
-          : maximum;
-      pointerSpringRange.current = { index: drag.index, low, high, target };
-      pointerSpring.setTarget(target);
-    };
-    const finishPointer = (element: HTMLSpanElement, commit: boolean) => {
-      const drag = pointerDrag.current;
-      if (!drag) return;
-      pointerDrag.current = null;
-      setDragging(false);
-      const target = drag.values[drag.index];
-      const from =
-        pointerVisual.current?.index === drag.index
-          ? pointerVisual.current.value
-          : target;
-      if (
-        fluid &&
-        (Math.abs(from - target) > 1e-8 || pointerSpring.isAnimating())
-      ) {
-        springPointer(drag, target);
-      } else clearPointerAnimation();
-      if (element.hasPointerCapture(drag.id))
-        element.releasePointerCapture(drag.id);
-      if (commit && String(drag.initial) !== String(drag.values))
-        props.onValueCommit?.(drag.values);
-    };
-    useEffect(() => {
-      const element = sliderElement.current;
-      if (!element || props.disabled || !current.length) return;
-      const wheel = (event: WheelEvent) => {
-        if (event.ctrlKey || (!event.deltaY && !event.deltaX)) return;
-        event.preventDefault();
-        const delta =
-          (Math.abs(event.deltaX) > Math.abs(event.deltaY)
-            ? -event.deltaX
-            : event.deltaY) *
-          (event.deltaMode === 1
-            ? 16
-            : event.deltaMode === 2
-              ? element.clientHeight
-              : 1);
-        if (Math.sign(delta) !== Math.sign(wheelDelta.current))
-          wheelDelta.current = 0;
-        wheelDelta.current += delta;
-        if (Math.abs(wheelDelta.current) < 40) return;
-        const direction = wheelDelta.current > 0 ? -1 : 1;
-        wheelDelta.current = 0;
-        const thumbs = Array.from(
-          element.querySelectorAll<HTMLElement>(".mf-slider-thumb"),
-        );
-        const targetIndex = thumbs.findIndex(
-          (thumb) =>
-            thumb === event.target || thumb.contains(event.target as Node),
-        );
-        const vertical = props.orientation === "vertical";
-        const pointerPosition = vertical ? event.clientY : event.clientX;
-        const nearest = thumbs.reduce(
-          (best, thumb, i) => {
-            const rect = thumb.getBoundingClientRect();
-            const center = vertical
-              ? rect.top + rect.height / 2
-              : rect.left + rect.width / 2;
-            const distance = Math.abs(center - pointerPosition);
-            if (distance < best.distance - 0.5) return { index: i, distance };
-            if (Math.abs(distance - best.distance) <= 0.5) {
-              // Coincident handles choose the endpoint on the pointer's side.
-              const higher =
-                Math.abs(pointerPosition - center) <= 0.5
-                  ? direction > 0
-                  : vertical
-                    ? pointerPosition < center
-                    : (props.dir ?? dir) === "rtl"
-                      ? pointerPosition < center
-                      : pointerPosition > center;
-              if (higher ? i > best.index : i < best.index)
-                return { index: i, distance };
-            }
-            return best;
-          },
-          { index: activeThumb.current, distance: Infinity },
-        );
-        const index = Math.min(
-          current.length - 1,
-          targetIndex < 0 ? nearest.index : targetIndex,
-        );
-        const increment =
-          sliderMode === "stepped"
-            ? step
-            : Math.abs((props.max ?? 100) - (props.min ?? 0)) / 20;
-        const gap = step * (props.minStepsBetweenThumbs ?? 0);
-        const low = index > 0 ? current[index - 1] + gap : (props.min ?? 0);
-        const high =
-          index < current.length - 1
-            ? current[index + 1] - gap
-            : (props.max ?? 100);
-        const base = props.min ?? 0;
-        const allowedLow =
-          sliderMode === "stepped"
-            ? base + Math.ceil((low - base) / step - 1e-8) * step
-            : low;
-        const allowedHigh =
-          sliderMode === "stepped"
-            ? base + Math.floor((high - base) / step + 1e-8) * step
-            : high;
-        const next = Math.min(
-          allowedHigh,
-          Math.max(
-            allowedLow,
-            Number((current[index] + direction * increment).toFixed(8)),
-          ),
-        );
-        if (next === current[index]) return;
-        clearPointerAnimation();
-        const values = current.map((value, i) => (i === index ? next : value));
-        activeThumb.current = index;
-        clearTimeout(wheelMotionTimer.current);
-        setWheelMotion(true);
-        wheelMotionTimer.current = setTimeout(() => setWheelMotion(false), 420);
-        set(values);
-        props.onValueCommit?.(values);
-      };
-      element.addEventListener("wheel", wheel, { passive: false });
-      return () => element.removeEventListener("wheel", wheel);
-    });
-    return (
-      <div className={cx("mf-slider-field", className)}>
-        <div className="mf-field-heading">
-          <span>{label}</span>
-          {showValue && (
-            <output>
-              {current.map((value, index) => (
-                <span key={index}>
-                  {index > 0 && " – "}
-                  <RollingNumber value={Number(value.toFixed(2))} />
-                </span>
-              ))}
-            </output>
-          )}
-        </div>
-        <Slide.Root
-          {...props}
-          dir={props.dir ?? dir}
-          step={step}
-          data-slider-mode={sliderMode}
-          data-snap-motion={snapMotion ? "true" : "false"}
-          data-wheel-motion={wheelMotion || undefined}
-          data-key-held={keyboardHeld || undefined}
-          data-keyboard-motion={keyboardMotion || undefined}
-          data-pointer-motion={pointerMotion || undefined}
-          data-fluid={fluid || undefined}
-          data-position-ready={positionReady || undefined}
-          data-dragging={dragging || undefined}
-          data-pointer-focus={pointerFocused || undefined}
-          onFocusCapture={(event) => {
-            props.onFocusCapture?.(event);
-            const thumbs = Array.from(
-              event.currentTarget.querySelectorAll(".mf-slider-thumb"),
-            );
-            const index = thumbs.indexOf(event.target);
-            if (index >= 0) activeThumb.current = index;
-          }}
-          onKeyDownCapture={(event) => {
-            props.onKeyDownCapture?.(event);
-            if (
-              !event.defaultPrevented &&
-              [
-                "Tab",
-                "ArrowLeft",
-                "ArrowRight",
-                "ArrowUp",
-                "ArrowDown",
-                "Home",
-                "End",
-                "PageUp",
-                "PageDown",
-              ].includes(event.key)
-            )
-              setPointerFocused(false);
-            if (
-              event.defaultPrevented ||
-              props.disabled ||
-              ![
-                "ArrowLeft",
-                "ArrowRight",
-                "ArrowUp",
-                "ArrowDown",
-                "Home",
-                "End",
-                "PageUp",
-                "PageDown",
-              ].includes(event.key)
-            )
-              return;
-            clearPointerAnimation();
-            clearTimeout(keyboardMotionTimer.current);
-            setKeyboardHeld(true);
-            setKeyboardMotion(true);
-          }}
-          onKeyUpCapture={(event) => {
-            props.onKeyUpCapture?.(event);
-            if (
-              ![
-                "ArrowLeft",
-                "ArrowRight",
-                "ArrowUp",
-                "ArrowDown",
-                "Home",
-                "End",
-                "PageUp",
-                "PageDown",
-              ].includes(event.key)
-            )
-              return;
-            setKeyboardHeld(false);
-            clearTimeout(keyboardMotionTimer.current);
-            keyboardMotionTimer.current = setTimeout(
-              () => setKeyboardMotion(false),
-              420,
-            );
-          }}
-          onBlurCapture={(event) => {
-            props.onBlurCapture?.(event);
-            if (event.currentTarget.contains(event.relatedTarget)) return;
-            setPointerFocused(false);
-            setKeyboardHeld(false);
-            setKeyboardMotion(false);
-            clearTimeout(keyboardMotionTimer.current);
-          }}
-          onPointerDownCapture={(event) => {
-            props.onPointerDownCapture?.(event);
-            if (
-              event.defaultPrevented ||
-              props.disabled ||
-              !event.isPrimary ||
-              event.button !== 0 ||
-              !current.length
-            )
-              return;
-            event.preventDefault();
-            setPointerFocused(true);
-            const thumbs = Array.from(
-              event.currentTarget.querySelectorAll<HTMLElement>(
-                ".mf-slider-thumb",
-              ),
-            );
-            const target = (event.target as HTMLElement).closest(
-              ".mf-slider-thumb",
-            );
-            let index = target ? thumbs.indexOf(target as HTMLElement) : -1;
-            if (index < 0) {
-              const pointer = vertical ? event.clientY : event.clientX;
-              index = thumbs.reduce(
-                (nearest, thumb, i) => {
-                  const rect = thumb.getBoundingClientRect();
-                  const center = vertical
-                    ? rect.top + rect.height / 2
-                    : rect.left + rect.width / 2;
-                  return Math.abs(center - pointer) < nearest.distance
-                    ? { index: i, distance: Math.abs(center - pointer) }
-                    : nearest;
-                },
-                { index: 0, distance: Infinity },
-              ).index;
-            }
-            activeThumb.current = index;
-            const from =
-              pointerVisual.current?.index === index
-                ? pointerVisual.current.value
-                : current[index];
-            if (pointerSpringRange.current?.index !== index) {
-              pointerSpringRange.current = null;
-              pointerSpring.jump(from);
-            }
-            if (fluid) showPointer({ index, value: from });
-            pointerDrag.current = {
-              id: event.pointerId,
-              index,
-              values: [...current],
-              initial: [...current],
-              display: current[index],
-            };
-            event.currentTarget.setPointerCapture(event.pointerId);
-            thumbs[index]?.focus({ preventScroll: true });
-            clearTimeout(wheelMotionTimer.current);
-            clearTimeout(keyboardMotionTimer.current);
-            setWheelMotion(false);
-            setKeyboardHeld(false);
-            setKeyboardMotion(false);
-            setPointerMotion(true);
-            setDragging(true);
-            updatePointer(event.clientX, event.clientY);
-          }}
-          onPointerMoveCapture={(event) => {
-            props.onPointerMoveCapture?.(event);
-            if (
-              pointerDrag.current?.id !== event.pointerId ||
-              event.defaultPrevented
-            )
-              return;
-            event.preventDefault();
-            updatePointer(event.clientX, event.clientY);
-          }}
-          onPointerUpCapture={(event) => {
-            props.onPointerUpCapture?.(event);
-            if (pointerDrag.current?.id !== event.pointerId) return;
-            event.preventDefault();
-            updatePointer(event.clientX, event.clientY, false);
-            finishPointer(event.currentTarget, true);
-          }}
-          onPointerCancel={(event) => {
-            props.onPointerCancel?.(event);
-            finishPointer(event.currentTarget, false);
-          }}
-          onLostPointerCapture={(event) => {
-            props.onLostPointerCapture?.(event);
-            finishPointer(event.currentTarget, false);
-          }}
-          ref={attachSlider}
-          value={current}
-          onValueChange={set}
-          onValueCommit={(values) => {
-            setDragging(false);
-            props.onValueCommit?.(values);
-          }}
-          className="mf-slider"
-        >
-          <Slide.Track className="mf-slider-track">
-            {stops.slice(0, -1).map((start, index) => {
-              const end = stops[index + 1];
-              const active =
-                current.length === 1
-                  ? index === (props.inverted ? 1 : 0)
-                  : index > 0 && index < current.length;
-              return (
-                <span
-                  key={index}
-                  aria-hidden="true"
-                  className={cx(
-                    "mf-slider-segment",
-                    active && "mf-slider-range",
-                  )}
-                  data-edge-start={index === 0 || undefined}
-                  data-edge-end={index === current.length || undefined}
-                  data-round-start={start === 0 || undefined}
-                  data-round-end={end === 100 || undefined}
-                  data-pressed-start={
-                    pressedPosition === index - 1 || undefined
-                  }
-                  data-pressed-end={pressedPosition === index || undefined}
-                  style={
-                    vertical
-                      ? { bottom: `${start}%`, height: `${end - start}%` }
-                      : {
-                          insetInlineStart: `${start}%`,
-                          width: `${end - start}%`,
-                        }
-                  }
-                >
-                  <span className="mf-slider-piece" />
-                </span>
-              );
-            })}
-          </Slide.Track>
-          {current.map((value, i) => (
-            <Slide.Thumb
-              key={i}
-              className="mf-slider-thumb"
-              style={
-                pointerDisplay?.index === i && maximum !== minimum
-                  ? {
-                      translate: (() => {
-                        let offset =
-                          ((pointerDisplay.value - value) /
-                            (maximum - minimum)) *
-                          usableLength;
-                        if (props.inverted) offset *= -1;
-                        if (vertical) return `0 ${-offset}px`;
-                        if ((props.dir ?? dir) === "rtl") offset *= -1;
-                        return `${offset}px 0`;
-                      })(),
-                    }
-                  : undefined
-              }
-              data-active={activeThumb.current === i || undefined}
-              data-pressed={pressedIndex === i || undefined}
-              aria-valuetext={ariaValueText}
-              aria-label={
-                current.length > 1
-                  ? `${label} ${i === 0 ? "minimum" : "maximum"}`
-                  : label
-              }
-            >
-              <span className="mf-slider-handle" aria-hidden="true" />
-            </Slide.Thumb>
-          ))}
-        </Slide.Root>
-      </div>
-    );
-  },
-);
+export { Slider, type SliderProps, type SliderHandle, type SliderApi, type SliderEvent, type SliderColor, type SliderSize, type SliderValue } from "./slider";
 export interface NativeInputProps extends InputHTMLAttributes<HTMLInputElement> {
   label: string;
 }

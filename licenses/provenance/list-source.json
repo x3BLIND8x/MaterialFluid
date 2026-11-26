@@ -1,0 +1,84 @@
+{
+  "license": "MIT",
+  "reference": "https://md3.io/components/list/",
+  "commit": "22e2eac27c1d61883baa6047f066249f112755c5",
+  "status": "complete: shared native/React/Web APIs, configuration, documentation, current recipes and browser/package verification",
+  "files": [
+    {
+      "sha256": "5d0e05367bb0aa4749ca93f395b8ba7fb532ce750d8a094eda0a3805267368a8",
+      "path": "src/components/list/config.ts"
+    },
+    {
+      "sha256": "ea3620d70ed240fb5a7c72adc469e5cd3d3e6a8d1c51a3b87b0d82244e1e4f8d",
+      "path": "src/components/list/api.ts"
+    },
+    {
+      "sha256": "22634d70992b121327d5444380f28f24e3bda0b72ff21589c9b6c59a4d8a27c8",
+      "path": "src/components/list/constants.ts"
+    },
+    {
+      "sha256": "3190ea617b2652f5a340a2e8204dea6d85dbc17387e81d2624077ed93b9e8d60",
+      "path": "src/components/list/features/anatomy.ts"
+    },
+    {
+      "sha256": "91c4540c454b4336ed67943cb6cbfb119990124bc0fa6bb88886e119765bfd28",
+      "path": "src/components/list/features/index.ts"
+    },
+    {
+      "sha256": "ba17d74989640d6914c1d94cfc014b2f41dff3f39fac9473461b03aa7a25f1ad",
+      "path": "src/components/list/features/renderer.ts"
+    },
+    {
+      "sha256": "6b5afe2d9d92bfe633900ce9450d61adc1e8e59b36f56e104344e21b2ed58ff0",
+      "path": "src/components/list/features/listbox.ts"
+    },
+    {
+      "sha256": "a4184fea8f46edfba2df5ac719718abdd36f916ebcfdca54afc6049013e89230",
+      "path": "src/components/list/index.ts"
+    },
+    {
+      "sha256": "2648ad58c54c3b1db5a6ca4fde7f935011f9ee99af046bb3063e1c4b5225ad2c",
+      "path": "src/components/list/features/selection.ts"
+    },
+    {
+      "sha256": "fa9ac0b16b9026f5458ab9a8ae2eaa63d5d773d61c036c7c92fd5d2047e29aa0",
+      "path": "src/components/list/list.ts"
+    },
+    {
+      "sha256": "9aa45a701f02a758a60f9f688780ff75c7736387e4ab0305b28682834fbef9a3",
+      "path": "src/components/list/types.ts"
+    },
+    {
+      "sha256": "affde0c41550c069e8c49d4321954c7fdbb643563e5da79488a01d129be8cbe4",
+      "path": "src/elements/list.ts"
+    },
+    {
+      "sha256": "b6d6f7fc37c4c1f3dadb45aeab7e9430e0c473c51e159eb4c126132ce4545142",
+      "path": "src/react/list-item.ts"
+    },
+    {
+      "sha256": "16c0e06a829f7dd81b826e85af0150d7a1f26ba5df131ece753341d6fb69c42f",
+      "path": "src/react/list.ts"
+    },
+    {
+      "sha256": "10a7d2589d25b57cd70469e55e2855ad4a74fd61316a3094109641c4675131e8",
+      "path": "src/styles/components/_list.scss"
+    },
+    {
+      "sha256": "daba80e1e45bd8746db03df6be740392129d6e86e43bfb4049f77a7a1949e8a2",
+      "path": "src/styles/elements/_list.scss"
+    },
+    {
+      "sha256": "b922a32bd4083c9a5e692a296532aff40a668d353441c41be6f672ee07f6698e",
+      "path": "test/components/list/api.test.ts"
+    },
+    {
+      "sha256": "2ef520a59eaf53c1c4207ac15241b08ca561bec4382ff2f717dd5d64f3b48a9e",
+      "path": "test/components/list/list.test.ts"
+    },
+    {
+      "sha256": "00854a8a3e670e946a1d1eed0a9d4ef1ba8bde66d0f809b045000a056e296176",
+      "path": "test/components/list/variant.test.ts"
+    }
+  ]
+}

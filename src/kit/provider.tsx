@@ -2,7 +2,7 @@ import { createFoundationTheme } from "./foundations/theme";
 import { MotionPreviewContext } from "./internal-motion";
 import { normalizeNeutralColors, neutralColorDefaults, type NeutralColorSettings, type ColorPreset } from './theme-neutral';
 import { useSizeMotion } from "./size-motion";
-import { NotificationProvider } from "./notifications";
+import { NotificationProvider } from "./notification-store";
 import {
   createContext,
   useContext,
@@ -131,6 +131,8 @@ export const MaterialFluidProvider = forwardRef<
   },
   ref,
 ) {
+  // Older JavaScript consumers may still pass the removed mode.
+  motion = "expressive";
   const { buttonMotion, textMorph } = useContext(MotionPreviewContext);
   const [systemDark, setSystemDark] = useState(
     () =>

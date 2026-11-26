@@ -10,7 +10,7 @@ import {
   DynamicScheme,
 } from "@material/material-color-utilities";
 export type ThemeMode = "light" | "dark" | "system";
-export type MotionMode = "expressive" | "minimal";
+export type MotionMode = "expressive";
 export type Locale = "en" | "fa";
 export const colorSchemes = ["tonalSpot", "expressive", "vibrant", "neutral", "monochrome", "fidelity", "content", "rainbow", "fruitSalad"] as const;
 export type ColorScheme = (typeof colorSchemes)[number];

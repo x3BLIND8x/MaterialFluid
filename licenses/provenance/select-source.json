@@ -1,0 +1,113 @@
+{
+  "reference": "https://md3.io/components/select/",
+  "documentation": "https://md3.io/docs/components/select/",
+  "tree": "7ab0a9ed541dbe1c1f5427c33865ea9afbdcda70",
+  "files": [
+    {
+      "url": "https://raw.githubusercontent.com/floor/material/7ab0a9ed541dbe1c1f5427c33865ea9afbdcda70/src/components/select/api.ts",
+      "sha256": "e42df91e36095b9d9b47512d9e04b06bce3ade6f8a076816be0fb546b25a0173",
+      "path": "src/components/select/api.ts"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/floor/material/7ab0a9ed541dbe1c1f5427c33865ea9afbdcda70/src/components/select/config.ts",
+      "sha256": "12438016f5c3cdf5b778ccb4f0a15a7038154476275564f02a3f53246c24a235",
+      "path": "src/components/select/config.ts"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/floor/material/7ab0a9ed541dbe1c1f5427c33865ea9afbdcda70/src/components/select/constants.ts",
+      "sha256": "5a635653d3ce9dae0f97c0d00a4d6aa3554b8e7b35eb7873b2fcc807c64c9970",
+      "path": "src/components/select/constants.ts"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/floor/material/7ab0a9ed541dbe1c1f5427c33865ea9afbdcda70/src/components/select/features.ts",
+      "sha256": "df7f273100781c110c69cdebac70f097a2d7787535c93c47c36ed1384f9d87a3",
+      "path": "src/components/select/features.ts"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/floor/material/7ab0a9ed541dbe1c1f5427c33865ea9afbdcda70/src/components/select/index.ts",
+      "sha256": "c0727c91ed3af92827e5ee89e0b1454429f1c77695343b7bbedbd400887b074b",
+      "path": "src/components/select/index.ts"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/floor/material/7ab0a9ed541dbe1c1f5427c33865ea9afbdcda70/src/components/select/select.ts",
+      "sha256": "5e79804398f336fff5bad4dcf2688c8608819ae1b192ef1fec631719eec34366",
+      "path": "src/components/select/select.ts"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/floor/material/7ab0a9ed541dbe1c1f5427c33865ea9afbdcda70/src/components/select/types.ts",
+      "sha256": "f291f510fa116d0d18c02abb47f8e0df99a13349f6fb3df59afa745b34668a10",
+      "path": "src/components/select/types.ts"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/floor/material/7ab0a9ed541dbe1c1f5427c33865ea9afbdcda70/src/elements/select.ts",
+      "sha256": "c154f6ce9a3eb0526dd8e6817e095ff18d856f6d503ff8dff9382d2a9cd1e8ab",
+      "path": "src/elements/select.ts"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/floor/material/7ab0a9ed541dbe1c1f5427c33865ea9afbdcda70/src/react/select-option.ts",
+      "sha256": "ab3226de81b5dd36551041b61333eb8040f353e079a7bd0ec71181f5411dd46d",
+      "path": "src/react/select-option.ts"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/floor/material/7ab0a9ed541dbe1c1f5427c33865ea9afbdcda70/src/react/select.ts",
+      "sha256": "f0b65fb5174479ddcdb2f2a5b3bf4afa6d44c73143ee6eb9a7039ba728be07bf",
+      "path": "src/react/select.ts"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/floor/material/7ab0a9ed541dbe1c1f5427c33865ea9afbdcda70/src/styles/components/_select.scss",
+      "sha256": "7c54a8769e5b4fded4332722a3a3e0bd8b97b777538d8ab2cbdfeff53b7e062c",
+      "path": "src/styles/components/_select.scss"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/floor/material/7ab0a9ed541dbe1c1f5427c33865ea9afbdcda70/src/styles/elements/_select.scss",
+      "sha256": "d115f18d020483dcc139452e857c0a50b71772cf495106abae427981ecd9113b",
+      "path": "src/styles/elements/_select.scss"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/floor/material/7ab0a9ed541dbe1c1f5427c33865ea9afbdcda70/test/components/event-value-time-select-radio.test.ts",
+      "sha256": "9fb3df2a2aab310bcdd5f1530cb9c12c5d0c0063c2d42664463dfddc002ce1c9",
+      "path": "test/components/event-value-time-select-radio.test.ts"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/floor/material/7ab0a9ed541dbe1c1f5427c33865ea9afbdcda70/test/components/select/behaviour.test.ts",
+      "sha256": "2304e54b474ff83b02dcfb2bcb196907df58877b46c929c5551fb7c5c77a6513",
+      "path": "test/components/select/behaviour.test.ts"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/floor/material/7ab0a9ed541dbe1c1f5427c33865ea9afbdcda70/test/components/select/callbacks.test.ts",
+      "sha256": "e6efa22db827f2d3795f9c1de985027ea72f34e13c30455913a4cd736b435488",
+      "path": "test/components/select/callbacks.test.ts"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/floor/material/7ab0a9ed541dbe1c1f5427c33865ea9afbdcda70/test/components/select/combobox.test.ts",
+      "sha256": "ff951e9e9b1e16a6f4912f15b6ede8de366b077e96582cc02d877ed72cb0c249",
+      "path": "test/components/select/combobox.test.ts"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/floor/material/7ab0a9ed541dbe1c1f5427c33865ea9afbdcda70/test/components/select/layer.test.ts",
+      "sha256": "a41e4b1c3f3ec563ef7764343251102972b1e469e29732664ff4524778a00145",
+      "path": "test/components/select/layer.test.ts"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/floor/material/7ab0a9ed541dbe1c1f5427c33865ea9afbdcda70/test/components/select/select.test.ts",
+      "sha256": "b8dbc22adfbd1cfbaa390c50fa2265664f3a5fd982b286a48b316ced35cc1766",
+      "path": "test/components/select/select.test.ts"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/floor/material/7ab0a9ed541dbe1c1f5427c33865ea9afbdcda70/test/components/selection-values.test.ts",
+      "sha256": "f6cc41c9966cb92189c4fb904014c3f07fee5134c2ad9eea9c5989c85307d596",
+      "path": "test/components/selection-values.test.ts"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/floor/material/7ab0a9ed541dbe1c1f5427c33865ea9afbdcda70/test/types/select-events.fixture.ts",
+      "sha256": "36428e4c34590f08c7722f335d588f3b66ab9a8dcd2ba0514ccca46084df1735",
+      "path": "test/types/select-events.fixture.ts"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/floor/material/7ab0a9ed541dbe1c1f5427c33865ea9afbdcda70/test/types/time-select-radio-elements.fixture.ts",
+      "sha256": "c242b484db795d75730fa0b36aded8a268ae6c40fa9885851c2777b284bd5f6a",
+      "path": "test/types/time-select-radio-elements.fixture.ts"
+    }
+  ],
+  "license": "MIT; licenses/floor-material-MIT.txt"
+}

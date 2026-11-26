@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { settledSpring, springRestForExtent } from './spring-rest';
 import { savedMotionPresets } from './motion-presets';
-import { motionTransition } from './bounded-motion';
+import { motionTransition, boundedMotionCurve } from './bounded-motion';
 import type { Transition } from 'motion/react';
 
 interface MotionSurfaceAnimation {
@@ -14,6 +14,7 @@ interface MotionSurfaceAnimation {
 /** One source of truth for every exported overlay and its playground preview. */
 export const dialogMotionDefaults = {stiffness:500,damping:30,mass:1,initialScale:.95,fadeDuration:.15};
 export type DialogMotionSettings = typeof dialogMotionDefaults;
+export const tooltipMotionDefaults={fadeDuration:.08,duration:.24,initialScale:.88,ease:boundedMotionCurve('popup').ease};
 export const motionEngine = {
   dialog(enabled:boolean, overrides:Partial<DialogMotionSettings> = {}, resize=true, offsetY=0): MotionSurfaceAnimation {
     const config={...dialogMotionDefaults,...overrides};
@@ -31,7 +32,7 @@ export const motionEngine = {
     return {initial:enabled?{opacity:0,y:v.y,scale:v.scale,filter:`blur(${v.blur}px)`}:false as const,animate:{opacity:1,y:0,scale:1,filter:'blur(0px)'},transition:enabled?{...motionTransition("popup"),opacity:{duration:.15},filter:{duration:.15}}:{duration:0}};
   },
   tooltip(enabled:boolean, width:number): MotionSurfaceAnimation {
-    return {initial:enabled?{opacity:0,width:0}:false as const,animate:{opacity:1,width},transition:enabled?{opacity:{duration:.1},width:{duration:.24,delay:.04,ease:'easeOut' as const}}:{duration:0}};
+    return {style:{width},initial:enabled?{opacity:0,scale:tooltipMotionDefaults.initialScale}:false as const,animate:{opacity:1,scale:1},transition:enabled?{duration:tooltipMotionDefaults.duration,ease:tooltipMotionDefaults.ease,opacity:{duration:tooltipMotionDefaults.fadeDuration}}:{duration:0}};
   },
 };
 

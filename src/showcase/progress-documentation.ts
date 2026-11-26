@@ -1,0 +1,13 @@
+import type {PropDoc} from './catalogue';
+const prop=(name:string,type:string,en:string,fa:string):PropDoc=>({name,type,description:[en,fa]});
+export const progressProps:PropDoc[]=[
+ prop('variant / shape','linear | circular / flat | wavy','Source geometry with shared owner motion and palette. Existing labelled wavy/segmented callers remain compatible.','هندسه خطی و دایره‌ای با حرکت مشترک؛ کاربرد قبلی سازگار است.'),
+ prop('value / max / buffer','number','Value and buffer clamp to zero through max, default 100. Buffer is linear only: the portion prepared/downloaded ahead of completed work. Increases arrive as added segments from the trailing edge and merge into the existing fill.','مقدار و بافر بین صفر و بیشینه محدود می‌شوند.'),
+ prop('thickness / size','thin | thick | number / number','Strokes default to 4px/8px. Circular diameter is 24–240px; default 40px flat or 48px wavy.','ضخامت ۴ یا ۸؛ قطر دایره بین ۲۴ و ۲۴۰ پیکسل است.'),
+ prop('indeterminate / disabled','boolean','Unknown progress omits aria-valuenow and uses smooth, non-spring looping motion. Disabled pauses motion; reduced motion keeps a static indication.','حالت نامعین مقدار را اعلام نمی‌کند؛ کاهش حرکت رعایت می‌شود.'),
+ prop('showLabel / labelFormatter / ariaLabel','boolean / (value,max)=>string / string','Localized percentage, optional formatter and accessible task name.','درصد محلی با قالب سفارشی و نام دسترس‌پذیر.'),
+ prop('showStopIndicator','boolean','Linear endpoint marker, enabled by default.','نشانگر پایان خطی به‌صورت پیش‌فرض فعال است.'),
+ prop('ref','ProgressHandle','Native div plus getValue/setValue(value,animate), getMax, getBuffer/setBuffer, isIndeterminate/setIndeterminate, getShape/setShape, getThickness/setThickness, getSize/setSize, showLabel/hideLabel/setLabelFormatter, show/hide/isVisible, enable/disable/isDisabled, painted, on/off, addClass/getClass, destroy and disabled/lifecycle helpers.','ارجاع بومی با متدهای مقدار، شکل، نمایش، رویدادها و پاک‌سازی.'),
+ prop('on','{change?,complete?}','Listeners receive {value,max}. Change fires for changed clamped targets; complete fires once when the current animation reaches max. Interrupted animations never complete.','تغییر و پایان شامل مقدار و بیشینه است؛ حرکت قطع‌شده پایان اعلام نمی‌کند.'),
+ prop('Web Components','mf-progress','Register defineMaterialFluidProgress; source attributes, live value/indeterminate, updateComplete and shared element API. No host events.','عنصر وب با مقدار زنده و API مشترک؛ رویداد میزبان ندارد.')];
+export const progressNotes:[string,string]=['Name the task. Use indeterminate mode when no meaningful total is available. Progress has no keyboard action.','نام کار را مشخص کنید؛ اگر کل قابل اندازه‌گیری نیست حالت نامعین را به کار ببرید.'];

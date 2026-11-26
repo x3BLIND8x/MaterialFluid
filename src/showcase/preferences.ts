@@ -65,7 +65,7 @@ export function loadPreferences(
       theme: ["light", "dark", "system"].includes(data?.theme)
         ? data.theme
         : "system",
-      motion: data?.motion === "minimal" ? "minimal" : "expressive",
+      motion: "expressive",
       colorBehavior,
       colorPreset: data?.colorPreset === "standard" ? "standard" : "neutral",
       neutralColors: normalizeNeutralColors(data?.neutralColors),

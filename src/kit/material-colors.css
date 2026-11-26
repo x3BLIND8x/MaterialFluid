@@ -46,11 +46,11 @@
 .mf-root[data-color-design="material"] .mf-toggle-group .mf-selection {
   background: var(--mf-primary-fill);
 }
-.mf-root[data-color-design="material"] .mf-toggle-group .mf-segment[aria-pressed="true"] {
+.mf-root[data-color-design="material"] .mf-toggle-group .mf-segment[data-preview-selected="true"] {
   color: var(--mf-on-primary-fill) !important;
 }
-.mf-root[data-color-design="material"] .mf-toggle-group .mf-segment[aria-pressed="false"] {
-  color: var(--mf-on-surface-variant) !important;
+.mf-root[data-color-design="material"] .mf-toggle-group .mf-segment[data-preview-selected="false"] {
+  color: var(--mf-on-surface) !important;
 }
 .mf-root[data-color-design="material"] .mf-choice .mf-checkbox {
   --mf-palette-primary-fill: var(--mf-primary);
@@ -90,10 +90,14 @@
 .mf-root[data-color-design="material"] .mf-switch:disabled .mf-switch-thumb { background: color-mix(in srgb, var(--mf-on-surface) 38%, var(--mf-surface)); color: var(--mf-surface); }
 .mf-root[data-color-design="material"] .mf-switch:disabled[data-state="checked"] { background: color-mix(in srgb, var(--mf-on-surface) 12%, var(--mf-surface)); }
 .mf-root[data-color-design="material"] .mf-switch:disabled[data-state="checked"] .mf-switch-thumb { background: var(--mf-surface); color: color-mix(in srgb, var(--mf-on-surface) 38%, var(--mf-surface)); }
+.mf-root[data-color-design="material"] .mf-slider-field { --mf-slider-fill: var(--mf-primary); --mf-slider-on-fill: var(--mf-on-primary); --mf-slider-focus: var(--mf-primary); }
+.mf-root[data-color-design="material"] .mf-slider-field[data-slider-color="secondary"] { --mf-slider-fill: var(--mf-secondary); --mf-slider-on-fill: var(--mf-on-secondary); --mf-slider-focus: var(--mf-secondary); }
+.mf-root[data-color-design="material"] .mf-slider-field[data-slider-color="tertiary"] { --mf-slider-fill: var(--mf-tertiary); --mf-slider-on-fill: var(--mf-on-tertiary); --mf-slider-focus: var(--mf-tertiary); }
+.mf-root[data-color-design="material"] .mf-slider-field[data-slider-color="error"] { --mf-slider-fill: var(--mf-error); --mf-slider-on-fill: var(--mf-on-error); --mf-slider-focus: var(--mf-error); }
 .mf-root[data-color-design="material"] .mf-slider-field .mf-slider-piece { background: var(--mf-secondary-container); }
 .mf-root[data-color-design="material"] .mf-slider-field .mf-slider-range > .mf-slider-piece,
-.mf-root[data-color-design="material"] .mf-slider-handle { background: var(--mf-primary); }
-.mf-root[data-color-design="material"] .mf-slider-segment[data-edge-end] > .mf-slider-piece::after { background: var(--mf-primary); }
+.mf-root[data-color-design="material"] .mf-slider-handle { background: var(--mf-slider-fill); }
+.mf-root[data-color-design="material"] .mf-slider-segment[data-edge-end] > .mf-slider-piece::after { background: var(--mf-slider-fill); }
 .mf-root[data-color-design="material"] .mf-slider[data-disabled] .mf-slider-piece { background: color-mix(in srgb, var(--mf-on-surface) 12%, var(--mf-surface)); }
 .mf-root[data-color-design="material"] .mf-slider[data-disabled] .mf-slider-range > .mf-slider-piece,
 .mf-root[data-color-design="material"] .mf-slider[data-disabled] .mf-slider-handle { background: color-mix(in srgb, var(--mf-on-surface) 38%, var(--mf-surface)); }
@@ -109,7 +113,7 @@
 .mf-root[data-color-design="material"] .mf-field :is(.mf-input::placeholder, .mf-field-hint) { color: var(--mf-on-surface-variant); }
 .mf-root[data-color-design="material"] .mf-field--invalid .mf-field-hint { color: var(--mf-error); }
 /* The animated pseudo-element paints the joined surface; never paint the full popup behind it. */
-.mf-root[data-color-design="material"] .mf-field :is(.mf-input-wrap, .mf-select-trigger)[data-options-expanded] { background: transparent; border-color: transparent; }
+
 .mf-root[data-color-design="material"] :is(.mf-options-popup, .mf-select-content, .mf-combobox-content, .mf-multiselect-content) {
   background: transparent; color: var(--mf-on-surface); border-color: transparent;
 }
@@ -156,7 +160,7 @@
 .mf-root[data-color-design="material"] .mf-divider { border-color: var(--mf-outline-variant); }
 
 /* Feedback, progress and transient surfaces use their matching content roles. */
-.mf-root[data-color-design="material"] .mf-progress:not(.mf-progress--wavy, .mf-progress--segmented, .mf-progress--status) { background: var(--mf-secondary-container); border-color: transparent; }
+.mf-root[data-color-design="material"] .mf-progress:not(.mf-progress-source, .mf-progress--wavy, .mf-progress--segmented, .mf-progress--status) { background: var(--mf-secondary-container); border-color: transparent; }
 .mf-root[data-color-design="material"] .mf-progress > :is(.mf-progress-fill, .mf-progress-droplet) { background: var(--mf-primary); }
 .mf-root[data-color-design="material"] .mf-spinner { border-color: var(--mf-secondary-container); border-top-color: var(--mf-primary); }
 .mf-root[data-color-design="material"] .mf-skeleton { background: var(--mf-surface-container-highest); }
@@ -181,8 +185,8 @@
 /* Neutral + seed keeps bright fills separate from readable ink and boundaries. */
 .mf-root[data-color-preset="neutral"] { caret-color:var(--mf-primary-plain-ink); }
 .mf-root[data-color-preset="neutral"] :focus-visible { outline-color:var(--mf-primary-plain-ink); }
-.mf-root[data-color-preset="neutral"] a,
-.mf-root[data-color-preset="neutral"] .mf-link { color:var(--mf-primary-plain-ink) !important; }
+.mf-root[data-color-preset="neutral"] a:where(:not(.mf-breadcrumb-pill)),
+.mf-root[data-color-preset="neutral"] .mf-link:where(:not(.mf-breadcrumb-pill)) { color:var(--mf-primary-plain-ink) !important; }
 .mf-root[data-color-preset="neutral"] .mf-field :is(.mf-input-wrap:focus-within,.mf-textarea:focus,.mf-select-trigger:focus-visible) { border-color:var(--mf-primary-plain-ink); }
 .mf-root[data-color-preset="neutral"] .mf-calendar .rdp-today:not(.rdp-selected) .rdp-day_button { border-color:var(--mf-primary-plain-ink);color:var(--mf-primary-plain-ink); }
 .mf-root[data-color-preset="neutral"] .mf-accordion-trigger[data-state="open"] { color:var(--mf-primary-plain-ink); }
@@ -195,9 +199,4 @@
   --mf-variant-on-fill:var(--mf-on-primary-fill);
   --mf-variant-fill:var(--mf-primary-fill);
   --mf-icon-ink:var(--mf-on-primary-fill);
-}
-
-/* The joined options surface owns the outline while its field remains focused. */
-.mf-root[data-color-design] .mf-field :is(.mf-input-wrap, .mf-select-trigger)[data-options-expanded] {
-  background: transparent; border-color: transparent; outline: none; box-shadow: none;
 }

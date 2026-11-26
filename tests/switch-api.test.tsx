@@ -33,7 +33,7 @@ beforeAll(() =>
 );
 afterEach(cleanup);
 const wrap = (children: ReactNode) => (
-  <MaterialFluidProvider motion="minimal">{children}</MaterialFluidProvider>
+  <MaterialFluidProvider motion="expressive">{children}</MaterialFluidProvider>
 );
 describe("Switch reference additions", () => {
   it("retains native button refs, a real form input and label activation without double SVG changes", () => {

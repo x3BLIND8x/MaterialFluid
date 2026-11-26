@@ -79,7 +79,7 @@ export function AccentSeed({
       </div>
       <Slider
         label={fa ? "فام رنگ پایه" : "Accent hue"}
-        size="sm"
+        size="md"
         value={[hue]}
         min={0}
         max={359}

@@ -1,3 +1,63 @@
+import {applyToastPreset,localizeToast,toastExampleCode,type ToastExample} from "./toast-playground-model";
+import {toastProps,toastNotes} from "./toast-documentation";
+import {applyAlertPreset,localizeAlert,alertExampleCode,type AlertExample} from "./alert-playground-model";
+import {alertProps,alertNotes} from "./alert-documentation";
+import {applyTablePreset,tableExampleCode,type TableExample} from "./table-playground-model";
+import {tableProps,tableNotes} from "./table-documentation";
+import {applyCodeBlockPreset,codeBlockExampleCode,type CodeBlockExample} from "./code-block-playground-model";
+import {codeBlockProps,codeBlockNotes} from "./code-block-documentation";
+import {applyAvatarPreset,applyAccordionPreset,localizeAvatar,localizeAccordion,avatarExampleCode,accordionExampleCode,avatarProps,accordionProps,avatarNotes,accordionNotes,type AvatarExample,type AccordionExample} from './avatar-accordion-model';
+import { paginationDefaults, localizePagination, paginationExampleCode, type PaginationExample } from "./pagination-playground-model";
+import { paginationProps, paginationNotes } from "./pagination-documentation";
+import {applyTooltipPreset,localizeTooltip,tooltipExampleCode,type TooltipExample} from "./tooltip-playground-model";
+import {tooltipProps,tooltipNotes} from "./tooltip-documentation";
+import {applySnackbarPreset,localizeSnackbar,snackbarExampleCode,type SnackbarExample} from "./snackbar-playground-model";
+import {snackbarProps,snackbarNotes} from "./snackbar-documentation";
+import {applyLoadingIndicatorPreset,localizeLoadingIndicator,loadingIndicatorExampleCode,type LoadingIndicatorExample} from "./loading-indicator-playground-model";
+import {loadingIndicatorProps,loadingIndicatorNotes} from "./loading-indicator-documentation";
+import {applyProgressPreset,localizeProgress,progressExampleCode,type ProgressExample} from "./progress-playground-model";
+import {progressProps,progressNotes} from "./progress-documentation";
+import {applyBadgePreset,localizeBadge,badgeExampleCode,type BadgeExample} from "./badge-playground-model";
+import {badgeProps,badgeNotes} from "./badge-documentation";
+import {applySideSheetPreset,localizeSideSheet,sideSheetExampleCode,type SideSheetExample} from "./side-sheet-playground-model";
+import {sideSheetProps,sideSheetNotes} from "./side-sheet-documentation";
+import {applyBottomSheetPreset,localizeBottomSheet,bottomSheetExampleCode,type BottomSheetExample} from "./bottom-sheet-playground-model";
+import {bottomSheetProps,bottomSheetNotes} from "./bottom-sheet-documentation";
+import {applyDialogPreset,localizeDialog,dialogExampleCode,type DialogExample} from "./dialog-playground-model";
+import {dialogProps,dialogNotes} from "./dialog-documentation";
+import {applyDividerPreset,localizeDivider,dividerExampleCode,type DividerExample} from "./divider-playground-model";
+import {dividerProps,dividerNotes} from "./divider-documentation";
+import {applyCarouselPreset,localizeCarousel,carouselExampleCode,type CarouselExample} from "./carousel-playground-model";
+import {carouselProps,carouselNotes} from "./carousel-documentation";
+import {applyListPreset,localizeList,listExampleCode,type ListExample} from "./list-playground-model";
+import {listProps,listNotes} from "./list-documentation";
+import {applyCardPreset,localizeCard,cardExampleCode,type CardExample} from "./card-playground-model";
+import {cardProps,cardNotes} from "./card-documentation";
+import {applyToolbarPreset,localizeToolbar,toolbarExampleCode,type ToolbarExample} from "./toolbar-playground-model";
+import {toolbarProps,toolbarNotes} from "./toolbar-documentation";
+import {applyTopBarPreset,localizeTopBar,topBarExampleCode,type TopBarExample} from "./top-app-bar-playground-model";
+import {topBarProps,topBarNotes} from "./top-app-bar-documentation";
+import {applyMenuPreset,localizeMenu,menuExampleCode,type MenuExample} from "./menu-playground-model";
+import {menuProps,menuNotes} from "./menu-documentation";
+import {applyTabsPreset,localizeTabs,tabsExampleCode,type TabsExample} from "./tabs-playground-model";
+import {tabsProps,tabsNotes} from "./tabs-documentation";
+import {applyDrawerPreset,localizeDrawer,drawerExampleCode,type DrawerExample} from "./navigation-drawer-playground-model";
+import {drawerProps,drawerNotes} from "./navigation-drawer-documentation";
+import {applyBarPreset,localizeBar,barExampleCode,type BarExample} from "./navigation-bar-playground-model";
+import {barProps,barNotes} from "./navigation-bar-documentation";
+import { applyRailPreset, localizeRail, railExampleCode, type RailExample } from "./navigation-rail-playground-model";
+import { railProps, railNotes } from "./navigation-rail-documentation";
+import { applyTimePickerPreset, localizeTimePicker, timePickerExampleCode, type TimePickerExample } from "./timepicker-playground-model";
+import { timePickerProps, timePickerNotes } from "./timepicker-documentation";
+import { applyDatePickerPreset, datePickerExampleCode, localizeDatePicker, type DatePickerExample } from "./datepicker-playground-model";
+import { datePickerProps, datePickerNotes } from "./datepicker-documentation";
+import { applySearchPreset, searchExampleCode, localizeSearch, type SearchExample } from "./search-playground-model";
+import { searchProps, searchNotes } from "./search-documentation";
+import { selectDefaults, selectExampleCode, localizeSelect, type SelectExample } from "./select-playground-model";
+import { textFieldDefaults, textFieldExampleCode, localizeTextField, type TextFieldExample } from "./text-field-playground-model";
+import { toggleGroupDefaults, toggleGroupExampleCode, type ToggleGroupExample } from "./toggle-group-playground-model";
+import {sliderDefaults,sliderExampleCode,localizeSlider,type SliderExample} from "./slider-playground-model";
+import {chipsDefaults,chipsExampleCode,localizeChips,type ChipsExample} from "./chips-playground-model";
 import {radiosDefaults,radiosExampleCode,localizeRadios,type RadiosExample} from "./radios-playground-model";
 import {switchDefaults,switchExampleCode,localizeSwitch,type SwitchExample} from './switch-playground-model';
 import { foundationPages, type FoundationPageId } from "./foundations/model";
@@ -12,10 +72,12 @@ import {
   type ComponentSize,
   type LabelPosition,
 } from "../kit/appearance";
-import { Button, IconButton, Switch, Toggle, ToggleGroup } from "../kit/controls";
+import { Button, IconButton, Switch, ToggleGroup } from "../kit/controls";
 import { AnimatedIcon } from "../kit/icons";
 import { Drawer, Popover, Tooltip } from "../kit/overlays";
 import { Link, NavigationRail, TableOfContents, TopAppBar, Breadcrumbs, Tabs } from "../kit/navigation";
+import { breadcrumbUsage, breadcrumbProps } from "./breadcrumb-documentation";
+import { breadcrumbDefaults, type BreadcrumbExample } from "./breadcrumb-playground-model";
 import { Tree } from "../kit/tree";
 import { SearchField, Select } from "../kit/forms";
 import { Spinner } from "../kit/feedback";
@@ -31,7 +93,42 @@ import { AccentSeed } from "./accent-seed";
 import { ColorPage } from "./color-page";
 import { fabMotionDefaults } from "./demos/shared";
 import { buttonExampleDefaults, buttonExampleText, buttonExampleCode, type ButtonExample } from "./button-playground-model";
+const PaginationPlayground = lazy(() => import("./pagination-playground"));
+const BreadcrumbPlayground = lazy(() => import("./breadcrumb-playground"));
+const TooltipPlayground=lazy(()=>import("./tooltip-playground"));
+const ToastPlayground=lazy(()=>import("./toast-playground"));
+const SnackbarPlayground=lazy(()=>import("./snackbar-playground"));
+const LoadingIndicatorPlayground=lazy(()=>import("./loading-indicator-playground"));
+const ProgressPlayground=lazy(()=>import("./progress-playground"));
+const AlertPlayground=lazy(()=>import("./alert-playground"));
+const BadgePlayground=lazy(()=>import("./badge-playground"));
+const SideSheetPlayground=lazy(()=>import("./side-sheet-playground"));
+const BottomSheetPlayground=lazy(()=>import("./bottom-sheet-playground"));
+const DialogPlayground=lazy(()=>import("./dialog-playground"));
+const TablePlayground=lazy(()=>import("./table-playground"));
+const CodeBlockPlayground=lazy(()=>import("./code-block-playground"));
+const DividerPlayground=lazy(()=>import("./divider-playground"));
+const CarouselPlayground=lazy(()=>import("./carousel-playground"));
+const ListPlayground=lazy(()=>import("./list-playground"));
+const CardPlayground=lazy(()=>import("./card-playground"));
+const ToolbarPlayground=lazy(()=>import("./toolbar-playground"));
+const AvatarPlayground=lazy(()=>import('./avatar-accordion-playground').then(module=>({default:module.AvatarPlayground})));
+const AccordionPlayground=lazy(()=>import('./avatar-accordion-playground').then(module=>({default:module.AccordionPlayground})));
+const TopAppBarPlayground=lazy(()=>import("./top-app-bar-playground"));
+const MenuPlayground = lazy(() => import("./menu-playground"));
+const TabsPlayground = lazy(() => import("./tabs-playground"));
+const NavigationDrawerPlayground = lazy(() => import("./navigation-drawer-playground"));
+const NavigationBarPlayground = lazy(() => import("./navigation-bar-playground"));
+const NavigationRailPlayground = lazy(() => import("./navigation-rail-playground"));
+const TimePickerPlayground = lazy(() => import("./timepicker-playground"));
+const DatePickerPlayground = lazy(() => import("./datepicker-playground"));
+const SelectPlayground = lazy(() => import("./select-playground"));
+const SearchPlayground = lazy(() => import("./search-playground"));
+const TextFieldPlayground = lazy(() => import("./text-field-playground"));
+const ToggleGroupPlayground = lazy(() => import("./toggle-group-playground"));
 const ButtonPlayground = lazy(() => import("./button-playground"));
+const ChipsPlayground=lazy(()=>import("./chips-playground"));
+const SliderPlayground=lazy(()=>import("./slider-playground"));
 import { iconButtonExampleDefaults, iconButtonExampleCode, type IconButtonExample } from "./icon-button-playground-model";
 const IconButtonPlayground = lazy(() => import("./icon-button-playground"));
 import { buttonGroupDefaults, buttonGroupExampleCode, localizeButtonGroupExample, type ButtonGroupExample } from "./button-group-playground-model";
@@ -48,7 +145,7 @@ const SwitchPlayground=lazy(()=>import('./switch-playground'));
 const CheckboxPlayground=lazy(()=>import("./checkbox-playground"));
 const FABPlayground=lazy(()=>import("./fab-playground"));
 const SplitButtonPlayground = lazy(() => import("./split-button-playground"));
-import CatalogueDemo from "./demos/catalogue";
+const CatalogueDemo = lazy(() => import("./demos/catalogue"));
 const FoundationPage = lazy(() => import("./foundations/page"));
 const MotionPage = lazy(() => import('./motion/Page'));
 const demos = {
@@ -66,7 +163,7 @@ const displayName = (name: string) =>
     .replace(/([a-z])([A-Z])/g, "$1 $2");
 const routeId = () => {
   const id = window.location.hash.replace(/^#\/?(?:components\/)?/, "") || "button";
-  return id;
+  return id==="alert-dialog"?"dialog":id==="shape"?"foundations/shape":id==="date-range-picker"?"date-picker":id;
 };
 class DemoBoundary extends Component<{ children: ReactNode; fa: boolean }, { failed: boolean }> {
   state = { failed: false };
@@ -99,7 +196,9 @@ export default function App() {
   const [splitButtonExample, setSplitButtonExample] = useState<SplitButtonExample>(()=>({...splitButtonDefaults,items:splitButtonDefaults.items.map(item=>({...item}))}));
   const updateSplitButton=useCallback((next:SplitButtonExample)=>{setSplitButtonExample(next);setCopied(false);setCopyError(false);},[]);
   const [buttonCode, setButtonCode] = useState<"react" | "web">("react");
+  const [paginationExample, setPaginationExample] = useState<PaginationExample>({...paginationDefaults});
   const [size, setSize] = useState<ComponentSize>("md");
+  const [breadcrumbExample, setBreadcrumbExample] = useState<BreadcrumbExample>(() => ({ ...breadcrumbDefaults, items: breadcrumbDefaults.items.map(item => ({ ...item })) }));
   const [labelPosition, setLabelPosition] = useState<LabelPosition>("top");
   const [fabKind,setFABKind]=useState("icon");
   const [extendedFABExample,setExtendedFABExample]=useState<ExtendedFABExample>(()=>({...extendedFABDefaults}));
@@ -108,13 +207,56 @@ export default function App() {
   const updateFAB=useCallback((next:FABExample)=>{setFABExample(next);setCopied(false);setCopyError(false);},[]);
   const [fabMenuExample,setFABMenuExample]=useState<FABMenuExample>(()=>({...fabMenuDefaults,items:fabMenuDefaults.items.map(item=>({...item}))}));
   const updateFABMenu=useCallback((next:FABMenuExample)=>{setFABMenuExample(next);setCopied(false);setCopyError(false);},[]);
+  const [selectExample, setSelectExample] = useState<SelectExample>(() => structuredClone(selectDefaults));
+  const updateSelect = useCallback((next: SelectExample) => { setSelectExample(next); setCopied(false); setCopyError(false); }, []);
+  const [avatarExample,setAvatarExample]=useState<AvatarExample>(()=>applyAvatarPreset('initials'));
+  const [accordionExample,setAccordionExample]=useState<AccordionExample>(()=>applyAccordionPreset('single'));
+  const [tooltipExample,setTooltipExample]=useState<TooltipExample>(()=>applyTooltipPreset("plain"));
+  const [toastExample,setToastExample]=useState<ToastExample>(()=>applyToastPreset("message"));
+  const [snackbarExample,setSnackbarExample]=useState<SnackbarExample>(()=>applySnackbarPreset("message"));
+  const [loadingIndicatorExample,setLoadingIndicatorExample]=useState<LoadingIndicatorExample>(()=>applyLoadingIndicatorPreset("loop"));
+  const [progressExample,setProgressExample]=useState<ProgressExample>(()=>applyProgressPreset("linear"));
+  const [alertExample,setAlertExample]=useState<AlertExample>(()=>applyAlertPreset("information"));
+  const [badgeExample,setBadgeExample]=useState<BadgeExample>(()=>applyBadgePreset("count"));
+  const [sideSheetExample,setSideSheetExample]=useState<SideSheetExample>(()=>applySideSheetPreset("modal"));
+  const [bottomSheetExample,setBottomSheetExample]=useState<BottomSheetExample>(()=>applyBottomSheetPreset("modal"));
+  const [dialogExample,setDialogExample]=useState<DialogExample>(()=>applyDialogPreset("basic"));
+  const [tableExample,setTableExample]=useState<TableExample>(()=>applyTablePreset("team"));
+  const [codeBlockExample,setCodeBlockExample]=useState<CodeBlockExample>(()=>applyCodeBlockPreset("typescript"));
+  const [dividerExample,setDividerExample]=useState<DividerExample>(()=>applyDividerPreset("full-width"));
+  const [carouselExample,setCarouselExample]=useState<CarouselExample>(()=>applyCarouselPreset("multi-browse"));
+  const [listExample,setListExample]=useState<ListExample>(()=>applyListPreset("one-line"));
+  const [cardExample,setCardExample]=useState<CardExample>(()=>applyCardPreset("outlined"));
+  const [toolbarExample,setToolbarExample]=useState<ToolbarExample>(()=>applyToolbarPreset("editor"));
+  const [topBarExample,setTopBarExample]=useState<TopBarExample>(()=>applyTopBarPreset("small"));
+  const [menuExample,setMenuExample]=useState<MenuExample>(()=>applyMenuPreset("standard"));
+  const [tabsExample,setTabsExample]=useState<TabsExample>(()=>applyTabsPreset("standard"));
+  const [drawerExample,setDrawerExample]=useState<DrawerExample>(()=>applyDrawerPreset("standard"));
+  const [barExample,setBarExample]=useState<BarExample>(()=>applyBarPreset("standard"));
+  const [railExample, setRailExample] = useState<RailExample>(() => applyRailPreset("standard"));
+  const updateRail = useCallback((next: RailExample) => { setRailExample(next); setCopied(false); setCopyError(false); }, []);
+  const [timePickerExample, setTimePickerExample] = useState<TimePickerExample>(() => applyTimePickerPreset("standard"));
+  const updateTimePicker = useCallback((next: TimePickerExample) => { setTimePickerExample(next); setCopied(false); setCopyError(false); }, []);
+  const [datePickerExample, setDatePickerExample] = useState<DatePickerExample>(() => applyDatePickerPreset("standard"));
+  const updateDatePicker = useCallback((next: DatePickerExample) => { setDatePickerExample(next); setCopied(false); setCopyError(false); }, []);
+  const [fieldKind, setFieldKind] = useState("text");
+  const [searchExample, setSearchExample] = useState<SearchExample>(() => applySearchPreset("standard"));
+  const updateSearch = useCallback((next: SearchExample) => { setSearchExample(next); setCopied(false); setCopyError(false); }, []);
+  const [textFieldExample,setTextFieldExample]=useState<TextFieldExample>(()=>({...textFieldDefaults}));
+  const updateTextField=useCallback((next:TextFieldExample)=>{setTextFieldExample(next);setCopied(false);setCopyError(false);},[]);
+  const [toggleGroupExample,setToggleGroupExample]=useState<ToggleGroupExample>(()=>({...toggleGroupDefaults,options:toggleGroupDefaults.options.map(option=>({...option}))}));
+  const updateToggleGroup=useCallback((next:ToggleGroupExample)=>{setToggleGroupExample(next);setCopied(false);setCopyError(false);},[]);
+  const [sliderExample,setSliderExample]=useState<SliderExample>(()=>({...sliderDefaults}));
+  const updateSlider=useCallback((next:SliderExample)=>{setSliderExample(next);setCopied(false);setCopyError(false);},[]);
+  const [chipsExample,setChipsExample]=useState<ChipsExample>(()=>({...chipsDefaults}));
+  const updateChips=useCallback((next:ChipsExample)=>{setChipsExample(next);setCopied(false);setCopyError(false);},[]);
   const [radiosExample,setRadiosExample]=useState<RadiosExample>(()=>({...radiosDefaults,items:radiosDefaults.items.map(item=>({...item}))}));
   const updateRadios=useCallback((next:RadiosExample)=>{setRadiosExample(next);setCopied(false);setCopyError(false);},[]);
   const [switchExample,setSwitchExample]=useState<SwitchExample>(()=>({...switchDefaults}));
   const updateSwitch=useCallback((next:SwitchExample)=>{setSwitchExample(next);setCopied(false);setCopyError(false);},[]);
   const [checkboxExample,setCheckboxExample]=useState<CheckboxExample>(()=>({...checkboxDefaults,items:checkboxDefaults.items.map(item=>({...item}))}));
   const updateCheckbox=useCallback((next:CheckboxExample)=>{setCheckboxExample(next);setCopied(false);setCopyError(false);},[]);
-  const fixedControls = ["fab","fab-menu", "chips", "split-button","button-group", "toggle", "toggle-group", "checkbox", "radio-group", "switch", "slider", "text-field", "textarea"];
+  const fixedControls = ["badge","side-sheet","bottom-sheet","dialog","divider","carousel","list","card","toolbar","top-app-bar","menu","tabs","navigation-drawer","navigation-bar","navigation-rail","fab","fab-menu", "chips", "split-button","button-group", "toggle", "toggle-group", "checkbox", "radio-group", "switch", "slider", "text-field", "search-field", "textarea", "select", "date-picker", "time-picker"];
   const fabMotion = fabMotionDefaults;
   const heading = useRef<HTMLHeadingElement>(null);
   const root = useRef<HTMLDivElement>(null);
@@ -130,7 +272,7 @@ export default function App() {
     const update = () => {
       const style = getComputedStyle(element);
       const background = style.backgroundColor;
-      [style.getPropertyValue("--mf-outline-variant"), background, style.getPropertyValue("--mf-outline"), background].forEach((value, index) => html.style.setProperty(names[index], value));
+      [style.getPropertyValue("--mf-outline"), "transparent", style.getPropertyValue("--mf-outline"), "transparent"].forEach((value, index) => html.style.setProperty(names[index], value));
       html.style.backgroundColor = background;
       document.body.style.backgroundColor = background;
       html.style.colorScheme = element.dataset.theme === "dark" ? "dark" : "light";
@@ -233,10 +375,39 @@ export default function App() {
     selected: ["Selected", "انتخاب‌شده"],
     long: ["Long content", "محتوای طولانی"],
     filters: ["Column filters", "فیلتر ستون‌ها"],
+    pill: ["Pill parents", "والدهای کپسولی"],
   };
   const previous = catalogue[catalogue.indexOf(entry) - 1];
   const next = catalogue[Math.max(0, catalogue.indexOf(entry)) + 1];
-  const usage = entry.id === "radio-group" ? radiosExampleCode(localizeRadios(radiosExample,fa),buttonCode) : entry.id === "switch" ? switchExampleCode(localizeSwitch(switchExample,fa),buttonCode) : entry.id === "checkbox" ? checkboxExampleCode(localizeCheckbox(checkboxExample,fa),buttonCode) : entry.id === "fab-menu" ? fabMenuExampleCode(localizeFABMenuExample(fabMenuExample,fa),buttonCode) : entry.id === "fab" ? fabKind==="extended" ? extendedFABExampleCode(localizeExtendedFABExample(extendedFABExample,fa),buttonCode) : fabExampleCode(localizeFABExample(fabExample,fa),buttonCode) : entry.id === "split-button" ? splitButtonExampleCode(localizeSplitButtonExample(splitButtonExample,fa),buttonCode) : entry.id === "button-group" ? buttonGroupExampleCode(localizeButtonGroupExample(buttonGroupExample,fa), buttonCode) : entry.id === "icon-button" ? iconButtonExampleCode(iconButtonExample, buttonCode, fa) : entry.id === "button" ? buttonExampleCode({ ...buttonExample, text: buttonExampleText(buttonExample, fa) }, buttonCode) : usageFor(entry, { variant, size: effectiveSize, labelPosition });
+  const activeTopBar=entry.id==="top-app-bar";
+  const activeTooltip=entry.id==="tooltip";
+  const activeToast=entry.id==="toast";
+  const activeSnackbar=entry.id==="snackbar";
+  const activeLoadingIndicator=entry.id==="loading";
+  const activeProgress=entry.id==="progress";
+  const activeAvatar=entry.id==="avatar",activeAccordion=entry.id==="accordion";
+  const activeAlert=entry.id==="alert";
+  const activeBadge=entry.id==="badge";
+  const activeSideSheet=entry.id==="side-sheet";
+  const activeBottomSheet=entry.id==="bottom-sheet";
+  const activeDialog=entry.id==="dialog";
+  const activeTable=entry.id==="table";
+  const activeCodeBlock=entry.id==="code-block";
+  const activeDivider=entry.id==="divider";
+  const activeCarousel=entry.id==="carousel";
+  const activeList=entry.id==="list";
+  const activeCard=entry.id==="card";
+  const activeToolbar=entry.id==="toolbar";
+  const activeMenu = entry.id === "menu";
+  const activeTabs = entry.id === "tabs";
+  const activeDrawer = entry.id === "navigation-drawer";
+  const activeBar = entry.id === "navigation-bar";
+  const activeRail = entry.id === "navigation-rail";
+  const activeTimePicker = entry.id === "time-picker";
+  const activeDatePicker = entry.id === "date-picker";
+  const activeSearch = entry.id === "search-field" || (entry.id === "text-field" && fieldKind === "search");
+  const documentationProps = activeToast?toastProps:activeAlert?alertProps:activeTable?tableProps:activeCodeBlock?codeBlockProps:activeAvatar?avatarProps:activeAccordion?accordionProps:entry.id === "pagination" ? paginationProps : entry.id === "breadcrumb" ? breadcrumbProps : activeTooltip ? tooltipProps : activeSnackbar ? snackbarProps : activeLoadingIndicator ? loadingIndicatorProps : activeProgress ? progressProps : activeBadge ? badgeProps : activeSideSheet ? sideSheetProps : activeBottomSheet ? bottomSheetProps : activeDialog ? dialogProps : activeDivider ? dividerProps : activeCarousel ? carouselProps : activeList ? listProps : activeCard ? cardProps : activeToolbar ? toolbarProps : activeTopBar ? topBarProps : activeMenu ? menuProps : activeTabs ? tabsProps : activeDrawer ? drawerProps : activeBar ? barProps : activeRail ? railProps : activeTimePicker ? timePickerProps : activeDatePicker ? datePickerProps : activeSearch ? searchProps : entry.props;
+  const usage = activeToast?toastExampleCode(localizeToast(toastExample,fa),buttonCode):activeAlert?alertExampleCode(localizeAlert(alertExample,fa),buttonCode,fa):activeTable?tableExampleCode(tableExample,buttonCode,fa):activeCodeBlock?codeBlockExampleCode(codeBlockExample,buttonCode):activeAvatar?avatarExampleCode(localizeAvatar(avatarExample,fa),buttonCode):activeAccordion?accordionExampleCode(localizeAccordion(accordionExample,fa),buttonCode):entry.id === "pagination" ? paginationExampleCode(localizePagination(paginationExample, fa), buttonCode) : entry.id === "breadcrumb" ? breadcrumbUsage(breadcrumbExample, fa) : activeTooltip ? tooltipExampleCode(localizeTooltip(tooltipExample,fa),buttonCode) : activeSnackbar ? snackbarExampleCode(localizeSnackbar(snackbarExample,fa),buttonCode) : activeLoadingIndicator ? loadingIndicatorExampleCode(localizeLoadingIndicator(loadingIndicatorExample,fa),buttonCode) : activeProgress ? progressExampleCode(localizeProgress(progressExample,fa),buttonCode) : activeBadge ? badgeExampleCode(localizeBadge(badgeExample,fa),buttonCode) : activeSideSheet ? sideSheetExampleCode(localizeSideSheet(sideSheetExample,fa),buttonCode) : activeBottomSheet ? bottomSheetExampleCode(localizeBottomSheet(bottomSheetExample,fa),buttonCode) : activeDialog ? dialogExampleCode(localizeDialog(dialogExample,fa),buttonCode) : activeDivider ? dividerExampleCode(localizeDivider(dividerExample,fa),buttonCode) : activeCarousel ? carouselExampleCode(localizeCarousel(carouselExample,fa),buttonCode,fa) : activeList ? listExampleCode(localizeList(listExample,fa),buttonCode) : activeCard ? cardExampleCode(localizeCard(cardExample,fa),buttonCode) : activeToolbar ? toolbarExampleCode(localizeToolbar(toolbarExample,fa),buttonCode) : activeTopBar ? topBarExampleCode(localizeTopBar(topBarExample,fa),buttonCode) : activeMenu ? menuExampleCode(localizeMenu(menuExample,fa),buttonCode) : activeTabs ? tabsExampleCode(localizeTabs(tabsExample,fa),buttonCode) : activeDrawer ? drawerExampleCode(localizeDrawer(drawerExample,fa),buttonCode,fa) : activeBar ? barExampleCode(localizeBar(barExample,fa),buttonCode) : activeRail ? railExampleCode(localizeRail(railExample, fa), buttonCode) : activeTimePicker ? timePickerExampleCode(localizeTimePicker(timePickerExample, fa), buttonCode) : activeDatePicker ? datePickerExampleCode(localizeDatePicker(datePickerExample, fa), buttonCode, fa) : activeSearch ? searchExampleCode(localizeSearch(searchExample, fa), buttonCode, fa) : entry.id === "select" ? selectExampleCode(localizeSelect(selectExample, fa), buttonCode, fa) : entry.id === "text-field" ? textFieldExampleCode(localizeTextField(textFieldExample,fa),buttonCode,fa) : entry.id === "toggle-group" ? toggleGroupExampleCode(toggleGroupExample,buttonCode) : entry.id === "slider" ? sliderExampleCode(localizeSlider(sliderExample,fa),buttonCode,fa) : entry.id === "chips" ? chipsExampleCode(localizeChips(chipsExample,fa),buttonCode,fa) : entry.id === "radio-group" ? radiosExampleCode(localizeRadios(radiosExample,fa),buttonCode) : entry.id === "switch" ? switchExampleCode(localizeSwitch(switchExample,fa),buttonCode) : entry.id === "checkbox" ? checkboxExampleCode(localizeCheckbox(checkboxExample,fa),buttonCode) : entry.id === "fab-menu" ? fabMenuExampleCode(localizeFABMenuExample(fabMenuExample,fa),buttonCode) : entry.id === "fab" ? fabKind==="extended" ? extendedFABExampleCode(localizeExtendedFABExample(extendedFABExample,fa),buttonCode) : fabExampleCode(localizeFABExample(fabExample,fa),buttonCode) : entry.id === "split-button" ? splitButtonExampleCode(localizeSplitButtonExample(splitButtonExample,fa),buttonCode) : entry.id === "button-group" ? buttonGroupExampleCode(localizeButtonGroupExample(buttonGroupExample,fa), buttonCode) : entry.id === "icon-button" ? iconButtonExampleCode(iconButtonExample, buttonCode, fa) : entry.id === "button" ? buttonExampleCode({ ...buttonExample, text: buttonExampleText(buttonExample, fa) }, buttonCode) : usageFor(entry, { variant, size: effectiveSize, labelPosition });
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(usage);
@@ -289,10 +460,6 @@ export default function App() {
               >
                 <span lang={fa ? "en" : "fa"}>{fa ? "EN" : "فا"}</span>
               </IconButton>
-              <Toggle pressed={prefs.motion === "expressive"}
-                onPressedChange={enabled => change("motion", enabled ? "expressive" : "minimal")}>
-                {prefs.motion === "expressive" ? t("Fluid", "روان") : t("Minimal", "سبک")}
-              </Toggle>
               <Popover
                 label={t("Showcase preferences", "ترجیحات نمایش")}
                 className="settings-popover"
@@ -346,7 +513,7 @@ export default function App() {
             </div>
   );
   const configuration = <>
-            {entry.id === "radio-group" ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example","بارگیری نمونه")}/>}><RadiosPlayground value={radiosExample} onChange={updateRadios} fa={fa}/></Suspense></DemoBoundary> : entry.id === "switch" ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example","بارگیری نمونه")}/>}><SwitchPlayground value={switchExample} onChange={updateSwitch} fa={fa}/></Suspense></DemoBoundary> : entry.id === "checkbox" ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example","بارگیری نمونه")}/>}><CheckboxPlayground value={checkboxExample} onChange={updateCheckbox} fa={fa}/></Suspense></DemoBoundary> : entry.id === "fab-menu" ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example","بارگیری نمونه")}/>}><FABMenuPlayground value={fabMenuExample} onChange={updateFABMenu} fa={fa}/></Suspense></DemoBoundary> : entry.id === "fab" ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example","بارگیری نمونه")}/>}>{fabKind==="extended"?<ExtendedFABPlayground value={extendedFABExample} onChange={updateExtendedFAB} fa={fa} onKindChange={setFABKind}/>:<FABPlayground value={fabExample} onChange={updateFAB} fa={fa} onKindChange={setFABKind}/>}</Suspense></DemoBoundary> : entry.id === "split-button" ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example","بارگیری نمونه")}/>}><SplitButtonPlayground value={splitButtonExample} onChange={updateSplitButton} fa={fa}/></Suspense></DemoBoundary> : entry.id === "button-group" ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example", "بارگیری نمونه")}/>}><ButtonGroupPlayground value={buttonGroupExample} onChange={updateButtonGroup} fa={fa}/></Suspense></DemoBoundary> : entry.id === "icon-button" ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example", "بارگیری نمونه")}/>}><IconButtonPlayground value={iconButtonExample} onChange={next => { setIconButtonExample(next); setCopied(false); setCopyError(false); }} fa={fa}/></Suspense></DemoBoundary> : entry.id === "button" ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example", "بارگیری نمونه")}/>}><ButtonPlayground value={buttonExample} onChange={next => { setButtonExample(next); setCopied(false); setCopyError(false); }} fa={fa}/></Suspense></DemoBoundary> : <>
+            {activeToast?<DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example","بارگیری نمونه")}/>}><ToastPlayground value={toastExample} onChange={next=>{setToastExample(next);setCopied(false);setCopyError(false);}} fa={fa}/></Suspense></DemoBoundary>:activeAlert?<DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example","بارگیری نمونه")}/>}><AlertPlayground value={alertExample} onChange={next=>{setAlertExample(next);setCopied(false);setCopyError(false);}} fa={fa}/></Suspense></DemoBoundary>:activeTable?<DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example","بارگیری نمونه")}/>}><TablePlayground value={tableExample} onChange={next=>{setTableExample(next);setCopied(false);setCopyError(false);}} fa={fa}/></Suspense></DemoBoundary>:activeCodeBlock?<DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example","بارگیری نمونه")}/>}><CodeBlockPlayground value={codeBlockExample} onChange={next=>{setCodeBlockExample(next);setCopied(false);setCopyError(false);}} fa={fa}/></Suspense></DemoBoundary>:activeAvatar?<DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example","بارگیری نمونه")}/>}><AvatarPlayground value={avatarExample} onChange={next=>{setAvatarExample(next);setCopied(false);setCopyError(false);}} fa={fa}/></Suspense></DemoBoundary>:activeAccordion?<DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example","بارگیری نمونه")}/>}><AccordionPlayground value={accordionExample} onChange={next=>{setAccordionExample(next);setCopied(false);setCopyError(false);}} fa={fa}/></Suspense></DemoBoundary>:entry.id === "pagination" ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example", "بارگیری نمونه")} />}><PaginationPlayground value={paginationExample} onChange={next => { setPaginationExample(next); setCopied(false); setCopyError(false); }} fa={fa} /></Suspense></DemoBoundary> : entry.id === "breadcrumb" ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example", "بارگیری نمونه")} />}><BreadcrumbPlayground value={breadcrumbExample} onChange={next => { setBreadcrumbExample(next); setCopied(false); setCopyError(false); }} fa={fa} /></Suspense></DemoBoundary> : activeTooltip ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example","بارگیری نمونه")}/>}><TooltipPlayground value={tooltipExample} onChange={next=>{setTooltipExample(next);setCopied(false);setCopyError(false);}} fa={fa}/></Suspense></DemoBoundary> : activeSnackbar ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example","بارگیری نمونه")}/>}><SnackbarPlayground value={snackbarExample} onChange={next=>{setSnackbarExample(next);setCopied(false);setCopyError(false);}} fa={fa}/></Suspense></DemoBoundary> : activeLoadingIndicator ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example","بارگیری نمونه")}/>}><LoadingIndicatorPlayground value={loadingIndicatorExample} onChange={next=>{setLoadingIndicatorExample(next);setCopied(false);setCopyError(false);}} fa={fa}/></Suspense></DemoBoundary> : activeProgress ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example","بارگیری نمونه")}/>}><ProgressPlayground value={progressExample} onChange={next=>{setProgressExample(next);setCopied(false);setCopyError(false);}} fa={fa}/></Suspense></DemoBoundary> : activeBadge ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example","بارگیری نمونه")}/>}><BadgePlayground value={badgeExample} onChange={next=>{setBadgeExample(next);setCopied(false);setCopyError(false);}} fa={fa}/></Suspense></DemoBoundary> : activeSideSheet ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example","بارگیری نمونه")}/>}><SideSheetPlayground value={sideSheetExample} onChange={next=>{setSideSheetExample(next);setCopied(false);setCopyError(false);}} fa={fa}/></Suspense></DemoBoundary> : activeBottomSheet ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example","بارگیری نمونه")}/>}><BottomSheetPlayground value={bottomSheetExample} onChange={next=>{setBottomSheetExample(next);setCopied(false);setCopyError(false);}} fa={fa}/></Suspense></DemoBoundary> : activeDialog ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example","بارگیری نمونه")}/>}><DialogPlayground value={dialogExample} onChange={next=>{setDialogExample(next);setCopied(false);setCopyError(false);}} fa={fa}/></Suspense></DemoBoundary> : activeDivider ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example","بارگیری نمونه")}/>}><DividerPlayground value={dividerExample} onChange={next=>{setDividerExample(next);setCopied(false);setCopyError(false);}} fa={fa}/></Suspense></DemoBoundary> : activeCarousel ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example","بارگیری نمونه")}/>}><CarouselPlayground value={carouselExample} onChange={next=>{setCarouselExample(next);setCopied(false);setCopyError(false);}} fa={fa}/></Suspense></DemoBoundary> : activeList ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example","بارگیری نمونه")}/>}><ListPlayground value={listExample} onChange={next=>{setListExample(next);setCopied(false);setCopyError(false);}} fa={fa}/></Suspense></DemoBoundary> : activeCard ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example","بارگیری نمونه")}/>}><CardPlayground value={cardExample} onChange={next=>{setCardExample(next);setCopied(false);setCopyError(false);}} fa={fa}/></Suspense></DemoBoundary> : activeToolbar ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example","بارگیری نمونه")}/>}><ToolbarPlayground value={toolbarExample} onChange={next=>{setToolbarExample(next);setCopied(false);setCopyError(false);}} fa={fa}/></Suspense></DemoBoundary> : activeTopBar ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example","بارگیری نمونه")}/>}><TopAppBarPlayground value={topBarExample} onChange={next=>{setTopBarExample(next);setCopied(false);setCopyError(false);}} fa={fa}/></Suspense></DemoBoundary> : activeMenu ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example","بارگیری نمونه")}/>}><MenuPlayground value={menuExample} onChange={next=>{setMenuExample(next);setCopied(false);setCopyError(false);}} fa={fa}/></Suspense></DemoBoundary> : activeTabs ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example","بارگیری نمونه")}/>}><TabsPlayground value={tabsExample} onChange={next=>{setTabsExample(next);setCopied(false);setCopyError(false);}} fa={fa}/></Suspense></DemoBoundary> : activeDrawer ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example","بارگیری نمونه")}/>}><NavigationDrawerPlayground value={drawerExample} onChange={next=>{setDrawerExample(next);setCopied(false);setCopyError(false);}} fa={fa}/></Suspense></DemoBoundary> : activeBar ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example","بارگیری نمونه")}/>}><NavigationBarPlayground value={barExample} onChange={next=>{setBarExample(next);setCopied(false);setCopyError(false);}} fa={fa}/></Suspense></DemoBoundary> : activeRail ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example", "بارگیری نمونه")} />}><NavigationRailPlayground value={railExample} onChange={updateRail} fa={fa} /></Suspense></DemoBoundary> : activeTimePicker ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example","بارگیری نمونه")}/>}><TimePickerPlayground value={timePickerExample} onChange={updateTimePicker} fa={fa}/></Suspense></DemoBoundary> : activeDatePicker ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example", "بارگیری نمونه")} />}><DatePickerPlayground value={datePickerExample} onChange={updateDatePicker} fa={fa} /></Suspense></DemoBoundary> : activeSearch ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example", "بارگیری نمونه")} />}><SearchPlayground value={searchExample} onChange={updateSearch} fa={fa} onKindChange={kind => { setFieldKind(kind); if (entry.id === "search-field") location.hash = "/components/text-field"; }} /></Suspense></DemoBoundary> : entry.id === "select" ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example", "بارگیری نمونه")} />}><SelectPlayground value={selectExample} onChange={updateSelect} fa={fa} /></Suspense></DemoBoundary> : entry.id === "text-field" ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example","بارگیری نمونه")}/>}><TextFieldPlayground value={textFieldExample} onChange={updateTextField} fa={fa} onKindChange={setFieldKind}/></Suspense></DemoBoundary> : entry.id === "toggle-group" ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example","بارگیری نمونه")}/>}><ToggleGroupPlayground value={toggleGroupExample} onChange={updateToggleGroup} fa={fa}/></Suspense></DemoBoundary> : entry.id === "slider" ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example","بارگیری نمونه")}/>}><SliderPlayground value={sliderExample} onChange={updateSlider} fa={fa}/></Suspense></DemoBoundary> : entry.id === "chips" ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example","بارگیری نمونه")}/>}><ChipsPlayground value={chipsExample} onChange={updateChips} fa={fa}/></Suspense></DemoBoundary> : entry.id === "radio-group" ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example","بارگیری نمونه")}/>}><RadiosPlayground value={radiosExample} onChange={updateRadios} fa={fa}/></Suspense></DemoBoundary> : entry.id === "switch" ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example","بارگیری نمونه")}/>}><SwitchPlayground value={switchExample} onChange={updateSwitch} fa={fa}/></Suspense></DemoBoundary> : entry.id === "checkbox" ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example","بارگیری نمونه")}/>}><CheckboxPlayground value={checkboxExample} onChange={updateCheckbox} fa={fa}/></Suspense></DemoBoundary> : entry.id === "fab-menu" ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example","بارگیری نمونه")}/>}><FABMenuPlayground value={fabMenuExample} onChange={updateFABMenu} fa={fa}/></Suspense></DemoBoundary> : entry.id === "fab" ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example","بارگیری نمونه")}/>}>{fabKind==="extended"?<ExtendedFABPlayground value={extendedFABExample} onChange={updateExtendedFAB} fa={fa} onKindChange={setFABKind}/>:<FABPlayground value={fabExample} onChange={updateFAB} fa={fa} onKindChange={setFABKind}/>}</Suspense></DemoBoundary> : entry.id === "split-button" ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example","بارگیری نمونه")}/>}><SplitButtonPlayground value={splitButtonExample} onChange={updateSplitButton} fa={fa}/></Suspense></DemoBoundary> : entry.id === "button-group" ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example", "بارگیری نمونه")}/>}><ButtonGroupPlayground value={buttonGroupExample} onChange={updateButtonGroup} fa={fa}/></Suspense></DemoBoundary> : entry.id === "icon-button" ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example", "بارگیری نمونه")}/>}><IconButtonPlayground value={iconButtonExample} onChange={next => { setIconButtonExample(next); setCopied(false); setCopyError(false); }} fa={fa}/></Suspense></DemoBoundary> : entry.id === "button" ? <DemoBoundary fa={fa}><Suspense fallback={<Spinner label={t("Loading example", "بارگیری نمونه")}/>}><ButtonPlayground value={buttonExample} onChange={next => { setButtonExample(next); setCopied(false); setCopyError(false); }} fa={fa}/></Suspense></DemoBoundary> : <>
             <section
               id="examples"
               aria-label={t("Live examples", "نمونه‌های زنده")}
@@ -411,9 +578,7 @@ export default function App() {
                     {t("Live example · try it", "نمونه زنده · امتحان کنید")}
                   </span>
                   <span>
-                    {prefs.motion === "expressive"
-                      ? t("Expressive motion", "حرکت بیانگر")
-                      : t("Minimal motion", "حرکت سبک")}
+                    {t("Expressive motion", "حرکت بیانگر")}
                   </span>
                 </div>
               </div>
@@ -463,7 +628,7 @@ export default function App() {
                   "کامپوننت‌های نوع‌دار. توکن‌های مشترک. محتوای شما.",
                 )}
               </p>
-              {["button", "icon-button", "button-group", "split-button", "fab", "fab-menu", "checkbox", "switch", "radio-group"].includes(entry.id) && <ToggleGroup label={t("Code framework", "چارچوب کد")} value={buttonCode} onValueChange={value => { setButtonCode(value as "react" | "web"); setCopied(false); setCopyError(false); }} options={[{value:"web",label:"Web Components"},{value:"react",label:"React"}]} size="sm" />}
+              {["toast","alert","table","code-block","pagination","badge","side-sheet","bottom-sheet","dialog","divider","carousel","list","card","toolbar","top-app-bar","menu","tabs","navigation-drawer","navigation-bar", "navigation-rail", "button", "icon-button", "button-group", "toggle-group", "text-field", "search-field", "select", "date-picker", "time-picker", "split-button", "fab", "fab-menu", "checkbox", "switch", "radio-group", "chips", "slider"].includes(entry.id) && <ToggleGroup label={t("Code framework", "چارچوب کد")} value={buttonCode} onValueChange={value => { setButtonCode(value as "react" | "web"); setCopied(false); setCopyError(false); }} options={[{value:"web",label:"Web Components"},{value:"react",label:"React"}]} size="sm" />}
               <pre
                 className="usage-code"
                 tabIndex={0}
@@ -488,7 +653,7 @@ export default function App() {
             <section id="props" className="documentation-section">
               <h2>{t("Props & behavior", "ویژگی‌ها و رفتار")}</h2>
               <h3 id="props-api">{t("API", "رابط برنامه‌نویسی")}</h3>
-              {entry.props.length > 0 ? (
+              {documentationProps.length > 0 ? (
                 <div className="props-scroll" tabIndex={0} role="region" aria-label={t("Component properties", "ویژگی‌های کامپوننت")}>
                   <table className="props-table">
                     <caption className="mf-sr">
@@ -502,7 +667,7 @@ export default function App() {
                       </tr>
                     </thead>
                     <tbody>
-                      {entry.props.map((prop) => (
+                      {documentationProps.map((prop) => (
                         <tr key={prop.name}>
                           <td>
                             <code>{prop.name}</code>
@@ -527,7 +692,7 @@ export default function App() {
               <h3 id="props-behavior">{t("Behavior", "رفتار")}</h3>
               <div className="behavior-note">
                 <AnimatedIcon name="help" size={20} />
-                <p>{text(entry.notes, locale)}</p>
+                <p>{text(activeToast?toastNotes:activeAlert?alertNotes:activeTable?tableNotes:activeCodeBlock?codeBlockNotes:activeAvatar?avatarNotes:activeAccordion?accordionNotes:entry.id === "pagination" ? paginationNotes : activeTooltip ? tooltipNotes : activeSnackbar ? snackbarNotes : activeLoadingIndicator ? loadingIndicatorNotes : activeProgress ? progressNotes : activeBadge ? badgeNotes : activeSideSheet ? sideSheetNotes : activeBottomSheet ? bottomSheetNotes : activeDialog ? dialogNotes : activeDivider ? dividerNotes : activeCarousel ? carouselNotes : activeList ? listNotes : activeCard ? cardNotes : activeToolbar ? toolbarNotes : activeTopBar ? topBarNotes : activeMenu ? menuNotes : activeTabs ? tabsNotes : activeDrawer ? drawerNotes : activeBar ? barNotes : activeRail ? railNotes : activeTimePicker ? timePickerNotes : activeDatePicker ? datePickerNotes : activeSearch ? searchNotes : entry.notes, locale)}</p>
               </div>
               <p className="api-note">
                 {t(
@@ -576,7 +741,7 @@ export default function App() {
       </Link>
       <div className="showcase-shell" data-collapsed={collapsed || undefined}>
         <aside className="showcase-sidebar">
-          <div className="sidebar-heading"><Link
+          <div className="sidebar-heading"><Link underline={false}
             className="brand"
             href="#/components/button"
             aria-label="MaterialFluid"
@@ -591,8 +756,8 @@ export default function App() {
           <IconButton variant="ghost" size="sm" label={collapsed ? t("Expand navigation", "گسترش پیمایش") : t("Collapse navigation", "جمع کردن پیمایش")} aria-expanded={!collapsed} aria-controls="desktop-component-menu" onClick={() => setCollapsed(value => !value)}><AnimatedIcon name={collapsed ? "chevron-right" : "chevron-left"} /></IconButton>
           </div>
           <div id="desktop-component-menu" hidden={collapsed}><LayoutGroup id="catalogue-desktop">{nav}</LayoutGroup></div>
-          {collapsed && <Link href="#/colors" className="palette-collapsed-link" aria-label={t("Color system", "سیستم رنگ")}><AnimatedIcon name="palette" size={22} /></Link>}
-          {collapsed && <Link href="#/motion" className="palette-collapsed-link" aria-label={t("Motion playground", "آزمایشگاه حرکت")}><AnimatedIcon name="activity" size={22} /></Link>}
+          {collapsed && <Link underline={false} href="#/colors" className="palette-collapsed-link" aria-label={t("Color system", "سیستم رنگ")}><AnimatedIcon name="palette" size={22} /></Link>}
+          {collapsed && <Link underline={false} href="#/motion" className="palette-collapsed-link" aria-label={t("Motion playground", "آزمایشگاه حرکت")}><AnimatedIcon name="activity" size={22} /></Link>}
           {collapsed && <NavigationRail className="collapsed-navigation" label={t("Component families", "گروه‌های کامپوننت‌ها")} value={colorsPage || motionPage || foundationPage ? "" : entry.family} size="sm"
             items={families.map((group, index) => ({ value: group.id, href: `#/components/${catalogue.find(component => component.family === group.id)!.id}`, className: "collapsed-link",
               label: <Tooltip side={fa ? "left" : "right"} content={text(group.label, locale)}><span><AnimatedIcon name={(["touch_app", "edit_note", "tab", "dashboard", "notifications", "layers", "category"] as const)[index]} /><span className="mf-visually-hidden">{text(group.label, locale)}</span></span></Tooltip>,
@@ -634,7 +799,7 @@ export default function App() {
               </div>
 
             </div>
-            <Tabs className="component-view-tabs" label={t("Component view", "نمای کامپوننت")} value={componentView} onValueChange={setComponentView} size="sm" items={[
+            <Tabs variant="primary" className="component-view-tabs" label={t("Component view", "نمای کامپوننت")} value={componentView} onValueChange={setComponentView} size="sm" items={[
               { value: "configuration", label: t("Configuration", "پیکربندی"), content: configuration },
               { value: "documentation", label: t("Documentation", "مستندات"), content: documentation },
             ]}/>

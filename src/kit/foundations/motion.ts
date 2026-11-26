@@ -37,7 +37,7 @@ export const foundationMotionEngine = {
     const root = element.closest<HTMLElement>(".mf-root");
     const media = typeof matchMedia !== "undefined" ? matchMedia("(prefers-reduced-motion: reduce)") : undefined;
     const reduce = media?.matches;
-    if (!enabled || reduce || root?.dataset.motion === "minimal" || root?.dataset.motion === "reduced") {
+    if (!enabled || reduce || root?.dataset.motion === "reduced") {
       finish(element, frames); return { finished: Promise.resolve(), cancel() {} };
     }
     const curve = foundationMotionCurve(purpose);

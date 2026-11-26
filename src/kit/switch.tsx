@@ -188,6 +188,15 @@ export const Switch = forwardRef<HTMLButtonElement, SwitchProps>(
       id = useId(),
       initial = useRef(defaultChecked || checked === true),
       alive = useRef(true);
+    useEffect(() => {
+      const control = button.current;
+      if (!control) return;
+      const delegatedPress = (event: Event) => {
+        if (!disabled) setPressing((event as CustomEvent<boolean>).detail);
+      };
+      control.addEventListener("mf-control-press", delegatedPress);
+      return () => control.removeEventListener("mf-control-press", delegatedPress);
+    }, [disabled]);
     const latest = useRef({
       active,
       disabled,

@@ -24,8 +24,7 @@ export function FieldTriggerIcon() {
   });
   const radius = useTransform(() => {
     const rest = restRadius.get();
-    const depth = reducedMotion ? 0 : mode === "minimal"
-      ? buttonMotion.pressDepth / 100 * rippleProgress.get() : 1 - scale.get();
+    const depth = reducedMotion ? 0 : 1 - scale.get();
     return Math.max(Math.min(6, rest), rest * (1 - Math.max(0, Math.min(1, depth * buttonMotion.radiusDepthRatio))));
   });
   useLayoutEffect(() => {

@@ -1,0 +1,68 @@
+{
+  "commit": "22e2eac27c1d61883baa6047f066249f112755c5",
+  "reference": "https://md3.io/components/dialog/",
+  "license": "MIT",
+  "files": [
+    {
+      "sha256": "67a365c2e5e916649fb8b32e3dc9e696d26118224537665b7a744cb32e3d8786",
+      "path": "src/components/dialog/api.ts"
+    },
+    {
+      "sha256": "26ff89f45b4ad305c7da973bc84a21e5c4f847f4f8db69c0825c6a18af8111df",
+      "path": "src/components/dialog/config.ts"
+    },
+    {
+      "sha256": "5fb39878823a3423a9b616cdf52c6e6fe0ef99ac9b62fdb87912b2ac346dc798",
+      "path": "src/components/dialog/constants.ts"
+    },
+    {
+      "sha256": "0df5c6785bad4df5702a6e4cc276075d9fe0e2ff360f0458cc94701d31f12551",
+      "path": "src/components/dialog/dialog.ts"
+    },
+    {
+      "sha256": "236b14ec5a9e2c21706ece464f5cf2e43ab56a1cb3ab76fda2df9e9916428e0d",
+      "path": "src/components/dialog/features.ts"
+    },
+    {
+      "sha256": "5f2f4c3bd71b1b72117219f977eb59f9f786502872f8577ffd75da0bd3511039",
+      "path": "src/components/dialog/index.ts"
+    },
+    {
+      "sha256": "ff070c067e1f495e0d16e02cd6c5d99122bddb2319c83866e5e078bf083ed35e",
+      "path": "src/components/dialog/types.ts"
+    },
+    {
+      "sha256": "d990a6df7b868cab533c752727decc1eed4f890fdd7b007648222c266191401b",
+      "path": "src/elements/dialog.ts"
+    },
+    {
+      "sha256": "217bd34232a6fe9b4015357c0614ab52351b7fd05f0e0a5426132ad9ffa7a3b3",
+      "path": "src/react/dialog.ts"
+    },
+    {
+      "sha256": "35aca0c37de8ec7f8d466983ee78d619106fe05698ad1db69e2868939190f7a1",
+      "path": "src/styles/components/_dialog.scss"
+    },
+    {
+      "sha256": "d22a6bdfa13e8d95b9ba7e442c030023b291c3727e974499f7eb8b40140a9aad",
+      "path": "src/styles/elements/_dialog.scss"
+    },
+    {
+      "sha256": "7f2b403666424e318ec517d67a7eb5f32c4dd39d717273c224d8df0e32030f5e",
+      "path": "test/components/dialog/callbacks.test.ts"
+    },
+    {
+      "sha256": "8f9dd292bf7de65300b58bc6943449a39f3ffa974c755d53f18b215217f78876",
+      "path": "test/components/dialog/dialog.test.ts"
+    },
+    {
+      "sha256": "09749d8f385dfc794e9c005596739ce4c3925cadeec952abce891ac3a59b4b8b",
+      "path": "test/components/dialog/escape-inside.test.ts"
+    },
+    {
+      "sha256": "acfeee53c9cbc2d05f659df10aa72b197f2a88ec3df4554d097f9dc838d10823",
+      "path": "test/components/dialog/open-contract.test.ts"
+    }
+  ],
+  "status": "complete: source/API usage review, shared native/React/Web APIs, grouped configuration/current recipes, full type/lint/517-unit/browser/catalogue/production and fresh installed-package verification passed"
+}

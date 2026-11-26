@@ -31,7 +31,7 @@ afterAll(() => {
 
 describe("surface behavior", () => {
   it("keeps avatar sizes explicit and stacks excess teammates behind a count", () => {
-    render(<MaterialFluidProvider motion="minimal"><Avatar name="Nora Chen" size="sm" /><AvatarGroup label="Project team" max={2} size="lg"><Avatar name="Arman Rezaei" /><Avatar name="Sara Wilson" /><Avatar name="Mina Park" /></AvatarGroup><Badge>New</Badge><Badge tone="success">Active</Badge></MaterialFluidProvider>);
+    render(<MaterialFluidProvider motion="expressive"><Avatar name="Nora Chen" size="sm" /><AvatarGroup label="Project team" max={2} size="lg"><Avatar name="Arman Rezaei" /><Avatar name="Sara Wilson" /><Avatar name="Mina Park" /></AvatarGroup><Badge>New</Badge><Badge tone="success">Active</Badge></MaterialFluidProvider>);
     expect(screen.getByRole("img", { name: "Nora Chen" }).classList.contains("mf-avatar--sm")).toBe(true);
     expect(screen.getByRole("group", {name:"Project team"}).classList.contains("mf-scale--lg")).toBe(true);
     expect(screen.getByRole("img", {name:"1 Project team"}).textContent).toBe("+1");
@@ -40,7 +40,7 @@ describe("surface behavior", () => {
     expect(screen.getByText("Active").classList.contains("mf-tone--success")).toBe(true);
   });
   it("opens and closes an accordion using the keyboard", async () => {
-    render(<MaterialFluidProvider motion="minimal"><Accordion items={[{value:"details", title:"Details", content:"Project information"}]} /></MaterialFluidProvider>);
+    render(<MaterialFluidProvider motion="expressive"><Accordion items={[{value:"details", title:"Details", content:"Project information"}]} /></MaterialFluidProvider>);
     const trigger = screen.getByRole("button", {name:"Details"});
     trigger.focus();
     const user = userEvent.setup();
@@ -54,7 +54,7 @@ describe("surface behavior", () => {
     type Row = { id: string; name: string };
     const data: Row[] = [{id:"1",name:"Nora"},{id:"2",name:"Arman"}];
     const columns: ColumnDef<Row>[] = [{accessorKey:"name",header:"Name"}];
-    render(<MaterialFluidProvider motion="minimal"><DataTable caption="Team" data={data} columns={columns} getRowId={row => row.id} /></MaterialFluidProvider>);
+    render(<MaterialFluidProvider motion="expressive"><DataTable caption="Team" data={data} columns={columns} getRowId={row => row.id} /></MaterialFluidProvider>);
     const user = userEvent.setup();
     await user.click(screen.getByRole("checkbox", {name:"Select row 1"}));
     const header = screen.getByRole("checkbox", {name:"Select all rows"});
@@ -72,7 +72,7 @@ describe("notification queue and history", () => {
       const { notify } = useNotifications();
       return <><Button onClick={() => { for (let index = 1; index <= 8; index++) notify({title:`Update ${index}`,duration:60000}); }}>Notify</Button><NotificationCenter trigger={<Button>History</Button>} /></>;
     }
-    render(<MaterialFluidProvider motion="minimal"><Demo /></MaterialFluidProvider>);
+    render(<MaterialFluidProvider motion="expressive"><Demo /></MaterialFluidProvider>);
     const user = userEvent.setup();
     await user.click(screen.getByRole("button", {name:"Notify"}));
     await waitFor(() => expect(document.querySelectorAll(".mf-toast").length).toBeGreaterThan(3));
@@ -99,7 +99,7 @@ describe("notification queue and history", () => {
       const { notify } = useNotifications();
       return <><Button onClick={() => notify({title:"Design review",image:{src:"/preview.svg",alt:"Design preview"},actions:[{label:"Copy code",onClick:copied}],onReply:replied,duration:60000})}>Notify</Button><NotificationCenter trigger={<Button>History</Button>} /></>;
     }
-    render(<MaterialFluidProvider motion="minimal"><Demo /></MaterialFluidProvider>);
+    render(<MaterialFluidProvider motion="expressive"><Demo /></MaterialFluidProvider>);
     const user = userEvent.setup();
     await user.click(screen.getByRole("button", {name:"Notify"}));
     await user.click(screen.getByRole("button", {name:"History"}));
@@ -108,13 +108,13 @@ describe("notification queue and history", () => {
     await user.click(center.getByRole("button", {name:"Copy code"}));
     expect(copied).toHaveBeenCalledOnce();
     await user.click(center.getByRole("button", {name:"Reply"}));
-    await user.type(center.getByRole("textbox", {name:"Your reply"}), "Looks good");
+    await user.type(await center.findByRole("textbox", {name:"Your reply"}), "Looks good");
     await user.click(center.getByRole("button", {name:"Send reply"}));
     expect(replied).toHaveBeenCalledWith("Looks good");
   });
   it("preserves the controlled Toast dismissal callback", async () => {
     const changed = vi.fn();
-    render(<MaterialFluidProvider motion="minimal"><Toast open onOpenChange={changed} title="Saved" duration={60000} /></MaterialFluidProvider>);
+    render(<MaterialFluidProvider motion="expressive"><Toast open onOpenChange={changed} title="Saved" duration={60000} /></MaterialFluidProvider>);
     await userEvent.setup().click(await screen.findByRole("button", {name:"Dismiss notification"}));
     expect(changed).toHaveBeenCalledWith(false);
   });
@@ -122,19 +122,19 @@ describe("notification queue and history", () => {
 
 describe("single overlay treatment", () => {
   it("uses a Ghost close button and returns focus to the dialog trigger", async () => {
-    render(<MaterialFluidProvider motion="minimal"><Dialog title="Edit project" description="Project settings" variant="danger" trigger={<Button>Edit</Button>}>Details</Dialog></MaterialFluidProvider>);
+    render(<MaterialFluidProvider motion="expressive"><Dialog title="Edit project" description="Project settings" variant="danger" trigger={<Button>Edit</Button>}>Details</Dialog></MaterialFluidProvider>);
     const user = userEvent.setup();
     const trigger = screen.getByRole("button", {name:"Edit"});
     await user.click(trigger);
     const dialog = screen.getByRole("dialog", {name:"Edit project"});
-    expect(dialog.classList.contains("mf-variant--outline")).toBe(true);
-    expect(within(dialog).getByRole("button", {name:"Close"}).classList.contains("mf-variant--ghost")).toBe(true);
+    expect(dialog.classList.contains("mf-dialog-source")).toBe(true);
+    expect(within(dialog).getByRole("button", {name:"Close dialog"}).classList.contains("mf-variant--ghost")).toBe(true);
     await user.keyboard("{Escape}");
     await waitFor(() => expect(document.activeElement).toBe(trigger));
   });
   it("opens a keyboard menu with the single neutral treatment", async () => {
     const selected = vi.fn();
-    render(<MaterialFluidProvider motion="minimal"><Menu variant="danger" trigger={<Button>Actions</Button>} items={[{id:"copy",label:"Copy",onSelect:selected}]} /></MaterialFluidProvider>);
+    render(<MaterialFluidProvider motion="expressive"><Menu variant="danger" trigger={<Button>Actions</Button>} items={[{id:"copy",label:"Copy",onSelect:selected}]} /></MaterialFluidProvider>);
     const trigger = screen.getByRole("button", {name:"Actions"});
     trigger.focus();
     const user = userEvent.setup();
@@ -169,7 +169,7 @@ describe("table sorting, filtering, and column sizing", () => {
   const data = [{id:"1",name:"Nora",role:"Designer"},{id:"2",name:"Arman",role:"Developer"},{id:"3",name:"Sara",role:"Designer"}];
   const columns: ColumnDef<(typeof data)[number]>[] = [{accessorKey:"name",header:"Name"},{accessorKey:"role",header:"Role"}];
   it("changes the sort glyph and preserves widths across pagination", async () => {
-    const {container} = render(<MaterialFluidProvider motion="minimal"><DataTable caption="Team" data={data} columns={columns} pageSize={1} /></MaterialFluidProvider>);
+    const {container} = render(<MaterialFluidProvider motion="expressive"><DataTable caption="Team" data={data} columns={columns} pageSize={1} /></MaterialFluidProvider>);
     const user = userEvent.setup();
     const sort = screen.getByRole("button", {name:"Name"});
     await user.click(sort);
@@ -190,7 +190,7 @@ describe("table sorting, filtering, and column sizing", () => {
     expect(Number(handle.getAttribute("aria-valuenow"))).toBeLessThan(originalWidth);
   });
   it("filters individual columns by text or selected values", async () => {
-    render(<MaterialFluidProvider motion="minimal"><DataTable caption="Team" data={data} columns={columns} filterable /></MaterialFluidProvider>);
+    render(<MaterialFluidProvider motion="expressive"><DataTable caption="Team" data={data} columns={columns} filterable /></MaterialFluidProvider>);
     const user = userEvent.setup();
     await user.click(screen.getByRole("button", {name:"Filter Name"}));
     const popup = within(screen.getByRole("dialog", {name:"Filter Name"}));
@@ -215,26 +215,27 @@ describe("picker and control glyph regressions", () => {
     }
   });
   it("navigates date overlay month and year views and restores field focus", async () => {
-    render(<MaterialFluidProvider motion="minimal"><DatePicker label="Start date" calendar="gregorian" defaultValue="2026-10-14" /></MaterialFluidProvider>);
+    render(<MaterialFluidProvider motion="expressive"><DatePicker label="Start date" calendar="gregorian" defaultValue="2026-10-14" /></MaterialFluidProvider>);
     const user = userEvent.setup();
-    await user.click(screen.getByRole("button", {name:"Start date"}));
+    await user.click(screen.getByRole("button", {name:"Choose date"}));
     const overlay = within(screen.getByRole("dialog", {name:"Start date"}));
     await user.click(overlay.getByRole("button", {name:"October"}));
     expect(overlay.getByRole("group", {name:"Choose month"})).not.toBeNull();
     await user.click(overlay.getByRole("button", {name:"November, 11"}));
     expect(overlay.getByRole("button", {name:"November"})).not.toBeNull();
-    await user.click(overlay.getByRole("button", {name:"2026"}));
-    fireEvent.change(overlay.getByRole("spinbutton"), {target:{value:"2028"}});
-    await user.click(overlay.getByRole("button", {name:"Apply year"}));
-    expect(overlay.getByRole("button", {name:"2028"})).not.toBeNull();
+    await user.click(overlay.getByRole("button", {name:/^2026$/}));
+    expect(overlay.queryByRole("spinbutton")).toBeNull();
+    await user.click(overlay.getByRole("option", {name:/^2028$/}));
+    await user.click(overlay.getByRole("button", {name:"November, 11"}));
+    expect(overlay.getByRole("button", {name:/^2028$/})).not.toBeNull();
     await user.keyboard("{Escape}");
     expect(screen.queryByRole("dialog", {name:"Start date"})).toBeNull();
-    expect(document.activeElement).toBe(screen.getByRole("button", {name:"Start date"}));
+    expect(document.activeElement).toBe(screen.getByRole("button", {name:"Choose date"}));
   });
   it("keeps incoming notifications in history while the center is open", async () => {
     const changed = vi.fn();
-    const {rerender} = render(<MaterialFluidProvider motion="minimal"><Toast open={false} title="Incoming" onOpenChange={changed} /><NotificationCenter defaultOpen /></MaterialFluidProvider>);
-    rerender(<MaterialFluidProvider motion="minimal"><Toast open title="Incoming" onOpenChange={changed} /><NotificationCenter defaultOpen /></MaterialFluidProvider>);
+    const {rerender} = render(<MaterialFluidProvider motion="expressive"><Toast open={false} title="Incoming" onOpenChange={changed} /><NotificationCenter defaultOpen /></MaterialFluidProvider>);
+    rerender(<MaterialFluidProvider motion="expressive"><Toast open title="Incoming" onOpenChange={changed} /><NotificationCenter defaultOpen /></MaterialFluidProvider>);
     expect(await within(screen.getByRole("dialog", {name:"Notification center"})).findByText("Incoming")).not.toBeNull();
     expect(document.querySelectorAll(".mf-toast")).toHaveLength(0);
     expect(changed).toHaveBeenCalledWith(false);
@@ -244,13 +245,13 @@ describe("picker and control glyph regressions", () => {
 
 describe("avatar names and notification read marks", () => {
   it("shows the avatar name in a keyboard tooltip", async () => {
-    render(<MaterialFluidProvider motion="minimal"><Avatar name="Nora Chen" /></MaterialFluidProvider>);
+    render(<MaterialFluidProvider motion="expressive"><Avatar name="Nora Chen" /></MaterialFluidProvider>);
     screen.getByRole("img", {name:"Nora Chen"}).focus();
     expect((await screen.findByRole("tooltip")).textContent).toBe("Nora Chen");
   });
   it("changes an individual notification from the unread icon to a read icon", async () => {
     function Demo() { const {notify} = useNotifications(); return <><Button onClick={() => notify({title:"A message"})}>Notify</Button><NotificationCenter trigger={<Button>History</Button>} /></>; }
-    render(<MaterialFluidProvider motion="minimal"><Demo /></MaterialFluidProvider>);
+    render(<MaterialFluidProvider motion="expressive"><Demo /></MaterialFluidProvider>);
     const user = userEvent.setup();
     await user.click(screen.getByRole("button", {name:"Notify"}));
     await user.click(screen.getByRole("button", {name:"History"}));
@@ -263,7 +264,7 @@ describe("avatar names and notification read marks", () => {
 describe("bottom sheet dragging", () => {
   const pointer = (element: HTMLElement, type: string, y: number, kind = "mouse") => fireEvent(element, new PointerEvent(type, {bubbles:true,button:0,clientY:y,pointerId:1,pointerType:kind}));
   it.each(["mouse", "touch"])("follows a %s drag and dismisses on release", async kind => {
-    render(<MaterialFluidProvider motion="minimal"><BottomSheet title="Project" description="Settings" defaultOpen>Content</BottomSheet></MaterialFluidProvider>);
+    render(<MaterialFluidProvider motion="expressive"><BottomSheet title="Project" description="Settings" defaultOpen>Content</BottomSheet></MaterialFluidProvider>);
     const sheet = screen.getByRole("dialog", {name:"Project"});
     const grip = screen.getByRole("button", {name:"Resize sheet"});
     pointer(grip,"pointerdown",100,kind);
@@ -273,7 +274,7 @@ describe("bottom sheet dragging", () => {
     await waitFor(() => expect(screen.queryByRole("dialog", {name:"Project"})).toBeNull());
   });
   it("expands upward, collapses with the keyboard, and survives cancellation", async () => {
-    render(<MaterialFluidProvider motion="minimal"><BottomSheet title="Project" description="Settings" defaultOpen>Content</BottomSheet></MaterialFluidProvider>);
+    render(<MaterialFluidProvider motion="expressive"><BottomSheet title="Project" description="Settings" defaultOpen>Content</BottomSheet></MaterialFluidProvider>);
     const sheet = screen.getByRole("dialog", {name:"Project"});
     const grip = screen.getByRole("button", {name:"Resize sheet"});
     pointer(grip,"pointerdown",200);

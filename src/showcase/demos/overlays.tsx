@@ -1,9 +1,8 @@
+import {BottomSheet} from "../../kit/bottom-sheet";
 import { useState } from "react";
 import {
   Dialog,
-  AlertDialog,
   Drawer,
-  BottomSheet,
   Popover,
   Menu,
   Tooltip,
@@ -73,25 +72,6 @@ export default function OverlaysDemo({ id, states, locale }: DemoProps) {
         >
           {content}
         </Dialog>
-      );
-      break;
-    case "alert-dialog":
-      demo = (
-        <AlertDialog
-          title={t("Archive this project?", "این پروژه بایگانی شود؟")}
-          description={t(
-            "You can restore it later. Your files will be kept.",
-            "بعداً می‌توانید آن را بازگردانید. فایل‌ها حفظ می‌شوند.",
-          )}
-          trigger={
-            <Button variant="outlined">
-              {t("Archive project", "بایگانی پروژه")}
-            </Button>
-          }
-          onConfirm={() =>
-            setMessage(t("Project archived.", "پروژه بایگانی شد."))
-          }
-        />
       );
       break;
     case "drawer":

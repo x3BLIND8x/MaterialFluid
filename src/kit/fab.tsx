@@ -3,8 +3,8 @@ import {Button,type ButtonProps} from "./controls";
 import {useComponentAppearance} from "./appearance";
 import {fabSizes,type ButtonSizeInput} from "./component-policy";
 import {cx} from "./utils";
-export const fabColors=["primary-container","secondary-container","tertiary-container","primary","secondary","tertiary"] as const;
-export type FABColor=(typeof fabColors)[number];
+export const fabColors=["primary-container","secondary-container","primary","secondary"] as const;
+export type FABColor=(typeof fabColors)[number] | "tertiary" | "tertiary-container";
 export type FABSize=ButtonSizeInput|(typeof fabSizes)[number];
 export type FABPosition="top-right"|"top-left"|"bottom-right"|"bottom-left";
 export type FABPlacement="none"|"top-start"|"top-end"|"bottom-start"|"bottom-end";
@@ -34,7 +34,8 @@ export const FAB=forwardRef<HTMLButtonElement|FABHandle,FABProps>(function FAB(r
   const modern=requestedColor!==undefined||container!==undefined;
   const size=requestedSize??(modern?"default":defaults.size??"lg");
   const reference=fabSizes.includes(size as (typeof fabSizes)[number]);
-  const color=requestedColor??container??(reference&&(!requestedVariant||fabColors.includes(requestedVariant as FABColor))?(requestedVariant as FABColor??"primary-container"):undefined);
+  const requestedRole=requestedColor??container??((!requestedVariant||[...fabColors,"tertiary"].includes(requestedVariant))?(requestedVariant as FABColor??"primary"):undefined);
+  const color=requestedRole==="tertiary"?"secondary":requestedRole==="tertiary-container"?"secondary-container":requestedRole;
   const buttonSize:ButtonSizeInput=size==="default"?"md":size==="medium"||size==="large"?"lg":size;
   const variant=container?"filled":requestedVariant as ButtonProps["variant"]??defaults.variant;
   const element=useRef<HTMLButtonElement>(null),handle=useRef<FABHandle|null>(null),alive=useRef(true);
@@ -51,7 +52,7 @@ export const FAB=forwardRef<HTMLButtonElement|FABHandle,FABProps>(function FAB(r
       setIcon:(next:ReactNode)=>{current.current.icon=next;return update({icon:next});},getIcon:()=>current.current.icon,
       setSize:(next:FABSize)=>{current.current.size=next;return update({size:next});},getSize:()=>current.current.size,
       setVariant:(next:FABVariant)=>{current.current.variant=next;return update({variant:next,color:undefined});},getVariant:()=>current.current.variant,
-      setColor:(next:FABColor)=>{current.current.color=next;return update({color:next});},getColor:()=>current.current.color,
+      setColor:(next:FABColor)=>{const color=next==="tertiary"?"secondary":next==="tertiary-container"?"secondary-container":next;current.current.color=color;return update({color});},getColor:()=>current.current.color,
       setPosition:(next:FABPosition|undefined)=>{current.current.position=next;return update({position:next});},getPosition:()=>current.current.placement===undefined?current.current.position??null:null,
       setPlacement:(next:FABPlacement|undefined)=>{current.current.placement=next;return update({placement:next});},getPlacement:()=>current.current.placement??"none",
       enable:()=>{current.current.disabled=false;button.disabled=false;return update({disabled:false});},disable:()=>{current.current.disabled=true;button.disabled=true;return update({disabled:true});},isDisabled:()=>current.current.disabled,

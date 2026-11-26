@@ -5,6 +5,36 @@
   align-items: center;
   gap: 8px;
 }
+
+/* Public chips use Button surfaces; .mf-chip remains the field-tag primitive. */
+.mf-root .mf-chip-set { display:flex; flex-direction:column; align-items:stretch; gap:8px; min-width:0; max-width:100%; }
+.mf-root .mf-chip-set[data-label-position="end"] > .mf-chip-set-label { order:1; }
+.mf-root .mf-chip-set-label { color:var(--mf-on-surface); font-weight:600; }
+.mf-root .mf-chip-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; min-width:0; max-width:100%; }
+.mf-root .mf-chips[data-vertical] > .mf-chip-row { flex-direction:column; align-items:flex-start; flex-wrap:nowrap; }
+.mf-root .mf-chips[data-scrollable] > .mf-chip-row { flex-wrap:nowrap; overflow:auto; scroll-behavior:smooth; padding:8px; margin:-8px; max-width:calc(100% + 16px); }
+.mf-root .mf-chips[data-scrollable][data-vertical] > .mf-chip-row { max-height:280px; }
+.mf-root .mf-chip-control { display:inline-flex; align-items:stretch; flex:none; max-width:100%; min-width:0; border-radius:var(--mf-ui-radius,24px); outline-offset:3px; }
+.mf-root .mf-chip-control[data-size="sm"] { border-radius:14px; }
+.mf-root .mf-chip-control[data-size="lg"] { border-radius:29px; }
+.mf-root .mf-chip-control:focus-visible { outline:3px solid var(--mf-primary); }
+.mf-root .mf-chip-control:focus-visible > .mf-button { background:var(--mf-solid-hover); }
+.mf-root .mf-chip-primary { min-width:0; max-width:100%; }
+/* The unmeasured Button probe needs its intrinsic width, independent of the
+   chip wrapper's previous animated width, when a check icon is inserted. */
+.mf-root .mf-chip-primary:not([data-mf-sized]) { max-width:none; }
+.mf-root .mf-chip-primary .mf-button-content { min-width:0; }
+.mf-root .mf-chip-secondary { width:var(--mf-control-height); min-width:var(--mf-control-height); padding-inline:0; }
+.mf-root .mf-chip-art { display:inline-flex; align-items:center; justify-content:center; flex:none; width:var(--mf-action-icon-size,22px); height:var(--mf-action-icon-size,22px); overflow:hidden; }
+.mf-root .mf-chip-art > .mf-animated-icon { width:100% !important; height:100% !important; }
+.mf-root .mf-chip-avatar { border-radius:50%; }
+.mf-root .mf-chip-avatar > * { width:100%; height:100%; min-width:0; min-height:0; }
+.mf-root .mf-chip-control[data-dragged] { opacity:.55; }
+.mf-root .mf-chip-control { position:relative; }
+.mf-root .mf-chip-control[data-compound] { gap:2px; }
+.mf-root .mf-chip-control[style*="touch-action: none"] { cursor:grab; }
+.mf-root .mf-chip-control[data-sorting] { cursor:grabbing; opacity:1; }
+@media (prefers-reduced-motion:reduce) { .mf-root .mf-chips[data-scrollable] > .mf-chip-row { scroll-behavior:auto; } }
 .mf-toolbar {
   padding: 8px;
   border: 1px solid var(--mf-outline-variant);
@@ -12,23 +42,30 @@
   background: var(--mf-surface-container);
   color: var(--mf-on-surface);
 }
-.mf-shape {
-  display: block;
-  width: 120px;
-  max-width: 100%;
-  height: auto;
-  fill: var(--mf-primary);
-}
+
 
 /* Split actions share Button roles, typography and press geometry. */
 .mf-root .mf-split-button { display:inline-flex; align-items:stretch; gap:2px; max-width:100%; vertical-align:middle; overflow:clip; overflow-clip-margin:16px; }
-.mf-root .mf-split-button > .mf-button { flex:0 0 auto; max-width:100%; }
+.mf-root .mf-split-button :is(.mf-split-button-leading,.mf-split-button-trailing) { flex:0 0 auto; max-width:100%; height:var(--mf-control-height); min-height:var(--mf-control-height); padding-block:0; }
 .mf-root .mf-split-button > .mf-split-button-leading { flex:1 1 auto; min-width:48px; }
 .mf-root .mf-split-button-leading > .mf-button-content { min-width:0; flex:1 1 auto; }
 .mf-root .mf-split-button-label { display:block; min-width:0; overflow:hidden; text-overflow:ellipsis; }
-.mf-root .mf-split-button > .mf-split-button-trailing { width:var(--mf-control-height); min-width:var(--mf-control-height); padding:0; }
+.mf-root .mf-split-button .mf-split-button-trailing { width:var(--mf-control-height); min-width:var(--mf-control-height); padding:0; }
 .mf-root .mf-split-button-chevron { display:inline-flex; align-items:center; justify-content:center; flex:none; width:var(--mf-action-icon-size,22px); height:var(--mf-action-icon-size,22px); }
 .mf-root .mf-split-button-chevron > .mf-animated-icon { width:100% !important; height:100% !important; }
 mf-split-button { display:inline-flex; vertical-align:middle; }
 
-@media (pointer:coarse) { .mf-root .mf-split-button > .mf-split-button-trailing { width:max(44px,var(--mf-control-height)); min-width:max(44px,var(--mf-control-height)); } }
+@media (pointer:coarse) { .mf-root .mf-split-button :is(.mf-split-button-leading,.mf-split-button-trailing) { min-height:max(44px,var(--mf-control-height)); } .mf-root .mf-split-button .mf-split-button-trailing { width:max(44px,var(--mf-control-height)); min-width:max(44px,var(--mf-control-height)); } }
+
+.mf-root .mf-chip-primary > .mf-button-content { gap:0; }
+.mf-chip-leading-slot > span { padding-inline-end:var(--mf-ui-gap,8px); }
+.mf-root .mf-chip-primary > .mf-button-content > .mf-chip-art { margin-inline-start:var(--mf-ui-gap,8px); }
+.mf-root .mf-chip-avatar { --mf-chip-avatar-size:min(32px,calc(var(--mf-action-icon-size,24px) + 4px));width:var(--mf-chip-avatar-size);height:var(--mf-chip-avatar-size);overflow:hidden;font-size:calc(var(--mf-chip-avatar-size)*.42); }
+.mf-root .mf-chip-avatar > .mf-avatar { width:100% !important;height:100% !important;min-width:0 !important;min-height:0 !important;font-size:inherit; }
+.mf-root .mf-chip-avatar img { width:100%;height:100%;object-fit:cover; }
+.mf-root .mf-chip-set { width:100%;min-width:0; }
+.mf-root .mf-chips[data-scrollable] > .mf-chip-row { width:100%;max-width:100%;margin:0;box-sizing:border-box; }
+
+.mf-root .mf-chips[data-vertical] > .mf-chip-row {display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;justify-items:left;}
+.mf-root .mf-chips[data-vertical][data-align="center"] > .mf-chip-row {justify-items:center;}
+.mf-root .mf-chips[data-vertical][data-align="right"] > .mf-chip-row {justify-items:right;}

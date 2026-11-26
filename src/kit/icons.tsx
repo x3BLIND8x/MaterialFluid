@@ -13,7 +13,7 @@ import {
   type HTMLAttributes,
   type CSSProperties,
 } from "react";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useMaterialFluid } from "./provider";
 import { useSizeDimensions } from "./size-motion";
 import { cx, setRef } from "./utils";
@@ -157,6 +157,7 @@ export const AnimatedIcon = forwardRef<HTMLSpanElement, AnimatedIconProps>(
         data-icon-animation={strokeBased ? "stroke" : "center-fill"}
         style={
           {
+            display: "inline-grid",
             width: diameter,
             height: diameter,
             "--mf-icon-stroke": strokeWidth,
@@ -164,7 +165,9 @@ export const AnimatedIcon = forwardRef<HTMLSpanElement, AnimatedIconProps>(
           } as CSSProperties
         }
       >
-        <svg
+        <AnimatePresence initial={false}><motion.svg key={name}
+          initial={mode === "expressive" && !reducedMotion ? {opacity:0} : false}
+          animate={{opacity:1}} exit={{opacity:0}} transition={{duration:reducedMotion?0:.1}} style={{gridArea:"1 / 1"}}
           width={size}
           height={size}
           viewBox={strokeBased ? "0 0 24 24" : glyph.viewBox}
@@ -291,7 +294,7 @@ export const AnimatedIcon = forwardRef<HTMLSpanElement, AnimatedIconProps>(
               </g>
             </>
           )}
-        </svg>
+        </motion.svg></AnimatePresence>
       </span>
     );
   },

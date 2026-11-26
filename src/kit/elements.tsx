@@ -1,4 +1,17 @@
+import {MaterialFluidMenuItemElement} from "./menu-declaration";
+export {MaterialFluidMenuItemElement} from "./menu-declaration";
+export {MaterialFluidMenuElement,defineMaterialFluidMenu} from "./menu-elements";
+export {MaterialFluidNavigationDrawerElement,MaterialFluidNavigationDrawerItemElement,defineMaterialFluidNavigationDrawer} from './navigation-drawer-elements';
+export {MaterialFluidTabsElement,MaterialFluidTabElement,defineMaterialFluidTabs} from './tabs-elements';
+export { MaterialFluidTimePickerElement, defineMaterialFluidTimePicker } from "./timepicker-elements";
+export { MaterialFluidToggleGroupElement, defineMaterialFluidToggleGroup } from "./toggle-group-elements";
+export { MaterialFluidSelectElement, MaterialFluidSelectOptionElement, defineMaterialFluidSelect } from "./select-elements";
+export { MaterialFluidSearchElement, MaterialFluidSearchSuggestionElement, defineMaterialFluidSearch, type SearchElementEvents } from "./search-elements";
+export { MaterialFluidDatePickerElement, defineMaterialFluidDatePicker } from "./datepicker-elements";
+export { MaterialFluidTextFieldElement, defineMaterialFluidTextField } from "./text-field-elements";
+export { MaterialFluidSliderElement, defineMaterialFluidSlider } from "./slider-elements";
 import {Switch,type SwitchHandle,type SwitchChangePayload,type SwitchTapPayload,type SwitchSwipePayload} from './switch';
+export { MaterialFluidChipsElement, MaterialFluidChipElement, defineMaterialFluidChips } from "./chips-elements";
 import {Radios,type RadioGroupHandle,type RadioOptionConfig,type RadiosChangePayload} from './controls';
 import {useLayoutEffect,useRef} from "react";
 import {ExtendedFAB,type ExtendedFABHandle,type ExtendedFABSize,type ExtendedFABWidth} from "./extended-fab";
@@ -16,7 +29,7 @@ const ElementBase = (typeof HTMLElement === "undefined" ? class {} : HTMLElement
 
 /** Optional light-DOM adapter. Native inner buttons retain form submission/reset semantics. */
 export class MaterialFluidButtonElement extends ElementBase {
-  static observedAttributes = ["variant", "size", "text", "icon", "selected-icon", "icon-position", "toggle", "emphasize", "selected", "toggle-on-click", "disabled", "active", "loading", "loading-text", "progress", "show-progress", "indeterminate", "progress-label", "aria-label", "type", "name", "value", "form", "theme", "locale", "motion", "accent-seed", "color-preset", "button-class"];
+  static observedAttributes = ["variant", "size", "text", "icon", "selected-icon", "icon-position", "toggle", "emphasize", "expand-on-select", "selected", "toggle-on-click", "disabled", "active", "loading", "loading-text", "progress", "show-progress", "indeterminate", "progress-label", "aria-label", "type", "name", "value", "form", "theme", "locale", "motion", "accent-seed", "color-preset", "button-class"];
   private root?: Root;
   private initialText = "";
   private capturedLabel = false;
@@ -45,7 +58,7 @@ export class MaterialFluidButtonElement extends ElementBase {
       variant: this.variant, size: this.size, text: this.text, icon: this.icon || undefined,
       selectedIcon: this.selectedIcon || null,
       iconPosition: this.getAttribute("icon-position") === "end" ? "end" : "start",
-      toggle: this.toggle, emphasize: this.emphasize, selected: this.selected, toggleOnClick: this.getAttribute("toggle-on-click") !== "false",
+      toggle: this.toggle, emphasize: this.emphasize, expandOnSelect:this.expandOnSelect, selected: this.selected, toggleOnClick: this.getAttribute("toggle-on-click") !== "false",
       disabled: this.disabled, active: this.flag("active"), loading: this.loading,
       loadingText: this.getAttribute("loading-text") ?? undefined,
       progress, progressLabel: this.getAttribute("progress-label") ?? undefined, showProgress: this.hasAttribute("show-progress") ? this.flag("show-progress") : undefined,
@@ -62,8 +75,7 @@ export class MaterialFluidButtonElement extends ElementBase {
     };
     const theme = this.getAttribute("theme") ?? outer?.dataset.theme;
     const locale = this.getAttribute("locale") ?? outer?.lang;
-    const motion = this.getAttribute("motion") ?? outer?.dataset.motion;
-    this.root?.render(<MaterialFluidProvider theme={theme === "dark" || theme === "light" ? theme : "system"} locale={locale === "fa" ? "fa" : "en"} motion={motion === "minimal" || motion === "reduced" ? "minimal" : "expressive"} colorPreset={this.getAttribute("color-preset") === "standard" ? "standard" : "neutral"} accentSeed={this.getAttribute("accent-seed") ?? "#eedd96"}>{this.createButton(props)}</MaterialFluidProvider>);
+    this.root?.render(<MaterialFluidProvider theme={theme === "dark" || theme === "light" ? theme : "system"} locale={locale === "fa" ? "fa" : "en"}  colorPreset={this.getAttribute("color-preset") === "standard" ? "standard" : "neutral"} accentSeed={this.getAttribute("accent-seed") ?? "#eedd96"}>{this.createButton(props)}</MaterialFluidProvider>);
   }
   protected createButton(props: ButtonProps) { return <Button {...props}/>; }
   get text() { return this.getAttribute("text") ?? this.initialText; } set text(value: string) { this.setAttribute("text", value); }
@@ -73,8 +85,6 @@ export class MaterialFluidButtonElement extends ElementBase {
   get size() { return (this.getAttribute("size") ?? "md") as ButtonSizeInput; } set size(value: ButtonSizeInput) { this.setAttribute("size", value); }
   get disabled() { return this.flag("disabled"); } set disabled(value: boolean) { this.reflect("disabled", value); }
   get toggle() { return this.flag("toggle"); } set toggle(value: boolean) { this.reflect("toggle", value); }
-  get emphasize() { return this.flag("emphasize"); } set emphasize(value: boolean) { this.reflect("emphasize", value); }
-  setEmphasize(value: boolean) { this.emphasize = value; return this; }
   get selected() { return this.flag("selected"); } set selected(value: boolean) { this.reflect("selected", value); }
   get loading() { return this.flag("loading"); } set loading(value: boolean) { this.reflect("loading", value); }
   get value() { return this.getAttribute("value") ?? ""; } set value(value: string) { this.setAttribute("value", value); }
@@ -90,6 +100,10 @@ export class MaterialFluidButtonElement extends ElementBase {
   setIcon(value: string) { this.icon = value; return this; } getIcon() { return this.icon; } hasIcon() { return Boolean(this.icon); }
   setSelectedIcon(value: string | null) { this.selectedIcon = value; return this; } getSelectedIcon() { return this.selectedIcon; }
   setValue(value: string) { this.value = value; return this; } getValue() { return this.value; }
+  get expandOnSelect() { return this.flag("expand-on-select"); } set expandOnSelect(value:boolean) { this.reflect("expand-on-select",value); }
+  setExpandOnSelect(value:boolean) { this.expandOnSelect=value;return this; }
+  get emphasize() { return this.flag("emphasize"); } set emphasize(value:boolean) { this.reflect("emphasize",value); }
+  setEmphasize(value:boolean) { this.emphasize=value; return this; }
   setVariant(value: NonNullable<ButtonProps["variant"]>) { this.variant = value; return this; } getVariant() { return this.variant; }
   setSize(value: ButtonSizeInput) { this.size = value; return this; } getSize() { return this.size; }
   setActive(value: boolean) { this.reflect("active", value); return this; }
@@ -117,6 +131,9 @@ declare global { interface HTMLElementTagNameMap { "mf-button": MaterialFluidBut
 
 /** Declarative item configuration; the parent owns native rendered buttons. */
 export class MaterialFluidButtonGroupItemElement extends ElementBase {
+  get emphasize() { return this.hasAttribute("emphasize")&&this.getAttribute("emphasize")!=="false"; } set emphasize(value:boolean) { this.toggleAttribute("emphasize",value); }
+  get expandOnSelect() { return this.hasAttribute("expand-on-select")&&this.getAttribute("expand-on-select")!=="false"; } set expandOnSelect(value:boolean) { this.toggleAttribute("expand-on-select",value); }
+  get toggle() { return this.hasAttribute("toggle")&&this.getAttribute("toggle")!=="false"; } set toggle(value:boolean) { this.toggleAttribute("toggle",value); }
   get value() { return this.getAttribute("value") ?? this.id; } set value(value: string) { this.setAttribute("value",value); }
   get selected() { return this.hasAttribute("selected") && this.getAttribute("selected") !== "false"; } set selected(value: boolean) { this.toggleAttribute("selected",value); }
   get disabled() { return this.hasAttribute("disabled") && this.getAttribute("disabled") !== "false"; } set disabled(value: boolean) { this.toggleAttribute("disabled",value); }
@@ -125,7 +142,7 @@ export class MaterialFluidButtonGroupItemElement extends ElementBase {
   get text() { return this.getAttribute("text") ?? this.textContent ?? ""; } set text(value: string) { this.setAttribute("text",value); }
 }
 export class MaterialFluidButtonGroupElement extends ElementBase {
-  static observedAttributes = ["kind","selection","required","labels","variant","size","orientation","density","equal-width","disabled","emphasize","value","aria-label","theme","locale","motion","color-preset","accent-seed"];
+  static observedAttributes = ["kind","selection","required","labels","variant","size","orientation","align","density","equal-width","disabled","value","aria-label","theme","locale","motion","color-preset","accent-seed"];
   private groupRoot?: Root;
   private mount?: HTMLDivElement;
   private handle: ButtonGroupHandle | null = null;
@@ -145,28 +162,28 @@ export class MaterialFluidButtonGroupElement extends ElementBase {
   private flag(name: string) { return this.hasAttribute(name)&&this.getAttribute(name)!=="false"; }
   private items() { return Array.from(this.children).filter((node): node is MaterialFluidButtonGroupItemElement=>node.tagName.toLowerCase()==="mf-button-group-item"); }
   private renderGroup() {
-    const outer=this.parentElement?.closest<HTMLElement>(".mf-root"),locale=this.getAttribute("locale")??outer?.lang,theme=this.getAttribute("theme")??outer?.dataset.theme,motion=this.getAttribute("motion")??outer?.dataset.motion;
-    const items:ButtonGroupItemProps[]=this.items().map((item,index)=>{item.hidden=true;return {value:item.value||String(index),"data-group-id":item.id||undefined,text:item.text||undefined,icon:item.icon||undefined,selectedIcon:item.selectedIcon,selected:item.selected,disabled:item.disabled,ariaLabel:item.getAttribute("aria-label")??undefined,className:item.getAttribute("button-class")??undefined,type:item.getAttribute("type")==="submit"?"submit":item.getAttribute("type")==="reset"?"reset":"button",name:item.getAttribute("name")??undefined};});
-    const props:ButtonGroupProps={buttons:items,kind:this.kind,selection:this.selection,required:this.required,labels:this.labels,variant:this.variant,size:this.size,orientation:this.orientation,density:this.density,equalWidth:this.equalWidth,disabled:this.disabled,emphasize:this.emphasize,label:this.getAttribute("aria-label")??"Button group",
+    const outer=this.parentElement?.closest<HTMLElement>(".mf-root"),locale=this.getAttribute("locale")??outer?.lang,theme=this.getAttribute("theme")??outer?.dataset.theme,_motion=this.getAttribute("motion")??outer?.dataset.motion;
+    const items:ButtonGroupItemProps[]=this.items().map((item,index)=>{item.hidden=true;return {value:item.value||String(index),"data-group-id":item.id||undefined,text:item.text||undefined,icon:item.icon||undefined,selectedIcon:item.selectedIcon,...(item.hasAttribute("selected")?{selected:item.selected}:{}),onSelectedChange:(state:boolean)=>{item.selected=state;item.dispatchEvent(new CustomEvent("change",{detail:{selected:state,value:item.value},bubbles:true,composed:true}));},toggle:item.hasAttribute("toggle")&&item.getAttribute("toggle")!=="false",emphasize:item.hasAttribute("emphasize")&&item.getAttribute("emphasize")!=="false",expandOnSelect:item.hasAttribute("expand-on-select")&&item.getAttribute("expand-on-select")!=="false",disabled:item.disabled,ariaLabel:item.getAttribute("aria-label")??undefined,className:item.getAttribute("button-class")??undefined,type:item.getAttribute("type")==="submit"?"submit":item.getAttribute("type")==="reset"?"reset":"button",name:item.getAttribute("name")??undefined};});
+    const props:ButtonGroupProps={buttons:items,kind:this.kind,selection:this.selection,required:this.required,labels:this.labels,variant:this.variant,size:this.size,orientation:this.orientation,align:this.align,density:this.density,equalWidth:this.equalWidth,disabled:this.disabled,label:this.getAttribute("aria-label")??"Button group",
       ...(this.hasAttribute("value")?{value:this.value}:{}),onValueChange:value=>{this.value=value;},
       onSelectionChange:detail=>this.dispatchEvent(new CustomEvent("change",{detail:{value:detail.value,values:detail.values},bubbles:true,composed:true})),
       onAction:detail=>this.dispatchEvent(new CustomEvent("action",{detail:{value:detail.value,index:detail.index},bubbles:true,composed:true})),
       onFocus:event=>{const button=(event.target as HTMLElement).closest<HTMLButtonElement>(".mf-group-action");if(button)this.dispatchEvent(new CustomEvent("focus",{detail:{value:button.dataset.groupValue,index:this.handle?Array.from(this.handle.querySelectorAll(".mf-group-action")).indexOf(button):-1}}));},
       onBlur:event=>{const button=(event.target as HTMLElement).closest<HTMLButtonElement>(".mf-group-action");if(button)this.dispatchEvent(new CustomEvent("blur",{detail:{value:button.dataset.groupValue}}));},
     };
-    this.groupRoot?.render(<MaterialFluidProvider locale={locale==="fa"?"fa":"en"} theme={theme==="light"||theme==="dark"?theme:"system"} motion={motion==="minimal"||motion==="reduced"?"minimal":"expressive"} colorPreset={this.getAttribute("color-preset")==="standard"?"standard":"neutral"} accentSeed={this.getAttribute("accent-seed")??"#eedd96"}><ButtonGroup {...props} ref={value=>{this.handle=value as ButtonGroupHandle|null;}}/></MaterialFluidProvider>);
+    this.groupRoot?.render(<MaterialFluidProvider locale={locale==="fa"?"fa":"en"} theme={theme==="light"||theme==="dark"?theme:"system"}  colorPreset={this.getAttribute("color-preset")==="standard"?"standard":"neutral"} accentSeed={this.getAttribute("accent-seed")??"#eedd96"}><ButtonGroup {...props} ref={value=>{this.handle=value as ButtonGroupHandle|null;}}/></MaterialFluidProvider>);
   }
   get kind() { return this.getAttribute("kind")==="connected"?"connected":"standard"; } set kind(value: "standard"|"connected") { this.setAttribute("kind",value); }
   get selection() { const value=this.getAttribute("selection");return value==="single"||value==="multi"?value:"none"; } set selection(value: "none"|"single"|"multi") { this.setAttribute("selection",value); }
   get required() { return this.flag("required"); } set required(value:boolean) { this.toggleAttribute("required",value); }
   get labels() { return this.getAttribute("labels")==="selected"?"selected":"always"; } set labels(value:"selected"|"always") { this.setAttribute("labels",value); }
-  get variant() { const value=this.getAttribute("variant")??"outlined";return (["filled","tonal","outlined","ghost","text","danger","primary","secondary","outline","tertiary"].includes(value)?value:"outlined") as NonNullable<ButtonGroupProps["variant"]>; } set variant(value:NonNullable<ButtonGroupProps["variant"]>) { this.setAttribute("variant",value); }
+  get variant() { const value=this.getAttribute("variant")??"outlined";return (["tonal","outlined","ghost","text","danger","secondary","outline","tertiary"].includes(value)?value:"outlined") as NonNullable<ButtonGroupProps["variant"]>; } set variant(value:NonNullable<ButtonGroupProps["variant"]>) { this.setAttribute("variant",value); }
   get size() { return (this.getAttribute("size")??"sm") as ButtonSizeInput; } set size(value:ButtonSizeInput) { this.setAttribute("size",value); }
   get orientation() { return this.getAttribute("orientation")==="vertical"?"vertical":"horizontal"; } set orientation(value:"horizontal"|"vertical") { this.setAttribute("orientation",value); }
   get density() { const value=this.getAttribute("density");return value==="comfortable"||value==="compact"?value:"default"; } set density(value:"default"|"comfortable"|"compact") { this.setAttribute("density",value); }
+  get align(): "left"|"center"|"right" { const value=this.getAttribute("align");return value==="center"||value==="right"?value:"left"; } set align(value:"left"|"center"|"right") { this.setAttribute("align",value); }
   get equalWidth() { return this.flag("equal-width"); } set equalWidth(value:boolean) { this.toggleAttribute("equal-width",value); }
   get disabled() { return this.flag("disabled"); } set disabled(value:boolean) { this.toggleAttribute("disabled",value); }
-  get emphasize() { return this.flag("emphasize"); } set emphasize(value:boolean) { this.toggleAttribute("emphasize",value); }
   get value():ButtonGroupValue { const raw=this.getAttribute("value");if(raw==null)return null;if(this.selection!=="multi")return raw||null;try{const value:unknown=JSON.parse(raw);return Array.isArray(value)?value.map(String):raw?[raw]:[];}catch{return raw?[raw]:[];} } set value(value:ButtonGroupValue) { this.setAttribute("value",Array.isArray(value)?JSON.stringify(value):value??""); }
   get buttons() { return this.handle?Array.from(this.handle.querySelectorAll<HTMLButtonElement>(":scope > .mf-group-action")):[]; }
   getSelected() { return this.handle?.getSelected()??[]; } isSelected(value:string) { return this.getSelected().includes(value); }
@@ -207,7 +224,7 @@ export class MaterialFluidIconButtonElement extends MaterialFluidButtonElement {
   set selectedLabel(value: string) { this.setAttribute("selected-label", value); }
   setSelectedLabel(value: string) { this.selectedLabel=value; return this; }
   getSelectedLabel() { return this.selectedLabel; }
-  isToggle() { return this.toggle && isButtonToggleVariant(this.variant, this.emphasize); }
+  isToggle() { return this.toggle && isButtonToggleVariant(this.variant,this.emphasize); }
   override isSelected() { return this.isToggle() && this.selected; }
   select() { if (this.isToggle()) this.selected = true; return this; }
   deselect() { if (this.isToggle()) this.selected = false; return this; }
@@ -221,14 +238,8 @@ export function defineMaterialFluidIconButton(tagName = "mf-icon-button", regist
 declare global { interface HTMLElementTagNameMap { "mf-icon-button": MaterialFluidIconButtonElement } }
 
 
-/** Hidden declarative menu data; the shared Menu owns actual menuitem semantics. */
-export class MaterialFluidMenuItemElement extends ElementBase {
-  get value(){return this.getAttribute("value")??this.id;} set value(value:string){this.setAttribute("value",value);}
-  get disabled(){return this.hasAttribute("disabled")&&this.getAttribute("disabled")!=="false";} set disabled(value:boolean){this.toggleAttribute("disabled",value);}
-  get icon(){return this.getAttribute("icon")??"";} set icon(value:string){this.setAttribute("icon",value);}
-}
 export class MaterialFluidSplitButtonElement extends ElementBase {
-  static observedAttributes=["text","label","icon","variant","size","disabled","expanded","trailing-label","menu-label","group-label","aria-label","layer","type","name","value","form","theme","locale","motion","accent-seed","color-preset","button-class"];
+  static observedAttributes=["text","label","icon","variant","size","disabled","expanded","trailing-label","menu-label","group-label","aria-label","layer","auto-flip","type","name","value","form","theme","locale","motion","accent-seed","color-preset","button-class"];
   private splitRoot?:Root; private mount?:HTMLDivElement; private handle:SplitButtonHandle|null=null;
   private observer?:MutationObserver; private queued=false; private initialText=""; private captured=false; private itemData?:SplitButtonItem[];
   connectedCallback(){
@@ -254,9 +265,9 @@ export class MaterialFluidSplitButtonElement extends ElementBase {
     const loose=Array.from(this.childNodes).filter(node=>node.nodeType===Node.TEXT_NODE);
     if(loose.length){this.initialText=loose.map(node=>node.textContent??"").join("").trim();loose.forEach(node=>node.remove());}
     if(this.mount&&!this.contains(this.mount)){this.splitRoot?.unmount();this.append(this.mount);this.splitRoot=createRoot(this.mount);}
-    const locale=this.getAttribute("locale"),theme=this.getAttribute("theme"),motion=this.getAttribute("motion");
-    this.splitRoot?.render(<MaterialFluidProvider locale={locale==="fa"?"fa":"en"} theme={theme==="light"||theme==="dark"?theme:"system"} motion={motion==="minimal"||motion==="reduced"?"minimal":"expressive"} colorPreset={this.getAttribute("color-preset")==="standard"?"standard":"neutral"} accentSeed={this.getAttribute("accent-seed")??"#eedd96"}>
-      <SplitButton ref={value=>{this.handle=value as SplitButtonHandle|null;}} text={this.text} icon={this.icon||undefined} variant={this.variant} size={this.size} disabled={this.disabled} expanded={this.expanded} onExpandedChange={expanded=>{this.expanded=expanded;}} trailingLabel={this.trailingLabel||undefined} groupLabel={this.getAttribute("group-label")??undefined} ariaLabel={this.getAttribute("aria-label")??undefined} items={this.readItems()} layer={this.layer} className={this.getAttribute("button-class")??undefined} type={this.getAttribute("type")==="submit"?"submit":this.getAttribute("type")==="reset"?"reset":"button"} name={this.getAttribute("name")??undefined} value={this.getAttribute("value")??undefined} form={this.getAttribute("form")??undefined}
+    const locale=this.getAttribute("locale"),theme=this.getAttribute("theme"),_motion="expressive";
+    this.splitRoot?.render(<MaterialFluidProvider locale={locale==="fa"?"fa":"en"} theme={theme==="light"||theme==="dark"?theme:"system"}  colorPreset={this.getAttribute("color-preset")==="standard"?"standard":"neutral"} accentSeed={this.getAttribute("accent-seed")??"#eedd96"}>
+      <SplitButton ref={value=>{this.handle=value as SplitButtonHandle|null;}} text={this.text} icon={this.icon||undefined} variant={this.variant} size={this.size} disabled={this.disabled} expanded={this.expanded} onExpandedChange={expanded=>{this.expanded=expanded;}} trailingLabel={this.trailingLabel||undefined} groupLabel={this.getAttribute("group-label")??undefined} ariaLabel={this.getAttribute("aria-label")??undefined} items={this.readItems()} layer={this.layer} autoFlip={this.autoFlip} className={this.getAttribute("button-class")??undefined} type={this.getAttribute("type")==="submit"?"submit":this.getAttribute("type")==="reset"?"reset":"button"} name={this.getAttribute("name")??undefined} value={this.getAttribute("value")??undefined} form={this.getAttribute("form")??undefined}
         onExpand={event=>{this.event("expand",event);this.event("open",event);}} onCollapse={event=>{this.event("collapse",event);this.event("close",event);}} onChange={event=>this.event("change",event)} onSelect={event=>this.event("select",event)}/>
     </MaterialFluidProvider>);
   }
@@ -267,6 +278,7 @@ export class MaterialFluidSplitButtonElement extends ElementBase {
   get disabled(){return this.flag("disabled");} set disabled(value:boolean){this.toggleAttribute("disabled",value);}
   get expanded(){return this.flag("expanded");} set expanded(value:boolean){this.toggleAttribute("expanded",value);}
   get trailingLabel(){return this.getAttribute("trailing-label")??this.getAttribute("menu-label")??"";} set trailingLabel(value:string){this.setAttribute("trailing-label",value);}
+  get autoFlip(){return this.getAttribute("auto-flip")!=="false";} set autoFlip(value:boolean){this.setAttribute("auto-flip",String(value));}
   get layer(){return this.getAttribute("layer")==="top"?"top":undefined;} set layer(value:"top"|undefined){if(value)this.setAttribute("layer",value);else this.removeAttribute("layer");}
   get element(){return this.handle?.element??null;} get leadingElement(){return this.handle?.leadingElement??null;} get trailingElement(){return this.handle?.trailingElement??null;}
   get items(){return this.readItems();} set items(items:SplitButtonItem[]){this.itemData=items;this.schedule();}
@@ -297,14 +309,14 @@ export class MaterialFluidFABElement extends ElementBase {
   get updateComplete(){return Promise.resolve().then(()=>{if(this.queued){this.queued=false;flushSync(()=>this.renderFAB());}});}
   private flag(name:string){return this.hasAttribute(name)&&this.getAttribute(name)!=="false";}
   private renderFAB(){
-    const outer=this.parentElement?.closest<HTMLElement>(".mf-root"),theme=this.getAttribute("theme")??outer?.dataset.theme,locale=this.getAttribute("locale")??outer?.lang,motion=this.getAttribute("motion")??outer?.dataset.motion;
-    this.fabRoot?.render(<MaterialFluidProvider theme={theme==="light"||theme==="dark"?theme:"system"} locale={locale==="fa"?"fa":"en"} motion={motion==="minimal"||motion==="reduced"?"minimal":"expressive"} colorPreset={this.getAttribute("color-preset")==="standard"?"standard":"neutral"} accentSeed={this.getAttribute("accent-seed")??"#eedd96"}>
+    const outer=this.parentElement?.closest<HTMLElement>(".mf-root"),theme=this.getAttribute("theme")??outer?.dataset.theme,locale=this.getAttribute("locale")??outer?.lang,_motion=this.getAttribute("motion")??outer?.dataset.motion;
+    this.fabRoot?.render(<MaterialFluidProvider theme={theme==="light"||theme==="dark"?theme:"system"} locale={locale==="fa"?"fa":"en"}  colorPreset={this.getAttribute("color-preset")==="standard"?"standard":"neutral"} accentSeed={this.getAttribute("accent-seed")??"#eedd96"}>
       <FAB ref={value=>{this.handle=value as FABHandle|null;}} variant={this.variant} color={this.color} size={this.size} icon={this.icon||undefined} placement={this.placement} position={this.position} ariaLabel={this.getAttribute("aria-label")??undefined} disabled={this.disabled} active={this.active} type={this.type} name={this.name} value={this.value} form={this.getAttribute("form")??undefined} className={this.getAttribute("button-class")??undefined}
         onFocus={event=>this.dispatchEvent(new FocusEvent("focus",{relatedTarget:event.relatedTarget}))} onBlur={event=>this.dispatchEvent(new FocusEvent("blur",{relatedTarget:event.relatedTarget}))}/>
     </MaterialFluidProvider>);
   }
   get element(){return this.handle as HTMLButtonElement|null;}
-  get variant(){const value=this.getAttribute("variant")??"primary-container";return (["primary-container","secondary-container","tertiary-container","primary","secondary","tertiary","filled","tonal","outlined","outline","ghost","text","danger"].includes(value)?value:"primary-container") as FABVariant;}set variant(value:FABVariant){this.setAttribute("variant",value);}
+  get variant(){const value=this.getAttribute("variant")??"primary";return (["primary-container","secondary-container","tertiary-container","primary","secondary","tertiary","filled","tonal","outlined","outline","ghost","text","danger"].includes(value)?value:"primary") as FABVariant;}set variant(value:FABVariant){this.setAttribute("variant",value);}
   get color(){const value=this.getAttribute("color");return value&&["primary-container","secondary-container","tertiary-container","primary","secondary","tertiary"].includes(value)?value as FABColor:undefined;}set color(value:FABColor|undefined){if(value)this.setAttribute("color",value);else this.removeAttribute("color");}
   get size(){const value=this.getAttribute("size")??"default";return (["default","medium","large","xs","sm","md","lg","xl","s","m","l"].includes(value)?value:"default") as FABSize;}set size(value:FABSize){this.setAttribute("size",value);}
   get icon(){return this.getAttribute("icon")??"";}set icon(value:string){this.setAttribute("icon",value);}
@@ -353,8 +365,8 @@ export class MaterialFluidFABMenuElement extends ElementBase {
     const signature=JSON.stringify(items),cached=fabMenuDeclarations.get(this);if(cached?.signature===signature)return cached.items;fabMenuDeclarations.set(this,{signature,items});return items;
   }
 
-  private renderMenu(){const outer=this.parentElement?.closest<HTMLElement>(".mf-root"),locale=this.getAttribute("locale")??outer?.lang,theme=this.getAttribute("theme")??outer?.dataset.theme,motion=this.getAttribute("motion")??outer?.dataset.motion;
-    this.menuRoot?.render(<MaterialFluidProvider locale={locale==="fa"?"fa":"en"} theme={theme==="light"||theme==="dark"?theme:"system"} motion={motion==="minimal"||motion==="reduced"?"minimal":"expressive"} colorPreset={this.getAttribute("color-preset")==="standard"?"standard":"neutral"} accentSeed={this.getAttribute("accent-seed")??"#eedd96"}>
+  private renderMenu(){const outer=this.parentElement?.closest<HTMLElement>(".mf-root"),locale=this.getAttribute("locale")??outer?.lang,theme=this.getAttribute("theme")??outer?.dataset.theme,_motion=this.getAttribute("motion")??outer?.dataset.motion;
+    this.menuRoot?.render(<MaterialFluidProvider locale={locale==="fa"?"fa":"en"} theme={theme==="light"||theme==="dark"?theme:"system"}  colorPreset={this.getAttribute("color-preset")==="standard"?"standard":"neutral"} accentSeed={this.getAttribute("accent-seed")??"#eedd96"}>
       <FABMenu ref={value=>{this.handle=value;}} ariaLabel={this.getAttribute("aria-label")??this.getAttribute("label")??undefined} icon={this.icon} closeIcon={this.closeIcon} color={this.color} size={this.size} presentation={this.presentation} placement={this.placement} open={this.open} disabled={this.disabled} active={this.active} items={this.readItems()} menu={this.customMenu} className={this.getAttribute("menu-class")??undefined} onOpenChange={value=>{this.open=value;}} onOpen={()=>this.emit("open")} onClose={()=>this.emit("close")} onSelect={event=>this.emit("select",{value:event.value,id:event.id})}/>
     </MaterialFluidProvider>);
   }
@@ -392,8 +404,8 @@ export class MaterialFluidExtendedFABElement extends ElementBase {
   private flag(name:string){return this.hasAttribute(name)&&this.getAttribute(name)!=="false";}
   private schedule(){if(this.queued||!this.isConnected||!this.fabRoot)return;this.queued=true;queueMicrotask(()=>{this.queued=false;if(this.isConnected)flushSync(()=>this.renderFAB());});}
   get updateComplete(){return Promise.resolve().then(()=>{if(this.queued){this.queued=false;flushSync(()=>this.renderFAB());}});}
-  private renderFAB(){if(this.mount&&!this.contains(this.mount)){this.nodes=[];this.fabRoot?.unmount();this.capture();this.append(this.mount);this.fabRoot=createRoot(this.mount);}this.capture();const outer=this.parentElement?.closest<HTMLElement>(".mf-root"),theme=this.getAttribute("theme")??outer?.dataset.theme,locale=this.getAttribute("locale")??outer?.lang,motion=this.getAttribute("motion")??outer?.dataset.motion;
-    this.fabRoot?.render(<MaterialFluidProvider theme={theme==="light"||theme==="dark"?theme:"system"} locale={locale==="fa"?"fa":"en"} motion={motion==="minimal"||motion==="reduced"?"minimal":"expressive"} colorPreset={this.getAttribute("color-preset")==="standard"?"standard":"neutral"} accentSeed={this.getAttribute("accent-seed")??"#eedd96"}>
+  private renderFAB(){if(this.mount&&!this.contains(this.mount)){this.nodes=[];this.fabRoot?.unmount();this.capture();this.append(this.mount);this.fabRoot=createRoot(this.mount);}this.capture();const outer=this.parentElement?.closest<HTMLElement>(".mf-root"),theme=this.getAttribute("theme")??outer?.dataset.theme,locale=this.getAttribute("locale")??outer?.lang,_motion=this.getAttribute("motion")??outer?.dataset.motion;
+    this.fabRoot?.render(<MaterialFluidProvider theme={theme==="light"||theme==="dark"?theme:"system"} locale={locale==="fa"?"fa":"en"}  colorPreset={this.getAttribute("color-preset")==="standard"?"standard":"neutral"} accentSeed={this.getAttribute("accent-seed")??"#eedd96"}>
       <ExtendedFAB ref={value=>{this.handle=value as ExtendedFABHandle|null;}} icon={this.icon||null} iconPosition={this.iconPosition} color={this.color} size={this.size} width={this.width} placement={this.placement} position={this.position} ariaLabel={this.getAttribute("aria-label")??undefined} disabled={this.disabled} active={this.active} type={this.type} name={this.name} value={this.value} form={this.getAttribute("form")??undefined} collapsed={this.collapsed} collapseOnScroll={this.collapseOnScroll} onCollapsedChange={value=>{this.collapsed=value;}} className={this.getAttribute("button-class")??undefined} onFocus={event=>this.dispatchEvent(new FocusEvent("focus",{relatedTarget:event.relatedTarget}))} onBlur={event=>this.dispatchEvent(new FocusEvent("blur",{relatedTarget:event.relatedTarget}))}>{this.hasAttribute("label")?this.label:<ProjectedExtendedLabel nodes={this.nodes}/>}</ExtendedFAB>
     </MaterialFluidProvider>);
   }
@@ -401,7 +413,7 @@ export class MaterialFluidExtendedFABElement extends ElementBase {
   get label(){return this.getAttribute("label")??this.nodes.map(node=>node.textContent??"").join("").trim();}set label(value:string){this.setAttribute("label",value);}
   get icon(){return this.getAttribute("icon")??"";}set icon(value:string){this.setAttribute("icon",value);}
   get iconPosition(){return this.getAttribute("icon-position")==="end"?"end":"start";}set iconPosition(value:"start"|"end"){this.setAttribute("icon-position",value);}
-  get color(){const value=this.getAttribute("color")??this.getAttribute("variant")??"primary-container";return (["primary-container","secondary-container","tertiary-container","primary","secondary","tertiary"].includes(value)?value:"primary-container") as FABColor;}set color(value:FABColor){this.setAttribute("color",value);}
+  get color(){const value=this.getAttribute("color")??this.getAttribute("variant")??"primary";return (["primary-container","secondary-container","tertiary-container","primary","secondary","tertiary"].includes(value)?value:"primary") as FABColor;}set color(value:FABColor){this.setAttribute("color",value);}
   get variant(){return this.color;}set variant(value:FABColor){this.removeAttribute("color");this.setAttribute("variant",value);}
   get size(){const value=this.getAttribute("size");return (value==="medium"||value==="large"?value:"small") as ExtendedFABSize;}set size(value:ExtendedFABSize){this.setAttribute("size",value);}
   get width(){return this.getAttribute("width")==="fluid"?"fluid":"fixed";}set width(value:ExtendedFABWidth){this.setAttribute("width",value);}
@@ -440,8 +452,8 @@ export class MaterialFluidCheckboxElement extends ElementBase {
  get updateComplete(){return Promise.resolve().then(()=>{if(this.queued){this.queued=false;flushSync(()=>this.renderCheckbox());this.syncForm();}});}
  private syncForm(){if(this.input)this.input.defaultChecked=this.defaultChecked;const form=this.input?.form??null;if(form!==this.ownerForm){this.ownerForm?.removeEventListener('reset',this.reset);this.ownerForm=form;form?.addEventListener('reset',this.reset);}}
  private emit(name:string,detail:unknown){this.dispatchEvent(new CustomEvent(name,{detail,bubbles:true,composed:true}));}
- private renderCheckbox(){for(const node of Array.from(this.childNodes))if(node!==this.mount&&!this.nodes.includes(node))this.nodes.push(node);const outer=this.parentElement?.closest<HTMLElement>('.mf-root'),theme=this.getAttribute('theme')??outer?.dataset.theme,locale=this.getAttribute('locale')??outer?.lang,motion=this.getAttribute('motion')??outer?.dataset.motion;
- this.checkRoot?.render(<MaterialFluidProvider theme={theme==='light'||theme==='dark'?theme:'system'} locale={locale==='fa'?'fa':'en'} motion={motion==='minimal'||motion==='reduced'?'minimal':'expressive'} colorPreset={this.getAttribute('color-preset')==='standard'?'standard':'neutral'} accentSeed={this.getAttribute('accent-seed')??'#eedd96'}><Checkbox ref={value=>{this.handle=value as CheckboxHandle|null;this.handle?.on('tap',this.tap).on('swipe',this.swipe);}} checked={this.checked} indeterminate={this.indeterminate} onCheckedChange={value=>{this.dirty=true;this.live=value===true;this.mixed=false;this.schedule();}} onChange={(event:CheckboxChangePayload)=>this.emit('change',event)} error={this.error} required={this.required} disabled={this.disabled} name={this.name} value={this.value} form={this.getAttribute('form')??undefined} ariaLabel={this.getAttribute('aria-label')??undefined} labelPosition={this.labelPosition} size={this.size}>{this.hasAttribute('label')?this.label:<ProjectedExtendedLabel nodes={this.nodes}/>}</Checkbox></MaterialFluidProvider>);
+ private renderCheckbox(){for(const node of Array.from(this.childNodes))if(node!==this.mount&&!this.nodes.includes(node))this.nodes.push(node);const outer=this.parentElement?.closest<HTMLElement>('.mf-root'),theme=this.getAttribute('theme')??outer?.dataset.theme,locale=this.getAttribute('locale')??outer?.lang,_motion="expressive";
+ this.checkRoot?.render(<MaterialFluidProvider theme={theme==='light'||theme==='dark'?theme:'system'} locale={locale==='fa'?'fa':'en'}  colorPreset={this.getAttribute('color-preset')==='standard'?'standard':'neutral'} accentSeed={this.getAttribute('accent-seed')??'#eedd96'}><Checkbox ref={value=>{this.handle=value as CheckboxHandle|null;this.handle?.on('tap',this.tap).on('swipe',this.swipe);}} checked={this.checked} indeterminate={this.indeterminate} onCheckedChange={value=>{this.dirty=true;this.live=value===true;this.mixed=false;this.schedule();}} onChange={(event:CheckboxChangePayload)=>this.emit('change',event)} error={this.error} required={this.required} disabled={this.disabled} name={this.name} value={this.value} form={this.getAttribute('form')??undefined} ariaLabel={this.getAttribute('aria-label')??undefined} labelPosition={this.labelPosition} size={this.size}>{this.hasAttribute('label')?this.label:<ProjectedExtendedLabel nodes={this.nodes}/>}</Checkbox></MaterialFluidProvider>);
  }
  get element(){return this.handle?.element??null;}get input(){return this.handle?.input??null;}get form(){return this.input?.form??null;}
  get checked(){return this.dirty?this.live:this.defaultChecked;}set checked(value:boolean){this.dirty=true;this.live=!!value;this.mixed=false;this.schedule();}
@@ -478,8 +490,8 @@ export class MaterialFluidSwitchElement extends ElementBase {
  get updateComplete(){return Promise.resolve().then(()=>{if(this.queued){this.queued=false;flushSync(()=>this.renderSwitch());this.syncForm();}});}
  private syncForm(){if(this.input)this.input.defaultChecked=this.defaultChecked;const form=this.input?.form??null;if(form!==this.ownerForm){this.ownerForm?.removeEventListener('reset',this.reset);this.ownerForm=form;form?.addEventListener('reset',this.reset);}}
  private emit(name:string,detail:unknown){this.dispatchEvent(new CustomEvent(name,{detail,bubbles:true,composed:true}));}
- private renderSwitch(){for(const node of Array.from(this.childNodes))if(node!==this.mount&&!this.nodes.includes(node))this.nodes.push(node);const outer=this.parentElement?.closest<HTMLElement>('.mf-root'),theme=this.getAttribute('theme')??outer?.dataset.theme,locale=this.getAttribute('locale')??outer?.lang,motion=this.getAttribute('motion')??outer?.dataset.motion;
- this.switchRoot?.render(<MaterialFluidProvider theme={theme==='light'||theme==='dark'?theme:'system'} locale={locale==='fa'?'fa':'en'} motion={motion==='minimal'||motion==='reduced'?'minimal':'expressive'} colorPreset={this.getAttribute('color-preset')==='standard'?'standard':'neutral'} accentSeed={this.getAttribute('accent-seed')??'#eedd96'}><Switch ref={value=>{this.handle=value as SwitchHandle|null;this.handle?.on('tap',this.tap).on('swipe',this.swipe).on('focus',this.focused).on('blur',this.blurred);}} checked={this.checked} onCheckedChange={value=>{this.dirty=true;this.live=value===true;this.schedule();}} onChange={(event:SwitchChangePayload)=>this.emit('change',event)} icon={this.icon||undefined} unselectedIcon={this.hasAttribute('unselected-icon')?this.unselectedIcon||null:undefined} languageLabels={this.hasAttribute('language-off')||this.hasAttribute('language-on')?{off:this.getAttribute('language-off')??'',on:this.getAttribute('language-on')??''}:undefined} supportingText={this.supportingText||undefined} error={this.error} required={this.required} disabled={this.disabled} name={this.name} value={this.value} form={this.getAttribute('form')??undefined} ariaLabel={this.getAttribute('aria-label')??undefined} labelPosition={this.labelPosition} size={this.size}>{this.hasAttribute('label')?this.label:<ProjectedExtendedLabel nodes={this.nodes}/>}</Switch></MaterialFluidProvider>);
+ private renderSwitch(){for(const node of Array.from(this.childNodes))if(node!==this.mount&&!this.nodes.includes(node))this.nodes.push(node);const outer=this.parentElement?.closest<HTMLElement>('.mf-root'),theme=this.getAttribute('theme')??outer?.dataset.theme,locale=this.getAttribute('locale')??outer?.lang,_motion="expressive";
+ this.switchRoot?.render(<MaterialFluidProvider theme={theme==='light'||theme==='dark'?theme:'system'} locale={locale==='fa'?'fa':'en'}  colorPreset={this.getAttribute('color-preset')==='standard'?'standard':'neutral'} accentSeed={this.getAttribute('accent-seed')??'#eedd96'}><Switch ref={value=>{this.handle=value as SwitchHandle|null;this.handle?.on('tap',this.tap).on('swipe',this.swipe).on('focus',this.focused).on('blur',this.blurred);}} checked={this.checked} onCheckedChange={value=>{this.dirty=true;this.live=value===true;this.schedule();}} onChange={(event:SwitchChangePayload)=>this.emit('change',event)} icon={this.icon||undefined} unselectedIcon={this.hasAttribute('unselected-icon')?this.unselectedIcon||null:undefined} languageLabels={this.hasAttribute('language-off')||this.hasAttribute('language-on')?{off:this.getAttribute('language-off')??'',on:this.getAttribute('language-on')??''}:undefined} supportingText={this.supportingText||undefined} error={this.error} required={this.required} disabled={this.disabled} name={this.name} value={this.value} form={this.getAttribute('form')??undefined} ariaLabel={this.getAttribute('aria-label')??undefined} labelPosition={this.labelPosition} size={this.size}>{this.hasAttribute('label')?this.label:<ProjectedExtendedLabel nodes={this.nodes}/>}</Switch></MaterialFluidProvider>);
  }
  get supportingTextElement(){return this.handle?.supportingTextElement??null;}get supportingText(){return this.getAttribute('supporting-text')??'';}set supportingText(value:string){this.setAttribute('supporting-text',value);}get icon(){return this.getAttribute('icon')??'';}set icon(value:string){this.setAttribute('icon',value);}get unselectedIcon(){return this.getAttribute('unselected-icon')??'';}set unselectedIcon(value:string){this.setAttribute('unselected-icon',value);}
  setSupportingText(value:string,isError?:boolean){this.supportingText=value;if(isError!==undefined)this.error=isError;return this;}removeSupportingText(){this.removeAttribute('supporting-text');return this;}isError(){return this.error;}
@@ -526,8 +538,8 @@ export class MaterialFluidRadiosElement extends ElementBase {
  get updateComplete(){return Promise.resolve().then(()=>{if(this.queued){this.queued=false;flushSync(()=>this.renderRadios());this.syncForm();}});}
  private syncForm(){for(const item of this.radios)item.input.defaultChecked=this.defaultValue!==null&&item.config.value===this.defaultValue;const owner=this.radios[0]?.input.form??null;if(owner!==this.owner){this.owner?.removeEventListener('reset',this.reset);this.owner=owner;owner?.addEventListener('reset',this.reset);}}
  private rawValue(){const value=this.dirty?this.live:this.defaultValue;return value!==null&&this.options.some(option=>option.value===value)?value:null;}
- private renderRadios(){this.applied=this.rawValue();const outer=this.parentElement?.closest<HTMLElement>('.mf-root'),theme=this.getAttribute('theme')??outer?.dataset.theme,locale=this.getAttribute('locale')??outer?.lang,motion=this.getAttribute('motion')??outer?.dataset.motion;
- this.radioRoot?.render(<MaterialFluidProvider theme={theme==='light'||theme==='dark'?theme:'system'} locale={locale==='fa'?'fa':'en'} motion={motion==='minimal'||motion==='reduced'?'minimal':'expressive'} colorPreset={this.getAttribute('color-preset')==='standard'?'standard':'neutral'} accentSeed={this.getAttribute('accent-seed')??'#eedd96'}><Radios ref={value=>{this.handle=value as RadioGroupHandle|null;}} options={this.options} value={this.rawValue()} onValueChange={value=>{this.dirty=true;this.live=value;this.schedule();}} onChange={(event:RadiosChangePayload)=>this.dispatchEvent(new CustomEvent('change',{detail:event,bubbles:true,composed:true}))} name={this.name||undefined} form={this.getAttribute('form')??undefined} disabled={this.disabled} required={this.required} direction={this.direction} label={this.getAttribute('aria-label')??this.getAttribute('label')??undefined} labelPosition={this.labelPosition} size={this.size}/></MaterialFluidProvider>);
+ private renderRadios(){this.applied=this.rawValue();const outer=this.parentElement?.closest<HTMLElement>('.mf-root'),theme=this.getAttribute('theme')??outer?.dataset.theme,locale=this.getAttribute('locale')??outer?.lang,_motion="expressive";
+ this.radioRoot?.render(<MaterialFluidProvider theme={theme==='light'||theme==='dark'?theme:'system'} locale={locale==='fa'?'fa':'en'}  colorPreset={this.getAttribute('color-preset')==='standard'?'standard':'neutral'} accentSeed={this.getAttribute('accent-seed')??'#eedd96'}><Radios ref={value=>{this.handle=value as RadioGroupHandle|null;}} options={this.options} value={this.rawValue()} onValueChange={value=>{this.dirty=true;this.live=value;this.schedule();}} onChange={(event:RadiosChangePayload)=>this.dispatchEvent(new CustomEvent('change',{detail:event,bubbles:true,composed:true}))} name={this.name||undefined} form={this.getAttribute('form')??undefined} disabled={this.disabled} required={this.required} direction={this.direction} label={this.getAttribute('aria-label')??this.getAttribute('label')??undefined} labelPosition={this.labelPosition} size={this.size}/></MaterialFluidProvider>);
  }
  get element(){return this.handle?.element??null;}get radios(){return (this.handle?.radios??[]).map(item=>({...item,destroy:()=>{this.removeOption(item.config.value);}}));}get lifecycle(){return {destroy:()=>this.destroy()};}get form(){return this.radios[0]?.input.form??null;}
  get options():RadioOptionConfig[]{return this.entries??this.declarations().map(child=>({value:child.value,label:child.label,disabled:child.disabled,labelBefore:child.hasAttribute('label-before')?child.labelBefore:undefined}));}set options(value:RadioOptionConfig[]){const selected=this.rawValue();this.entries=value.map(option=>({...option}));if(selected!==null&&!this.entries.some(option=>option.value===selected)){this.dirty=true;this.live=null;}this.schedule();}
@@ -549,3 +561,42 @@ export class MaterialFluidRadiosElement extends ElementBase {
 }
 export function defineMaterialFluidRadios(tagName='mf-radios',registry:CustomElementRegistry=globalThis.customElements){if(!registry)throw new Error('MaterialFluid elements require a browser CustomElementRegistry.');const radioTag=tagName.endsWith('radios')?tagName.replace(/radios$/,'radio'):`${tagName}-radio`;if(!registry.get(radioTag))registry.define(radioTag,radioTag==='mf-radio'?MaterialFluidRadioElement:class extends MaterialFluidRadioElement{});if(!registry.get(tagName))registry.define(tagName,tagName==='mf-radios'?MaterialFluidRadiosElement:class extends MaterialFluidRadiosElement{});return tagName;}
 declare global{interface HTMLElementTagNameMap{'mf-radios':MaterialFluidRadiosElement;'mf-radio':MaterialFluidRadioElement;}}
+export { MaterialFluidNavigationRailElement, MaterialFluidNavigationRailItemElement, defineMaterialFluidNavigationRail } from "./navigation-rail-elements";
+export {defineMaterialFluidNavigationBar,MaterialFluidNavigationBarElement,MaterialFluidNavigationBarItemElement} from "./navigation-bar-elements";
+
+export {MaterialFluidTopAppBarElement,defineMaterialFluidTopAppBar} from './top-app-bar-elements';
+
+export {MaterialFluidToolbarElement,defineMaterialFluidToolbar} from './toolbar-elements';
+export {MaterialFluidCardElement,defineMaterialFluidCard} from './card-elements';
+export {MaterialFluidListElement,MaterialFluidListItemElement,defineMaterialFluidList} from './list-elements';
+
+export {MaterialFluidCarouselElement,MaterialFluidCarouselItemElement,defineMaterialFluidCarousel} from './carousel-elements';
+
+export {MaterialFluidDividerElement,defineMaterialFluidDivider} from './divider-elements';
+
+export {MaterialFluidDialogElement,defineMaterialFluidDialog} from './dialog-elements';
+
+export {MaterialFluidBottomSheetElement,defineMaterialFluidBottomSheet} from './bottom-sheet-elements';
+
+export {MaterialFluidSideSheetElement,defineMaterialFluidSideSheet} from './side-sheet-elements';
+
+export {MaterialFluidBadgeElement,defineMaterialFluidBadge} from './badge-elements';
+
+export {MaterialFluidProgressElement,defineMaterialFluidProgress} from './progress-elements';
+
+export {MaterialFluidLoadingIndicatorElement,defineMaterialFluidLoadingIndicator} from "./loading-indicator-elements";
+export {MaterialFluidSnackbarElement,defineMaterialFluidSnackbar} from './snackbar-elements';
+export {MaterialFluidTooltipElement,defineMaterialFluidTooltip} from './tooltip-elements';
+export {MaterialFluidPaginationElement,defineMaterialFluidPagination} from './pagination-elements';
+
+export {MaterialFluidAvatarElement,MaterialFluidAvatarGroupElement,MaterialFluidAccordionElement,defineMaterialFluidAvatar,defineMaterialFluidAvatarGroup,defineMaterialFluidAccordion} from './identity-disclosure-elements';
+
+export {MaterialFluidCardExpandableElement,defineMaterialFluidCardExpandable} from './card-expandable-elements';
+
+export {MaterialFluidCodeBlockElement,defineMaterialFluidCodeBlock} from './code-block-elements';
+
+export {MaterialFluidTableElement,defineMaterialFluidTable} from './table-elements';
+
+export {MaterialFluidAlertElement,defineMaterialFluidAlert} from './alert-elements';
+
+export {MaterialFluidToastElement,defineMaterialFluidToast} from './toast-elements';

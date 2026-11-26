@@ -1,0 +1,183 @@
+{
+  "reference": "https://md3.io/components/chips/",
+  "documentation": "https://md3.io/docs/components/chips/",
+  "tree": "4d56fe214cd97220300ca1682c0860ab90eff9a5",
+  "source": [
+    {
+      "url": "https://github.com/floor/material/blob/main/src/components/chips/api.ts",
+      "sha256": "06230e825fa27f2cb8a43778dec3e3528fab0613fa28bf19174cab6c68463ad1"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/src/components/chips/chip/chip.ts",
+      "sha256": "ba2683a0639ae415408c2f85e4dbc9a9d62dbc049d8f417ec66e4ef45e092b41"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/src/components/chips/chips.ts",
+      "sha256": "d755b3b860fce2d4d3f71fb34dd22870d1ff1c90cc3326885ed13ac7248be5b0"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/src/components/chips/config.ts",
+      "sha256": "676b58adc33ac8158ea5b16debae323da50a78823514aace1953559af15e0775"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/src/components/chips/constants.ts",
+      "sha256": "e94650ab4f53b3dff8b1040f6506a0f7fbd1feb9d775a1af18a33d7eb5e46ad5"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/src/components/chips/factories.ts",
+      "sha256": "fe42c081c06cd59f2f52ba16df236dac1b87ab4a7e2fe59ec574bed38ba38cac"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/src/components/chips/features/chip-items.ts",
+      "sha256": "68d202c13ee8258170a48ddb7d97ee6269f37d71690ca94943bea500ce006007"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/src/components/chips/features/container.ts",
+      "sha256": "f3b296b7dea2449df288f5cb0414649763b37a310994417637270c7160ba09a3"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/src/components/chips/features/controller.ts",
+      "sha256": "e9fd118af89ffd26128b665c7a92e4b73213f477677a2aa86202426576f92c6e"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/src/components/chips/features/dom.ts",
+      "sha256": "d80bb0b36d58fe8f5cc3ecb621c93acda894ccdd84c50ddd49f58c5091f6e49d"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/src/components/chips/features/index.ts",
+      "sha256": "c0c00993b712ed27c620928728047ea25f1641e3ca307db88cdc54687155b80a"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/src/components/chips/index.ts",
+      "sha256": "7dd71cd47246ab90e3a2bf9df382aa638a09621430bf83602dd9dfd7e4340fce"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/src/components/chips/types.ts",
+      "sha256": "bca3344e1b71d8dc6307cf0103627cb853b48f5a23cce1853c534331ac676cb8"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/src/elements/chips.ts",
+      "sha256": "e06ff58930baf480fb086997b2a0f6518ba2f2439a83e6e70735182271aca69d"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/src/react/chip.ts",
+      "sha256": "9e8ebb89e39b4b43b5e81e5e2c8436907a744e8fd8a3ffc2a39def66df74b5a1"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/src/react/chips.ts",
+      "sha256": "3a7642d82ac26581f65c5cbe3aa07a1b67b7ff55904b7e395855de665fdcb964"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/src/solid/chip.ts",
+      "sha256": "50d33f510cff927980f8d8c4f7310d0efc9d4e1c020d5ee0dcd9d4bdb55b7f3c"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/src/solid/chips.ts",
+      "sha256": "edc750024db9c42094c3c1245a68d6b8755fdd9517907606f75f23fe476e83dc"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/src/styles/abstract/chips/_assist.scss",
+      "sha256": "b6010fa59c71ab741ebf809fdbcf17431dca9a9ae8258cd53148d229aaee465a"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/src/styles/abstract/chips/_filter.scss",
+      "sha256": "711c98e827ed2fda6cbe916dababdcd98047769e753848b5de62b17e4c949b5a"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/src/styles/abstract/chips/_input.scss",
+      "sha256": "4f3231a571ca0dcac73f3d1076cb714983e5655696e58f8e44a14916ddf0680a"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/src/styles/abstract/chips/_suggestion.scss",
+      "sha256": "30914b137fe21fef8c9c4d5b8a7e391fd18c4a7fa4c8490a6a7d90e86f5197bd"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/src/styles/components/_chips.scss",
+      "sha256": "b7ba8ddc53c70d6a70684ffca621a2528508a29e7bfddc51bc41c360d14122f2"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/src/styles/elements/_chips.scss",
+      "sha256": "462c43ca34ce10637c42f47bdbf178aa5fde73661afd50e2ca9c9c2756596559"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/src/vue/chip.ts",
+      "sha256": "114d9e3ef281a5a0122eb381c539c6d1942c43c787d64a9ea3578c427d53a2c9"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/src/vue/chips.ts",
+      "sha256": "685ea6e4c2c70dbabd08a976d29e33609405a93ab3a3d719362fe9660744c551"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/test/components/chips/behaviour.test.ts",
+      "sha256": "9ec5362ecf62089db98e7e418a4668e90c5163383a5e9c39413fed843e6d748b"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/test/components/chips/chip.test.ts",
+      "sha256": "5c0358b602c472a455b91328cfdc7c714e65782850ab860e12bc5c9f4a4a0db2"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/test/components/chips/defaults.test.ts",
+      "sha256": "916d4bec390b5b723ba65a4274dda20e718a32ca9a91d25d7c4f9564c894fbf0"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/test/components/chips/direct-destroy.test.ts",
+      "sha256": "521e37d553621d19a5325de8503eaa05a4ffe00b7c279084480e8246f786890a"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/test/components/chips/events.test.ts",
+      "sha256": "0df6e0108493973fa02f22023e79cf77c413aafa1c575df4cb447d3db55a4583"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/test/components/chips/get-value.test.ts",
+      "sha256": "f76651e51969ae4561aac94bbba8d7b9da8a703aba852e6f982f15a0b1af01e8"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/test/components/chips/grid.test.ts",
+      "sha256": "77989f362e608a2b0fe531118e64bc85c2423df07832839f3e044d16c6d6dea0"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/test/components/chips/keyboard-fixes.test.ts",
+      "sha256": "9925bd76e58f0d7e25e7e2ddceedf24f63ab4ad982765d0ed8fb6e7f10a2f4a6"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/test/components/chips/label.test.ts",
+      "sha256": "c22f3e61ff07c890a68cdd4a5936c28abe1408192dd60326ae8a64cde2790594"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/test/components/chips/on-options.test.ts",
+      "sha256": "4df6e308e6629dbe776c2851b815a3d202842ecf5f0dbe053dbd70707bbe27bf"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/test/components/chips/scroll-to-chip.test.ts",
+      "sha256": "f128a691afe14a7bd26b045c30b17441b07f80378413170b1b475a6a55f1784b"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/test/components/chips/select-by-value.test.ts",
+      "sha256": "7b1084fa48acaf5f8c86c765b3f1efabfe14f2d07cd3579b7e6ca02fcebdd102"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/test/components/chips/trailing.test.ts",
+      "sha256": "cb573b92b1e4e5ece69a99376e0e903ae0b67f9e29aeec8a3762ce66b29dcfc0"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/test/styles/chips.test.ts",
+      "sha256": "18d3844d2491614cf84247d40edfb5955e5ed5aae6710bb99518b35fe3ede04e"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/test/types/chip-events.fixture.ts",
+      "sha256": "a39a0211dacd4c22052a05581a096347baa423a0efe0c8ad0522d43822d1a6fd"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/test/types/chip-factories.fixture.ts",
+      "sha256": "920925edb0617b099fd9919659b2b16c08c2a4576620dad7282651ab755cd966"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/test/types/chips-elements.fixture.ts",
+      "sha256": "699da13ffd2084d7e7fa2ac539c686b8d5d94e6909fa594b66d75080b13b08f8"
+    },
+    {
+      "url": "https://github.com/floor/material/blob/main/test/types/chips-events.fixture.ts",
+      "sha256": "6c0f28323c5d00455163aceb5cb2601a8578a19149769dc2097277d7e03aa363"
+    }
+  ]
+}

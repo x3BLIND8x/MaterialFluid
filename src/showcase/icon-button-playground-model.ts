@@ -4,8 +4,8 @@ import type { ComponentVariant } from "../kit/appearance";
 export type IconButtonPreset = "default" | "edit" | "favorite" | "emphasize" | "wide" | "disabled" | "custom";
 export interface IconButtonExample {
   preset: IconButtonPreset; variant: ComponentVariant; size: ButtonSize; width: IconButtonWidth;
-  icon: string; selectedIcon: string | null; selectedLabel: string; label: string; toggle: boolean; selected: boolean;
-  emphasize: boolean; toggleOnClick: boolean; disabled: boolean; active: boolean; loading: boolean;
+  icon: string; selectedIcon: string | null; selectedLabel: string; label: string; toggle: boolean; selected: boolean; emphasize: boolean; expandOnSelect?: boolean;
+   toggleOnClick: boolean; disabled: boolean; active: boolean; loading: boolean;
   progressMode: "off" | "determinate" | "indeterminate"; progress: number;
   type: "button" | "submit" | "reset"; name: string; value: string;
 }
@@ -33,8 +33,8 @@ export function iconButtonExampleLabel(value:IconButtonExample,fa:boolean) {
   if(!fa||value.preset==="custom")return value.label;
   return value.preset==="emphasize"?"پخش":({default:"باز کردن منو",edit:"ویرایش",favorite:"علاقه‌مندی",wide:"ویرایش",disabled:"حذف"} as const)[value.preset];
 }
-export function iconButtonSelectedLabel(value:IconButtonExample,fa:boolean) {
-  return fa&&value.preset==="emphasize"?"مکث":value.selectedLabel;
+export function iconButtonSelectedLabel(value:IconButtonExample,_fa:boolean) {
+  return _fa&&value.preset==="emphasize"?"مکث":value.selectedLabel;
 }
 const html=(value:string)=>value.replaceAll("&","&amp;").replaceAll('"',"&quot;").replaceAll("<","&lt;").replaceAll(">","&gt;");
 export function iconButtonExampleCode(input:IconButtonExample,framework:"react"|"web",fa=false) {
@@ -46,7 +46,8 @@ export function iconButtonExampleCode(input:IconButtonExample,framework:"react"|
   const formFields=value.type!=="button"?'<input name="project" value="MaterialFluid" aria-label="Project" />':"";
   if(framework==="web"){
     const attrs=[`aria-label="${html(label)}"`,`variant="${value.variant}"`,`size="${value.size}"`,`width="${value.width}"`];
-    if(toggle&&value.emphasize)attrs.push("emphasize");
+  if(toggle && value.emphasize) attrs.push("emphasize");
+  if(toggle && value.expandOnSelect) attrs.push(framework === "web" ? "expand-on-select" : "expandOnSelect");
     if(value.icon)attrs.push(`icon="${html(value.icon)}"`);
     if(value.selectedIcon)attrs.push(`selected-icon="${html(value.selectedIcon)}"`);
     if(selectedLabel)attrs.push(`selected-label="${html(selectedLabel)}"`);

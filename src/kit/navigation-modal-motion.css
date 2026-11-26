@@ -1,0 +1,17 @@
+.mf-rail::backdrop,.mf-navigation-drawer-modal::backdrop,.mf-dialog-layer[data-navigation-motion]::backdrop {background:rgb(0 0 0 / .32);}
+@keyframes mf-navigation-modal-enter {from {opacity:0;transform:translate(var(--mf-navigation-modal-offset,-24px),var(--mf-navigation-modal-offset-y,0px)) scale(var(--mf-navigation-modal-scale,1));}to {opacity:1;transform:translate(0,0) scale(1);}}
+@keyframes mf-navigation-modal-exit {from {opacity:1;transform:translate(0,0) scale(1);}to {opacity:0;transform:translate(var(--mf-navigation-modal-offset,-24px),var(--mf-navigation-modal-offset-y,0px)) scale(var(--mf-navigation-modal-scale,1));}}
+@keyframes mf-navigation-scrim-enter {from {opacity:0;}to {opacity:1;}}
+@keyframes mf-navigation-scrim-exit {from {opacity:1;}to {opacity:0;}}
+
+/* Share the navigation overlays' finite slide and scrim timelines. */
+.mf-root [data-navigation-motion] > .mf-dialog-source[data-state="open"] {animation:mf-navigation-modal-enter var(--mf-navigation-modal-duration) var(--mf-navigation-modal-easing) both!important;}
+.mf-root [data-navigation-motion] > .mf-dialog-source[data-state="closed"] {animation:mf-navigation-modal-exit var(--mf-navigation-modal-duration) var(--mf-navigation-modal-easing) both!important;}
+.mf-dialog-overlay-source[data-navigation-motion] {background:transparent;}
+.mf-dialog-overlay-source[data-navigation-motion][data-modal="true"]::before {content:"";position:absolute;inset:0;background:rgb(0 0 0 / .32);pointer-events:none;}
+.mf-dialog-overlay-source[data-navigation-motion][data-state="open"]::before,.mf-dialog-layer[data-navigation-motion][data-state="open"]::backdrop {animation:mf-navigation-scrim-enter var(--mf-navigation-modal-duration) ease-out both;}
+.mf-dialog-overlay-source[data-navigation-motion][data-state="closed"]::before,.mf-dialog-layer[data-navigation-motion][data-state="closed"]::backdrop {animation:mf-navigation-scrim-exit var(--mf-navigation-modal-duration) ease-in both;}
+.mf-dialog-layer[data-navigation-motion]:popover-open {display:grid;place-items:center;}
+:is(.mf-dialog-overlay-source,.mf-dialog-layer)[data-navigation-motion][data-state="closed"],.mf-dialog-layer[data-navigation-motion][data-state="closed"]::backdrop {pointer-events:none;}
+.mf-root [data-navigation-motion][data-motion-off] > .mf-dialog-source,.mf-dialog-overlay-source[data-navigation-motion][data-motion-off]::before,.mf-dialog-layer[data-navigation-motion][data-motion-off]::backdrop {animation:none!important;}
+@media(prefers-reduced-motion:reduce){.mf-root [data-navigation-motion] > .mf-dialog-source,.mf-dialog-overlay-source[data-navigation-motion]::before,.mf-dialog-layer[data-navigation-motion]::backdrop {animation:none!important;}}

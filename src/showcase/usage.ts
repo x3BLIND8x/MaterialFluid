@@ -1,5 +1,6 @@
 import type { Entry } from "./catalogue";
 import type { AppearanceProps } from "../kit/appearance";
+import { normalizeSliderSize } from "../kit/slider-types";
 export function usageFor(entry: Entry, appearance?: AppearanceProps) {
   const names = new Set(["MaterialFluidProvider"]);
   for (const match of entry.code.matchAll(/<([A-Z][A-Za-z]+)/g))
@@ -17,8 +18,9 @@ export function usageFor(entry: Entry, appearance?: AppearanceProps) {
           new RegExp(`<${entry.name}(?=[\\s/>])([^>]*?)>`),
           (_match, attributes: string) => {
             const clean = attributes.replace(/\s+(?:variant|size|labelPosition)=(?:"[^"]*"|\{[^}]*\})/g, "");
-            const size = ["NotificationCenter", "Carousel", "CodeBlock", "Sidebar", "Shape"].includes(entry.name) ? "" : ` size="${appearance.size ?? "md"}"`;
-            const label = !["switch", "checkbox", "radio-group", "slider", "card-group"].includes(entry.id) && appearance.labelPosition && appearance.labelPosition !== "top" ? ` labelPosition="${appearance.labelPosition}"` : "";
+            const requestedSize = entry.name === "Slider" ? normalizeSliderSize(appearance.size) : appearance.size ?? "md";
+            const size = ["Alert", "NotificationCenter", "Carousel", "CodeBlock", "Sidebar"].includes(entry.name) ? "" : ` size="${requestedSize}"`;
+            const label = !["alert", "switch", "checkbox", "radio-group", "slider", "card-group"].includes(entry.id) && appearance.labelPosition && appearance.labelPosition !== "top" ? ` labelPosition="${appearance.labelPosition}"` : "";
             return `<${entry.name}${variantAttribute}${size}${label}${clean}>`;
           },
         )

@@ -1,0 +1,180 @@
+{
+  "commit": "8a4635668750ef05a7a6f8b461566ee5bee372e9",
+  "files": [
+    {
+      "path": "scripts/check-timepicker-browser.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/scripts/check-timepicker-browser.ts",
+      "sha256": "2749ee73ff840aeb0b61e18ab16ab16cb4e2c894e4d92edb0873aa33f9a97444"
+    },
+    {
+      "path": "scripts/check-timepicker-transitions.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/scripts/check-timepicker-transitions.ts",
+      "sha256": "16d7f3b907d706456cfb2411789e7bd6c3bb9d18abd27e60e67f212d92e56bbd"
+    },
+    {
+      "path": "src/components/timepicker/README.md",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/components/timepicker/README.md",
+      "sha256": "63ff30d3e32bd5ec111daab76f8a201e498c47face727724b369fddc68dddc66"
+    },
+    {
+      "path": "src/components/timepicker/api.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/components/timepicker/api.ts",
+      "sha256": "df974f32a46076b2fb4a5e574342cc7eef64c04ff597e23cfb8af4910c1791f6"
+    },
+    {
+      "path": "src/components/timepicker/config.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/components/timepicker/config.ts",
+      "sha256": "fb732f27de48cb4263e168fd12af4f9f2c3304d76b6bc9758fc1e88278c8eb7e"
+    },
+    {
+      "path": "src/components/timepicker/constants.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/components/timepicker/constants.ts",
+      "sha256": "01443a7438c7aa689a879d7d181c7fa8f74403d8da5ab702fae5547f65a6475b"
+    },
+    {
+      "path": "src/components/timepicker/dial.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/components/timepicker/dial.ts",
+      "sha256": "1e6ad78b004835ea41f0bf849099147faa844b071793a0c7b60289974b9b7eb9"
+    },
+    {
+      "path": "src/components/timepicker/index.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/components/timepicker/index.ts",
+      "sha256": "c9f06fd94ce5f1fd033b0e5a2d279165ac4a9e8541562de34e915eccc8e76f35"
+    },
+    {
+      "path": "src/components/timepicker/render.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/components/timepicker/render.ts",
+      "sha256": "8b1122b2004e8a6fb5129a4ced2a99bc04843861ca4e18ee43e817718c1801b8"
+    },
+    {
+      "path": "src/components/timepicker/timepicker.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/components/timepicker/timepicker.ts",
+      "sha256": "c40f71a40858e0476cf89a0012c764ede572860880373853f30df0495dbf2d54"
+    },
+    {
+      "path": "src/components/timepicker/types.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/components/timepicker/types.ts",
+      "sha256": "1bf4d9ca256764fe6dfbb2a2b793aeb8472e942c01182554feb992f41a89eb5d"
+    },
+    {
+      "path": "src/components/timepicker/utils.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/components/timepicker/utils.ts",
+      "sha256": "15b722ff0f992b64751768bbad17d9d3f9356530f70e98722a86f0a384dce4ee"
+    },
+    {
+      "path": "src/elements/timepicker.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/elements/timepicker.ts",
+      "sha256": "22f54e27e12528185c0d0b6a384819fff061ad4d920f071312f52ab24d5a9726"
+    },
+    {
+      "path": "src/react/timepicker.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/react/timepicker.ts",
+      "sha256": "2718a571493065eefa48db3edbf5e9b2d50cd8dc5647a16ac6f4e3bd8547f6d7"
+    },
+    {
+      "path": "src/solid/timepicker.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/solid/timepicker.ts",
+      "sha256": "d7191488a06c2513642db4707126157c6c403e49ee70e9d139dd2f75ff65f0b8"
+    },
+    {
+      "path": "src/styles/components/_timepicker.scss",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/styles/components/_timepicker.scss",
+      "sha256": "38fc64f30c50d1d0c5715fdcc48e5f456fac6251ecf22092cadf77df30b69514"
+    },
+    {
+      "path": "src/styles/elements/_timepicker.scss",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/styles/elements/_timepicker.scss",
+      "sha256": "5890f7359c8d4d238ce986bd6a16b80f7d3e49177c98cb26164efac32d7b27d9"
+    },
+    {
+      "path": "src/vue/timepicker.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/vue/timepicker.ts",
+      "sha256": "640ffbaccefd639c5f8aee9ae1b43d3668ff43ef39451d91ce4a30932e551a4d"
+    },
+    {
+      "path": "test/components/timepicker-tokens.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/test/components/timepicker-tokens.test.ts",
+      "sha256": "4660e8289d13cc31ab66fd6fe0eb0ac84bd0deeab1cc429cc2d471c04f62daab"
+    },
+    {
+      "path": "test/components/timepicker/accessible-route.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/test/components/timepicker/accessible-route.test.ts",
+      "sha256": "9f4376eb7c77ffcc2a3aba30eb1cf0fd0029381751c158b4af9c3afdb3207869"
+    },
+    {
+      "path": "test/components/timepicker/draft.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/test/components/timepicker/draft.test.ts",
+      "sha256": "7346759a340776dadd88d95f30adecacdaf5dee8a954262bcf31e72d41fc7065"
+    },
+    {
+      "path": "test/components/timepicker/form-value.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/test/components/timepicker/form-value.test.ts",
+      "sha256": "0d30f632dc4dfea5b859e39ff4b6a44a53d06d504d010d48a72c64c989766fa4"
+    },
+    {
+      "path": "test/components/timepicker/limits.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/test/components/timepicker/limits.test.ts",
+      "sha256": "6ad16aaf9dcc887d1a95683da77eb7f7238f24112f1221ffa5d73622b53ba73c"
+    },
+    {
+      "path": "test/components/timepicker/on-options.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/test/components/timepicker/on-options.test.ts",
+      "sha256": "be8264e3c6378e6360a6ebea60204f63b8757beb887295f43047503545bdc85f"
+    },
+    {
+      "path": "test/components/timepicker/open-option.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/test/components/timepicker/open-option.test.ts",
+      "sha256": "53fdc6f20cf1c79e3b84baa947ba67dda2366649b07d946928df56f09b9ad3aa"
+    },
+    {
+      "path": "test/components/timepicker/period-radiogroup.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/test/components/timepicker/period-radiogroup.test.ts",
+      "sha256": "2a17dff9cd9fe77a5f5848289e9baafac620eabd7bd8971ce44fa1a29f158c6c"
+    },
+    {
+      "path": "test/components/timepicker/render.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/test/components/timepicker/render.test.ts",
+      "sha256": "c9d6167d31dec12388476f1583dfb44067f63c0bbebace8ca7d56fcf5fb538c9"
+    },
+    {
+      "path": "test/components/timepicker/resolved-config.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/test/components/timepicker/resolved-config.test.ts",
+      "sha256": "c48b6fd3e6220f3664c4f79d2b9799d2d8152d57f321cc38064760ef794e0a7f"
+    },
+    {
+      "path": "test/components/timepicker/seconds.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/test/components/timepicker/seconds.test.ts",
+      "sha256": "6f62ede4e83a61b3b978e636e91ef28941a9b7c1d0a37f783b0646ee66744a44"
+    },
+    {
+      "path": "test/components/timepicker/timepicker.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/test/components/timepicker/timepicker.test.ts",
+      "sha256": "04385e215aa2328f5b0b246e14e008a01dfc0883a674b436049d911fbed0aaff"
+    },
+    {
+      "path": "test/components/timepicker/value-sync.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/test/components/timepicker/value-sync.test.ts",
+      "sha256": "6ce287a0bd9fced4b1cf26740060a4a60c1c00ee63dbf3f0a22b39aff6950b71"
+    },
+    {
+      "path": "test/types/timepicker-element-events.fixture.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/test/types/timepicker-element-events.fixture.ts",
+      "sha256": "56330e84bf52a7647294f02783f579b971fa1e027905f0d3d45c522ca714794f"
+    },
+    {
+      "path": "test/types/timepicker-events.fixture.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/test/types/timepicker-events.fixture.ts",
+      "sha256": "9ad552de3fa21952e66fbd9fcf98bf15fa9c49790f697c0eea57fc8269fa80b4"
+    },
+    {
+      "path": "test/types/timepicker-open-option.fixture.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/test/types/timepicker-open-option.fixture.ts",
+      "sha256": "2090417c9dacd4749de9b784b42c52d441a305db49d07002c278a24a2b592097"
+    },
+    {
+      "path": "test/types/timepicker-strings.fixture.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/test/types/timepicker-strings.fixture.ts",
+      "sha256": "c5d1358c509d99c370cda17d149b93448e8ced9afc9d864f6af2b0f04f998ed8"
+    }
+  ]
+}

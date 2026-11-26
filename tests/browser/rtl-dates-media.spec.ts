@@ -3,7 +3,7 @@ for(const locale of ['en','fa']) {
   test(`${locale} dates share native button triggers and calendar arrows follow reading direction`,async({page})=>{
     await page.addInitScript(locale=>localStorage.setItem('materialfluid.preferences',JSON.stringify({locale,motion:'expressive'})),locale);
     await page.goto('/#/components/date-picker');
-    const trigger=page.locator('.demo-primary .mf-select-trigger').first();
+    const trigger=page.locator('.demo-primary .mf-datepicker-field > .mf-icon-button').first();
     await expect(trigger).toHaveJSProperty('tagName','BUTTON');
     await expect(trigger.locator('input,button')).toHaveCount(0);
     await trigger.click();await expect(page.locator('.mf-date-popover')).toBeVisible();
@@ -14,13 +14,15 @@ for(const locale of ['en','fa']) {
     await expect(page.locator('.mf-date-popover .mf-calendar-caption').last()).not.toHaveText(before);
     await page.keyboard.press('Escape');await expect(trigger).toBeFocused();
     await trigger.press('Space');await expect(page.locator('.mf-date-popover')).toBeVisible();await page.keyboard.press('Escape');
+    await expect.poll(() => trigger.evaluate(el => getComputedStyle(el).borderRadius)).toBe("18px");
     const style=await trigger.evaluate(el=>{const s=getComputedStyle(el);return{height:s.height,radius:s.borderRadius,padding:s.padding}});
     await page.goto('/#/components/date-range-picker');
-    const range=page.locator('.demo-primary .mf-select-trigger').first();await expect(range).toBeVisible();
+    const range=page.locator('.demo-primary .mf-datepicker-field > .mf-icon-button').first();await expect(range).toBeVisible();
+    await expect.poll(() => range.evaluate(el => getComputedStyle(el).borderRadius)).toBe(style.radius);
     expect(await range.evaluate(el=>{const s=getComputedStyle(el);return{height:s.height,radius:s.borderRadius,padding:s.padding}})).toEqual(style);
   });
   test(`${locale} connected groups follow reading order and pagination arrows remain directional`,async({page})=>{
-    await page.addInitScript(locale=>localStorage.setItem('materialfluid.preferences',JSON.stringify({locale,motion:'minimal'})),locale);
+    await page.addInitScript(locale=>localStorage.setItem('materialfluid.preferences',JSON.stringify({locale,motion:'expressive'})),locale);
     await page.goto('/#/components/button-group');
     await page.locator('#example-presets button[data-value="single"]').evaluate((node:HTMLButtonElement)=>node.click());
     const group=page.locator('.button-group-preview > .mf-button-group');await expect(group).toHaveAttribute('data-selection','single');

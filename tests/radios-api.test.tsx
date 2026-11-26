@@ -42,7 +42,7 @@ const options = [
     { value: "c", label: "Gamma", disabled: true },
   ],
   wrap = (children: ReactNode) => (
-    <MaterialFluidProvider motion="minimal">{children}</MaterialFluidProvider>
+    <MaterialFluidProvider motion="expressive">{children}</MaterialFluidProvider>
   );
 describe("Radio source API", () => {
   it("stops native change callbacks immediately when checkable handles are destroyed", () => {
@@ -140,7 +140,7 @@ describe("Radio source API", () => {
         .every((item) => item.getAttribute("aria-checked") === "false"),
     ).toBe(true);
     expect(changed).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByText("None"));
+    fireEvent.click(screen.getByRole("radio", { name: "None" }));
     expect(
       screen.getByRole("radio", { name: "None" }).getAttribute("aria-checked"),
     ).toBe("true");
@@ -175,7 +175,7 @@ describe("Radio source API", () => {
     expect(ref.current).toBeInstanceOf(HTMLDivElement);
     expect(ref.current!.radios).toHaveLength(3);
     const item = ref.current!.radios[1];
-    fireEvent.click(screen.getByText("Beta"));
+    fireEvent.click(screen.getByRole("radio", { name: "Beta" }));
     expect(ref.current!.getValue()).toBe("b");
     expect(changed).toHaveBeenCalledTimes(1);
     expect(changed.mock.calls[0][0]).toEqual({
@@ -186,7 +186,7 @@ describe("Radio source API", () => {
         target: item.input,
       }),
     });
-    fireEvent.click(screen.getByText("Beta"));
+    fireEvent.click(screen.getByRole("radio", { name: "Beta" }));
     expect(changed).toHaveBeenCalledTimes(1);
   });
   it("keeps selection, clearing and unknown setters silent and round-trips null", () => {
@@ -259,7 +259,7 @@ describe("Radio source API", () => {
       screen.getByRole("radiogroup").getAttribute("aria-orientation"),
     ).toBe("horizontal");
   });
-  it("uses required native form values, external ownership and initial-state reset", () => {
+  it("uses required native form values, external ownership and initial-state reset", async () => {
     const ref = createRef<RadioGroupHandle>();
     render(
       wrap(
@@ -281,7 +281,7 @@ describe("Radio source API", () => {
     expect(new FormData(form).get("choice")).toBe("a");
     act(() => ref.current!.setValue(null));
     expect(form.checkValidity()).toBe(false);
-    act(() => form.reset());
+    await act(async () => { form.reset(); await Promise.resolve(); });
     expect(ref.current!.getValue()).toBe("a");
     expect(new FormData(form).get("choice")).toBe("a");
   });
@@ -325,8 +325,8 @@ describe("Radio source API", () => {
       );
     }
     render(wrap(<Example />));
-    fireEvent.click(screen.getByText("Beta"));
-    fireEvent.click(screen.getByText("Alpha"));
+    fireEvent.click(screen.getByRole("radio", { name: "Beta" }));
+    fireEvent.click(screen.getByRole("radio", { name: "Alpha" }));
     expect(changed.mock.calls.map((call) => call[0])).toEqual(["b", "a"]);
     expect(
       screen.getByRole("radio", { name: "Alpha" }).getAttribute("aria-checked"),
@@ -346,11 +346,11 @@ describe("Radio source API", () => {
       ),
     );
     ref.current!.on("change", changed);
-    fireEvent.click(screen.getByText("None"));
+    fireEvent.click(screen.getByRole("radio", { name: "None" }));
     expect(changed.mock.calls[0][0].value).toBeNull();
     expect(ref.current!.getSelected()?.label).toBe("None");
     ref.current!.off("change", changed);
-    fireEvent.click(screen.getByText("Beta"));
+    fireEvent.click(screen.getByRole("radio", { name: "Beta" }));
     expect(changed).toHaveBeenCalledTimes(1);
     const handle = ref.current!,
       input = handle.radios[0].input;
@@ -362,3 +362,4 @@ describe("Radio source API", () => {
     expect(screen.queryByRole("radiogroup")).toBeNull();
   });
 });
+

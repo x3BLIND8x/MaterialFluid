@@ -1,0 +1,84 @@
+{
+  "reference": "https://md3.io/components/carousel/",
+  "status": "complete: native/React/Web APIs, five layouts, configuration, current recipes and browser/package verification",
+  "files": [
+    {
+      "sha256": "b2c7f31096470c90f344563a1cc03244d6cd544918fb6eaef56367209d785722",
+      "path": "src/components/carousel/api.ts"
+    },
+    {
+      "sha256": "eb59b46cd745889c920608bbeb349983e1dd0ff519b325b4abeeff41e18b82dd",
+      "path": "src/components/carousel/arrangement.ts"
+    },
+    {
+      "sha256": "a5c7d3f208c4609504328242673ec7992981f628d437e503b167fead3886661a",
+      "path": "src/components/carousel/carousel.ts"
+    },
+    {
+      "sha256": "afbe1f00abd91f20722eca1b6ffb3c2ed0c2b9004181a27be1057d21d4c8627e",
+      "path": "src/components/carousel/config.ts"
+    },
+    {
+      "sha256": "06427ccff4b08c9c1d1c6fe4987d6d70eef295b6e32de4fa7b1a775ee25d5ace",
+      "path": "src/components/carousel/constants.ts"
+    },
+    {
+      "sha256": "9dcfc779b8d6a78087a89d2b9a02421f2e54e3dda8cbc74978f5ff3b83138620",
+      "path": "src/components/carousel/features/index.ts"
+    },
+    {
+      "sha256": "73903f8f3f7972ea0f7529dc65ef8eb07f099fd93bdc4dfa5a22bde4526253df",
+      "path": "src/components/carousel/features/scroll.ts"
+    },
+    {
+      "sha256": "20641e44fcb164fff85e0b9f200c689dc3c3fed13b5d3e7e39bd42515af60a1c",
+      "path": "src/components/carousel/features/slides.ts"
+    },
+    {
+      "sha256": "20998a7e47f75c01f06ef9f5c4ce0a14b7efa2004639ac2e77dcf994f0c98caa",
+      "path": "src/components/carousel/index.ts"
+    },
+    {
+      "sha256": "6fab6d8380c2b11703968276e8cb22ac5d55591c2ca96095b976de7317b3262f",
+      "path": "src/components/carousel/keylines.ts"
+    },
+    {
+      "sha256": "7a8830855048d933e4db8e295853693d21b8ec73dec8d46d9a4880b3c1d2493c",
+      "path": "src/components/carousel/strategy.ts"
+    },
+    {
+      "sha256": "6eb3c169a402995ee5113b2da0a771168e9cc40e0ac369e4e1d1e46dfc30a1a1",
+      "path": "src/components/carousel/types.ts"
+    },
+    {
+      "sha256": "72e1924f2bfcde744d1d8f5fd9ce4f979c6d8ca997f0f974df1b89b0d858cd79",
+      "path": "src/elements/carousel.ts"
+    },
+    {
+      "sha256": "8a63872643b49d2fdd0f536b4e4254e84e17081b39408d6825a6d789de92d20a",
+      "path": "src/react/carousel-item.ts"
+    },
+    {
+      "sha256": "2150c1e1971cd75f31b582e4621f09971da6f881c5c03178f4d31bafabcf54ee",
+      "path": "src/react/carousel.ts"
+    },
+    {
+      "sha256": "6b7dd949bdeb2b3e5614e309533f009d4aee2b33a11bcba0674e0e1fd86b7520",
+      "path": "src/styles/components/_carousel.scss"
+    },
+    {
+      "sha256": "733e60f6d1173356c440bce67fe42857af9a7b2c0145e7edfb178447e781eb06",
+      "path": "src/styles/elements/_carousel.scss"
+    },
+    {
+      "sha256": "ca23e0eee900b1c6efc425b9053d04069e763108ce01e3f69f31b429a924eb26",
+      "path": "test/components/carousel/carousel.test.ts"
+    },
+    {
+      "sha256": "e55bd26ba135a329ae7d7f8f75ddef068a02bb871a533c1114e8b0226f8b67c3",
+      "path": "test/components/carousel/engine.test.ts"
+    }
+  ],
+  "license": "MIT",
+  "commit": "22e2eac27c1d61883baa6047f066249f112755c5"
+}

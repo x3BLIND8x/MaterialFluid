@@ -4,7 +4,7 @@ import { selectSize } from "./helpers";
 test("select icon colors match password-field icons in light and dark themes", async ({ page }) => {
   for (const theme of ["light", "dark"]) {
     await page.goto("/#/components/password-field");
-    await page.evaluate(theme => localStorage.setItem("materialfluid.preferences", JSON.stringify({ locale: "en", theme, motion: "minimal" })), theme);
+    await page.evaluate(theme => localStorage.setItem("materialfluid.preferences", JSON.stringify({ locale: "en", theme, motion: "expressive" })), theme);
     await page.reload();
     const passwordIcon = page.locator(".demo-primary .mf-icon-button .mf-animated-icon").first();
     await expect(passwordIcon).toBeVisible();
@@ -78,7 +78,7 @@ test("select icons replay the field-button press spring without nested buttons",
 for (const locale of ["en", "fa"]) {
   test(`trailing field icons keep an inset and scale up at every size in ${locale}`, async ({ page }) => {
     await page.goto("/");
-    await page.evaluate(locale => localStorage.setItem("materialfluid.preferences", JSON.stringify({locale, theme: "light", motion: "minimal"})), locale);
+    await page.evaluate(locale => localStorage.setItem("materialfluid.preferences", JSON.stringify({locale, theme: "light", motion: "expressive"})), locale);
     await page.reload();
     const actionWidths = new Map<string, number>();
     for (const route of ["password-field", "select", "combobox", "multi-select", "date-picker", "time-picker"]) {

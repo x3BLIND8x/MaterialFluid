@@ -1,16 +1,15 @@
+import {SideSheet} from "../../kit/side-sheet";
 import { useState } from "react";
 import { Button, IconButton } from "../../kit/controls";
 import { AnimatedIcon } from "../../kit/icons";
 import { NavigationBar } from "../../kit/navigation";
-import { Chips, FABMenu, Shape, SideSheet, SplitButton, Toolbar, type ShapeForm } from "../../kit/compositions";
+import { Chips, FABMenu, SplitButton, Toolbar } from "../../kit/compositions";
 import { Carousel, CodeBlock, Sidebar } from "../../kit/shadcn/patterns";
 import "../../kit/shadcn/patterns.css";
-import { Select } from "../../kit/forms";
 import { type DemoProps, translate } from "./shared";
 export default function CatalogueDemo({ id, locale }: DemoProps) {
   const t = translate(locale);
   const [message, setMessage] = useState("");
-  const [shape, setShape] = useState<ShapeForm>("flower");
   const actions = [{ id: "document", label: t("Document", "سند"), onSelect: () => setMessage(t("Document created", "سند ساخته شد")) }, { id: "folder", label: t("Folder", "پوشه"), onSelect: () => setMessage(t("Folder created", "پوشه ساخته شد")) }];
   let demo;
   switch (id) {
@@ -22,7 +21,6 @@ export default function CatalogueDemo({ id, locale }: DemoProps) {
     case "toolbar": demo = <Toolbar label={t("Document tools", "ابزارهای سند")}><IconButton label={t("Undo", "واگرد")} onClick={() => setMessage(t("Undone", "واگرد شد"))}><AnimatedIcon name="arrow-left" /></IconButton><IconButton label={t("Redo", "از نو")} onClick={() => setMessage(t("Redone", "دوباره انجام شد"))}><AnimatedIcon name="arrow-right" /></IconButton><Button onClick={() => setMessage(t("Saved", "ذخیره شد"))}>{t("Save", "ذخیره")}</Button></Toolbar>; break;
     case "carousel": demo = <Carousel label={t("Highlights", "برگزیده‌ها")} slides={[t("A place for your next idea.", "جایی برای ایده بعدی شما."),t("Make room for something new.", "برای چیز تازه‌ای جا باز کنید."),t("Build something together.", "چیزی را با هم بسازید.")].map((text,index) => <div key={index} className="demo-tab-panel"><h3>{t("Highlight", "برگزیده")} {(index+1).toLocaleString(locale)}</h3><p>{text}</p></div>)} />; break;
     case "code-block": demo = <CodeBlock code={'const message = "Hello, MaterialFluid";\nconsole.log(message);'} language="typescript" lineNumbers wrap />; break;
-    case "shape": demo = <div className="demo-stack"><Shape form={shape} label={t("Selected shape", "شکل انتخاب‌شده")} /><Select label={t("Shape", "شکل")} value={shape} onValueChange={value => setShape(value as ShapeForm)} options={(["circle","square","flower","star","diamond","oval"] as const).map((value,index)=>({value,label:locale==="fa"?["دایره","مربع","گل","ستاره","لوزی","بیضی"][index]:value}))}/></div>; break;
     case "side-sheet": demo = <SideSheet title={t("Details", "جزئیات")} trigger={<Button>{t("Open details", "باز کردن جزئیات")}</Button>}><p>{t("Supporting information beside your workspace.", "اطلاعات تکمیلی در کنار فضای کار شما.")}</p></SideSheet>; break;
   }
   return <div className="demo-primary"><div className="demo-stack">{demo}{message && <p role="status">{message}</p>}</div></div>;

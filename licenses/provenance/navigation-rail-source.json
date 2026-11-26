@@ -1,0 +1,115 @@
+{
+  "commit": "8a4635668750ef05a7a6f8b461566ee5bee372e9",
+  "files": [
+    {
+      "path": "scripts/check-navigation-rail.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/scripts/check-navigation-rail.ts",
+      "sha256": "40d4d11d9b68f547b65aa405657974aabe3a808fa7b30f5c93719045c2e0db12"
+    },
+    {
+      "path": "src/components/navigation-rail/config.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/components/navigation-rail/config.ts",
+      "sha256": "e3cc0aa67c73145e48f52067cb6795985558c84f991f96f68a14c21bec6f8c52"
+    },
+    {
+      "path": "src/components/navigation-rail/constants.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/components/navigation-rail/constants.ts",
+      "sha256": "3607be6d339587df343ac6b5c6a25a317e8b46d5955842c353b55ac4c4ed5ca0"
+    },
+    {
+      "path": "src/components/navigation-rail/index.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/components/navigation-rail/index.ts",
+      "sha256": "b39b51db65fd0d845ab9e76609483211aa52089302b8239939316ea10f35b28c"
+    },
+    {
+      "path": "src/components/navigation-rail/navigation-rail.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/components/navigation-rail/navigation-rail.ts",
+      "sha256": "8392affc508a467bc3ee88355f62af3c89f3a7275631954bee051e671eb53eeb"
+    },
+    {
+      "path": "src/components/navigation-rail/types.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/components/navigation-rail/types.ts",
+      "sha256": "a02f35bff780d9dba42a595fa9981505b0a9d3557fb06670e1eee28161c562ff"
+    },
+    {
+      "path": "src/elements/navigation-rail.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/elements/navigation-rail.ts",
+      "sha256": "b256693dd467e4420e814d53f21135bf1b53f71d65d3c53cf97b3ea7963e12cd"
+    },
+    {
+      "path": "src/react/navigation-rail-item.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/react/navigation-rail-item.ts",
+      "sha256": "7063702e54e1725cbf44fed45cb3d79ec24cef42a722f9b4fe49a26756af8c75"
+    },
+    {
+      "path": "src/react/navigation-rail.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/react/navigation-rail.ts",
+      "sha256": "af6f4d44187e596df18c5ee12be53bcd3db52f6c07ad748c67010accf414da2b"
+    },
+    {
+      "path": "src/solid/navigation-rail-item.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/solid/navigation-rail-item.ts",
+      "sha256": "53223d3b1d82b35afb998f501aa8231ed6359db56f4bb6cade8592ff0ac812fa"
+    },
+    {
+      "path": "src/solid/navigation-rail.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/solid/navigation-rail.ts",
+      "sha256": "ebc6da5d04abf565d8764b865207885e9f4049fd2ff7ef7bf0cec586d090f6c2"
+    },
+    {
+      "path": "src/styles/components/_navigation-rail.scss",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/styles/components/_navigation-rail.scss",
+      "sha256": "beb51fe43d22c6f6056b02331f38a72cd1e06a6845ee8b3c18d30564c6369554"
+    },
+    {
+      "path": "src/styles/elements/_navigation-rail.scss",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/styles/elements/_navigation-rail.scss",
+      "sha256": "f68808b5613e6b91a50ca0709b7f70a25684bd5ad124144b6b44c738d341165c"
+    },
+    {
+      "path": "src/vue/navigation-rail-item.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/vue/navigation-rail-item.ts",
+      "sha256": "db582e99b8ba39bdaed624662ea41d713036afde82e3ffb2ef7f8cb85e85f149"
+    },
+    {
+      "path": "src/vue/navigation-rail.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/vue/navigation-rail.ts",
+      "sha256": "e23575d5837d57ffe13a80dae42dd49bdd8321a3e355917ee3dde502462c24cd"
+    },
+    {
+      "path": "test/components/navigation-rail/on-options.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/test/components/navigation-rail/on-options.test.ts",
+      "sha256": "9d620a5de59c05df005672f1a0872a2600709f6719d1fd0a347d5101d7917300"
+    },
+    {
+      "path": "test/components/navigation-rail/rail.fixture.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/test/components/navigation-rail/rail.fixture.ts",
+      "sha256": "38af6a1a224f276a12f022d4570a7a664966617336620bcfa2fd738a6a7c04bb"
+    },
+    {
+      "path": "test/components/navigation-rail/rail.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/test/components/navigation-rail/rail.test.ts",
+      "sha256": "6a94e58c169d86065ba436ee318d87d76c1df60a1bee8267387f4536228749b5"
+    },
+    {
+      "path": "test/types/navigation-rail-events.fixture.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/test/types/navigation-rail-events.fixture.ts",
+      "sha256": "156b04518b7628e7c36f7860b075ad67de04c5db1110c3c9718a85dc62a292f3"
+    },
+    {
+      "path": "src/core/navigation/destinations.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/core/navigation/destinations.ts",
+      "sha256": "cfc5840f39c91f837be13b422d0bd68e77fa8a59a1289e189e54b8c1a88193cd"
+    },
+    {
+      "path": "src/core/navigation/ripple.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/src/core/navigation/ripple.ts",
+      "sha256": "75838c04ab44b5fcbc08e0e65ac304fcf09a96da41b9420e11b74a56012370ce"
+    },
+    {
+      "path": "scripts/check-rail-header-fab.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/8a4635668750ef05a7a6f8b461566ee5bee372e9/scripts/check-rail-header-fab.ts",
+      "sha256": "ac727393b512d23dfef29ea3f034cc28915b748b92af348239fc3bfc1d3a4848"
+    }
+  ]
+}

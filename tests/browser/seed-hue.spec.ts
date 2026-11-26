@@ -12,7 +12,7 @@ for (const config of [
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.addInitScript(prefs => {
     if (!localStorage.getItem("materialfluid.preferences")) localStorage.setItem("materialfluid.preferences", JSON.stringify(prefs));
-  }, { ...config, motion: "minimal", accentSeed: "#eedd96", colorPreset: "neutral", colorDesign: "material", colorScheme: "tonalSpot" });
+  }, { ...config, motion: "expressive", accentSeed: "#eedd96", colorPreset: "neutral", colorDesign: "material", colorScheme: "tonalSpot" });
   const button = page.locator(".button-preview-form > button");
   const colors = () => button.evaluate(node => ({ fill: getComputedStyle(node).backgroundColor, ink: getComputedStyle(node).color }));
   const seed = () => page.locator(".mf-root").evaluate(node => getComputedStyle(node).getPropertyValue("--mf-accent-seed").trim());

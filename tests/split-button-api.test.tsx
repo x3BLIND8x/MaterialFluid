@@ -5,7 +5,7 @@ import {SplitButton,SplitButtonItem,type SplitButtonHandle,type SplitButtonEvent
 import {MaterialFluidProvider} from "../src/kit/provider";
 import {applySplitButtonPreset,localizeSplitButtonExample,splitButtonDefaults,splitButtonPresets,splitButtonExampleCode} from "../src/showcase/split-button-playground-model";
 beforeAll(()=>Object.defineProperty(window,"matchMedia",{configurable:true,value:vi.fn(()=>({matches:false,addEventListener:vi.fn(),removeEventListener:vi.fn()}))}));afterEach(cleanup);
-const wrap=(children:React.ReactNode)=><MaterialFluidProvider motion="minimal">{children}</MaterialFluidProvider>;
+const wrap=(children:React.ReactNode)=><MaterialFluidProvider motion="expressive">{children}</MaterialFluidProvider>;
 describe("additive SplitButton API",()=>{
   it("keeps the old label/menuLabel and native leading ref",()=>{
     const ref=createRef<HTMLButtonElement>(),click=vi.fn();render(wrap(<SplitButton ref={ref} label="Save" menuLabel="Save options" items={[{id:"copy",label:"Save a copy"}]} onClick={click}/>));

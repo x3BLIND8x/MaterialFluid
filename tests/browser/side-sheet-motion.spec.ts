@@ -1,0 +1,17 @@
+import {test,expect} from '@playwright/test';
+import type {SideSheetHandle} from '../../src/kit/side-sheet';
+for(const mode of ['standard','modal','top'] as const)test(`Side Sheet ${mode} shares navigation motion and releases the page throughout exit`,async({page})=>{
+ page.setDefaultTimeout(6000);await page.goto('/#/components/button');await page.evaluate(async mode=>{
+ const {default:React}=await import(/* @vite-ignore */ String('/node_modules/.vite/deps/react.js')),{default:{createRoot}}=await import(/* @vite-ignore */ String('/node_modules/.vite/deps/react-dom_client.js')),{MaterialFluidProvider,SideSheet,Button}=await import(/* @vite-ignore */ String('/src/kit/index.ts'));
+ const host=document.createElement('div');host.id='sheet-motion-test';document.body.append(host);const ref=React.createRef();Object.assign(window,{sheetMotionRef:ref});createRoot(host).render(React.createElement(MaterialFluidProvider,{motion:'expressive'},React.createElement(SideSheet,{ref,variant:mode==='standard'?'standard':'modal',layer:mode==='top'?'top':undefined,title:'Motion details',trigger:React.createElement(Button,{style:{position:'fixed',top:16,left:16}},'Open motion sheet')},'Sheet content')));
+ const background=document.createElement('button');background.textContent='Sheet background action';background.style.cssText='position:fixed;left:16px;bottom:16px;z-index:9999';background.onclick=()=>{background.dataset.duringExit=String(getComputedStyle(document.querySelector('#sheet-motion-test .mf-side-sheet-source')??document.querySelector('.mf-side-sheet-source')!).animationName==='mf-navigation-modal-exit');};document.body.append(background);
+ },mode);
+ const opener=page.getByRole('button',{name:'Open motion sheet',exact:true}),sheet=page.locator('.mf-side-sheet-source'),background=page.getByRole('button',{name:'Sheet background action',exact:true});await opener.click();await expect(sheet).toHaveCSS('animation-name','mf-navigation-modal-enter');
+ const wrapper=sheet.locator('..');expect(await wrapper.evaluate(node=>getComputedStyle(node).getPropertyValue('--mf-navigation-modal-offset').trim())).toBe('24px');
+ if(mode!=='standard'){const scrim=await wrapper.evaluate((node,top)=>{const css=getComputedStyle(node,top?'::backdrop':'::before');return {color:css.backgroundColor,animation:css.animationName};},mode==='top');expect(scrim).toEqual({color:'rgba(0, 0, 0, 0.32)',animation:'mf-navigation-scrim-enter'});}
+ await sheet.getByRole('button',{name:'Close dialog',exact:true}).click();await expect(sheet).toHaveCSS('animation-name','mf-navigation-modal-exit');await expect(sheet).toHaveAttribute('inert');expect(await page.evaluate(()=>document.body.style.overflow)).not.toBe('hidden');
+ if(mode==='top')expect(await wrapper.evaluate(node=>node.matches(':popover-open')&&!node.matches(':modal'))).toBe(true);
+ await background.click();await expect(background).toBeFocused();await expect(background).toHaveAttribute('data-during-exit','true');
+ await opener.click();await expect(sheet).toHaveAttribute('data-state','open');if(mode==='top')expect(await wrapper.evaluate(node=>node.matches(':modal'))).toBe(true);
+ await page.emulateMedia({reducedMotion:'reduce'});await expect(sheet).toHaveCSS('animation-name','none');await page.evaluate(()=>(window as unknown as {sheetMotionRef:{current:SideSheetHandle}}).sheetMotionRef.current.close());await expect(sheet).toBeHidden();if(mode==='top')expect(await wrapper.evaluate(node=>!node.matches(':modal')&&!node.matches(':popover-open'))).toBe(true);
+});

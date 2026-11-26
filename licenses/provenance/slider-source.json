@@ -1,0 +1,113 @@
+{
+  "reference": "https://md3.io/components/slider/",
+  "documentation": "https://md3.io/docs/components/slider/",
+  "tree": "c36fc3f52be9150ef8a17dbc7079250bbf7e69dc",
+  "license": "MIT; licenses/floor-material-MIT.txt",
+  "files": [
+    {
+      "path": "src/components/slider/config.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/src/components/slider/config.ts",
+      "sha256": "1723a3ebc4cbd9c019f70ea184165114c0b6d245e93d8f1a8daa46411da420df"
+    },
+    {
+      "path": "src/components/slider/constants.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/src/components/slider/constants.ts",
+      "sha256": "4faa7ab2e9b1b771af6d99b998cc9e282ae969999215c0109b5d0b5157597429"
+    },
+    {
+      "path": "src/components/slider/features/axis.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/src/components/slider/features/axis.ts",
+      "sha256": "5b34090d26364e8bc49f9414a32ca1126c8373f8db7167eef1e6ad0b16471ade"
+    },
+    {
+      "path": "src/components/slider/features/controller.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/src/components/slider/features/controller.ts",
+      "sha256": "31913d8d31d6abfe14432c42bf07a6321fe688fab05d24659054fe1213dce3f7"
+    },
+    {
+      "path": "src/components/slider/features/dom.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/src/components/slider/features/dom.ts",
+      "sha256": "ff3ca653d9a9feb58b50b912f715a855180e9c9925c45f0b4ca8bf643f0d0217"
+    },
+    {
+      "path": "src/components/slider/features/index.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/src/components/slider/features/index.ts",
+      "sha256": "e5f8de3ded5dbbfad403ef9701c79529ce4a5361d43c7342c682915740d61500"
+    },
+    {
+      "path": "src/components/slider/features/states.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/src/components/slider/features/states.ts",
+      "sha256": "2168a048473995b1d16d076eb6a569747ec37933c2a4741b4783724f82f3aaea"
+    },
+    {
+      "path": "src/components/slider/index.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/src/components/slider/index.ts",
+      "sha256": "a879756145ea0f71d835ef6fa0ea8b75c8333ab0357d875aa8f2ab79181069ec"
+    },
+    {
+      "path": "src/components/slider/slider.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/src/components/slider/slider.ts",
+      "sha256": "b68cf29309587ab09a6e0caf787c3bcb687d97adee6cf2f43388f0290c57d9b0"
+    },
+    {
+      "path": "src/components/slider/types.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/src/components/slider/types.ts",
+      "sha256": "a0c7fc45a2c40b25abe7b1f697d77c2acf3810a09bf950998466f25d7b7ff67e"
+    },
+    {
+      "path": "src/elements/slider.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/src/elements/slider.ts",
+      "sha256": "842bfbe78814bb5ef44caa31f301f2b8fc9b12160b18a313f614110cd98e87ac"
+    },
+    {
+      "path": "src/react/slider.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/src/react/slider.ts",
+      "sha256": "6c1ec657713ea31d5b40f31ddf0d1614eefd11231f656f307df29cdd2f096d2a"
+    },
+    {
+      "path": "src/styles/components/_slider.scss",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/src/styles/components/_slider.scss",
+      "sha256": "050cf4f2484d1a89fa9e64aabb73b7e04019586d1c7b53e9fc52e954a165a9c5"
+    },
+    {
+      "path": "src/styles/elements/_slider.scss",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/src/styles/elements/_slider.scss",
+      "sha256": "a6a77a11c10eea71142743851be97b8a97cf36d035dfb8170dd4b4c3bc82a517"
+    },
+    {
+      "path": "test/components/slider/callbacks.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/test/components/slider/callbacks.test.ts",
+      "sha256": "ea2ccbcc7dd40bf1515d01ac3ac1fbb64085a9aecd46f26ec34cbf49f3eae7c4"
+    },
+    {
+      "path": "test/components/slider/focus-scope.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/test/components/slider/focus-scope.test.ts",
+      "sha256": "7b24f80e892bcb68875f9971b1ac3af57204906ea42b3f51855574f2c4e702af"
+    },
+    {
+      "path": "test/components/slider/form-value.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/test/components/slider/form-value.test.ts",
+      "sha256": "c3e3070c5288ead49e3cdc66a5fb9d30c29e5e268cc2a1215ff258a3ac3262c3"
+    },
+    {
+      "path": "test/components/slider/lifecycle.fixture.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/test/components/slider/lifecycle.fixture.ts",
+      "sha256": "dd46e60f93618fc194557ab68483b07901638ddad0a14290d528e0d962703fc5"
+    },
+    {
+      "path": "test/components/slider/lifecycle.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/test/components/slider/lifecycle.test.ts",
+      "sha256": "0bb1816b6a02f5571322312cc353061a03f6271f44c8f4dfa7a931d301759ccd"
+    },
+    {
+      "path": "test/components/slider/slider.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/test/components/slider/slider.test.ts",
+      "sha256": "95831f1db55b1e5cbd6f1846cda49fb3543c046fa4c27d5f67942acfa4445adc"
+    },
+    {
+      "path": "test/styles/slider.test.ts",
+      "url": "https://raw.githubusercontent.com/floor/material/c36fc3f52be9150ef8a17dbc7079250bbf7e69dc/test/styles/slider.test.ts",
+      "sha256": "a05e1d6ac2c0f19e556f08439219fb96a37b5327b8e5388011df364968d1347a"
+    }
+  ]
+}

@@ -1,7 +1,8 @@
+import "./compositions.css";
 import { Children, Fragment, isValidElement, forwardRef, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { motion } from "motion/react";
 import { Button, type ButtonProps } from "./controls";
-import { Menu, type MenuItem } from "./overlays";
+import { Menu, type MenuItem, type MenuPlacementProps } from "./menu";
 import { AnimatedIcon } from "./icons";
 import { normalizeButtonSize, type ButtonSizeInput } from "./component-policy";
 import { useComponentAppearance } from "./appearance";
@@ -13,10 +14,10 @@ import { cx, useControllable } from "./utils";
 export type SplitButtonItem = Omit<MenuItem,"label"|"items"> & {label?:ReactNode;text?:string;items?:SplitButtonItem[]};
 export type SplitButtonEventType = "click"|"expand"|"collapse"|"change"|"select"|"open"|"close";
 export interface SplitButtonEvent { splitButton:SplitButtonHandle|null; expanded:boolean; originalEvent:Event|null; item?:SplitButtonItem; value?:string; }
-export interface SplitButtonProps extends Omit<ButtonProps,"children"|"size"|"onSelect"|"onChange"|"onOpen"|"onClose"> {
+export interface SplitButtonProps extends Omit<ButtonProps,"children"|"size"|"onSelect"|"onChange"|"onOpen"|"onClose">,MenuPlacementProps {
   size?:ButtonSizeInput; label?:string; children?:ReactNode;
   menuLabel?:string; trailingLabel?:string; groupLabel?:string;
-  items?:SplitButtonItem[]; layer?:"top";
+  items?:SplitButtonItem[];
   expanded?:boolean; defaultExpanded?:boolean;
   onExpandedChange?:(expanded:boolean)=>void;
   onOpen?:(event:SplitButtonEvent)=>void; onClose?:(event:SplitButtonEvent)=>void;
@@ -52,7 +53,7 @@ const Part=forwardRef<HTMLButtonElement,PartProps>(function Part({end=false,expa
 export const SplitButton=forwardRef<HTMLButtonElement|SplitButtonHandle,SplitButtonProps>(function SplitButton(rawProps,ref){
   const defaults=useComponentAppearance(),{motion:mode,reducedMotion,locale,dir}=useMaterialFluid();
   const [overrides,setOverrides]=useState<Partial<SplitButtonProps>>({});
-  const {label,text,children,menuLabel,trailingLabel,groupLabel,items:providedItems,layer,expanded:controlled,defaultExpanded=false,onExpandedChange,onExpand,onCollapse,onOpen,onClose,onChange,onSelect,on,disabled=false,variant=defaults.variant??"filled",size:requestedSize=defaults.size??"sm",className,onClick,icon,...props}={...rawProps,...overrides};
+  const {label,text,children,menuLabel,trailingLabel,groupLabel,items:providedItems,layer,autoFlip,expanded:controlled,defaultExpanded=false,onExpandedChange,onExpand,onCollapse,onOpen,onClose,onChange,onSelect,on,disabled=false,variant=defaults.variant??"filled",size:requestedSize=defaults.size??"sm",className,onClick,icon,...props}={...rawProps,...overrides};
   const content=splitChildren(children),declarations=content.filter(child=>isValidElement(child)&&child.type===SplitButtonItem),leadingContent=content.filter(child=>!isValidElement(child)||child.type!==SplitButtonItem);
   const declared=(child:ReactNode,index:number):SplitButtonItem=>{
     const {value,id,children,...item}=(child as React.ReactElement<SplitButtonItemProps>).props;
@@ -106,6 +107,6 @@ export const SplitButton=forwardRef<HTMLButtonElement|SplitButtonHandle,SplitBut
   if(destroyed)return null;
   return <div ref={root} role="group" aria-label={groupLabel||(typeof caption==="string"&&caption?caption:trailingName)} aria-disabled={disabled||undefined} data-expanded={current.current||undefined} className={cx("mf-split-button",`mf-scale--${size}`,className)}>
     <Part {...props} ref={leading} className="mf-split-button-leading" size={size} variant={variant} disabled={disabled} inner={inner} activeInner={activeInner} icon={icon} ariaLabel={props.ariaLabel||(caption==null||caption===""?(locale==="fa"?"اقدام اصلی":"Primary action"):undefined)} onClick={event=>{original.current=event.nativeEvent;onClick?.(event);if(!event.defaultPrevented)emit("click");}}><span className="mf-split-button-label">{caption}</span></Part>
-    {hasMenu||items.length?<Menu label={trailingName} open={current.current} onOpenChange={change} size={size==="xs"?"sm":size==="xl"?"lg":size} layer={layer} align="end" sideOffset={4} trigger={trigger} items={menuItems(items)}/>:trigger}
+    {hasMenu||items.length?<Menu autoFlip={autoFlip} label={trailingName} open={current.current} onOpenChange={change} size={size==="xs"?"sm":size==="xl"?"lg":size} layer={layer} align="end" sideOffset={4} trigger={trigger} items={menuItems(items)}/>:trigger}
   </div>;
 });

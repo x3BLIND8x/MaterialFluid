@@ -216,7 +216,7 @@ test("slider full and empty corner rounding animates in both directions", async 
 test("slider tracks keep gaps and rounded full or empty ends at every size", async ({ page }) => {
   for (const locale of ["en", "fa"]) {
     await page.goto("/#/components/slider");
-    await page.evaluate(locale => localStorage.setItem("materialfluid.preferences", JSON.stringify({ locale, motion: "minimal" })), locale);
+    await page.evaluate(locale => localStorage.setItem("materialfluid.preferences", JSON.stringify({ locale, motion: "expressive" })), locale);
     await page.reload();
     for (const size of ["sm", "md", "lg"]) {
       await selectSize(page, size);

@@ -50,17 +50,6 @@ export default function FeedbackDemo({ id, states, locale }: DemoProps) {
         </div>
       );
       break;
-    case "toast":
-      demo = <div className="demo-stack">
-        <div className="demo-row">
-          <Button onClick={() => notify({ title: t("Project saved", "پروژه ذخیره شد"), description: t("Your latest changes are ready.", "آخرین تغییرات شما آماده‌اند.") })}>{t("Show notification", "نمایش اعلان")}</Button>
-          <Button variant="outline" onClick={() => { for (let i = 1; i <= 8; i++) notify({ title: `${t("Project update", "به‌روزرسانی پروژه")} ${i}`, description: t("Notifications fit the available screen height.", "اعلان‌ها با ارتفاع قابل استفاده صفحه هماهنگ می‌شوند."), duration: 12000 }); }}>{t("Show eight notifications", "نمایش هشت اعلان")}</Button>
-          <Button variant="ghost" onClick={() => notify({ title: t("Item archived", "مورد بایگانی شد"), actions: [{ label: t("Undo", "بازگردانی"), icon: "undo", onClick: () => setMessage(t("Item restored.", "مورد بازگردانده شد.")) }] })}>{t("Archive item", "بایگانی مورد")}</Button>
-        </div>
-        <p className="demo-caption">{t("Snackbar actions share the Toast queue. Notifications that do not fit wait behind the count badge and remain in the notification center.", "اقدام‌های پیام کوتاه در صف اعلان‌ها هستند. اعلان‌های بیشتر پشت نشان تعداد منتظر می‌مانند و در مرکز اعلان‌ها حفظ می‌شوند.")}</p>
-        <NotificationCenter trigger={<Button variant="ghost">{t("Open notification center", "باز کردن مرکز اعلان‌ها")}</Button>} />
-      </div>;
-      break;
     case "notification-center": {
       const addMessage = () => notify({ title: t("Nora shared a design", "نورا یک طرح فرستاد"), description: t("The new project preview is ready for your review.", "پیش‌نمایش تازه پروژه برای بررسی آماده است."), image: { src: "./notification-preview.svg", alt: t("Project color and layout preview", "پیش‌نمایش رنگ و چیدمان پروژه") }, duration: 12000, actions: [{ label: t("Copy project code", "کپی کد پروژه"), icon: "copy", onClick: async () => { await navigator.clipboard.writeText("MF-2026"); setMessage(t("Project code copied.", "کد پروژه کپی شد.")); } }], onReply: reply => setMessage(`${t("Reply sent", "پاسخ ارسال شد")}: ${reply}`) });
       demo = <div className="demo-stack">
