@@ -102,7 +102,7 @@ const manifest = [
   `After extracting ${archiveName}:`,
   "1. Open the MaterialFluid folder.",
   "2. Run `npm ci`.",
-  "3. Run `./Open Showcase.sh` on Linux or `Open Showcase.cmd` on Windows.",
+  "3. Run `\"./scripts/Open Showcase.sh\"` on Linux or `scripts/Open Showcase.cmd` on Windows.",
   "",
   "Node.js 22.12+ and npm are required. Python icon-generation requirements are documented in README.md.",
   "",
@@ -111,7 +111,8 @@ const manifest = [
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([name, count]) => `- ${name}: ${count}`),
 ].join("\n");
-await writeFile(join(payload, "HANDOFF_MANIFEST.md"), `${manifest}\n`);
+const manifestPath = "docs/HANDOFF_MANIFEST.md";
+await writeFile(join(payload, manifestPath), `${manifest}\n`);
 
 // Standard ZIP with Unix permissions; no platform-specific archiver is required.
 const crcTable = Array.from({ length: 256 }, (_, n) => {
@@ -125,7 +126,7 @@ const crc32 = bytes => {
 };
 const local = [], central = [];
 let offset = 0;
-const files = [...new Set([...included, "HANDOFF_MANIFEST.md"])].sort();
+const files = [...new Set([...included, manifestPath])].sort();
 for (const file of files) {
   const bytes = await readFile(join(payload, file));
   const packed = deflateRawSync(bytes);

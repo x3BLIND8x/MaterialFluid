@@ -559,7 +559,7 @@ Text Field adapts content, icon-action, supporting/error, native input and publi
 
 ## Material Select behavior reference
 
-Select adapts Floor IO Material, https://github.com/floor/material/tree/7ab0a9ed541dbe1c1f5427c33865ea9afbdcda70/src/components/select and its MIT-licensed adapters/styles/tests. Source URLs and SHA-256 hashes are in licenses/provenance/select-source.json. MaterialFluid retains owner Outline-only fields, native button refs, shared Menu submenus, expansion motion, safe icon artwork and native form values. The full notice remains in licenses/floor-material-MIT.txt. Completion is recorded in COMPONENT_PROGRESS.md.
+Select adapts Floor IO Material, https://github.com/floor/material/tree/7ab0a9ed541dbe1c1f5427c33865ea9afbdcda70/src/components/select and its MIT-licensed adapters/styles/tests. Source URLs and SHA-256 hashes are in licenses/provenance/select-source.json. MaterialFluid retains owner Outline-only fields, native button refs, shared Menu submenus, expansion motion, safe icon artwork and native form values. The full notice remains in licenses/floor-material-MIT.txt.
 
 ## Material Search behavior reference
 

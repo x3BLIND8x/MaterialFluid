@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 
 if ! command -v node >/dev/null 2>&1; then
   echo "Node.js is required. Install Node.js 22.12 or newer, then try again." >&2

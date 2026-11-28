@@ -4,7 +4,7 @@ A React/TypeScript component kit with rounded Material-inspired styling, authore
 
 ## Run
 
-Requires Node.js 22.12+ and npm. Open **Open Showcase.cmd** on Windows or **Open Showcase.sh** on Linux. The launcher prints the address and opens the default browser; close its terminal to stop it.
+Requires Node.js 22.12+ and npm. Open **scripts/Open Showcase.cmd** on Windows or **scripts/Open Showcase.sh** on Linux. The launcher prints the address and opens the default browser; close its terminal to stop it.
 
 ```sh
 npm ci
@@ -37,4 +37,4 @@ React/ReactDOM are peer dependencies. Build with npm run build and package with 
 - DatePicker includes range/multiple selection; TextField includes multiline. Localized display retains canonical form values.
 - The isolated #/motion playground does not change component defaults.
 
-Guidance: AGENTS.md, PRODUCT.md, DESIGN.md, COMPONENT_POLICY.md. Licensing and source provenance: LICENSE, THIRD_PARTY_NOTICES.md, licenses/. Generated QA output under reports/ and .work/ stays local and is excluded from Git and handoff archives.
+Guidance: AGENTS.md, PRODUCT.md, DESIGN.md, docs/COMPONENT_POLICY.md. Component policy, validation guidance and source handoff instructions live in [docs/](docs/). Licensing and source provenance: LICENSE, THIRD_PARTY_NOTICES.md, licenses/. Generated QA output under reports/ and .work/ stays local and is excluded from Git and handoff archives.

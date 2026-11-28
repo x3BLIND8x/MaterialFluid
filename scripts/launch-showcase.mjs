@@ -5,6 +5,7 @@ import { dirname, resolve } from "node:path";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const server = await createServer({
   root,
+  configFile: resolve(root, "config/vite.config.ts"),
   server: { host: "127.0.0.1", port: 5173, strictPort: false, open: false },
 });
 await server.listen();

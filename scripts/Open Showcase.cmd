@@ -1,6 +1,6 @@
 @echo off
 setlocal
-cd /d "%~dp0"
+cd /d "%~dp0.."
 title MaterialFluid - Local Showcase
 where node >nul 2>nul
 if errorlevel 1 (
@@ -16,6 +16,6 @@ if not exist "node_modules\vite\bin\vite.js" (
     exit /b 1
   )
 )
-node "%~dp0scripts\launch-showcase.mjs"
+node "%~dp0launch-showcase.mjs"
 if errorlevel 1 pause
 endlocal

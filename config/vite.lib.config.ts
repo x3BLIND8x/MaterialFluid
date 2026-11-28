@@ -1,6 +1,6 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import {libraryPurity} from './scripts/library-purity';
+import {libraryPurity} from '../scripts/library-purity';
 export default defineConfig({
   plugins: [libraryPurity(),react()],
   build: {

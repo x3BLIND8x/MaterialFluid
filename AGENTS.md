@@ -1,7 +1,7 @@
 # MaterialFluid development policy
 
 - Use Impeccable guidance while preserving owner design and APIs. User instructions take priority.
-- Consult PRODUCT.md, DESIGN.md and COMPONENT_POLICY.md when relevant; do not repeatedly reload unchanged guidance.
+- Consult PRODUCT.md, DESIGN.md and docs/COMPONENT_POLICY.md when relevant; do not repeatedly reload unchanged guidance.
 - Fix defects in shared components or semantic tokens. Build showcase examples from exported components.
 - src/showcase/catalogue.ts is authoritative for navigation, search, counts and ordering. Preserve compatibility exports unless explicitly removed.
 - Preserve authored motion, paired colors, accessibility, English/Persian and optional icon loading. No Elevated or Square treatments.
