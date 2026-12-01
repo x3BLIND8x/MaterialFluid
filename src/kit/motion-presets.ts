@@ -35,7 +35,7 @@ export const savedMotionPresets = {
       "bounce": 0.25,
       "delay": 0,
       "x": 0,
-      "y": -18,
+      "y": 18,
       "scale": 0.94,
       "rotate": 0,
       "opacity": 0,

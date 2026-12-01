@@ -19,19 +19,19 @@ export class SurfaceElement extends ElementBase {
 export class MaterialFluidAvatarElement extends SurfaceElement {
  static observedAttributes=['name','src','color','size','tooltip','tooltip-text','theme','locale','dir'];
  private tooltipOptions:AvatarProps['tooltip'];
- get tooltip():NonNullable<AvatarProps['tooltip']>{if(this.tooltipOptions!==undefined)return this.tooltipOptions;const mode=this.getAttribute('tooltip');if(mode==='false')return false;if(mode==='rich')return {variant:'rich',title:this.getAttribute('name')??'',text:this.getAttribute('tooltip-text')??'',avatar:{name:this.getAttribute('name')??'',src:this.getAttribute('src')??undefined}};return true;}
+ get tooltip():NonNullable<AvatarProps['tooltip']>{if(this.tooltipOptions!==undefined)return this.tooltipOptions;const mode=this.getAttribute('tooltip');if(mode==='false')return false;if(mode==='profile')return 'profile';if(mode==='rich')return {variant:'rich',title:this.getAttribute('name')??'',text:this.getAttribute('tooltip-text')??'',avatar:{name:this.getAttribute('name')??'',src:this.getAttribute('src')??undefined}};return true;}
  set tooltip(value:NonNullable<AvatarProps['tooltip']>){this.tooltipOptions=value;this.schedule();}
  setTooltip(value:NonNullable<AvatarProps['tooltip']>){this.tooltip=value;return this;}
- protected content(){return <Avatar tooltip={this.tooltip} ref={node=>{this.handle=node as AvatarHandle|null;}} name={this.getAttribute('name')??''} src={this.getAttribute('src')??undefined} color={(this.getAttribute('color')??undefined) as AvatarProps['color']} size={(this.getAttribute('size')??'md') as AvatarProps['size']}/>;}
+ protected content(){return <Avatar tooltip={this.tooltip} tooltipText={this.getAttribute('tooltip-text')??undefined} ref={node=>{this.handle=node as AvatarHandle|null;}} name={this.getAttribute('name')??''} src={this.getAttribute('src')??undefined} color={(this.getAttribute('color')??undefined) as AvatarProps['color']} size={(this.getAttribute('size')??'md') as AvatarProps['size']}/>;}
  setName(value:string){this.setAttribute('name',value);return this;}getName(){return this.getAttribute('name')??'';}
  setSrc(value:string|undefined){if(value)this.setAttribute('src',value);else this.removeAttribute('src');return this;}getSrc(){return this.getAttribute('src')??undefined;}
  setColor(value:AvatarProps['color']){if(value)this.setAttribute('color',value);else this.removeAttribute('color');return this;}
  setSize(value:NonNullable<AvatarProps['size']>){this.setAttribute('size',value);return this;}
 }
 export class MaterialFluidAvatarGroupElement extends SurfaceElement {
- static observedAttributes=['label','max','theme','locale','dir'];private entries:AvatarProps[]=[];
+ static observedAttributes=['label','max','hover','theme','locale','dir'];private entries:AvatarProps[]=[];
  get items(){return this.entries.map(item=>({...item}));}set items(value:AvatarProps[]){this.entries=value.map(item=>({...item}));this.schedule();}
- protected content(){const max=Number(this.getAttribute('max')??4);return <AvatarGroup ref={node=>{this.handle=node;}} label={this.getAttribute('label')??'Team'} max={Number.isFinite(max)?max:4}>{this.entries.map((item,index)=><Avatar key={index} {...item}/>)}</AvatarGroup>;}
+ protected content(){const max=Number(this.getAttribute('max')??4);return <AvatarGroup ref={node=>{this.handle=node;}} label={this.getAttribute('label')??'Team'} max={Number.isFinite(max)?max:4} hover={this.getAttribute('hover')!=='false'}>{this.entries.map((item,index)=><Avatar key={index} {...item}/>)}</AvatarGroup>;}
 }
 export function defineMaterialFluidAvatarGroup(name='mf-avatar-group'){if(typeof customElements!=='undefined'&&!customElements.get(name))customElements.define(name,name==='mf-avatar-group'?MaterialFluidAvatarGroupElement:class extends MaterialFluidAvatarGroupElement{});}
 export class MaterialFluidAccordionElement extends SurfaceElement {

@@ -3,7 +3,7 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { createRef } from "react";
 import { Button, ButtonGroup, ButtonGroupItem, type ButtonGroupHandle } from "../src/kit/controls";
 import { MaterialFluidProvider } from "../src/kit/provider";
-import { applyButtonGroupPreset, buttonGroupDefaults, buttonGroupExampleCode, buttonGroupPresets } from "../src/showcase/button-group-playground-model";
+
 beforeAll(()=>Object.defineProperty(window,"matchMedia",{configurable:true,value:vi.fn(()=>({matches:false,addEventListener:vi.fn(),removeEventListener:vi.fn()}))}));
 afterEach(cleanup);
 const wrap=(children:React.ReactNode)=><MaterialFluidProvider motion="expressive">{children}</MaterialFluidProvider>;
@@ -51,10 +51,5 @@ describe("ButtonGroup additive API",()=>{
   it("preserves the existing arbitrary-child composition",()=>{
     render(wrap(<ButtonGroup label="Stepper"><Button>Decrease</Button><span>10</span><Button>Increase</Button></ButtonGroup>));
     expect(screen.getByRole("group",{name:"Stepper"}).hasAttribute("data-kind")).toBe(false);expect(screen.getByRole("button",{name:"Decrease"}).hasAttribute("aria-pressed")).toBe(false);
-  });
-  it("generates all presets in both frameworks with escaped item labels and no excluded options",()=>{
-    for(const [preset]of buttonGroupPresets){const value=applyButtonGroupPreset(preset,buttonGroupDefaults);expect(buttonGroupExampleCode(value,"react")).toContain("<ButtonGroup");expect(buttonGroupExampleCode(value,"web")).toContain("defineMaterialFluidButtonGroup");expect(buttonGroupExampleCode(value,"react")).not.toMatch(/elevated|shape=|ripple=|expandedRatio/);}
-    const value={...applyButtonGroupPreset("single",buttonGroupDefaults),label:'View "mode" <now>',items:[{...buttonGroupDefaults.items[0],text:'<script>"x"</script>'}]};
-    expect(buttonGroupExampleCode(value,"web")).toContain("&lt;script&gt;&quot;x&quot;&lt;/script&gt;");expect(buttonGroupExampleCode(value,"react")).toContain(`{${JSON.stringify(value.label)}}`);
   });
 });

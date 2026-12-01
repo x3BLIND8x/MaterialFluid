@@ -5,6 +5,7 @@ test('Tooltip source API renders literal text, supports focus and dismisses with
  await page.goto('/#/components/tooltip');
  const target=page.locator('.demo-primary').getByRole('button',{name:'Notifications',exact:true});
  await target.focus();const tip=page.locator('.mf-tooltip-native:visible');
+ await expect(tip.locator('.mf-tooltip-content')).toHaveCSS('font-size','12px');
  await expect(tip).toHaveText('Notifications');await expect(tip).toHaveAttribute('role','tooltip');
  await page.keyboard.press('Escape');await expect(tip).toHaveCount(0);await expect(target).toBeFocused();
  await page.locator('#tooltip-content').getByLabel('Text',{exact:true}).fill('<strong>Literal hint</strong>');

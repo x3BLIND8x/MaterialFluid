@@ -395,6 +395,7 @@ export function createTheme(
   scheme.onActionOutlined = scheme.actionOutlined;
   scheme.inverseSurface = scheme.onSurface;
   scheme.inverseOnSurface = scheme.surface;
+  scheme.inversePrimary = readable(palette.a1, dark ? 40 : 80, [scheme.inverseSurface], 7);
   scheme.actionOutlinedBorder = readable(TonalPalette.fromInt(scheme.actionOutlinedBorder), tone(lstarFromArgb(scheme.actionOutlinedBorder) + borderOffset), surfaces, 3);
 
   const tokens: Record<string, string> = {};

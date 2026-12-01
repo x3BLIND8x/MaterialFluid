@@ -1,3 +1,7 @@
+import type {NotificationViewportOptions} from "./notification-layout";
+export type {NotificationViewportOptions} from "./notification-layout";
+export {notificationPositions} from "./notification-layout";
+export type {NotificationPosition} from "./notification-layout";
 import { createFoundationTheme } from "./foundations/theme";
 import { MotionPreviewContext } from "./internal-motion";
 import { normalizeNeutralColors, neutralColorDefaults, type NeutralColorSettings, type ColorPreset } from './theme-neutral';
@@ -98,6 +102,7 @@ const defaults: MaterialFluidSettings = {
 const Context = createContext(defaults);
 export const useMaterialFluid = () => useContext(Context);
 export interface MaterialFluidProviderProps extends HTMLAttributes<HTMLDivElement> {
+  notificationOptions?:NotificationViewportOptions;
   locale?: Locale;
   dir?: "ltr" | "rtl";
   theme?: ThemeMode;
@@ -114,6 +119,7 @@ export const MaterialFluidProvider = forwardRef<
   MaterialFluidProviderProps
 >(function MaterialFluidProvider(
   {
+    notificationOptions,
     locale = "en",
     dir = locale === "fa" ? "rtl" : "ltr",
     theme = "system",
@@ -252,7 +258,7 @@ export const MaterialFluidProvider = forwardRef<
           data-motion={reduced ? "reduced" : motion}
           style={{ ...tokens, ...style } as CSSProperties}
         >
-          <NotificationProvider>{children}</NotificationProvider>
+          <NotificationProvider options={notificationOptions}>{children}</NotificationProvider>
           {roundedSelectionEnabled && motion === "expressive" && <RoundedSelection />}
         </div>
       </MotionConfig>

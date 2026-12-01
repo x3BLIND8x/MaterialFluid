@@ -5,7 +5,7 @@
 // Compose ProgressIndicator.kt. Everything here is deterministic, so the
 // motion can be tested without a canvas or a clock.
 
-import { PROGRESS_MOTION, PROGRESS_WAVE } from "./constants";
+import { PROGRESS_EASING, PROGRESS_MOTION, PROGRESS_WAVE } from "./constants";
 
 /**
  * A cubic Bézier easing, as CSS and Compose define it: the curve through
@@ -49,9 +49,10 @@ export const cubicBezier = (
 };
 
 // Repeating progress uses monotonic Material easing, never a spring curve.
-export const emphasizedAccelerate=cubicBezier(.3,0,.8,.15);
-export const emphasizedDecelerate=cubicBezier(.05,.7,.1,1);
-export const standardEasing=cubicBezier(.4,0,.2,1);
+export const emphasizedAccelerate=cubicBezier(...PROGRESS_EASING.EMPHASIZED_ACCELERATE);
+export const emphasizedDecelerate=cubicBezier(...PROGRESS_EASING.EMPHASIZED_DECELERATE);
+export const standardEasing=cubicBezier(...PROGRESS_EASING.STANDARD);
+const circularPhaseEasing=cubicBezier(...PROGRESS_EASING.CIRCULAR_PHASE);
 
 /**
  * One of the four keyframed lines of the linear indeterminate animation: it
@@ -60,7 +61,7 @@ export const standardEasing=cubicBezier(.4,0,.2,1);
 const line = (elapsed: number, delay: number, duration: number): number => {
   if (elapsed <= delay) return 0;
   if (elapsed >= delay + duration) return 1;
-  return standardEasing((elapsed - delay) / duration);
+  return emphasizedAccelerate((elapsed - delay) / duration);
 };
 
 /** Where the two indeterminate bars are, as fractions of the track */
@@ -73,7 +74,7 @@ export interface LinearIndeterminateFrame {
 
 /**
  * The linear indeterminate frame at `elapsed` milliseconds: two bars, each
- * from its tail to its head, on the Compose keyframes over a 1750ms cycle.
+ * from its tail to its head, on the Material 3 keyframes over a 1750ms cycle.
  */
 export const linearIndeterminateFrame = (
   elapsed: number
@@ -96,16 +97,34 @@ export interface CircularIndeterminateFrame {
   sweep: number;
 }
 
-/** A continuously turning arc: the head grows, then the tail catches up.
- * Position and velocity remain continuous at every cycle boundary. */
-export const circularIndeterminateFrame = (elapsed:number):CircularIndeterminateFrame => {
- // Material's 1333ms arc cycle and 1568ms underlying revolution.
- // The head extends first; the tail then catches up. Their shared rotation
- // stays linear, so a short arc keeps moving instead of pausing at the seam.
- const duration=1333,time=Math.max(0,elapsed),cycle=Math.floor(time/duration),phase=(time%duration)/duration;
- const growing=phase<.5,extension=260*standardEasing(growing?phase*2:(phase-.5)*2);
- const rotation=-90+time/duration*306+cycle*270+phase*10+(growing?0:extension);
- return {rotation,sweep:(growing?10+extension:270-extension)/360};
+/** Circular progress motion. The extra rotation follows the same grow/shrink
+ * phase easing as the arc length, so each angular burst is tied to that change. */
+export const circularIndeterminateFrame=(elapsed:number):CircularIndeterminateFrame=>{
+ const motion=PROGRESS_MOTION.CIRCULAR,time=((elapsed%motion.DURATION)+motion.DURATION)%motion.DURATION;
+ const halfDuration=motion.DURATION/2;
+ const phaseProgress=circularPhaseEasing((time%halfDuration)/halfDuration);
+ const shrinking=time>=halfDuration;
+ const sweep=shrinking
+  ? motion.MAX_PROGRESS-(motion.MAX_PROGRESS-motion.MIN_PROGRESS)*phaseProgress
+  : motion.MIN_PROGRESS+(motion.MAX_PROGRESS-motion.MIN_PROGRESS)*phaseProgress;
+ const additionalRotation=(shrinking?motion.ADDITIONAL_ROTATION/2:0)+motion.ADDITIONAL_ROTATION/2*phaseProgress;
+ const rotation=(time/motion.DURATION*motion.GLOBAL_ROTATION+additionalRotation)%360;
+ return {rotation,sweep};
+};
+
+export interface DeterminateProgressFrame {value:number;velocity:number;finished:boolean;}
+
+/** Flat progress uses Material's no-bounce, very-low-stiffness spring; wavy progress uses its 500ms linear tween. */
+export const determinateProgressFrame=(from:number,to:number,elapsed:number,initialVelocity=0,motion:'spring'|'linear'='spring'):DeterminateProgressFrame=>{
+ const seconds=Math.max(0,elapsed)/1000;
+ if(motion==='linear'){
+  const duration=PROGRESS_MOTION.VALUE_DURATION/1000,fraction=Math.min(1,seconds/duration);
+  return {value:from+(to-from)*fraction,velocity:fraction<1?(to-from)/duration:0,finished:fraction===1};
+ }
+ const omega=Math.sqrt(50),displacement=from-to,coefficient=initialVelocity+omega*displacement,decay=Math.exp(-omega*seconds);
+ const value=to+(displacement+coefficient*seconds)*decay,velocity=(initialVelocity-omega*coefficient*seconds)*decay;
+ const finished=Math.abs(value-to)<=.001&&Math.abs(velocity)<=.001;
+ return {value:finished?to:value,velocity:finished?0:velocity,finished};
 };
 
 /**

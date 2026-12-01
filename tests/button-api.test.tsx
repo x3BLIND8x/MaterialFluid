@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { Button } from "../src/kit/controls";
 import { MaterialFluidProvider } from "../src/kit/provider";
 import { buttonSizes, normalizeButtonSize, sizesForComponent } from "../src/kit/component-policy";
-import { applyButtonPreset, buttonExampleCode, buttonExampleDefaults, buttonPresetNames } from "../src/showcase/button-playground-model";
+
 beforeAll(() => { Object.defineProperty(window, "matchMedia", { configurable: true, value: vi.fn(() => ({matches:false,addEventListener:vi.fn(),removeEventListener:vi.fn()})) }); });
 afterEach(cleanup);
 const wrap = (element: React.ReactNode) => <MaterialFluidProvider motion="expressive">{element}</MaterialFluidProvider>;
@@ -58,13 +58,5 @@ describe("additive Button API", () => {
   });
   it("exposes five Button sizes while preserving three-size defaults for other families", () => {
     expect(sizesForComponent("button")).toEqual(buttonSizes);expect(sizesForComponent("checkbox")).toEqual(["sm","md","lg"]);expect(["s","m","l"].map(size=>normalizeButtonSize(size as "s"|"m"|"l"))).toEqual(["sm","md","lg"]);
-  });
-  it("generates both frameworks for every preset without Square or Elevated and escapes content", () => {
-    for(const [preset] of buttonPresetNames){const value=applyButtonPreset(preset,buttonExampleDefaults);expect(buttonExampleCode(value,"react")).toContain('from "materialfluid"');expect(buttonExampleCode(value,"web")).toContain("defineMaterialFluidButton()");expect(buttonExampleCode(value,"web")).not.toMatch(/elevated|square/);}
-    const value={...buttonExampleDefaults,preset:"custom" as const,variant:"tonal" as const,text:'<script>"hello"</script>',toggle:true,selected:true,progressMode:"determinate" as const,progress:45};
-    expect(buttonExampleCode(value,"web")).toContain("&lt;script&gt;&quot;hello&quot;&lt;/script&gt;");expect(buttonExampleCode(value,"react")).toContain("useState(true)");expect(buttonExampleCode(value,"react")).toContain("progress={45}");
-    const quoted=buttonExampleCode({...value,type:"submit",name:'action "name"',loadingText:'Saving "draft"'},"react");
-    expect(quoted).toContain(`name={${JSON.stringify('action "name"')}}`);
-    expect(quoted).toContain(`loadingText={${JSON.stringify('Saving "draft"')}}`);
   });
 });

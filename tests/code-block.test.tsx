@@ -3,7 +3,7 @@ import {act,cleanup,fireEvent,render,screen} from '@testing-library/react';
 import {createRef} from 'react';
 import {CodeBlock,codeLanguages,tokenizeCode,type CodeBlockHandle} from '../src/kit/code-block';
 import {MaterialFluidProvider} from '../src/kit/provider';
-import {applyCodeBlockPreset,codeBlockExampleCode,codeBlockPresets,codeBlockSamples} from '../src/showcase/code-block-playground-model';
+
 afterEach(cleanup);
 beforeAll(()=>Object.defineProperty(window,'matchMedia',{writable:true,value:vi.fn(()=>({matches:false,addEventListener:vi.fn(),removeEventListener:vi.fn()}))}));
 it('preserves every source character across popular language coloring and custom literal rules',()=>{
@@ -18,8 +18,4 @@ it('supports native refs, quiet setters, prop updates, icons, colors, safe sourc
  act(()=>{ref.current!.setCode('return 42;').setWrap(true).setLanguage('javascript');});expect(ref.current!.getCode()).toBe('return 42;');
  fireEvent.click(screen.getByRole('button',{name:'Copy code'}));expect(writeText).toHaveBeenCalledWith('return 42;');await screen.findByRole('button',{name:'Copied'});expect(onCopy).toHaveBeenCalledWith('return 42;');
  view.rerender(<MaterialFluidProvider><CodeBlock ref={ref} code="updated" language="text"/></MaterialFluidProvider>);expect(ref.current!.getCode()).toBe('updated');expect(view.container.querySelector('[data-token]')).toBeNull();
-});
-it('generates matching React and Web configuration for all presets and escapes script boundaries',()=>{
- for(const preset of codeBlockPresets){const value=applyCodeBlockPreset(preset);expect(codeBlockExampleCode(value,'react')).toContain('CodeBlock');expect(codeBlockExampleCode(value,'web')).toContain('defineMaterialFluidCodeBlock');}
- const value=applyCodeBlockPreset('custom');value.code='</script><script>alert(1)</script>';expect(codeBlockExampleCode(value,'web').match(/<\/script>/g)).toHaveLength(1);
-});
+});

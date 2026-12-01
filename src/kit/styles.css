@@ -22,9 +22,10 @@
   --mf-gap: 16px;
   color: var(--mf-on-surface);
   background: var(--mf-canvas);
-  font-family: var(--mf-font-plain, "Nunito Variable", "Vazirmatn RD", sans-serif);
-  font-size: 15px;
-  line-height: 1.55;
+  font-family: var(--mf-font-plain, "Google Sans Flex", "Vazirmatn Soft", "Noto Sans", sans-serif);
+  font-variation-settings: "ROND" 100;
+  font-size: 16px;
+  line-height: 1.5;
   color-scheme: var(--mf-color-scheme, light);
   accent-color: var(--mf-primary);
   caret-color: var(--mf-primary);
@@ -50,7 +51,7 @@
 .mf-root input,
 .mf-root textarea,
 .mf-root select {
-  font: inherit;
+  font: inherit; font-variation-settings: inherit;
   color: inherit;
 }
 .mf-root button {
@@ -98,7 +99,7 @@
 }
 .mf-root code,
 .mf-root pre {
-  font-family: "JetBrains Mono Variable", monospace;
+  font-family: var(--mf-font-code, "Google Sans Code", "Vazir Code", "Noto Sans Mono", monospace);
   direction: ltr;
   unicode-bidi: isolate;
   text-align: left;
@@ -204,8 +205,8 @@
 .mf-size--sm {
   padding: 4px 10px;
   min-height: 28px;
-  font-size: 12px !important;
-  line-height: 18px;
+  font-size: 0.75rem;
+  line-height: 1.125rem;
 }
 .mf-size--lg {
   padding: 17px 30px;
@@ -615,7 +616,7 @@
   font-size: 14px;
 }
 .mf-input::file-selector-button {
-  font: inherit;
+  font: inherit; font-variation-settings: inherit;
   padding: 8px 14px;
   border: 0;
   border-radius: 10px;
@@ -935,8 +936,15 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  box-sizing: border-box;
+  flex: 0 0 var(--mf-avatar-size, 44px);
+  width: var(--mf-avatar-size, 44px);
+  min-width: var(--mf-avatar-size, 44px);
+  max-width: var(--mf-avatar-size, 44px);
+  height: var(--mf-avatar-size, 44px);
+  min-height: var(--mf-avatar-size, 44px);
+  max-height: var(--mf-avatar-size, 44px);
+  aspect-ratio: 1;
   border-radius: 50%;
   background: var(--mf-secondary-container);
   color: var(--mf-on-secondary-container);
@@ -944,19 +952,23 @@
   font-weight: 800;
 }
 .mf-avatar--sm {
-  width: 32px;
-  height: 32px;
+  --mf-avatar-size: 32px;
   font-size: 12px;
 }
 .mf-avatar--lg {
-  width: 64px;
-  height: 64px;
+  --mf-avatar-size: 64px;
   font-size: 22px;
 }
 .mf-avatar img {
+  display: block;
+  flex: 0 0 100%;
   width: 100%;
   height: 100%;
+  min-width: 100%;
+  min-height: 100%;
+  max-width: none;
   object-fit: cover;
+  border-radius: inherit;
 }
 .mf-badge {
   display: inline-flex;
@@ -1061,6 +1073,15 @@
   border: 1px solid var(--mf-outline-variant);
   border-radius: 18px;
 }
+.mf-data-table[data-presentation="segmented"] .mf-table-scroll { overflow: auto; border: 0; border-radius: 0; }
+.mf-data-table[data-presentation="segmented"] table { border-collapse: separate; border-spacing: 5px; }
+.mf-data-table[data-presentation="segmented"] caption { border-radius: 16px; }
+.mf-data-table[data-presentation="segmented"] :is(th, td) { border: 1px solid var(--mf-outline-variant); border-radius: 12px; }
+.mf-data-table[data-presentation="segmented"] th { border-color: transparent; }
+.mf-data-table[data-presentation="segmented"] tbody tr { background: transparent; }
+.mf-data-table[data-presentation="segmented"] tbody tr[data-selected] > td { background: var(--mf-primary-container); color: var(--mf-on-primary-container); }
+.mf-data-table[data-presentation="segmented"][data-stripe="rows"] tbody tr:nth-child(odd) > td,
+.mf-data-table[data-presentation="segmented"][data-stripe="columns"] tbody td:nth-child(odd) { background: var(--mf-surface-high); }
 .mf-data-table table {
   width: 100%;
   border-collapse: collapse;
@@ -1599,3 +1620,10 @@
 .mf-number-value { overflow: hidden; max-width: 100%; }
 
 .mf-root .mf-input[readonly] { user-select:text; -webkit-user-select:text; cursor:text; }
+
+.mf-root math, .mf-root .mf-math { font-family: var(--mf-font-math, "Noto Sans Math", sans-serif); }
+
+/* Prefer region-appropriate Han glyphs when content declares its language. */
+.mf-root :where([lang|="ja"]):not(code, pre) { font-family: var(--mf-font-sans-ja); }
+.mf-root :where([lang|="ko"]):not(code, pre) { font-family: var(--mf-font-sans-ko); }
+.mf-root :where([lang|="zh-Hant"]):not(code, pre) { font-family: var(--mf-font-sans-zh-hant); }

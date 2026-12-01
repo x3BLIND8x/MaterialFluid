@@ -11,6 +11,17 @@ test("Rail configuration has four groups and selected controls drive both recipe
   await expect(page.locator(".usage-code")).toContainText('useState("saved")'); await expect(page.locator(".props-table")).toContainText("NavigationRailHandle");
   await page.getByRole("button", { name: "Web Components", exact: true }).click(); await expect(page.locator(".usage-code")).toContainText('value="saved"');
 });
+test("selected rail pill waits briefly before growing into the expanded rail", async ({ page }) => {
+  await page.addInitScript(()=>localStorage.setItem("materialfluid.preferences",JSON.stringify({locale:"en",motion:"expressive"})));
+  await page.goto("/#/components/navigation-rail");
+  const preview=page.locator(".navigation-rail-preview"),rail=preview.locator(".mf-rail");
+  const toggle=preview.getByRole("button",{name:"Expand navigation",exact:true});
+  await expect(rail).toHaveAttribute("data-expanded","false");
+  await toggle.click();
+  await expect(rail).toHaveAttribute("data-expanded","true");
+  const selection=rail.locator(".mf-rail-selection");
+  await expect(selection).toHaveAttribute("data-transition-delay","0.14");
+});
 test("all Rail Web recipes run against the exported adapter", async ({ page }) => {
   await page.goto("/#/components/navigation-rail");
   const results = await page.evaluate(async () => {

@@ -148,13 +148,9 @@ export const PROGRESS_MOTION = {
   CIRCULAR: {
     /** CircularAnimationProgressDuration */
     DURATION: 6000,
-    /** CircularAnimationAdditionalRotationDuration */
-    ROTATION_DURATION: 300,
-    /** CircularAnimationAdditionalRotationDelay */
-    ROTATION_DELAY: 1500,
-    /** CircularGlobalRotationDegreesTarget */
-    GLOBAL_ROTATION: 1080,
-    /** CircularAdditionalRotationDegreesTarget */
+    /** Faster global rotation, with the Material six-second cycle retained */
+    GLOBAL_ROTATION: 1440,
+    /** Additional rotation is split evenly across the grow and shrink phases */
     ADDITIONAL_ROTATION: 360,
     /** CircularIndeterminateMinProgress */
     MIN_PROGRESS: 0.1,
@@ -175,6 +171,8 @@ export const PROGRESS_EASING = {
   EMPHASIZED_DECELERATE: [0.05, 0.7, 0.1, 1.0],
   /** EasingStandardCubicBezier */
   STANDARD: [0.2, 0.0, 0.0, 1.0],
+  /** Circular arc and burst begin sooner while retaining a zero-velocity phase seam */
+  CIRCULAR_PHASE: [0.12, 0.0, 0.05, 1.0],
   /** EasingLinearCubicBezier */
   LINEAR: [0.0, 0.0, 1.0, 1.0],
 } as const;

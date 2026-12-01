@@ -8,7 +8,7 @@ test('editor toolbar formats content, supports undo/redo and opens shared menus'
  const undo=bar.getByRole('button',{name:'Undo',exact:true}),redo=bar.getByRole('button',{name:'Redo',exact:true}),bold=bar.getByRole('button',{name:'Bold',exact:true});
  await expect(undo).toBeDisabled();await bold.click();await expect(bold).toHaveAttribute('aria-pressed','true');await expect(slide).toHaveCSS('font-weight','800');
  await undo.click();await expect(slide).toHaveCSS('font-weight','400');await redo.click();await expect(slide).toHaveCSS('font-weight','800');
- await bar.getByRole('button',{name:'Font family',exact:true}).click();await page.getByRole('menuitem',{name:'JetBrains Mono',exact:true}).click();await expect(slide).toHaveCSS('font-family','"JetBrains Mono"');
+ await bar.getByRole('button',{name:'Font family',exact:true}).click();await page.getByRole('menuitem',{name:'Google Sans Code',exact:true}).click();await expect(slide).toHaveCSS('font-family','"Google Sans Code"');
  await bar.getByRole('button',{name:'Align center',exact:true}).click();await expect(slide).toHaveCSS('text-align','center');
  const size=bar.getByRole('spinbutton',{name:'Font size',exact:true});await size.fill('36');await expect(slide).toHaveCSS('font-size','36px');
  await bar.getByRole('button',{name:'Zoom',exact:true}).click();await page.getByRole('menuitem',{name:'125%',exact:true}).click();await expect(page.locator('.toolbar-editor-slide')).toHaveCSS('zoom','1.25');

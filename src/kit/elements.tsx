@@ -600,3 +600,5 @@ export {MaterialFluidTableElement,defineMaterialFluidTable} from './table-elemen
 export {MaterialFluidAlertElement,defineMaterialFluidAlert} from './alert-elements';
 
 export {MaterialFluidToastElement,defineMaterialFluidToast} from './toast-elements';
+
+export * from "./additional-component-elements";

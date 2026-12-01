@@ -110,7 +110,9 @@ export const drawCircularProgress = (
 
   if (indeterminate) {
     const { rotation, sweep } = circularIndeterminateFrame(frame.time);
-    const start = (rotation * Math.PI) / 180;
+    // Material offsets a round cap by half its arc length so the visible tip
+    // begins at the animated angle instead of trailing it.
+    const start = (rotation * Math.PI) / 180 + strokeWidth / size;
     const arcSweep = sweep * TWO_PI;
     drawArc(ctx, centerX, centerY, radius, start, arcSweep, colors.indicator, strokeWidth, wave);
     return;

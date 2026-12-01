@@ -1,8 +1,7 @@
-import { motionEngine } from "./motion-engine";
-import { motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
 import { useAppearanceProps, type AppearanceProps } from "./appearance";
-import { forwardRef, useRef, useState, useEffect, useLayoutEffect, useContext, type ReactNode, type HTMLAttributes } from "react";
-import * as PopoverPrimitive from "@radix-ui/react-popover";
+import { forwardRef, useRef, useState, useEffect, useContext, type ReactNode } from "react";
+import {TooltipSurface} from "./tooltip-surface";
 import * as TooltipPrimitive from "@radix-ui/react-tooltip";
 import { useMaterialFluid } from "./provider";
 import { cx, useControllable } from "./utils";
@@ -71,56 +70,6 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
 export {BottomSheet} from './bottom-sheet';
 export type {BottomSheetProps,BottomSheetHandle} from './bottom-sheet';
 export type {BottomSheetState,BottomSheetVariant,BottomSheetEventMap,BottomSheetStateEvent} from './bottom-sheet-state';
-export interface PopoverProps
-  extends Omit<HTMLAttributes<HTMLDivElement>, "title">, AppearanceProps {
-  trigger: ReactNode;
-  open?: boolean;
-  defaultOpen?: boolean;
-  onOpenChange?: (open: boolean) => void;
-  label: string;
-  side?: "top" | "bottom" | "left" | "right";
-}
-export const Popover = forwardRef<HTMLDivElement, PopoverProps>(
-  function Popover(rawProps, ref) {
-    const {
-      trigger,
-      open,
-      defaultOpen,
-      onOpenChange,
-      label,
-      side = "bottom",
-      className,
-      children,
-      ...props
-    } = useAppearanceProps({ ...rawProps, variant: "outline" });
-
-    const { motion: mode, reducedMotion } = useMaterialFluid();
-    return (
-      <PopoverPrimitive.Root
-        open={open}
-        defaultOpen={defaultOpen}
-        onOpenChange={onOpenChange}
-      >
-        <PopoverPrimitive.Trigger asChild>{trigger}</PopoverPrimitive.Trigger>
-        <Portal className={className}>
-          <PopoverPrimitive.Content
-            {...props}
-            ref={ref}
-            side={side}
-            sideOffset={8}
-            aria-label={label}
-            className={cx("mf-floating mf-popover mf-motion-popup", className)}
-            asChild
-          >
-            <motion.div {...motionEngine.popup(mode === "expressive" && !reducedMotion)}>
-            {children}
-            </motion.div>
-          </PopoverPrimitive.Content>
-        </Portal>
-      </PopoverPrimitive.Root>
-    );
-  },
-);
 export {Menu,MenuItem,MenuCheckboxItem,MenuRadioItem,MenuRadioGroup,menuMotionDefaults} from "./menu";
 export type {MenuPlacementProps,MenuProps,MenuHandle,MenuItemProps,MenuRadioGroupProps,MenuContent,MenuItemConfig,MenuDivider,MenuGap,MenuPosition,MenuVariant,MenuColor,MenuEvent,MenuCloseEvent,MenuSelectEvent,MenuEvents,MenuMotionSettings,MenuOpener} from "./menu";
 export interface LegacyTooltipProps extends AppearanceProps {
@@ -130,23 +79,6 @@ export interface LegacyTooltipProps extends AppearanceProps {
   delayDuration?: number;
   side?: "top" | "bottom" | "left" | "right";
 }
-const TooltipSurface = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(function TooltipSurface({children,className,style,id,role,...props},ref){
-  const content=useRef<HTMLSpanElement>(null),[width,setWidth]=useState(0);
-  const {motion:mode,reducedMotion}=useMaterialFluid();
-  useLayoutEffect(()=>{
-    const element=content.current;if(!element)return;
-    const measure=()=>setWidth(element.offsetWidth);
-    measure();
-    if(typeof ResizeObserver==="undefined")return;
-    const observer=new ResizeObserver(measure);observer.observe(element);
-    return ()=>observer.disconnect();
-  },[children]);
-  return <div {...props} ref={ref} style={{...style,width,display:"flex",justifyContent:"center"}}>
-    <motion.div id={id} role={role} className={className} {...motionEngine.tooltip(mode==="expressive"&&!reducedMotion,width)} style={{width,padding:0,borderWidth:0,minWidth:0,boxSizing:"border-box",overflow:"hidden",flexShrink:0,transformOrigin:"var(--radix-tooltip-content-transform-origin)"}}>
-      <span ref={content} className="mf-tooltip-content">{children}</span>
-    </motion.div>
-  </div>;
-});
 export function TooltipScope({children}:{children:ReactNode}) { return <TooltipScopeContext.Provider value={true}>{children}</TooltipScopeContext.Provider>; }
 export type TooltipProps=LegacyTooltipProps|SourceTooltipProps;
 export const Tooltip=forwardRef<TooltipHandle|HTMLDivElement,TooltipProps>(function Tooltip(props,ref){
@@ -202,4 +134,4 @@ const LegacyTooltip = forwardRef<HTMLDivElement, LegacyTooltipProps>(
   },
 );
 
-export type {TooltipAvatar,TooltipImage} from './tooltip-controller';
+export type {TooltipAvatar,TooltipImage,TooltipAction} from './tooltip-controller';

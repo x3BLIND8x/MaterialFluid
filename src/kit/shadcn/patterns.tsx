@@ -1,5 +1,5 @@
+import {AnchoredSurface} from "../anchored-surface";
 import { ButtonCompositionContext } from "../internal-motion";
-import { SideNavigation } from "../navigation";
 import { Accordion } from "../surfaces";
 import { TextField, type TextFieldProps } from "../forms";
 import { motionEngine } from "../motion-engine";
@@ -20,10 +20,10 @@ import {
   type ReactNode,
   type TableHTMLAttributes,
 } from "react";
-import { AnimatePresence, motion, useSpring, useMotionValueEvent } from "motion/react";
+import { motion, useSpring, useMotionValueEvent } from "motion/react";
 import { Button, IconButton, RadioGroup, Checkbox } from "../controls";
 import { AnimatedIcon } from "../icons";
-import { Popover, TooltipScope } from "../overlays";
+import { TooltipScope } from "../overlays";
 import { Menu, type MenuProps } from "../menu";
 import { useMaterialFluid } from "../provider";
 import { cx, useControllable } from "../utils";
@@ -399,7 +399,7 @@ export function NavigationMenu({
     <nav aria-label={label} className="mf-pattern-actions">
       {items.map((item) =>
         item.content ? (
-          <Popover
+          <AnchoredSurface
             key={item.label}
             label={item.label}
             trigger={
@@ -412,7 +412,7 @@ export function NavigationMenu({
             }
           >
             {item.content}
-          </Popover>
+          </AnchoredSurface>
         ) : (
           <a key={item.label} className="mf-link" href={item.href}>
             {item.label}
@@ -444,7 +444,7 @@ export function HoverCard({
         timer.current = setTimeout(() => setOpen(false), 180);
       }}
     >
-      <Popover
+      <AnchoredSurface
         label={label}
         trigger={trigger}
         open={open}
@@ -458,7 +458,7 @@ export function HoverCard({
         >
           {Children.map(children, child => isValidElement(child) && child.type===Item ? cloneElement(child as ReactElement<{variant?:"plain"}>, {variant:"plain"}) : child)}
         </div>
-      </Popover>
+      </AnchoredSurface>
     </span></TooltipScope>
   );
 }
@@ -480,14 +480,6 @@ export function Resizable({first,second,defaultValue=50,value:controlled,onValue
     onPointerDown={e=>{if(e.button!==0)return;e.currentTarget.setPointerCapture(e.pointerId);}} onPointerMove={e=>{if(e.currentTarget.hasPointerCapture(e.pointerId))move(e.clientX,e.clientY);}}
     onPointerUp={e=>{if(e.currentTarget.hasPointerCapture(e.pointerId))e.currentTarget.releasePointerCapture(e.pointerId);}}
     onDoubleClick={()=>update(defaultValue)} onKeyDown={e=>{const previous=vertical?'ArrowUp':dir==='rtl'?'ArrowRight':'ArrowLeft',next=vertical?'ArrowDown':dir==='rtl'?'ArrowLeft':'ArrowRight';if([previous,next,'Home','End'].includes(e.key)){e.preventDefault();update(e.key==='Home'?min:e.key==='End'?max:value+(e.key===next?5:-5));}}}><span/></div><div role="region" aria-label={`${label}: second panel`} tabIndex={0}>{second}</div></div>;
-}
-export interface SidebarProps {items:{label:string;id:string;icon?:ReactNode;group?:string}[];children?:ReactNode;label?:string;title?:string;footer?:ReactNode;variant?:'inset'|'floating'|'standard';}
-export function Sidebar({items,children,label='Workspace navigation',title='Workspace',footer,variant='inset'}:SidebarProps) {
-  const [open,setOpen]=useState(() => typeof window === "undefined" || window.matchMedia("(min-width: 700px)").matches),[active,setActive]=useState(items[0]?.id??'');
-  const id=useId(),{motion:mode,reducedMotion,locale}=useMaterialFluid();const selected=items.find(item=>item.id===active);
-  return <div className="mf-pattern-sidebar-layout" data-variant={variant}><header><strong>{title}</strong><IconButton size="sm" variant="ghost" label={locale==='fa'?(open?'جمع کردن نوار کناری':'گسترش نوار کناری'):(open?'Collapse sidebar':'Expand sidebar')} aria-expanded={open} aria-controls={id} onClick={()=>setOpen(!open)}><AnimatedIcon name="menu"/></IconButton></header><div className="mf-pattern-sidebar-body">
-    <AnimatePresence initial={false}>{open&&<motion.aside id={id} initial={{width:0,opacity:0}} animate={{width:210,opacity:1}} exit={{width:0,opacity:0}} transition={motionEngine.layout(mode==='expressive'&&!reducedMotion)}><SideNavigation size="sm" label={label} value={active} onValueChange={setActive} items={items.map((item,index)=>({value:item.id,label:item.label,icon:item.icon??<AnimatedIcon name={index===0?'dashboard':index===1?'layers':'settings'} size={19}/>}))}/><footer>{footer??(locale==='fa'?'فضای کار شخصی':'Personal workspace')}</footer></motion.aside>}</AnimatePresence>
-    <section aria-label={selected?.label}><div className="mf-sidebar-breadcrumb">{title} / {selected?.label}</div>{children??<><h3>{selected?.label}</h3><p>Your {selected?.label.toLowerCase()} workspace.</p><div className="mf-sidebar-content-grid"><Item variant="plain"><AnimatedIcon name="layers"/><div><strong>{active==='projects'?'Active projects':'Workspace activity'}</strong><p>Everything you need in one place.</p></div></Item><Item variant="plain"><AnimatedIcon name="check-check"/><div><strong>All changes saved</strong><p>This example runs locally.</p></div></Item></div></>}</section></div></div>;
 }
 export interface AttachmentProps extends Omit<HTMLAttributes<HTMLDivElement>,'children'> {name:string;description?:string;preview?:string;onRemove?:()=>void;ratio?:number;variant?:'inline'|'card';}
 export function Attachment({name,description,onRemove,preview,ratio=1,variant='inline',className,...props}:AttachmentProps) {

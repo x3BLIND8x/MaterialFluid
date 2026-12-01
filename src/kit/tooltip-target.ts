@@ -1,7 +1,7 @@
 import {describeTooltip} from './tooltip-description';
 import {TooltipVisibility} from './tooltip-visibility';
 
-export interface TooltipTriggers {showOnHover:boolean;showOnFocus:boolean;}
+export interface TooltipTriggers {showOnHover:boolean;showOnFocus:boolean;interactive?:boolean;}
 /** MaterialFluid's light-DOM adapters expose a real control inside the host. */
 export function tooltipAnchor(target:HTMLElement):HTMLElement {
  if(!target.localName.includes('-'))return target;
@@ -21,34 +21,37 @@ export class TooltipTarget {
  private hovered=false;
  private focused=false;
  private surfaceHovered=false;
+ private surfaceFocused=false;
  private dead=false;
  private listening=false;
  private document:Document;
  constructor(private surface:HTMLElement,private state:TooltipVisibility,private triggers:()=>TooltipTriggers,private description:()=>{element:HTMLElement;text:string},private beforeBind:(target:HTMLElement,anchor:HTMLElement)=>void=()=>{},private position:()=>void=()=>{}){
   this.document=surface.ownerDocument;
-  surface.addEventListener('mouseenter',this.enterSurface);surface.addEventListener('mouseleave',this.leaveSurface);
+  surface.addEventListener('mouseenter',this.enterSurface);surface.addEventListener('mouseleave',this.leaveSurface);surface.addEventListener('focusin',this.focusSurface);surface.addEventListener('focusout',this.blurSurface);
   this.document.addEventListener('pointerup',this.release,true);this.document.addEventListener('pointercancel',this.release,true);
  }
  getTarget(){return this.requested;}
  getAnchor(){return this.anchor;}
  menuOpen(){return !!(this.requested?.matches('[aria-expanded="true"]')||this.requested?.querySelector('[aria-expanded="true"]')||this.anchor?.matches('[aria-expanded="true"]'));}
  canShow(){return !this.dead&&!!this.requested?.isConnected&&!!this.anchor?.isConnected&&!this.menuOpen();}
- private hideIfInactive=()=>{const triggers=this.triggers();if(!(triggers.showOnHover&&this.hovered)&&!(triggers.showOnFocus&&this.focused)&&!this.surfaceHovered)this.state.hide();};
+ private hideIfInactive=()=>{const triggers=this.triggers();if(!(triggers.showOnHover&&this.hovered)&&!(triggers.showOnFocus&&this.focused)&&!this.surfaceHovered&&!this.surfaceFocused)this.state.hide();};
  private enter=()=>{this.hovered=true;if(this.triggers().showOnHover)this.state.show();};
  private leave=()=>{this.hovered=false;if(this.triggers().showOnHover)this.hideIfInactive();};
  private focus=()=>{this.focused=true;if(this.triggers().showOnFocus&&!this.pressed)this.state.show();};
- private blur=()=>{this.focused=false;if(this.triggers().showOnFocus)this.hideIfInactive();};
+ private blur=(event:FocusEvent)=>{this.focused=false;if(this.surface.contains(event.relatedTarget as Node))return;if(this.triggers().showOnFocus)this.hideIfInactive();};
  private press=()=>{this.pressed=true;this.state.hide(true);};
  private release=()=>{this.pressed=false;};
  private click=()=>{this.state.hide(true);};
- private key=(event:KeyboardEvent)=>{if(event.key==='Enter'||event.key===' ')this.state.hide(true);};
- private escape=(event:KeyboardEvent)=>{if(event.key==='Escape'&&this.state.isVisible()){event.preventDefault();event.stopPropagation();this.state.hide(true);}};
+ private key=(event:KeyboardEvent)=>{if(event.key==='Tab'&&!event.shiftKey&&this.triggers().interactive&&this.state.isVisible()){const button=this.surface.querySelector<HTMLButtonElement>('button');if(button){event.preventDefault();button.focus();return;}}if(event.key==='Enter'||event.key===' ')this.state.hide(true);};
+ private escape=(event:KeyboardEvent)=>{if(event.key==='Escape'&&this.state.isVisible()){event.preventDefault();event.stopPropagation();if(this.surface.contains(this.document.activeElement))this.anchor?.focus({preventScroll:true});this.state.hide(true);}};
+ private focusSurface=()=>{this.surfaceFocused=true;this.state.enterSurface();};
+ private blurSurface=(event:FocusEvent)=>{if(this.surface.contains(event.relatedTarget as Node))return;this.surfaceFocused=false;this.hideIfInactive();};
  private enterSurface=()=>{this.surfaceHovered=true;this.state.enterSurface();};
  private leaveSurface=()=>{this.surfaceHovered=false;this.hideIfInactive();};
  visibilityChanged(visible:boolean){if(this.dead)return;if(visible&&!this.listening){this.document.addEventListener('keydown',this.escape);this.listening=true;}else if(!visible&&this.listening){this.document.removeEventListener('keydown',this.escape);this.listening=false;}}
  refreshDescription(){if(this.dead)return;this.releaseDescription?.();this.releaseDescription=undefined;if(this.anchor){const {element,text}=this.description();this.releaseDescription=describeTooltip(this.anchor,element,text);}}
  private unbind(){
-  this.hovered=false;this.focused=false;this.surfaceHovered=false;this.pressed=false;
+  this.hovered=false;this.focused=false;this.surfaceHovered=false;this.surfaceFocused=false;this.pressed=false;
   this.observer?.disconnect();this.observer=undefined;this.releaseDescription?.();this.releaseDescription=undefined;
   const node=this.anchor;if(!node)return;
   node.removeEventListener('mouseenter',this.enter);node.removeEventListener('mouseleave',this.leave);node.removeEventListener('focus',this.focus);node.removeEventListener('blur',this.blur);node.removeEventListener('pointerdown',this.press);node.removeEventListener('click',this.click);node.removeEventListener('keydown',this.key);
@@ -70,6 +73,6 @@ export class TooltipTarget {
  }
  destroy(){
   if(this.dead)return;this.state.hide(true);this.unbind();this.dead=true;this.requested=null;this.anchor=null;
-  this.document.removeEventListener('keydown',this.escape);this.listening=false;this.document.removeEventListener('pointerup',this.release,true);this.document.removeEventListener('pointercancel',this.release,true);this.surface.removeEventListener('mouseenter',this.enterSurface);this.surface.removeEventListener('mouseleave',this.leaveSurface);
+  this.document.removeEventListener('keydown',this.escape);this.listening=false;this.document.removeEventListener('pointerup',this.release,true);this.document.removeEventListener('pointercancel',this.release,true);this.surface.removeEventListener('mouseenter',this.enterSurface);this.surface.removeEventListener('mouseleave',this.leaveSurface);this.surface.removeEventListener('focusin',this.focusSurface);this.surface.removeEventListener('focusout',this.blurSurface);
  }
 }

@@ -1,0 +1,357 @@
+/* Material 3 layout roles. Variant colors, owner shape tokens and motion stay independent. */
+.mf-root {
+  --mf-material-target: var(--mf-target-touch, 48px);
+  --mf-material-label-size: var(--mf-type-label-large-size, 14px);
+  --mf-material-label-line: var(--mf-type-label-large-line-height, 20px);
+  --mf-material-body-size: var(--mf-type-body-large-size, 16px);
+  --mf-material-body-line: var(--mf-type-body-large-line-height, 24px);
+  --mf-material-supporting-size: var(--mf-type-body-medium-size, 14px);
+  --mf-material-supporting-line: var(--mf-type-body-medium-line-height, 20px);
+}
+/* Filled, tonal, outlined, text, danger and selected actions share one Medium footprint. */
+.mf-root .mf-button.mf-scale--md,
+.mf-root .mf-toggle-group.mf-scale--md,
+.mf-root .mf-tabs.mf-scale--md {
+  --mf-ui-font: var(--mf-material-label-size);
+  --mf-ui-line: var(--mf-material-label-line);
+  --mf-ui-gap: var(--mf-space-100, 8px);
+  --mf-ui-y: 13px;
+  --mf-inline-icon-size: 20px;
+}
+.mf-root .mf-button.mf-scale--md {
+  min-height: var(--mf-material-target);
+}
+.mf-root .mf-icon-button.mf-scale--md {
+  --mf-inline-icon-size: 24px;
+}
+/* Text and selection fields use the 56px input container, independently of action size. */
+.mf-root .mf-field.mf-scale--md:not(:has(.mf-otp, .mf-file-native)) {
+  --mf-control-height: 56px;
+  --mf-field-inset: var(--mf-space-200, 16px);
+  --mf-ui-font: var(--mf-material-body-size);
+  --mf-ui-line: var(--mf-material-body-line);
+  --mf-ui-y: 15px;
+}
+.mf-root .mf-field.mf-scale--md :is(.mf-field-label, .mf-field-hint) {
+  font-size: var(--mf-type-body-small-size, 0.75rem);
+  line-height: var(--mf-type-body-small-line-height, 1.333333);
+}
+.mf-root .mf-field.mf-scale--md .mf-field-footer {
+  margin-top: var(--mf-space-50, 4px);
+}
+.mf-root .mf-file-drop .mf-field.mf-scale--md {
+  --mf-file-font: var(--mf-type-body-large-size, 1rem);
+  --mf-file-action: 48px;
+}
+.mf-root .mf-search:not(.mf-scale--sm):not(.mf-scale--lg) {
+  --mf-search-height: 56px;
+}
+.mf-root .mf-search .mf-search-input {
+  font-size: var(--mf-type-body-large-size, 1rem);
+  line-height: var(--mf-type-body-large-line-height, 1.5);
+}
+/* Compact visual marks reserve an actual, non-overlapping 48px interaction region. */
+.mf-root :is(.mf-choice, .mf-radio-group).mf-scale--md .mf-checkbox {
+  position: relative;
+  width: 23px;
+  height: 23px;
+  flex: none;
+  margin: 12.5px;
+}
+.mf-root :is(.mf-choice, .mf-radio-group).mf-scale--md .mf-radio {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  margin: 14px;
+}
+.mf-root
+  :is(.mf-choice, .mf-radio-group).mf-scale--md
+  :is(.mf-checkbox, .mf-radio)::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 48px;
+  height: 48px;
+  transform: translate(-50%, -50%);
+}
+.mf-root .mf-choice.mf-scale--md[data-switch] .mf-switch {
+  position: relative;
+  margin-block: 8px;
+  flex: none;
+}
+.mf-root .mf-choice.mf-scale--md[data-switch] .mf-switch::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 48px;
+  transform: translateY(-50%);
+}
+.mf-root .mf-choice.mf-scale--md .mf-radio-dot {
+  width: 10px;
+  height: 10px;
+}
+/* Selection lists and custom navigation use Material list/body typography. */
+.mf-root .mf-menu:not(.mf-scale--sm):not(.mf-scale--lg) {
+  --mf-ui-font: 16px;
+  --mf-ui-line: 24px;
+}
+.mf-root .mf-menu .mf-menu-item.mf-button {
+  font-size: var(--mf-ui-font, 16px);
+  line-height: var(--mf-ui-line, 24px);
+}
+.mf-root
+  :is(.mf-tree, .mf-toc, .mf-navigation-drawer).mf-scale--md {
+  font-size: var(--mf-type-body-large-size, 1rem);
+  line-height: var(--mf-type-body-large-line-height, 1.5);
+}
+.mf-root .mf-rail.mf-scale--md .mf-rail-label,
+.mf-root .mf-navigation-bar.mf-scale--md .mf-rail-label {
+  font-size: 12px;
+  line-height: 16px;
+}
+.mf-root .mf-rail.mf-scale--md[data-expanded="true"] .mf-rail-label {
+  font-size: 14px;
+  line-height: 20px;
+}
+.mf-root .mf-navigation-drawer.mf-scale--md .mf-rail-label {
+  font-size: 14px;
+  line-height: 20px;
+}
+.mf-root .mf-tabs.mf-scale--md .mf-tab {
+  min-height: 48px;
+  font-size: var(--mf-type-label-large-size, 0.875rem);
+  line-height: var(--mf-type-label-large-line-height, 1.428571);
+}
+.mf-root .mf-tabs.mf-scale--md .mf-tab[data-has-icon][data-has-text] {
+  min-height: 64px;
+}
+.mf-root .mf-stepper.mf-scale--md .mf-step-label {
+  font-size: var(--mf-type-label-large-size, 0.875rem);
+  line-height: var(--mf-type-label-large-line-height, 1.428571);
+}
+.mf-root .mf-stepper.mf-scale--md button {
+  min-height: 48px;
+}
+.mf-root .mf-accordion.mf-scale--md .mf-accordion-trigger {
+  min-height: 56px;
+  font-size: var(--mf-type-body-large-size, 1rem);
+  line-height: var(--mf-type-body-large-line-height, 1.5);
+  padding-block: 16px;
+}
+.mf-root .mf-accordion.mf-scale--md .mf-accordion-content {
+  font-size: 14px;
+  line-height: 20px;
+  padding: 0;
+}
+.mf-root .mf-breadcrumb {
+  font-size: 14px;
+  line-height: 20px;
+}
+/* Containers retain MaterialFluid's concentric, flat surfaces and readable type roles. */
+.mf-root
+  :is(
+    .mf-card,
+    .mf-card-group,
+    .mf-dialog,
+    .mf-drawer,
+    .mf-bottom-sheet-source,
+    .mf-side-sheet-source,
+    .mf-alert,
+    .mf-toast,
+    .mf-table,
+    .mf-list
+  ).mf-scale--md {
+  font-size: 14px;
+  line-height: 20px;
+}
+.mf-root :is(.mf-dialog, .mf-dialog-source) .mf-dialog-heading h2,
+.mf-root .mf-bottom-sheet-heading h2 {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 500;
+}
+.mf-root .mf-dialog-body {
+  font-size: 14px;
+  line-height: 20px;
+}
+.mf-root .mf-card .mf-card__header-title {
+  font-size: var(--mf-type-title-large-size, 1.375rem);
+  line-height: var(--mf-type-title-large-line-height, 1.272727);
+  font-weight: 500;
+}
+.mf-root .mf-card .mf-card__header-subtitle,
+.mf-root .mf-card .mf-card__content {
+  font-size: var(--mf-type-body-medium-size, 0.875rem);
+  line-height: var(--mf-type-body-medium-line-height, 1.428571);
+}
+.mf-root .mf-card-choice-label {
+  font-size: 16px;
+  line-height: 24px;
+}
+.mf-root .mf-card-choice-description {
+  font-size: 14px;
+  line-height: 20px;
+}
+.mf-root .mf-toast-title {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+}
+.mf-root .mf-toast .mf-notification-description {
+  font-size: 14px;
+  line-height: 20px;
+}
+.mf-root .mf-notification-actions {
+  gap: 8px;
+  margin-top: 8px;
+}
+.mf-root .mf-avatar.mf-scale--md {
+  width: 40px;
+  height: 40px;
+  font-size: 16px;
+  line-height: 24px;
+}
+.mf-root .mf-badge.mf-scale--md {
+  min-height: 16px;
+  min-width: 16px;
+  padding: 0 4px;
+  font-size: 11px;
+  line-height: 16px;
+}
+.mf-root .mf-badge.mf-scale--md[data-presentation="dot"] {
+  width: 6px;
+  height: 6px;
+  min-width: 6px;
+  min-height: 6px;
+  padding: 0;
+}
+.mf-root .mf-data-table.mf-scale--md {
+  font-size: 14px;
+  line-height: 20px;
+}
+.mf-root .mf-data-table.mf-scale--md :is(th, td) {
+  height: 56px;
+  padding: 16px;
+}
+.mf-root .mf-data-table.mf-scale--md .mf-table-drag-handle {
+  width: 48px;
+  height: 48px;
+}
+.mf-root .mf-tooltip-native:not([data-variant="rich"]):not(:has(.mf-popover)) .mf-tooltip-content {
+  font-size: 12px;
+  line-height: 16px;
+}
+.mf-root .mf-tooltip-native[data-variant="rich"] .mf-tooltip-content {
+  font-size: 14px;
+  line-height: 20px;
+}
+.mf-root .mf-tooltip-native:has(.mf-popover) .mf-tooltip-content {
+  font-size: 14px;
+  line-height: 20px;
+  padding: 20px 24px;
+}
+/* File rows, calendars, tables and rich surfaces must not force compact embedded actions. */
+.mf-root
+  :is(
+    .mf-field.mf-scale--md,
+    .mf-calendar-wrap.mf-scale--md,
+    .mf-data-table.mf-scale--md,
+    .mf-card.mf-scale--md,
+    .mf-accordion.mf-scale--md
+  )
+  :is(.mf-icon-button, .mf-button):not(.mf-calendar-day):not(.mf-menu-item) {
+  min-height: 48px;
+}
+@media (pointer: coarse) {
+  .mf-root
+    .mf-button:not(.mf-menu-item):not(.mf-calendar-day):not(
+      .mf-chip-primary
+    ):not(.mf-chip-secondary) {
+    min-height: 48px;
+  }
+  .mf-root .mf-icon-button:not(.mf-calendar-day) {
+    min-width: 48px;
+    min-height: 48px;
+  }
+}
+
+/* Numeric fields keep full targets beside one another instead of stacking undersized arrows. */
+.mf-root .mf-number-field.mf-scale--md .mf-number-stepper.mf-button-group {
+  flex-direction: row;
+  gap: 4px;
+}
+.mf-root .mf-number-field.mf-scale--md .mf-number-stepper .mf-icon-button {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
+  border-radius: 24px;
+}
+.mf-root
+  .mf-timepicker-dialog:has([data-unit="second"])
+  .mf-number-field.mf-scale--md
+  .mf-number-stepper.mf-button-group {
+  flex-direction: column;
+  gap: 0;
+}
+.mf-root .mf-field.mf-scale--md .mf-icon-button {
+  min-width: 48px;
+}
+.mf-root
+  .mf-data-table.mf-scale--md
+  :is(th, td):has(.mf-choice, .mf-button, .mf-table-drag-handle) {
+  padding-block: 4px;
+}
+
+/* Material label weights and disabled ink apply equally to every action treatment. */
+.mf-root .mf-button.mf-scale--md {
+  font-weight: var(--mf-type-label-large-weight, 500);
+}
+.mf-root .mf-tabs.mf-scale--md .mf-tab {
+  font-weight: 500;
+}
+.mf-root .mf-top-app-bar .mf-top-app-bar-headline {
+  font-weight: var(--mf-type-title-large-weight, 400);
+}
+.mf-root .mf-list .mf-list-headline {
+  font-weight: 500;
+}
+.mf-root .mf-button:disabled:not(.mf-menu-item):not([aria-busy="true"]) {
+  opacity: 1;
+  background: color-mix(in srgb, var(--mf-on-surface) 12%, transparent);
+  color: color-mix(in srgb, var(--mf-on-surface) 38%, transparent) !important;
+  border-color: transparent;
+  --mf-icon-ink: currentColor;
+}
+.mf-root
+  .mf-button:is(
+    .mf-variant--ghost,
+    .mf-variant--outlined,
+    .mf-variant--outline
+  ):disabled:not(.mf-menu-item):not([aria-busy="true"]) {
+  background: transparent;
+}
+.mf-root
+  .mf-button:is(.mf-variant--outlined, .mf-variant--outline):disabled:not(
+    .mf-menu-item
+  ) {
+  border-color: color-mix(in srgb, var(--mf-on-surface) 12%, transparent);
+}
+/* Snackbars have their own inverse surface; rich notification cards keep regular surfaces. */
+.mf-root .mf-snackbar.mf-snackbar {
+  background: var(--mf-inverse-surface, var(--mf-on-surface));
+  color: var(--mf-inverse-on-surface, var(--mf-surface));
+  border: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+.mf-root .mf-snackbar.mf-snackbar > button.mf-button.mf-variant--ghost {
+  --mf-variant-on-fill: var(--mf-inverse-primary, var(--mf-inverse-on-surface));
+  --mf-icon-ink: var(--mf-variant-on-fill);
+  --mf-solid-hover: color-mix(in srgb, var(--mf-variant-on-fill) 8%, transparent);
+  --mf-focus-ring-color: var(--mf-variant-on-fill);
+}
+.mf-root .mf-snackbar.mf-snackbar > button.mf-icon-button.mf-variant--ghost {
+  --mf-variant-on-fill: var(--mf-inverse-on-surface);
+}

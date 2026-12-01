@@ -7,9 +7,9 @@ import { cx, setRef } from "./utils";
 import "./destination-selection.css";
 
 /** Shared travelling selection and press silhouette for destination controls. */
-export function DestinationSelection({ value, children, className, selectionClassName, id, listRef, orientation = "horizontal", compact = false, inset = 0 }: {
+export function DestinationSelection({ value, children, className, selectionClassName, id, listRef, orientation = "horizontal", compact = false, inset = 0, transitionDelay = 0 }: {
   value: string | null; children: (displayed: string | null) => ReactNode; className: string; id?: string;
-  listRef?: Ref<HTMLDivElement>; orientation?: "horizontal" | "vertical"; compact?: boolean; inset?: number; selectionClassName?: string;
+  listRef?: Ref<HTMLDivElement>; orientation?: "horizontal" | "vertical"; compact?: boolean; inset?: number; selectionClassName?: string; transitionDelay?: number;
 }) {
   const group = useRef<HTMLDivElement>(null);
   const { motion: mode, reducedMotion, buttonMotion } = useMaterialFluid();
@@ -82,9 +82,9 @@ export function DestinationSelection({ value, children, className, selectionClas
     onKeyDown={event => { if (event.key === "Escape") finish(true); if (!event.repeat && (event.key === "Enter" || event.key === " ")) press(); }}
     onKeyUp={event => { if (event.key === "Enter" || event.key === " ") release(); }}
     onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) release(); }}>
-    <AnimatePresence initial={false}>{bounds && <motion.span key="selection" className={cx("mf-destination-selection", selectionClassName)} aria-hidden="true" initial={false}
+    <AnimatePresence initial={false}>{bounds && <motion.span key="selection" className={cx("mf-destination-selection", selectionClassName)} aria-hidden="true" data-transition-delay={transitionDelay || undefined} initial={false}
       animate={{ ...bounds, opacity: 1 }} exit={{ opacity: 0, transition: { duration: animated ? .16 : 0, ease: [.2, 0, 0, 1] } }}
-      style={{ borderRadius: radius, scale, transformOrigin: "center" }} transition={animated ? selectionTransition : { duration: 0 }} />}</AnimatePresence>
+      style={{ borderRadius: radius, scale, transformOrigin: "center" }} transition={animated ? { ...selectionTransition, delay: transitionDelay } : { duration: 0 }} />}</AnimatePresence>
     {children(displayed)}
   </div>;
 }

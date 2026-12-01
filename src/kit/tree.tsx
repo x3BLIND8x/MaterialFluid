@@ -1,5 +1,4 @@
 import { selectionTransition } from "./selection-motion";
-import { settledSpring } from "./motion-engine";
 import { motionTransition } from "./bounded-motion";
 import { forwardRef, useId, useState, useMemo, useRef, useLayoutEffect, type HTMLAttributes, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 import { AnimatePresence, motion, useIsPresent } from "motion/react";
@@ -44,7 +43,10 @@ function branches(items: TreeItem[]): string[] {
 }
 function TreeBranchGroup({id, animated, children}: {id: string; animated: boolean; children: ReactNode}) {
   const present = useIsPresent();
-  return <motion.div id={id} role="group" inert={!present} aria-hidden={!present || undefined} className="mf-tree-group" initial={animated ? { height: 0, opacity: 0 } : false} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={animated ? settledSpring({ type: "spring", stiffness: 420, damping: 38 }) : { duration: 0 }}>{children}</motion.div>;
+  const {dir}=useMaterialFluid();
+  const offset=dir==='rtl'?16:-16;
+  const reveal=animated?motionTransition("dialog"):{duration:0};
+  return <motion.div id={id} role="group" inert={!present} aria-hidden={!present || undefined} className="mf-tree-group" initial={animated ? { height: 0, opacity: 0, x:offset } : false} animate={{ height: "auto", opacity: 1, x:0 }} exit={{ height: 0, opacity: 0, x:offset }} transition={{...reveal,height:{duration:animated?.24:0,ease:[.2,0,0,1]},opacity:{duration:animated?.12:0}}}>{children}</motion.div>;
 }
 
 /** A nested selection tree with controlled or uncontrolled selection and expansion. */
@@ -146,7 +148,7 @@ export const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(rawProps
     </div>;
   });
   return <div {...props} ref={node => { root.current = node; setRef(ref, node); }} className={cx("mf-tree", className)}>
-    {showExpandControls && <div className="mf-tree-actions"><Button size="sm" variant="ghost" onClick={() => setOpen(allBranches)}>{expandAllLabel ?? (locale === "fa" ? "باز کردن همه" : "Expand all")}</Button><Button size="sm" variant="ghost" onClick={() => { setFocused(null); setOpen([]); }}>{collapseAllLabel ?? (locale === "fa" ? "بستن همه" : "Collapse all")}</Button></div>}
+    {showExpandControls && <div className="mf-tree-actions"><Button size={rawProps.size==="sm"?"sm":"md"} variant="ghost" onClick={() => setOpen(allBranches)}>{expandAllLabel ?? (locale === "fa" ? "باز کردن همه" : "Expand all")}</Button><Button size={rawProps.size==="sm"?"sm":"md"} variant="ghost" onClick={() => { setFocused(null); setOpen([]); }}>{collapseAllLabel ?? (locale === "fa" ? "بستن همه" : "Collapse all")}</Button></div>}
     <div ref={viewport} id={treeId} role="tree" aria-label={label} className="mf-tree-list" style={virtualized?{position:'relative',height:480,maxHeight:'60vh',overflow:'auto'}:undefined} onKeyDown={keyHandler}>{virtualized?<><div aria-hidden="true" style={{height:windowing.total,pointerEvents:'none'}}/>{windowing.indices.map(at=>renderItems([visibleItems[at]],index.depths.get(visibleItems[at].value)??0,at)[0])}</>:renderItems(items)}</div>
   </div>;
 });

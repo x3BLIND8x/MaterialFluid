@@ -3,12 +3,12 @@
 .mf-tree.mf-scale--lg { --mf-tree-row-height: 58px; }
 .mf-tree-actions { display: flex; flex-wrap: wrap; gap: 2px; margin-block-end: 8px; }
 .mf-tree-list, .mf-tree-node { min-width: 0; }
-.mf-tree-item { position: relative; isolation: isolate; display: flex; align-items: center; gap: 8px; width: 100%; min-height: var(--mf-tree-row-height); padding: 6px 12px; border: 0; border-radius: 999px; background: transparent; color: inherit; font: inherit; text-align: start; text-decoration: none; cursor: pointer; transition: background-color 180ms ease, color 180ms ease; }
+.mf-tree-item { position: relative; isolation: isolate; display: flex; align-items: center; gap: 8px; width: 100%; min-height: var(--mf-tree-row-height); padding: 6px 12px; border: 0; border-radius: 999px; background: transparent; color: inherit; font: inherit; font-variation-settings: inherit; text-align: start; text-decoration: none; cursor: pointer; transition: background-color 180ms ease, color 180ms ease; }
 .mf-tree-item:hover:not(:disabled):not([aria-disabled="true"]):not(.mf-tree-item--selected) { background: color-mix(in srgb, var(--mf-on-surface) 8%, transparent); }
 .mf-tree-item:focus-visible { outline: 2px solid var(--mf-primary); outline-offset: -2px; }
 .mf-tree-item:disabled, .mf-tree-item[aria-disabled="true"] { opacity: .38; cursor: default; }
-.mf-tree-item--selected { color: var(--mf-component-on-selected, var(--mf-on-secondary-container)); }
-.mf-tree-selection { position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: var(--mf-component-selected, var(--mf-secondary-container)); }
+.mf-tree-item--selected { color: var(--mf-on-primary-fill, var(--mf-on-primary)); }
+.mf-tree-selection { position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: var(--mf-primary-fill, var(--mf-primary)); }
 .mf-tree-branch { font-weight: 750; }
 .mf-tree-chevron { width: 18px; flex: 0 0 18px; display: inline-flex; align-items: center; justify-content: center; color: var(--mf-on-surface-variant); }
 .mf-tree-chevron > span { display: inline-flex; }
@@ -22,11 +22,12 @@
 
 .mf-tree.mf-scale--sm .mf-tree-item { padding-block: 4px; }
 
-/* Navigation labels use neutral ink; the selected surface carries the accent. */
+/* Keep neutral ink for inactive rows and pair the active row with primary fill. */
 .mf-root .mf-tree .mf-tree-item,
-.mf-root .mf-tree .mf-tree-item--selected,
 .mf-root .mf-tree-actions .mf-button { color: var(--mf-on-surface) !important; --mf-icon-ink: var(--mf-on-surface); }
+.mf-root .mf-tree .mf-tree-item--selected { color: var(--mf-on-primary-fill, var(--mf-on-primary)) !important; --mf-icon-ink: var(--mf-on-primary-fill, var(--mf-on-primary)); }
 .mf-root .mf-tree .mf-tree-chevron,
 .mf-root .mf-tree .mf-tree-count { color: var(--mf-on-surface); }
+.mf-root .mf-tree .mf-tree-item--selected :is(.mf-tree-chevron, .mf-tree-count) { color: var(--mf-on-primary-fill, var(--mf-on-primary)); }
 
 .mf-tree-icon { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }

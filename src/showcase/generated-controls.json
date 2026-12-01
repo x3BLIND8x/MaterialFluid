@@ -1,0 +1,6610 @@
+{
+  "button": [
+    {
+      "name": "variant",
+      "type": "text | filled | tonal | outlined | ghost | danger | primary | secondary | tertiary | outline",
+      "description": [
+        "Material action treatment; previous color variants remain supported.",
+        "گونه ظاهری دکمه؛ نام‌های قبلی رنگ همچنان پشتیبانی می‌شوند."
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg | xs | xl | s | m | l",
+      "description": [
+        "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+        "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+      ]
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "emphasize",
+      "type": "boolean",
+      "description": [
+        "Standalone toggle behavior: paired Primary colors in both states, including Filled toggles. Available per ButtonGroup item.",
+        "رفتار تأکید فقط برای دکمه انتخابی مستقل، هر مورد گروه دکمه."
+      ]
+    },
+    {
+      "name": "expandOnSelect",
+      "type": "boolean",
+      "description": [
+        "Optionally widens the selected action without scaling its content. Also available per ButtonGroup item.",
+        "افزایش عرض دکمه انتخابی بدون تغییر اندازه محتوا؛ مستقل برای هر مورد گروه."
+      ]
+    },
+    {
+      "name": "iconPosition",
+      "type": "start | end",
+      "description": [
+        "Logical icon position, mirrored in RTL.",
+        "جای منطقی آیکون، مطابق جهت نوشتن."
+      ]
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "selected",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "defaultSelected",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "toggleOnClick",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "active",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "showProgress",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "indeterminate",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "progressLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "loadingText",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "description": [
+        "Disables activation and announces busy state.",
+        "جلوگیری از اجرا و اعلام وضعیت مشغول."
+      ]
+    },
+    {
+      "name": "success",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | end | top | bottom | none",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "icon-button": [
+    {
+      "name": "variant",
+      "type": "text | filled | tonal | outlined | ghost | danger | primary | secondary | tertiary | outline",
+      "description": [
+        "Material action treatment; previous color variants remain supported.",
+        "گونه ظاهری دکمه؛ نام‌های قبلی رنگ همچنان پشتیبانی می‌شوند."
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg | xs | xl | s | m | l",
+      "description": [
+        "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+        "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | end | top | bottom | none",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "emphasize",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "expandOnSelect",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "iconPosition",
+      "type": "start | end",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "selected",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "defaultSelected",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "toggleOnClick",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "active",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "showProgress",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "indeterminate",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "progressLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "loadingText",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "success",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "width",
+      "type": "narrow | default | wide",
+      "description": [
+        "Changes the surface width while preserving centered, fixed-size content.",
+        "عرض سطح را تغییر می‌دهد و محتوا در مرکز و با اندازه ثابت می‌ماند."
+      ]
+    },
+    {
+      "name": "selectedLabel",
+      "type": "string",
+      "description": [
+        "Optional accessible name for the selected action, such as Pause paired with Play.",
+        "نام اختیاری اقدام در حالت انتخاب‌شده؛ مانند مکث در کنار پخش."
+      ]
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": [
+        "Required accessible name.",
+        "نام دسترس‌پذیر الزامی."
+      ]
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "button-group": [
+    {
+      "name": "label",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg | xs | xl | s | m | l",
+      "description": [
+        "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+        "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+      ]
+    },
+    {
+      "name": "variant",
+      "type": "text | tonal | outlined | ghost | danger | secondary | tertiary | outline",
+      "description": [
+        "Group treatment; connected items inherit it.",
+        "گونه گروه؛ گزینه‌های متصل آن را به ارث می‌برند."
+      ]
+    },
+    {
+      "name": "kind",
+      "type": "standard | connected",
+      "description": [
+        "Standard spaced actions with authored neighbor expansion; Connected uses joined outer/inner corners and a 2px gap.",
+        "جدا با گسترش هنگام فشار یا پیوسته با گوشه‌های مشترک و فاصله ۲ پیکسل."
+      ]
+    },
+    {
+      "name": "selection",
+      "type": "none | single | multi",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "labels",
+      "type": "selected | always",
+      "description": [
+        "Items with an icon and text can reveal their label only when selected; accessible names remain present.",
+        "نمایش متن همراه آیکون فقط هنگام انتخاب با حفظ نام دسترس‌پذیر."
+      ]
+    },
+    {
+      "name": "orientation",
+      "type": "horizontal | vertical",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "align",
+      "type": "left | center | right",
+      "description": [
+        "Vertical content alignment; the group and all items always fill their parent width.",
+        "تراز محتوا در حالت عمودی با عرض کامل."
+      ]
+    },
+    {
+      "name": "density",
+      "type": "default | comfortable | compact",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "equalWidth",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "description": [
+        "Group disabled state preserves individually disabled buttons on enable.",
+        "غیرفعال‌سازی گروه با حفظ وضعیت مستقل دکمه‌ها؛ تأکید رفتار انتخاب است."
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | end | top | bottom | none",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "toggle-group": [
+    {
+      "name": "iconOnly",
+      "type": "boolean",
+      "description": [
+        "Option labels remain accessible when icons replace visible text.",
+        "عنوان هنگام نمایش فقط آیکون همچنان دسترس‌پذیر است."
+      ]
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "description": [
+        "Disable every option and omit the form value.",
+        "همه گزینه‌ها غیرفعال و مقدار از فرم حذف می‌شود."
+      ]
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "description": [
+        "Retain selection on repeat activation; false allows clearing. Does not force an initial choice or perform native constraint validation.",
+        "انتخاب را با کلیک دوباره حفظ می‌کند؛ false اجازه لغو می‌دهد. انتخاب اولیه اجباری نیست."
+      ]
+    },
+    {
+      "name": "orientation",
+      "type": "horizontal | vertical",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "equalWidth",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "align",
+      "type": "left | center | right",
+      "description": [
+        "Vertical content alignment; items reserve space for selected bold text.",
+        "تراز محتوای عمودی با رزرو فضای متن پررنگ."
+      ]
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "form",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+        "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | end | top | bottom | none",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "split-button": [
+    {
+      "name": "size",
+      "type": "sm | md | lg | xs | xl | s | m | l",
+      "description": [
+        "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+        "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+      ]
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "menuLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "trailingLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "groupLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "expanded",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "defaultExpanded",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "variant",
+      "type": "text | filled | tonal | outlined | ghost | danger | primary | secondary | tertiary | outline",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | end | top | bottom | none",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "emphasize",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "expandOnSelect",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "iconPosition",
+      "type": "start | end",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "selected",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "defaultSelected",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "toggleOnClick",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "active",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "showProgress",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "indeterminate",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "progressLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "loadingText",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "success",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "autoFlip",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "layer",
+      "type": "top | default",
+      "description": [
+        "Optional native top-layer menu; default uses the shared portal.",
+        "منوی اختیاری در لایه بالایی؛ پیش‌فرض پرتال مشترک است."
+      ]
+    }
+  ],
+  "fab": [
+    {
+      "name": "size",
+      "type": "sm | md | lg | xs | xl | s | m | l | default | medium | large",
+      "description": [
+        "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+        "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+      ]
+    },
+    {
+      "name": "color",
+      "type": "primary | secondary | tertiary | primary-container | secondary-container | tertiary-container",
+      "description": [
+        "Primary and Secondary paired fills, each with an explicit container treatment. Uses the active theme engine.",
+        "رنگ‌های اصلی و ثانویه جفت‌شده از موتور رنگ فعال."
+      ]
+    },
+    {
+      "name": "placement",
+      "type": "none | top-start | top-end | bottom-start | bottom-end",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "position",
+      "type": "top-right | top-left | bottom-right | bottom-left",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | end | top | bottom | none",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "emphasize",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "expandOnSelect",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "iconPosition",
+      "type": "start | end",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "selected",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "defaultSelected",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "toggleOnClick",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "active",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "showProgress",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "indeterminate",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "progressLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "loadingText",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "description": [
+        "Disables activation and announces the busy state.",
+        "جلوگیری از اجرا و اعلام وضعیت مشغول."
+      ]
+    },
+    {
+      "name": "success",
+      "type": "boolean",
+      "description": [
+        "On a false-to-true change, plays a centered confirmation ripple and press spring.",
+        "با تغییر از نادرست به درست، موج تأیید مرکزی و فنر فشردن را اجرا می‌کند."
+      ]
+    }
+  ],
+  "extended-fab": [
+    {
+      "name": "size",
+      "type": "medium | large | small",
+      "description": [
+        "Control size.",
+        "اندازه دکمه."
+      ]
+    },
+    {
+      "name": "variant",
+      "type": "primary | secondary | tertiary | primary-container | secondary-container | tertiary-container",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "color",
+      "type": "primary | secondary | tertiary | primary-container | secondary-container | tertiary-container",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "width",
+      "type": "fixed | fluid",
+      "description": [
+        "Width behavior.",
+        "رفتار عرض."
+      ]
+    },
+    {
+      "name": "placement",
+      "type": "none | top-start | top-end | bottom-start | bottom-end",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "position",
+      "type": "top-right | top-left | bottom-right | bottom-left",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "collapseOnScroll",
+      "type": "boolean",
+      "description": [
+        "Collapse while scrolling.",
+        "هنگام پیمایش جمع می‌شود."
+      ]
+    },
+    {
+      "name": "collapsed",
+      "type": "boolean",
+      "description": [
+        "Show the compact icon state.",
+        "حالت فشرده آیکون را نشان می‌دهد."
+      ]
+    },
+    {
+      "name": "defaultCollapsed",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | end | top | bottom | none",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "emphasize",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "expandOnSelect",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "iconPosition",
+      "type": "start | end",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "selected",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "defaultSelected",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "toggleOnClick",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "active",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "showProgress",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "indeterminate",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "progressLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "loadingText",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "success",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "fab-menu": [
+    {
+      "name": "label",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "color",
+      "type": "primary | secondary | tertiary",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg | xs | xl | s | m | l | default | medium | large",
+      "description": [
+        "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+        "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+      ]
+    },
+    {
+      "name": "variant",
+      "type": "filled | tonal | outlined | ghost | danger | primary | secondary | tertiary | outline",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "presentation",
+      "type": "menu | auto | list",
+      "description": [
+        "Always opens the chip-like action list. Legacy auto/menu values resolve to list. The list chooses available space above or below the FAB.",
+        "همیشه فهرست اقدام‌های چیپ‌مانند باز می‌شود؛ مقدارهای قدیمی نیز به فهرست تبدیل می‌شوند و جای کافی بالا یا پایین انتخاب می‌شود."
+      ]
+    },
+    {
+      "name": "placement",
+      "type": "none | bottom-start | bottom-end",
+      "description": [
+        "Logical corners of the positioned container: 16px inset, 24px from 1200px. Start/end mirror RTL.",
+        "گوشه منطقی ظرف با فاصله ۱۶ یا ۲۴ پیکسل مطابق جهت نوشتار."
+      ]
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "active",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "autoFlip",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "layer",
+      "type": "top | default",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "chips": [
+    {
+      "name": "selection",
+      "type": "single | multiple",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "form",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "variant",
+      "type": "filled | tonal | outlined | ghost | danger | primary | secondary | tertiary | outline",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+        "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | end",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "align",
+      "type": "left | center | right",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "vertical",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "multiSelect",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "selectionRequired",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "scrollable",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "chip": [
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "type",
+      "type": "assist | filter | input | suggestion",
+      "description": [
+        "Chip behavior.",
+        "رفتار تراشه."
+      ]
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": [
+        "Visible label.",
+        "برچسب نمایان."
+      ]
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "selected",
+      "type": "boolean",
+      "description": [
+        "Selected state.",
+        "وضعیت انتخاب."
+      ]
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "description": [
+        "Disable the chip.",
+        "تراشه را غیرفعال می‌کند."
+      ]
+    },
+    {
+      "name": "removeLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "trailingLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "trailingMenu",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "draggable",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "autoFlip",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "layer",
+      "type": "top | default",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "checkbox": [
+    {
+      "name": "labelPosition",
+      "type": "start | end",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "error",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "indeterminate",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+        "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+      ]
+    }
+  ],
+  "checkbox-group": [
+    {
+      "name": "collapsible",
+      "type": "boolean",
+      "description": [
+        "Allow the group to collapse.",
+        "امکان جمع شدن گروه."
+      ]
+    },
+    {
+      "name": "expanded",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "defaultExpanded",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "Control size.",
+        "اندازه کنترل."
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | end",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "error",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "date-picker": [
+    {
+      "name": "presentation",
+      "type": "button | field",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "openOnFieldClick",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "supportingText",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "min",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "max",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "form",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+        "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | top | none",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "selectionMode",
+      "type": "single | multiple | range",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "variant",
+      "type": "docked | modal | fullscreen",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "gregorian | persian | buddhist | hebrew | ethiopic | hijri",
+      "description": [
+        "Optional calendar override.",
+        "تغییر اختیاری تقویم."
+      ]
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "dateFormat",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "initialView",
+      "type": "day | month | year",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "allowInput",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "readOnly",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "closeOnSelect",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "menu": [
+    {
+      "name": "embedded",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "modal",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "variant",
+      "type": "filled | tonal | outlined | ghost | danger | primary | secondary | tertiary | outline | vertical | baseline",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "color",
+      "type": "standard | vibrant",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "position",
+      "type": "top | bottom | left | right | top-start | top-end | bottom-start | bottom-end | right-start | right-end | left-start | left-end",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "offset",
+      "type": "number",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "visible",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "manualOpen",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "closeOnSelect",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "closeOnClickOutside",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "closeOnEscape",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "closeOnResize",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "openSubmenuOnHover",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "width",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "maxHeight",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "listbox",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "dense",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "side",
+      "type": "top | bottom | left | right",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "align",
+      "type": "start | end | center",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "sideOffset",
+      "type": "number",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "focusFirst",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "selected",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+        "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | end | top | bottom | none",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "autoFlip",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "layer",
+      "type": "top | default",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "radio-group": [
+    {
+      "name": "labelPosition",
+      "type": "start | end",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "labelBefore",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "direction",
+      "type": "horizontal | vertical",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "form",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+        "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+      ]
+    }
+  ],
+  "radios": [
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "Control size.",
+        "اندازه کنترل."
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | end",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "form",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": [
+        "Group label.",
+        "برچسب گروه."
+      ]
+    },
+    {
+      "name": "labelBefore",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "direction",
+      "type": "horizontal | vertical",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "search-field": [
+    {
+      "name": "label",
+      "type": "string",
+      "description": [
+        "Visible field label.",
+        "برچسب قابل مشاهده."
+      ]
+    },
+    {
+      "name": "validate",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "countrySelect",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "prefixText",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "suffixText",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "trailingIconLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "density",
+      "type": "default | compact",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "readonly",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "autocomplete",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "noAsterisk",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "showCount",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "valueOverlayActive",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+        "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | top | none",
+      "description": [
+        "Visible label placement (default top); none hides the label while preserving its accessible name.",
+        "جای برچسب بالا یا ابتدا است؛ مقدار هدف همیشه برچسب بالا دارد."
+      ]
+    }
+  ],
+  "search": [
+    {
+      "name": "virtualized",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": [
+        "Accessible field label.",
+        "برچسب دسترس‌پذیر فیلد."
+      ]
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "description": [
+        "Input placeholder.",
+        "متن راهنمای ورودی."
+      ]
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "initialState",
+      "type": "view | bar",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "viewMode",
+      "type": "docked | fullscreen",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "description": [
+        "Disable input.",
+        "ورودی را غیرفعال می‌کند."
+      ]
+    },
+    {
+      "name": "showClearButton",
+      "type": "boolean",
+      "description": [
+        "Show the clear action.",
+        "دکمه پاک کردن را نمایش می‌دهد."
+      ]
+    },
+    {
+      "name": "expandOnFocus",
+      "type": "boolean",
+      "description": [
+        "Expand when focused.",
+        "با تمرکز باز می‌شود."
+      ]
+    },
+    {
+      "name": "collapseOnBlur",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "minWidth",
+      "type": "number",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "maxWidth",
+      "type": "number",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | top | none",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "select": [
+    {
+      "name": "virtualized",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "density",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "form",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "placement",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+        "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | top | none",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "autoFlip",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "layer",
+      "type": "top | default",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "slider": [
+    {
+      "name": "label",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "range",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "secondValue",
+      "type": "number",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "defaultSecondValue",
+      "type": "number",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "md | lg | xl",
+      "description": [
+        "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+        "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | end | top",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "iconPosition",
+      "type": "start | end",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "color",
+      "type": "primary | secondary | tertiary | error",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "centered",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "ticks",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "topToBottom",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "snapToSteps",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "showValue",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "mode",
+      "type": "continuous | stepped",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "switch": [
+    {
+      "name": "labelPosition",
+      "type": "start | end",
+      "description": [
+        "Logical label placement; defaults to the existing end placement and mirrors RTL.",
+        "جای برچسب با پشتیبانی از راست‌به‌چپ."
+      ]
+    },
+    {
+      "name": "checked",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "defaultChecked",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "supportingText",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "error",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+        "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+      ]
+    }
+  ],
+  "text-field": [
+    {
+      "name": "label",
+      "type": "string",
+      "description": [
+        "Visible field label.",
+        "برچسب قابل مشاهده."
+      ]
+    },
+    {
+      "name": "showCount",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+        "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | top | none",
+      "description": [
+        "Visible label placement (default top); none hides the label while preserving its accessible name.",
+        "جای برچسب بالا یا ابتدا است؛ مقدار هدف همیشه برچسب بالا دارد."
+      ]
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "density",
+      "type": "default | compact",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "prefixText",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "suffixText",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "trailingIconLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "readonly",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "autocomplete",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "noAsterisk",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "multiline",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "time-picker": [
+    {
+      "name": "type",
+      "type": "input | time | dial",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "format",
+      "type": "12h | 24h",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "orientation",
+      "type": "horizontal | vertical",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "presentation",
+      "type": "dialog | field",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "showSeconds",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "minTime",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "maxTime",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "minuteStep",
+      "type": "number",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "secondStep",
+      "type": "number",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "cancelText",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "confirmText",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+        "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | top | none",
+      "description": [
+        "Visible label placement (default top); none hides the label while preserving its accessible name.",
+        "جای برچسب بالا یا ابتدا است؛ مقدار هدف همیشه برچسب بالا دارد."
+      ]
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": [
+        "Visible field label.",
+        "برچسب قابل مشاهده."
+      ]
+    },
+    {
+      "name": "density",
+      "type": "default | compact",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "validate",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "countrySelect",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "prefixText",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "suffixText",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "trailingIconLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "readonly",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "autocomplete",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "noAsterisk",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "showCount",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "valueOverlayActive",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "combobox": [
+    {
+      "name": "value",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "allowCustom",
+      "type": "boolean",
+      "description": [
+        "Allow custom values",
+        "مقدار دلخواه"
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "Size",
+        "اندازه"
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | top | none",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": [
+        "Label",
+        "برچسب"
+      ]
+    },
+    {
+      "name": "density",
+      "type": "default | compact",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "validate",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "countrySelect",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "prefixText",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "suffixText",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "trailingIconLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "readonly",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "autocomplete",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "noAsterisk",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "showCount",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "valueOverlayActive",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "autoFlip",
+      "type": "boolean",
+      "description": [
+        "Automatic placement",
+        "جای‌گذاری خودکار"
+      ]
+    },
+    {
+      "name": "layer",
+      "type": "top | default",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "multi-select": [
+    {
+      "name": "label",
+      "type": "string",
+      "description": [
+        "Label",
+        "برچسب"
+      ]
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "description": [
+        "Disabled",
+        "غیرفعال"
+      ]
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "description": [
+        "Placeholder",
+        "متن راهنما"
+      ]
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "form",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "Size",
+        "اندازه"
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | top | none",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "autoFlip",
+      "type": "boolean",
+      "description": [
+        "Automatic placement",
+        "جای‌گذاری خودکار"
+      ]
+    },
+    {
+      "name": "layer",
+      "type": "top | default",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "otp-input": [
+    {
+      "name": "label",
+      "type": "string",
+      "description": [
+        "Label",
+        "برچسب"
+      ]
+    },
+    {
+      "name": "length",
+      "type": "number",
+      "description": [
+        "Code length",
+        "تعداد رقم"
+      ]
+    },
+    {
+      "name": "success",
+      "type": "boolean",
+      "description": [
+        "Success",
+        "موفق"
+      ]
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "description": [
+        "Disabled",
+        "غیرفعال"
+      ]
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "form",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "Size",
+        "اندازه"
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | top | none",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "file-input": [
+    {
+      "name": "labelPosition",
+      "type": "start | top | none",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": [
+        "Label",
+        "برچسب"
+      ]
+    },
+    {
+      "name": "density",
+      "type": "default | compact",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "validate",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "countrySelect",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "prefixText",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "suffixText",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "trailingIconLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "readonly",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "autocomplete",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "noAsterisk",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "showCount",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "Size",
+        "اندازه"
+      ]
+    },
+    {
+      "name": "maxFiles",
+      "type": "number",
+      "description": [
+        "Maximum files",
+        "بیشینه فایل"
+      ]
+    }
+  ],
+  "breadcrumb": [
+    {
+      "name": "label",
+      "type": "string",
+      "description": [
+        "Accessible name of the navigation landmark, not a visible heading. Localize it and distinguish multiple breadcrumb trails on one page.",
+        "نام دسترس‌پذیر ناحیه پیمایش است، نه عنوان دیداری؛ آن را ترجمه کنید و برای مسیرهای متعدد نام متمایز بدهید."
+      ]
+    },
+    {
+      "name": "pill",
+      "type": "boolean",
+      "description": [
+        "Give only parent items a rounded tonal surface. The final item (current page) stays plain, even when it has href. Separators remain outside the pills.",
+        "فقط والدها سطح رنگی کپسولی دارند؛ بخش آخر، حتی با پیوند، ساده می‌ماند. جداکننده‌ها بیرون کپسول هستند."
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | end | top | bottom | none",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "variant",
+      "type": "filled | tonal | outlined | ghost | danger | primary | secondary | tertiary | outline",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+        "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+      ]
+    }
+  ],
+  "sidebar": [
+    {
+      "name": "variant",
+      "type": "sidebar | floating | inset",
+      "description": [
+        "Layout of the navigation and the full adjacent workspace.",
+        "چیدمان پیمایش و تمام فضای کاری مجاور."
+      ]
+    },
+    {
+      "name": "collapsed",
+      "type": "boolean",
+      "description": [
+        "Controls the collapsed state.",
+        "وضعیت جمع‌شده را کنترل می‌کند."
+      ]
+    },
+    {
+      "name": "defaultCollapsed",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "icon | none | offcanvas",
+      "description": [
+        "How the navigation collapses.",
+        "روش جمع شدن پیمایش."
+      ]
+    },
+    {
+      "name": "side",
+      "type": "start | end",
+      "description": [
+        "Logical edge of the navigation panel.",
+        "لبه منطقی پنل پیمایش."
+      ]
+    },
+    {
+      "name": "keyboardShortcut",
+      "type": "boolean",
+      "description": [
+        "Enable Ctrl+B or Command+B to toggle the panel.",
+        "کلید Ctrl+B یا Command+B برای تغییر وضعیت پنل."
+      ]
+    }
+  ],
+  "navigation-bar": [
+    {
+      "name": "value",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "itemLayout",
+      "type": "horizontal | vertical | auto",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "selectionId",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | end | top | bottom | none",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "variant",
+      "type": "filled | tonal | outlined | ghost | danger | primary | secondary | tertiary | outline",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+        "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+      ]
+    }
+  ],
+  "navigation-drawer": [
+    {
+      "name": "value",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "variant",
+      "type": "filled | tonal | outlined | ghost | danger | primary | secondary | tertiary | outline | standard | modal",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "position",
+      "type": "start | end",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "dismissible",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "headline",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "dense",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "selectionId",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+        "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | end | top | bottom | none",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "navigation-rail": [
+    {
+      "name": "value",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "selectionId",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "expanded",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "defaultExpanded",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "layout",
+      "type": "standard | modal",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "hideWhenCollapsed",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "expandedWidth",
+      "type": "number",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "showToggle",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "expandLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "collapseLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | end | top | bottom | none",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "variant",
+      "type": "filled | tonal | outlined | ghost | danger | primary | secondary | tertiary | outline",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+        "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+      ]
+    }
+  ],
+  "side-navigation": [
+    {
+      "name": "value",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": [
+        "Accessible navigation label.",
+        "برچسب دسترس‌پذیر پیمایش."
+      ]
+    },
+    {
+      "name": "selectionId",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | end | top | bottom | none",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "variant",
+      "type": "filled | tonal | outlined | ghost | danger | primary | secondary | tertiary | outline",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "Control size.",
+        "اندازه کنترل."
+      ]
+    }
+  ],
+  "pagination": [
+    {
+      "name": "page",
+      "type": "number",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "defaultPage",
+      "type": "number",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "totalPages",
+      "type": "number",
+      "description": [
+        "Total number of pages.",
+        "تعداد کل صفحات."
+      ]
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "siblingCount",
+      "type": "number",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "boundaryCount",
+      "type": "number",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "showFirstLast",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "hideWhenSinglePage",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | end | top | bottom | none",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "variant",
+      "type": "filled | tonal | outlined | ghost | danger | primary | secondary | tertiary | outline",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+        "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+      ]
+    }
+  ],
+  "tabs": [
+    {
+      "name": "variant",
+      "type": "ghost | primary | cards",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "autoActivate",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "scrollable",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "orientation",
+      "type": "horizontal | vertical",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+        "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | end | top | bottom | none",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "selectionId",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "groupId",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "toolbar": [
+    {
+      "name": "label",
+      "type": "string",
+      "description": [
+        "Accessible name of this action group.",
+        "نام دسترس‌پذیر گروه ابزارها."
+      ]
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "variant",
+      "type": "filled | tonal | outlined | ghost | danger | primary | secondary | tertiary | outline | docked | floating",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "color",
+      "type": "standard | vibrant",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "orientation",
+      "type": "horizontal | vertical",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "placement",
+      "type": "start | end | top | bottom | none",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "arrangement",
+      "type": "start | center | spread",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "fabPosition",
+      "type": "start | end",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "overflowLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "scrollBehavior",
+      "type": "none | collapse | exit",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "scrollThreshold",
+      "type": "number",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+        "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | end | top | bottom | none",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "top-app-bar": [
+    {
+      "name": "type",
+      "type": "center | medium | large | small",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "titleAlignment",
+      "type": "start | center",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "scrollable",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "compressible",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "scrollThreshold",
+      "type": "number",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "noScroll",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "noCompress",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "tag",
+      "type": "div | nav | header | section",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | end | top | bottom | none",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "variant",
+      "type": "filled | tonal | outlined | ghost | danger | primary | secondary | tertiary | outline",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+        "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+      ]
+    }
+  ],
+  "stepper": [
+    {
+      "name": "allowNavigation",
+      "type": "boolean",
+      "description": [
+        "Allow navigation",
+        "اجازه پیمایش"
+      ]
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": [
+        "Label",
+        "برچسب"
+      ]
+    },
+    {
+      "name": "selectionId",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | end | top | bottom | none",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "variant",
+      "type": "filled | tonal | outlined | ghost | danger | primary | secondary | tertiary | outline",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "Size",
+        "اندازه"
+      ]
+    }
+  ],
+  "tree": [
+    {
+      "name": "virtualized",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": [
+        "Label",
+        "برچسب"
+      ]
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "selectBranches",
+      "type": "boolean",
+      "description": [
+        "Select branches",
+        "انتخاب شاخه‌ها"
+      ]
+    },
+    {
+      "name": "iconMode",
+      "type": "none | all | parents",
+      "description": [
+        "Icons",
+        "آیکون‌ها"
+      ]
+    },
+    {
+      "name": "showExpandControls",
+      "type": "boolean",
+      "description": [
+        "Expand all controls",
+        "کنترل گسترش همه"
+      ]
+    },
+    {
+      "name": "expandAllLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "collapseAllLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | end | top | bottom | none",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "variant",
+      "type": "filled | tonal | outlined | ghost | danger | primary | secondary | tertiary | outline",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "Size",
+        "اندازه"
+      ]
+    }
+  ],
+  "table-of-contents": [
+    {
+      "name": "iconMode",
+      "type": "none | all | parents",
+      "description": [
+        "Icons",
+        "آیکون‌ها"
+      ]
+    },
+    {
+      "name": "variant",
+      "type": "filled | tonal | outlined | ghost | danger | primary | secondary | tertiary | outline",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "Size",
+        "اندازه"
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | end | top | bottom | none",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": [
+        "Label",
+        "برچسب"
+      ]
+    },
+    {
+      "name": "selectionId",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "accordion": [
+    {
+      "name": "labelPosition",
+      "type": "start | end | top | bottom | none",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "variant",
+      "type": "filled | tonal | outlined | ghost | danger | primary | secondary | tertiary | outline",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+        "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+      ]
+    },
+    {
+      "name": "type",
+      "type": "single | multiple",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "avatar": [
+    {
+      "name": "name",
+      "type": "string",
+      "description": [
+        "Accessible name and initials fallback.",
+        "نام دسترس‌پذیر و حروف جایگزین."
+      ]
+    },
+    {
+      "name": "tooltipText",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "color",
+      "type": "blue | teal | green | amber | rose | violet",
+      "description": [
+        "Optional identity color; otherwise chosen from the name, independently of the accent seed.",
+        "رنگ اختیاری نمایه؛ در حالت پیش‌فرض از نام و مستقل از رنگ اصلی انتخاب می‌شود."
+      ]
+    },
+    {
+      "name": "src",
+      "type": "string",
+      "description": [
+        "Optional image URL.",
+        "نشانی اختیاری تصویر."
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+        "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | end | top | bottom | none",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "variant",
+      "type": "filled | tonal | outlined | ghost | danger | primary | secondary | tertiary | outline",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "avatar-group": [
+    {
+      "name": "label",
+      "type": "string",
+      "description": [
+        "Accessible group label.",
+        "برچسب دسترس‌پذیر گروه."
+      ]
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "description": [
+        "Maximum visible avatars.",
+        "بیشترین تعداد تصویر قابل نمایش."
+      ]
+    },
+    {
+      "name": "hover",
+      "type": "boolean",
+      "description": [
+        "Enable hover interaction.",
+        "تعامل اشاره‌گر را فعال می‌کند."
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | end | top | bottom | none",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "variant",
+      "type": "filled | tonal | outlined | ghost | danger | primary | secondary | tertiary | outline",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "bottom-sheet": [
+    {
+      "name": "variant",
+      "type": "filled | tonal | outlined | ghost | danger | primary | secondary | tertiary | outline | standard | modal",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "modal",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "noDragHandle",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "peekHeight",
+      "type": "number",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "maxWidth",
+      "type": "number",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "initialState",
+      "type": "hidden | expanded | partial",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "state",
+      "type": "hidden | expanded | partial",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "closeOnScrimClick",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "closeOnEscape",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "noCloseOnScrimClick",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "noCloseOnEscape",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+        "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | end | top | bottom | none",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "motionScale",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "motionFromBottom",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "card": [
+    {
+      "name": "variant",
+      "type": "filled | tonal | outlined | ghost | danger | primary | secondary | tertiary | outline",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "clickable",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "promoteChildActions",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "actionsAlign",
+      "type": "start | end | center | space-between",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+        "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | end | top | bottom | none",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "card-expandable": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "description": [
+        "Whether the content is expanded.",
+        "باز بودن محتوا."
+      ]
+    }
+  ],
+  "carousel": [
+    {
+      "name": "label",
+      "type": "string",
+      "description": [
+        "Accessible name of the collection.",
+        "نام دسترس‌پذیر مجموعه."
+      ]
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "orientation",
+      "type": "horizontal | vertical",
+      "description": [
+        "Scroll and arrow-key direction.",
+        "جهت حرکت و کلیدهای پیمایش."
+      ]
+    },
+    {
+      "name": "variant",
+      "type": "multi-browse | uncontained | hero | hero-center | full-screen",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "itemWidth",
+      "type": "number",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "padding",
+      "type": "number",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "cornerRadius",
+      "type": "number",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "snap",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "wheel",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "initialSlide",
+      "type": "number",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "code-block": [
+    {
+      "name": "code",
+      "type": "string",
+      "description": [
+        "Source to display and copy.",
+        "کد برای نمایش و کپی."
+      ]
+    },
+    {
+      "name": "language",
+      "type": "string",
+      "description": [
+        "Displayed language caption.",
+        "عنوان زبان کد."
+      ]
+    },
+    {
+      "name": "filename",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "lineNumbers",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "startLine",
+      "type": "number",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "wrap",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "copyable",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "highlight",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "dialog": [
+    {
+      "name": "size",
+      "type": "sm | md | lg | medium | large | small | fullscreen | fullwidth",
+      "description": [
+        "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+        "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+      ]
+    },
+    {
+      "name": "content",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "animation",
+      "type": "scale | slide-up | slide-down | fade",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "footerAlignment",
+      "type": "left | center | right | space-between",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "closeButton",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "closeOnOverlayClick",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "closeOnEscape",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "modal",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "autofocus",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "trapFocus",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "zIndex",
+      "type": "number",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "variant",
+      "type": "filled | tonal | outlined | ghost | danger | primary | secondary | tertiary | outline",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | end | top | bottom | none",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "motionScale",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "motionFromBottom",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "divider": [
+    {
+      "name": "variant",
+      "type": "filled | tonal | outlined | ghost | danger | primary | secondary | tertiary | outline | inset | full-width | middle-inset",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "decorative",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+        "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | end | top | bottom | none",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "orientation",
+      "type": "horizontal | vertical",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "insetStart",
+      "type": "number",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "insetEnd",
+      "type": "number",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "thickness",
+      "type": "number",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "list": [
+    {
+      "name": "virtualized",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "variant",
+      "type": "filled | tonal | outlined | ghost | danger | primary | secondary | tertiary | outline | standard | segmented",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "selection",
+      "type": "none | single | multi | multiple",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "trackSelection",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "multiSelect",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+        "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | end | top | bottom | none",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "side-sheet": [
+    {
+      "name": "variant",
+      "type": "filled | tonal | outlined | ghost | danger | primary | secondary | tertiary | outline | standard | modal",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "modal",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "position",
+      "type": "start | end",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "width",
+      "type": "number",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "maxWidth",
+      "type": "number",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "closeButton",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "noCloseButton",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "closeOnScrimClick",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "noCloseOnScrimClick",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "noCloseOnEscape",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg | medium | large | small | fullscreen | fullwidth",
+      "description": [
+        "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+        "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | end | top | bottom | none",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "closeOnEscape",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "side",
+      "type": "start | end",
+      "description": [
+        "Logical viewport edge; follows reading direction.",
+        "لبه منطقی صفحه مطابق جهت نوشتار."
+      ]
+    },
+    {
+      "name": "zIndex",
+      "type": "number",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "motionScale",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "motionFromBottom",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "animation",
+      "type": "scale | slide-up | slide-down | fade",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "footerAlignment",
+      "type": "left | center | right | space-between",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "closeOnOverlayClick",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "autofocus",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "trapFocus",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "table": [
+    {
+      "name": "draggable",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "searchable",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "paginated",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "pageSize",
+      "type": "number",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "caption",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "stripe",
+      "type": "none | rows | columns",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "presentation",
+      "type": "segmented | simple",
+      "description": [
+        "Choose a rounded table outline or individually rounded cells.",
+        "انتخاب قاب گرد جدول یا سلول‌های جداگانه با گوشه‌های گرد."
+      ]
+    },
+    {
+      "name": "autoSize",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "selectable",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "filterable",
+      "type": "boolean",
+      "description": [
+        "Enable per-column text and value filters.",
+        "فعال کردن فیلتر متن و مقدار برای هر ستون."
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | end | top | bottom | none",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "variant",
+      "type": "filled | tonal | outlined | ghost | danger | primary | secondary | tertiary | outline",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+        "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+      ]
+    }
+  ],
+  "card-group": [
+    {
+      "name": "name",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "description": [
+        "Disabled",
+        "غیرفعال"
+      ]
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "description": [
+        "Required",
+        "الزامی"
+      ]
+    },
+    {
+      "name": "variant",
+      "type": "filled | tonal | outlined | ghost | danger | primary | secondary | tertiary | outline",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "Size",
+        "اندازه"
+      ]
+    },
+    {
+      "name": "selectionMode",
+      "type": "single | multiple",
+      "description": [
+        "Selection",
+        "انتخاب"
+      ]
+    }
+  ],
+  "drawer": [
+    {
+      "name": "side",
+      "type": "start | end",
+      "description": [
+        "Side",
+        "لبه"
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg | medium | large | small | fullscreen | fullwidth",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "content",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "animation",
+      "type": "scale | slide-up | slide-down | fade",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "footerAlignment",
+      "type": "left | center | right | space-between",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "closeButton",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "closeOnOverlayClick",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "closeOnEscape",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "modal",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "autofocus",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "trapFocus",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "zIndex",
+      "type": "number",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "variant",
+      "type": "filled | tonal | outlined | ghost | danger | primary | secondary | tertiary | outline",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | end | top | bottom | none",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "description": [
+        "Open",
+        "باز"
+      ]
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "motionScale",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "motionFromBottom",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "alert": [
+    {
+      "name": "title",
+      "type": "string",
+      "description": [
+        "Feedback heading.",
+        "عنوان بازخورد."
+      ]
+    },
+    {
+      "name": "tone",
+      "type": "success | error | info | warning",
+      "description": [
+        "Message urgency.",
+        "اهمیت پیام."
+      ]
+    },
+    {
+      "name": "variant",
+      "type": "tonal | outlined",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "dismissible",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "notification-center": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "badge": [
+    {
+      "name": "variant",
+      "type": "filled | tonal | outlined | ghost | danger | primary | secondary | tertiary | outline | large | small",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "color",
+      "type": "success | primary | secondary | error | blue | teal | green | amber | rose | violet | info | warning",
+      "description": [
+        "Optional paired color from the shared miscellaneous palette.",
+        "رنگ اختیاری از جفت‌رنگ‌های پالت مشترک متفرقه."
+      ]
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "visible",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "placement",
+      "type": "inside | overlap | outside",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+        "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | end | top | bottom | none",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "presentation",
+      "type": "label | dot",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "tone",
+      "type": "success | primary | error | info | warning | neutral",
+      "description": [
+        "Semantic treatment.",
+        "ظاهر معنایی."
+      ]
+    }
+  ],
+  "loading": [
+    {
+      "name": "size",
+      "type": "number",
+      "description": [
+        "Indicator size in pixels.",
+        "اندازه نشانگر بر حسب پیکسل."
+      ]
+    },
+    {
+      "name": "contained",
+      "type": "boolean",
+      "description": [
+        "Show the indicator in a container.",
+        "نشانگر را درون یک محفظه نمایش می‌دهد."
+      ]
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "description": [
+        "Optional determinate progress between 0 and 1.",
+        "مقدار پیشرفت اختیاری بین ۰ و ۱."
+      ]
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": [
+        "Accessible label for the loading indicator.",
+        "برچسب دسترس‌پذیر برای نشانگر بارگیری."
+      ]
+    }
+  ],
+  "progress": [
+    {
+      "name": "label",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "ariaLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "variant",
+      "type": "filled | tonal | outlined | ghost | danger | primary | secondary | tertiary | outline | linear | circular",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | end | top | bottom | none",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "description": [
+        "Omit when progress is unknown.",
+        "برای پیشرفت نامعلوم حذف شود."
+      ]
+    },
+    {
+      "name": "presentation",
+      "type": "segmented | wavy",
+      "description": [
+        "Continuous or segmented waves; either supports optional showStatus, status and remaining.",
+        "موج متحرک، بخش‌بندی یا ردیف وضعیت با درصد و زمان باقی‌مانده اختیاری."
+      ]
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "description": [
+        "Maximum value; default 100.",
+        "بیشینه؛ پیش‌فرض ۱۰۰."
+      ]
+    },
+    {
+      "name": "showStatus",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "indeterminate",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "shape",
+      "type": "flat | wavy",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "buffer",
+      "type": "number",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "showLabel",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "showStopIndicator",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "snackbar": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "description": [
+        "Message text.",
+        "متن پیام."
+      ]
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "dismissible",
+      "type": "boolean",
+      "description": [
+        "Show a dismiss action.",
+        "دکمه بستن را نمایش می‌دهد."
+      ]
+    },
+    {
+      "name": "closeLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "position",
+      "type": "start | end | center",
+      "description": [
+        "Logical position.",
+        "موقعیت منطقی."
+      ]
+    },
+    {
+      "name": "queueBehavior",
+      "type": "queue | replace",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "toast": [
+    {
+      "name": "position",
+      "type": "top-right | top-left | bottom-right | bottom-left | top-center | bottom-center",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "dismissible",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "closeLabel",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | end | top | bottom | none",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "variant",
+      "type": "filled | tonal | outlined | ghost | danger | primary | secondary | tertiary | outline",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+        "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+      ]
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "description": [
+        "Auto-dismiss delay in milliseconds.",
+        "زمان بسته شدن خودکار به میلی‌ثانیه."
+      ]
+    }
+  ],
+  "tooltip": [
+    {
+      "name": "for",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "side",
+      "type": "top | bottom | left | right",
+      "description": [
+        "Preferred side of the target.",
+        "سمت ترجیحی راهنما."
+      ]
+    },
+    {
+      "name": "variant",
+      "type": "default | plain | rich",
+      "description": [
+        "Tooltip presentation.",
+        "نمایش راهنما."
+      ]
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "description": [
+        "Tooltip text.",
+        "متن راهنما."
+      ]
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "shortcut",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "position",
+      "type": "top | bottom | left | right | top-start | top-end | bottom-start | bottom-end | right-start | right-end | left-start | left-end",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "visible",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "showOnHover",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "showOnFocus",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "zIndex",
+      "type": "number",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "showDelay",
+      "type": "number",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "hideDelay",
+      "type": "number",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "skeleton": [
+    {
+      "name": "rounded",
+      "type": "boolean",
+      "description": [
+        "Rounded",
+        "گرد"
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | end | top | bottom | none",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "variant",
+      "type": "filled | tonal | outlined | ghost | danger | primary | secondary | tertiary | outline",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "sm | md | lg",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "animated-icon": [
+    {
+      "name": "animated",
+      "type": "boolean",
+      "description": [
+        "Animate",
+        "پویانمایی"
+      ]
+    },
+    {
+      "name": "animateOnMount",
+      "type": "boolean",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "active",
+      "type": "boolean",
+      "description": [
+        "Active",
+        "فعال"
+      ]
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": [
+        "Label",
+        "برچسب"
+      ]
+    },
+    {
+      "name": "variant",
+      "type": "filled | tonal | outlined | ghost | danger | primary | secondary | tertiary | outline",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "type": "start | end | top | bottom | none",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "icon-swap": [
+    {
+      "name": "identity",
+      "type": "string",
+      "description": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "description": [
+        "Size of the icon slot.",
+        "اندازه فضای آیکون."
+      ]
+    }
+  ],
+  "rolling-number": [
+    {
+      "name": "value",
+      "type": "number",
+      "description": [
+        "Number to display.",
+        "عدد قابل نمایش."
+      ]
+    }
+  ],
+  "morphing-label": [
+    {
+      "name": "text",
+      "type": "string",
+      "description": [
+        "Text to display.",
+        "متن قابل نمایش."
+      ]
+    },
+    {
+      "name": "animated",
+      "type": "boolean",
+      "description": [
+        "Animate text changes.",
+        "تغییر متن را متحرک می‌کند."
+      ]
+    },
+    {
+      "name": "fade",
+      "type": "number",
+      "description": [
+        "",
+        ""
+      ]
+    }
+  ]
+}

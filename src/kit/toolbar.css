@@ -51,3 +51,5 @@
 .mf-root .mf-toolbar.mf-scale--sm .mf-toolbar-bar {padding:6px;}
 .mf-root .mf-toolbar[data-has-fab] {min-height:56px;}
 .mf-root .mf-toolbar[data-has-fab] .mf-toolbar-bar {min-height:56px;padding:4px;}
+
+.mf-root :is(.mf-toolbar,.mf-toolbar-bar):focus-visible { outline:none; }

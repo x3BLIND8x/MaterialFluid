@@ -6,6 +6,23 @@ test('Progress configuration controls source renderer and current recipes',async
  await page.locator('#example-presets button[data-value="buffered"]').click();await expect(page.locator('.live-stage [role="progressbar"]')).toHaveAttribute('data-progress-variant','linear');await expect(page.locator('.live-stage [role="progressbar"]')).toHaveAttribute('aria-valuenow','45');
  await page.getByRole('tab',{name:'Documentation',exact:true}).click();await expect(page.locator('pre').first()).toContainText('Progress');expect(errors).toEqual([]);
 });
+test('determinate linear progress extends the existing fill when its value increases',async({page})=>{
+ await page.emulateMedia({reducedMotion:'no-preference'});await page.goto('/#/components/progress');
+ const progress=page.locator('.live-stage [role="progressbar"]');await expect(progress).toHaveAttribute('aria-valuenow','45');
+ await page.getByRole('spinbutton',{name:'Value'}).fill('80');await expect(progress).toHaveAttribute('aria-valuenow','80');await page.waitForTimeout(120);
+ const extent=await progress.locator('canvas').evaluate(node=>{const canvas=node as HTMLCanvasElement,ctx=canvas.getContext('2d')!,y=Math.floor(canvas.height/2),image=ctx.getImageData(0,y,canvas.width,1),start=Math.floor(canvas.width*.1)*4,red=image.data[start],green=image.data[start+1],blue=image.data[start+2];let last=-1;for(let x=0;x<canvas.width*.9;x++){const index=x*4;if(Math.abs(image.data[index]-red)<4&&Math.abs(image.data[index+1]-green)<4&&Math.abs(image.data[index+2]-blue)<4)last=x;}return last/canvas.width;});
+ expect(extent).toBeGreaterThan(.45);expect(extent).toBeLessThan(.76);
+});
+test('flat and wavy indeterminate circular progress keep animating',async({page})=>{
+ await page.goto('/#/components/progress');
+ const movement=await page.evaluate(async()=>{
+  type ProgressElement=HTMLElement&{updateComplete:Promise<void>;destroy():void};const progressModule='/src/kit/progress-elements.tsx';const {defineMaterialFluidProgress}=await import(progressModule);defineMaterialFluidProgress();const host=document.createElement('div');host.style.cssText='position:fixed;top:16px;left:16px;display:flex;gap:16px';host.innerHTML=['flat','wavy'].map(shape=>`<mf-progress variant="circular" shape="${shape}" indeterminate size="48" aria-label="${shape}"></mf-progress>`).join('');document.body.append(host);await Promise.all(Array.from(host.children,element=>(element as ProgressElement).updateComplete));
+  await new Promise(resolve=>setTimeout(resolve,300));const canvases=Array.from(host.querySelectorAll('canvas')),before=canvases.map(canvas=>{const ctx=canvas.getContext('2d')!;return ctx.getImageData(0,0,canvas.width,canvas.height).data.slice();});
+  await new Promise(resolve=>setTimeout(resolve,250));const after=Array.from(host.querySelectorAll('canvas')).map(canvas=>canvas.getContext('2d')!.getImageData(0,0,canvas.width,canvas.height).data);
+  const result={frames:before.map((pixels,index)=>({changed:pixels.reduce((changed,value,offset)=>changed+(value!==after[index][offset]?1:0),0),width:canvases[index].width,height:canvases[index].height,nonzero:pixels.filter(value=>value!==0).length})),motion:host.querySelector('.mf-root')?.getAttribute('data-motion'),reduced:matchMedia('(prefers-reduced-motion: reduce)').matches};for(const element of Array.from(host.children) as ProgressElement[])element.destroy();host.remove();return result;
+ });
+ expect(movement.frames).toHaveLength(2);expect(movement.frames.every(result=>result.changed>0),JSON.stringify(movement)).toBe(true);
+});
 for(const config of [{locale:'en',theme:'light',width:1440},{locale:'fa',theme:'dark',width:1440},{locale:'en',theme:'dark',width:390},{locale:'fa',theme:'light',width:390}])test(`Progress accessibility ${config.locale} ${config.theme} ${config.width}`,async({page})=>{
  await page.setViewportSize({width:config.width,height:900});await page.addInitScript(config=>localStorage.setItem('materialfluid.preferences',JSON.stringify(config)),config);await page.goto('/#/components/progress');await page.locator('#example-presets button[data-value="wavy"]').click();const stage=page.locator('#examples .demo-primary');await expect(stage.getByRole('progressbar')).toBeVisible();expect((await new AxeBuilder({page}).include('#examples .demo-primary').analyze()).violations).toEqual([]);const box=(await stage.getByRole('progressbar').boundingBox())!;expect(box.width).toBeGreaterThan(40);expect(box.x).toBeGreaterThanOrEqual(0);expect(box.x+box.width).toBeLessThanOrEqual(config.width);await page.locator('.live-stage').screenshot({path:`reports/progress-2026-11-15/${config.locale}-${config.theme}-${config.width}.png`});
 });

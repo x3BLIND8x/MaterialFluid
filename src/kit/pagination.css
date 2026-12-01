@@ -1,7 +1,7 @@
 .mf-root .mf-pagination { display:flex; align-items:center; justify-content:center; gap:4px; inline-size:max-content; max-inline-size:100%; padding:4px; border:1px solid var(--mf-outline-variant); border-radius:999px; background:var(--mf-surface-container); overflow-x:auto; }
 .mf-root .mf-pagination[hidden] { display:none; }
 .mf-pagination-items { display:flex; align-items:center; gap:4px; flex:none; border-radius:999px; }
-.mf-pagination .mf-page-button { flex:none; position:relative; isolation:isolate; border:0; background:transparent; color:var(--mf-on-surface); font:inherit; cursor:pointer; }
+.mf-pagination .mf-page-button { flex:none; position:relative; isolation:isolate; border:0; background:transparent; color:var(--mf-on-surface); font:inherit; font-variation-settings: inherit; cursor:pointer; }
 .mf-root .mf-pagination .mf-pagination-items .mf-page-button[data-preview] { color:var(--mf-on-primary-fill); }
 .mf-root .mf-pagination .mf-page-button:not([data-preview]) { color:var(--mf-on-surface); }
 .mf-pagination .mf-page-button:disabled { opacity:.5; cursor:default; }

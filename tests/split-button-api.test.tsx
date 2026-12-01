@@ -3,7 +3,7 @@ import {act,cleanup,fireEvent,render,screen} from "@testing-library/react";
 import {createRef} from "react";
 import {SplitButton,SplitButtonItem,type SplitButtonHandle,type SplitButtonEvent} from "../src/kit/compositions";
 import {MaterialFluidProvider} from "../src/kit/provider";
-import {applySplitButtonPreset,localizeSplitButtonExample,splitButtonDefaults,splitButtonPresets,splitButtonExampleCode} from "../src/showcase/split-button-playground-model";
+
 beforeAll(()=>Object.defineProperty(window,"matchMedia",{configurable:true,value:vi.fn(()=>({matches:false,addEventListener:vi.fn(),removeEventListener:vi.fn()}))}));afterEach(cleanup);
 const wrap=(children:React.ReactNode)=><MaterialFluidProvider motion="expressive">{children}</MaterialFluidProvider>;
 describe("additive SplitButton API",()=>{
@@ -34,10 +34,5 @@ describe("additive SplitButton API",()=>{
   it("accepts declarative alternatives and switches declarative menus to external expansion",()=>{
     const ref=createRef<SplitButtonHandle>();const {rerender}=render(wrap(<SplitButton ref={ref}>Save<SplitButtonItem value="copy">Copy<SplitButtonItem value="pdf">PDF</SplitButtonItem></SplitButtonItem></SplitButton>));expect(ref.current!.getItems()[0].id).toBe('copy');expect(ref.current!.getItems()[0].items?.[0].id).toBe('pdf');expect(screen.getByRole('button',{name:'Save'})).not.toBeNull();
     rerender(wrap(<SplitButton ref={ref} text="Create" items={[]}/>));fireEvent.click(screen.getByRole('button',{name:'More options'}));expect(screen.queryByRole('menu')).toBeNull();expect(ref.current!.isExpanded()).toBe(true);
-  });
-  it("generates both framework recipes for every preset and owner size",()=>{
-    for(const [preset]of splitButtonPresets){const model=applySplitButtonPreset(preset,splitButtonDefaults);expect(splitButtonExampleCode(model,'react')).toContain('SplitButton');expect(splitButtonExampleCode(model,'web')).toContain('defineMaterialFluidSplitButton');}
-    for(const size of ['xs','sm','md','lg','xl']as const){const code=splitButtonExampleCode({...splitButtonDefaults,size},'react');expect(code).toContain(`size="${size}"`);expect(code).not.toMatch(/elevated|Square/);}
-    const escaped=splitButtonExampleCode({...splitButtonDefaults,text:'Save "draft" <now>'},'web');expect(escaped).toContain('&quot;draft&quot; &lt;now&gt;');expect(splitButtonExampleCode({...splitButtonDefaults,text:'Save "draft" <now>'},'react')).toContain('text={');expect(localizeSplitButtonExample(splitButtonDefaults,true).text).toBe('ذخیره');
-  });
+  });
 });

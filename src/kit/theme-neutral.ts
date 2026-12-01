@@ -54,7 +54,8 @@ export function createNeutralTheme(seed = '#eedd96', dark = false, behavior?: Pa
   set(['action-tonal'], tokens['--mf-secondary-container']); set(['on-action-tonal'], tokens['--mf-on-secondary-container']);
   set(['action-ghost','on-action-ghost','action-outlined','on-action-outlined'], tokens['--mf-on-surface']);
   set(['inverse-surface'], tokens['--mf-on-surface']); set(['inverse-on-surface'], tokens['--mf-surface']);
-  set(['inverse-primary','surface-tint'], fill);
+  set(['surface-tint'], fill);
+  set(['inverse-primary'], hexFromArgb(accents.primary.tone(dark ? 28 : 86)));
   // Verify the actual gamut-mapped pair before exposing it to every component.
   const ratio = Contrast.ratioOfTones(lstarFromArgb(argbFromHex(fill)), lstarFromArgb(argbFromHex(ink)));
   if (ratio < 7) set(['on-primary','on-primary-fill','on-action-filled'], '#000000');

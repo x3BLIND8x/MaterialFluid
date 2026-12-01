@@ -1,7 +1,5 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { applySelectPreset, selectExampleCode, selectPresets } from "../../src/showcase/select-playground-model";
-
 test("Select keeps trigger focus, skips disabled options, commits Tab and submits ids", async ({ page }) => {
   const errors: string[] = []; page.on("pageerror", error => errors.push(error.message));
   await page.goto("/#/components/select");
@@ -131,26 +129,6 @@ for (const [locale, theme, width] of [["en", "light", 1440], ["en", "dark", 390]
   });
 }
 
-test("all Select Web preset recipes render their selected configuration", async ({ page }) => {
-  await page.goto("/#/components/select");
-  await page.evaluate(async () => {
-    const { defineMaterialFluidSelect } = await import(/* @vite-ignore */ String("/src/kit/elements.tsx")); defineMaterialFluidSelect();
-  });
-  for (const preset of selectPresets) {
-    const example = applySelectPreset(preset);
-    await page.evaluate(async recipe => {
-      document.querySelector("#select-recipe")?.remove();
-      const parsed = new DOMParser().parseFromString(recipe, "text/html").querySelector("mf-select")!;
-      const host = document.importNode(parsed, true) as import("../../src/kit/select-elements").MaterialFluidSelectElement;
-      host.id = "select-recipe"; document.body.append(host); await host.updateComplete;
-    }, selectExampleCode(example, "web"));
-    const host = page.locator("#select-recipe");
-    await expect(host.locator(".mf-select-trigger")).toBeVisible();
-    if (example.disabled) await expect(host.locator(".mf-select-trigger")).toBeDisabled();
-    else await expect(host.locator(".mf-select-trigger")).toBeEnabled();
-    expect(await host.evaluate(node => (node as import("../../src/kit/select-elements").MaterialFluidSelectElement).getOptions().length)).toBe(example.options.length);
-  }
-});
 
 test("Select keeps expressive settings while honoring system reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });

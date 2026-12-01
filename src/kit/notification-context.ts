@@ -1,6 +1,7 @@
-import {createContext,useContext,type ReactNode,type Ref} from 'react';
-import type {IconName} from './icon-names';
-import type {ComponentSize} from './appearance';
+import type { NotificationViewportOptions } from "./notification-layout";
+import { createContext, useContext, type ReactNode, type Ref } from "react";
+import type { IconName } from "./icon-names";
+import type { ComponentSize } from "./appearance";
 export interface NotificationAction {
   label: string;
   icon?: IconName;
@@ -28,15 +29,24 @@ export interface NotificationRecord extends NotificationInput {
   onDismiss?: () => void;
 }
 export type Store = {
+  viewportOptions: NotificationViewportOptions;
+  configureViewport: (options: NotificationViewportOptions) => void;
   centerCount: number;
   notifications: NotificationRecord[];
   notify: (notification: NotificationInput) => string;
-  publish: (notification: Omit<NotificationRecord, "createdAt" | "read" | "open">) => void;
-  update: (id: string, patch: Partial<NotificationInput> & { action?: ReactNode; className?: string }) => void;
+  publish: (
+    notification: Omit<NotificationRecord, "createdAt" | "read" | "open">,
+  ) => void;
+  update: (
+    id: string,
+    patch: Partial<NotificationInput> & {
+      action?: ReactNode;
+      className?: string;
+    },
+  ) => void;
   dismiss: (id: string) => void;
   close: (id: string) => void;
   clear: () => void;
-  markAllRead: () => void;
   markRead: (id: string) => void;
   activateCenter: (id: string) => void;
   deactivateCenter: (id: string) => void;
@@ -47,4 +57,3 @@ export function useNotifications() {
   if (!context) throw new Error("Notifications require MaterialFluidProvider.");
   return context;
 }
-

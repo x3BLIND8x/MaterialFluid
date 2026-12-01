@@ -15,6 +15,7 @@ export class MaterialFluidToastElement extends SurfaceElement {
     "theme",
     "locale",
     "dir",
+    "position",
   ];
   private waiters = new Set<() => void>();
   override get updateComplete() {
@@ -68,6 +69,7 @@ export class MaterialFluidToastElement extends SurfaceElement {
     const duration = Number(this.getAttribute("duration") ?? 5000);
     return (
       <Toast
+        position={(this.getAttribute('position') ?? 'bottom-right') as ToastProps['position']}
         ref={(node) => {
           this.handle = node;
           this.settle();

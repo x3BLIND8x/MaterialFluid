@@ -1,6 +1,6 @@
 .mf-time-dial { width:min(256px,100%); aspect-ratio:1; position:relative; flex:none; border-radius:50%; background:var(--mf-outline-surface); color:var(--mf-on-outline-surface); border:1px solid var(--mf-outline-stroke); touch-action:none; user-select:none; }
 .mf-time-dial-numbers { position:absolute; inset:0; pointer-events:none; z-index:0; }
-.mf-time-dial-number { position:absolute; width:36px; height:36px; padding:0; translate:-50% -50%; border:0; border-radius:50%; background:transparent; color:inherit; font:inherit; cursor:pointer; pointer-events:auto; }
+.mf-time-dial-number { position:absolute; width:36px; height:36px; padding:0; translate:-50% -50%; border:0; border-radius:50%; background:transparent; color:inherit; font:inherit; font-variation-settings: inherit; cursor:pointer; pointer-events:auto; }
 .mf-time-dial-number--inner { font-size:.85em; }
 .mf-time-dial-number[aria-disabled="true"] { color:var(--mf-on-outline-surface); opacity:.55; cursor:default; }
 .mf-time-dial-number:focus-visible { outline:3px solid var(--mf-focus-ring,var(--mf-primary)); outline-offset:2px; }
@@ -18,7 +18,7 @@
 @media(prefers-reduced-motion:reduce) { .mf-time-dial * { animation:none !important; transition:none !important; } }
 
 .mf-timepicker { min-width:0; }
-.mf-root .mf-timepicker-dialog { display:none; box-sizing:border-box; flex-direction:column; gap:16px; width:min(380px,calc(100vw - 24px)); max-width:calc(100vw - 24px); max-height:calc(100dvh - 24px); padding:16px; overflow:auto; border:1px solid var(--mf-outline-stroke); border-radius:calc(var(--mf-ui-radius,24px) + 17px); background:var(--mf-outline-surface); color:var(--mf-on-outline-surface); font:inherit; }
+.mf-root .mf-timepicker-dialog { display:none; box-sizing:border-box; flex-direction:column; gap:16px; width:min(380px,calc(100vw - 24px)); max-width:calc(100vw - 24px); max-height:calc(100dvh - 24px); padding:16px; overflow:auto; border:1px solid var(--mf-outline-stroke); border-radius:calc(var(--mf-ui-radius,24px) + 17px); background:var(--mf-outline-surface); color:var(--mf-on-outline-surface); font:inherit; font-variation-settings: inherit; }
 .mf-root .mf-timepicker-dialog[open] { display:flex; }
 .mf-timepicker-dialog::backdrop { background:rgb(0 0 0 / .32); }
 .mf-timepicker-title { margin:0; font-weight:600; }
@@ -41,7 +41,7 @@
 .mf-root .mf-timepicker-dialog .mf-number-field--goal .mf-input-value-wrap { font-size:40px; }
 .mf-root .mf-timepicker-dialog:has([data-unit="second"]) .mf-number-field--goal .mf-input-wrap { padding:12px 4px; }
 .mf-timepicker-separator { font-size:1.75em; line-height:2.5; flex:none; }
-.mf-timepicker-unit-button { width:100%; padding:12px 4px; display:flex; flex-direction:column; align-items:center; gap:4px; border:1px solid var(--mf-outline-stroke); border-radius:var(--mf-ui-radius,24px); background:var(--mf-outline-surface); color:var(--mf-on-outline-surface); font:inherit; cursor:pointer; }
+.mf-timepicker-unit-button { width:100%; padding:12px 4px; display:flex; flex-direction:column; align-items:center; gap:4px; border:1px solid var(--mf-outline-stroke); border-radius:var(--mf-ui-radius,24px); background:var(--mf-outline-surface); color:var(--mf-on-outline-surface); font:inherit; font-variation-settings: inherit; cursor:pointer; }
 .mf-timepicker-unit-button strong { font-size:2.5em; line-height:1.1; font-variant-numeric:tabular-nums; }
 .mf-timepicker-unit-button[aria-checked="true"] { background:var(--mf-primary-fill); color:var(--mf-on-primary-fill); border-color:var(--mf-primary-fill); }
 .mf-timepicker-unit-button:focus-visible { outline:3px solid var(--mf-focus-ring,var(--mf-primary)); outline-offset:2px; }

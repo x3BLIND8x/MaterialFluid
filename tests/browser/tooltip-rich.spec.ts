@@ -8,6 +8,7 @@ for(const locale of ['en','fa'])test(`Rich Tooltip content and accessibility in 
  await page.goto('/#/components/tooltip');await page.locator('#example-presets button[data-value="rich"]').click();
  const target=page.locator('.demo-primary').getByRole('button',{name:locale==='fa'?'اعلان‌ها':'Notifications',exact:true});
  await target.focus();const tip=page.locator('.mf-tooltip-native:visible');
+ await expect(tip.locator('.mf-tooltip-content')).toHaveCSS('font-size','14px');
  await expect(tip.locator('.mf-tooltip-title')).toHaveText(locale==='fa'?'از تازه‌ها باخبر بمانید':'Stay up to date');await expect(tip.getByRole('listitem')).toHaveCount(2);await expect(tip.locator('kbd')).toHaveText('Ctrl + Shift + N');
  await expect(target).toHaveAccessibleDescription(/Ctrl \+ Shift \+ N/);
  await expect(tip).toHaveCSS('opacity','1');const box=(await tip.boundingBox())!;expect(box.x).toBeGreaterThanOrEqual(0);expect(box.x+box.width).toBeLessThanOrEqual(locale==='fa'?390:1280);

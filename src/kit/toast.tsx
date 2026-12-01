@@ -11,6 +11,7 @@ import {
 import { useAppearanceProps, type AppearanceProps } from "./appearance";
 import { useNotifications, type NotificationInput } from "./notifications";
 import { useControllable, setRef } from "./utils";
+import type {NotificationPosition} from './notification-layout';
 
 export interface ToastHandle {
   readonly element: HTMLLIElement | null;
@@ -22,6 +23,8 @@ export interface ToastHandle {
   setDuration(value: number): void;
 }
 export interface ToastProps extends AppearanceProps, NotificationInput {
+  /** Positions the shared floating notification stack. */
+  position?: NotificationPosition;
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -50,6 +53,7 @@ export const Toast = forwardRef<HTMLLIElement, ToastProps>(
       image,
       actions,
       onReply,
+      position,
     } = useAppearanceProps({ ...rawProps, variant: "outline" }, {preserveSize:true});
     const [patch, setPatch] = useState<
       Partial<Pick<NotificationInput, "title" | "description" | "duration">>
@@ -111,7 +115,8 @@ export const Toast = forwardRef<HTMLLIElement, ToastProps>(
       [setVisible],
     );
     const id = useId();
-    const { publish, close, update } = useNotifications();
+    const { publish, close, update, configureViewport } = useNotifications();
+    useEffect(() => {if(position)configureViewport({position});}, [configureViewport,position]);
     const latest = useRef({
       title: patch.title ?? title,
       description: patch.description ?? description,

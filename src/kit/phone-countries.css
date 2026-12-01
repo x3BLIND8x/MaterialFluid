@@ -1,7 +1,7 @@
 .mf-country-flag { display:block; width:24px; height:16px; flex:none; border-radius:3px; }
 .mf-root .mf-phone-country { display:flex; align-items:center; gap:4px; flex:0 0 100px; width:100px; min-width:0; align-self:center; }
 .mf-root .mf-phone-country .mf-phone-country-flag { min-width:28px; width:28px; min-height:32px; height:32px; padding:2px; border:0; outline:0; box-shadow:none; background:transparent; }
-.mf-root .mf-phone-country .mf-phone-country-input { flex:1; width:0; min-width:0; height:32px; padding:0; border:0; outline:0; box-shadow:none; background:transparent; color:inherit; font:inherit; }
+.mf-root .mf-phone-country .mf-phone-country-input { flex:1; width:0; min-width:0; height:32px; padding:0; border:0; outline:0; box-shadow:none; background:transparent; color:inherit; font:inherit; font-variation-settings: inherit; }
 .mf-root .mf-phone-country .mf-country-flag { width:24px; height:16px; }
 .mf-root .mf-menu .mf-phone-country-options { max-block-size:min(310px, calc(var(--radix-popper-available-height, 100dvh) - 12px)); overflow-y:auto; scrollbar-gutter:auto; }
 .mf-root .mf-phone-country-menu .mf-menu-body { overflow:hidden; }

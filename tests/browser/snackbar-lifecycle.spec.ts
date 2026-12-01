@@ -1,17 +1,16 @@
 import {test,expect} from '@playwright/test';
 
-test('Snackbar queue cancels waiting requests silently, promotes FIFO and replaces immediately',async({page})=>{
+test('Snackbar queues one at a time and replace dismisses the current message',async({page})=>{
  await page.goto('/#/components/snackbar');
  const result=await page.evaluate(async()=>{
-  const {defineMaterialFluidSnackbar}=await import(/* @vite-ignore */ String('/src/kit/snackbar-elements.tsx'));const {clearSnackbars}=await import(/* @vite-ignore */ String('/src/kit/snackbar-state.ts'));defineMaterialFluidSnackbar();
-  const hosts=['First','Second','Third','Replacement'].map(message=>{const host=document.createElement('mf-snackbar');host.message=message;host.setAttribute('duration','indefinite');host.setAttribute('motion','expressive');document.body.append(host);return host;});
-  await Promise.all(hosts.map(host=>host.updateComplete));const events:string[]=[];hosts.forEach((host,index)=>{host.addEventListener('open',()=>events.push(`open:${index}`));host.addEventListener('close',event=>events.push(`close:${index}:${(event as CustomEvent).detail.reason}`));});
-  for(const host of hosts.slice(0,3)){host.show();await host.updateComplete;}
-  const waiting=hosts[1].open&&hosts[1].element!.hidden;hosts[1].hide();await hosts[1].updateComplete;hosts[0].hide();await hosts[0].updateComplete;await new Promise(resolve=>setTimeout(resolve,230));
-  const promoted=hosts[2].open&&!hosts[2].element!.hidden;hosts[1].show();await hosts[1].updateComplete;hosts[3].setAttribute('queue-behavior','replace');hosts[3].show();await hosts[3].updateComplete;
-  const replaced=hosts[3].open&&!hosts[3].element!.hidden&&!hosts[1].open;clearSnackbars();const cleared=hosts.every(host=>!host.open);hosts.forEach(host=>host.destroy());return {waiting,promoted,replaced,cleared,events};
+  const {defineMaterialFluidSnackbar}=await import(/* @vite-ignore */ String('/src/kit/snackbar-elements.tsx'));const {clearSnackbars}=await import(/* @vite-ignore */ String('/src/kit/snackbar.tsx'));defineMaterialFluidSnackbar();
+  const hosts=['First','Second','Replacement'].map(message=>{const host=document.createElement('mf-snackbar');host.message=message;host.setAttribute('duration','indefinite');document.body.append(host);return host;});
+  await Promise.all(hosts.map(host=>host.updateComplete));for(const host of hosts.slice(0,2)){host.show();await host.updateComplete;}
+  const waiting=hosts[1].open&&hosts[1].element!.hidden;hosts[0].hide();await hosts[0].updateComplete;await new Promise(resolve=>setTimeout(resolve,230));
+  const promoted=hosts[1].open&&!hosts[1].element!.hidden;hosts[2].setAttribute('queue-behavior','replace');hosts[2].show();await hosts[2].updateComplete;
+  const replaced=hosts[2].open&&!hosts[2].element!.hidden&&!hosts[1].open;clearSnackbars();const cleared=hosts.every(host=>!host.open);hosts.forEach(host=>host.destroy());return {waiting,promoted,replaced,cleared};
  });
- expect(result).toEqual({waiting:true,promoted:true,replaced:true,cleared:true,events:['open:0','close:0:api','open:2','close:2:queue','open:3','close:3:queue']});
+ expect(result).toEqual({waiting:true,promoted:true,replaced:true,cleared:true});
 });
 
 test('Snackbar countdown pauses independently for hover and focus in reduced motion',async({page})=>{

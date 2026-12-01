@@ -15,7 +15,7 @@ import {
 
 import { cx, setRef } from "./utils";
 import { FormField } from "./forms";
-import { AnimatedIcon } from "./icons";
+import { CheckboxTick } from "./controls";
 export {Card,CardExpandable,createCardHeader,createCardContent,createCardMedia,createCardActions} from './card';
 export type {CardProps,CardHandle,CardVariant,CardPosition,CardActionsAlign,CardNode,CardHeaderConfig,CardContentConfig,CardMediaConfig,CardActionsConfig,CardButtonConfig,CardAriaAttributes,CardEvents,CardForwardedEvent,CardTapPayload} from './card';
 function CardGroupSymbol({ symbol }: { symbol: ReactNode }) {
@@ -70,7 +70,7 @@ export const CardGroup = forwardRef<HTMLFieldSetElement, CardGroupProps>(functio
           <input className="mf-sr" type={selectionMode === "multiple" ? "checkbox" : "radio"} name={name ?? id} value={option.value} checked={active} disabled={option.disabled} required={required && (selectionMode === "single" || selected.length === 0)}
             aria-labelledby={`${id}-${index}-title`} aria-describedby={option.description ? `${id}-${index}-description` : undefined}
             onChange={() => change(selectionMode === "single" ? [option.value] : active ? selected.filter(item => item !== option.value) : [...selected, option.value])} />
-          <span className="mf-card-choice-mark" aria-hidden="true">{active && <AnimatedIcon name="check" size={16} />}</span>
+          <span className="mf-card-choice-mark" aria-hidden="true">{active ? selectionMode === "multiple" ? <CheckboxTick /> : <svg className="mf-card-choice-radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="2"/><circle className="mf-card-choice-radio-dot" cx="12" cy="12" r="5" fill="currentColor"/></svg> : null}</span>
           {option.symbol && <span className="mf-card-choice-symbol" aria-hidden="true"><CardGroupSymbol symbol={option.symbol} /></span>}
           <span className="mf-card-choice-copy"><span className="mf-card-choice-title" id={`${id}-${index}-title`}>{option.label}</span>
           {option.description && <span className="mf-card-choice-description" id={`${id}-${index}-description`}>{option.description}</span>}</span>

@@ -1,7 +1,7 @@
 import { Contrast, argbFromHex, lstarFromArgb } from "@material/material-color-utilities";
 
 export const accessibilityPolicy = {
-  text: 4.5, neutralText: 7, boundary: 3, touchTarget: 44,
+  text: 4.5, neutralText: 7, boundary: 3, touchTarget: 48,
   keyboard: ["Tab / Shift+Tab", "Enter / Space", "Escape", "Arrow keys / Home / End"],
 } as const;
 

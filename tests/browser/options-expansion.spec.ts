@@ -73,6 +73,27 @@ for (const route of ['select','combobox','multi-select']) {
   });
 }
 
+test('multi-select field toggles its menu, keeps a joined search/list surface, and renders pill chips',async({page})=>{
+  await page.goto('/');
+  await page.goto('/#/components/multi-select');
+  await page.reload();
+  const field=page.locator('.additional-preview--multi-select .mf-multi-select-trigger');
+  const panel=page.locator('.mf-menu.mf-menu-motion');
+  const trigger=field.locator('.mf-icon-button');
+  await trigger.click();
+  await expect(panel).toBeVisible();
+  await expect(panel.locator('.mf-multi-search')).toBeAttached();
+  await expect(panel.locator('.mf-menu-body')).toHaveCSS('gap','0px');
+  await trigger.click();
+  await expect(panel).toHaveCount(0);
+  await trigger.click();
+  await expect(panel).toBeVisible();
+  const chip=page.locator('.additional-preview--multi-select .mf-multi-chip').first();
+  if(await chip.count()) expect(parseFloat(await chip.evaluate(el=>getComputedStyle(el).borderTopLeftRadius))).toBeGreaterThanOrEqual(14);
+  await page.keyboard.press('Escape');
+  await expect(panel).toHaveCount(0);
+});
+
 test('filtering retargets the expanded surface and keyboard selection commits',async({page})=>{
   await page.goto('/#/components/combobox');
   const input=page.locator('.demo-primary input[role=combobox]').first();await input.click();

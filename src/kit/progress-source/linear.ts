@@ -17,8 +17,6 @@ import { PROGRESS_MEASUREMENTS, PROGRESS_WAVE } from "./constants";
 export interface LinearFrame {
   /** Progress from 0 to 1; ignored when indeterminate */
   progress: number;
-  /** Added portions travelling from the trailing edge into the existing fill. */
-  incoming?:readonly {from:number;to:number}[];
   /** Buffer from 0 to 1, this library's own extension; 0 for none */
   buffer: number;
   indeterminate: boolean;
@@ -48,7 +46,7 @@ const drawBar = (
   to: number,
   color: string,
   rtl: boolean,
-  wave?: { amplitude: number; wavelength: number; phase: number },
+  wave?: { amplitude: number; wavelength: number; phase: number; rtl?: boolean },
   travelling=false
 ): void => {
   const start = Math.min(from, to);
@@ -81,15 +79,22 @@ const drawBar = (
 
   const left = Math.min(x0, x1);
   const right = Math.max(x0, x1);
+  const span = Math.max(1, right - left);
   const step = Math.max(1, wave.wavelength / 24);
-  for (let x = left; x <= right; x += step) {
-    const y = centerY + wave.amplitude * Math.sin((2 * Math.PI * (x - wave.phase)) / wave.wavelength);
-    if (x === left) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
-  }
-  const endY =
-    centerY + wave.amplitude * Math.sin((2 * Math.PI * (right - wave.phase)) / wave.wavelength);
-  ctx.lineTo(right, endY);
+  const yAt = (x: number): number => {
+    const distance = wave.rtl ? right - x : x - left;
+    const progress = Math.min(1, Math.max(0, distance / span));
+    const smoothstep = (value: number): number => value * value * (3 - 2 * value);
+    const leadingRamp = smoothstep(progress);
+    // Taper the wave back to the centerline at the rounded trailing cap so
+    // its dot stays aligned while the wave remains visible immediately before it.
+    const trailingRamp = smoothstep(Math.min(1, ((1 - progress) * span) / wave.wavelength));
+    return centerY + wave.amplitude * leadingRamp * trailingRamp * Math.sin((2 * Math.PI * (distance + wave.phase)) / wave.wavelength);
+  };
+  const direction = x1 >= x0 ? 1 : -1;
+  ctx.moveTo(x0, yAt(x0));
+  for (let x = x0 + direction * step; direction > 0 ? x < x1 : x > x1; x += direction * step) ctx.lineTo(x, yAt(x));
+  ctx.lineTo(x1, yAt(x1));
   ctx.stroke();
 };
 
@@ -140,7 +145,10 @@ export const drawLinearProgress = (
       ? {
           amplitude: waveAmplitude,
           wavelength,
-          phase: ((frame.time / 1000) * PROGRESS_WAVE.SPEED * wavelength) % wavelength,
+          // Keep phase unwrapped so crossing each wavelength never snaps the
+          // wave back to its starting position.
+          phase: (frame.time / 1000) * PROGRESS_WAVE.SPEED * wavelength,
+          rtl,
         }
       : undefined;
 
@@ -151,31 +159,28 @@ export const drawLinearProgress = (
   if (indeterminate) {
     const { firstHead, firstTail, secondHead, secondTail } = linearIndeterminateFrame(frame.time);
 
-    // Gaps taper at the boundaries instead of opening/closing in one frame.
-    const edgeGap=(position:number)=>Math.min(gap,position,1-position);
-    // Track ahead of the leading bar
-    if (firstHead < 1) {
-      bar(firstHead + edgeGap(firstHead), 1, colors.track);
+    // Track ahead of line 1
+    if (firstHead < 1-gap) {
+      const start=firstHead>0?firstHead+gap:0;
+      bar(start,1,colors.track);
     }
     // Leading bar
     if (firstHead - firstTail > 0) {
       bar(firstTail, firstHead, colors.indicator, true);
     }
     // Track between the two bars
-    if (firstTail > 0) {
-      bar(
-        secondHead + edgeGap(secondHead),
-        firstTail - edgeGap(firstTail),
-        colors.track
-      );
+    if (firstTail > gap) {
+      const start=secondHead>0?secondHead+gap:0,end=firstTail<1?firstTail-gap:1;
+      bar(start,end,colors.track);
     }
     // Trailing bar
     if (secondHead - secondTail > 0) {
       bar(secondTail, secondHead, colors.indicator, true);
     }
     // Track behind the trailing bar
-    if (secondTail > 0) {
-      bar(0, secondTail - edgeGap(secondTail), colors.track);
+    if (secondTail > gap) {
+      const end=secondTail<1?secondTail-gap:1;
+      bar(0,end,colors.track);
     }
     return;
   }
@@ -197,8 +202,6 @@ export const drawLinearProgress = (
   // The active indicator. At 0 the round cap alone shows as the dot the
   // guidelines ask for at low percentages.
   bar(0, progress, colors.indicator, true);
-
-  for(const segment of frame.incoming??[])bar(segment.from,segment.to,colors.indicator,true);
 
   if (frame.showStopIndicator) {
     drawStopIndicator(ctx, width, height, colors.stop, rtl);

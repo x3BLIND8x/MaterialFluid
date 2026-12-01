@@ -79,7 +79,7 @@ export const LegacyDialog = forwardRef<HTMLDivElement, LegacyDialogProps>(
             <div className="mf-dialog-heading">
               <DialogPrimitive.Title>{title}</DialogPrimitive.Title>
               <DialogPrimitive.Close asChild>
-                <IconButton variant="ghost" size="sm" label={locale === "fa" ? "بستن" : "Close"}>
+                <IconButton variant="ghost" size="md" label={locale === "fa" ? "بستن" : "Close"}>
                   <AnimatedIcon name="close" />
                 </IconButton>
               </DialogPrimitive.Close>

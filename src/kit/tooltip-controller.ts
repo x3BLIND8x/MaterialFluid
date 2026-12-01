@@ -6,8 +6,10 @@ import {tooltipMotionDefaults} from './motion-engine';
 import './tooltip.css';
 import {avatarInitials} from './avatar-content';
 import {identityColor,miscColorStyle} from './misc-colors';
+import {mountTooltipAction} from './tooltip-action';
 export interface TooltipAvatar {name:string;src?:string;}
 export interface TooltipImage {src:string;alt:string;}
+export interface TooltipAction {label:string;onClick?:()=>void;}
 
 export interface TooltipControllerOptions extends TooltipTiming {
  text?:string;
@@ -16,6 +18,7 @@ export interface TooltipControllerOptions extends TooltipTiming {
  shortcut?:string;
  avatar?:TooltipAvatar;
  image?:TooltipImage;
+ action?:TooltipAction;
  target?:HTMLElement|null;
  position?:TooltipPosition;
  variant?:'default'|'plain'|'rich';
@@ -44,6 +47,8 @@ export class TooltipController {
  private failedMedia=new Set<string>();
  private contentKey="";
  private contentMarkup="";
+ private action:TooltipAction|undefined;
+ private releaseAction:(()=>void)|undefined;
  private arrow:HTMLSpanElement;
  private scope:HTMLDivElement;
  private themeObserver:MutationObserver|undefined;
@@ -67,9 +72,9 @@ export class TooltipController {
   if(options.zIndex!==undefined)this.element.style.zIndex=String(options.zIndex);
   this.element.dataset.variant=options.variant??'default';
   Object.assign(this.element.style,{position:'fixed',inset:'auto',margin:'0',display:'none'});
-  this.position=options.position??'bottom';
+  this.position=options.position??'bottom';this.action=options.action;
   this.rich={title:options.title??'',items:[...(options.items??[])],shortcut:options.shortcut??'',avatar:options.avatar?{...options.avatar}:undefined,image:options.image?{...options.image}:undefined};
-  this.triggers={showOnHover:options.showOnHover!==false,showOnFocus:options.showOnFocus!==false};
+  this.triggers={showOnHover:options.showOnHover!==false,showOnFocus:options.showOnFocus!==false,interactive:options.variant==='rich'&&!!options.action?.label};
   this.state=new TooltipVisibility(options,()=>this.binding.canShow(),visible=>{
    this.binding.visibilityChanged(visible);
    this.element.setAttribute('aria-hidden',String(!visible));
@@ -128,8 +133,9 @@ export class TooltipController {
  }
  private renderContent(text:string){
   this.bodyText=text;
-  const rich=this.element.dataset.variant==='rich',key=JSON.stringify([rich,text,this.rich]);
-  const canonical=this.element.firstChild===this.frame&&this.frame.parentNode===this.element&&this.frame.childNodes.length===1&&this.frame.firstChild===this.content&&this.content.innerHTML===this.contentMarkup;
+  const rich=this.element.dataset.variant==='rich',key=JSON.stringify([rich,text,this.rich,this.action?.label]);
+  const clone=this.content.cloneNode(true) as HTMLElement;clone.querySelector('.mf-tooltip-actions')?.replaceChildren();
+  const canonical=this.element.firstChild===this.frame&&this.frame.parentNode===this.element&&this.frame.childNodes.length===1&&this.frame.firstChild===this.content&&clone.innerHTML===this.contentMarkup;
   if(key===this.contentKey&&canonical)return;
   const document=this.element.ownerDocument,nodes:Node[]=[];
   const add=(tag:string,className:string,value:string)=>{if(!value)return;const node=document.createElement(tag);node.className=className;node.textContent=value;if(nodes.length)nodes.push(document.createTextNode('\n'));nodes.push(node);};
@@ -140,11 +146,18 @@ export class TooltipController {
   }else if(rich)add('strong','mf-tooltip-title',this.rich.title);
   if(rich){add('span','mf-tooltip-body',text);if(this.rich.items.length){const list=document.createElement('ul');list.className='mf-tooltip-items';for(const text of this.rich.items){const item=document.createElement('li');item.textContent=text;if(list.childNodes.length)list.append(document.createTextNode("\n"));list.append(item);}if(nodes.length)nodes.push(document.createTextNode('\n'));nodes.push(list);}add('kbd','mf-tooltip-shortcut',this.rich.shortcut);}
   else nodes.push(document.createTextNode(text));
+  this.releaseAction?.();this.releaseAction=undefined;
+  this.element.setAttribute('role',rich&&this.action?.label?'dialog':'tooltip');
+  if(rich&&this.action?.label){
+   this.element.setAttribute('aria-label',this.rich.title||text);
+   const actions=document.createElement('div');actions.className='mf-tooltip-actions';nodes.push(actions);
+   this.releaseAction=mountTooltipAction(actions,this.action.label,()=>{this.action?.onClick?.();this.binding.getAnchor()?.focus({preventScroll:true});this.hide(true);});
+  }else this.element.removeAttribute('aria-label');
   const keepArrow=this.element.contains(this.arrow);
   this.content.replaceChildren(...nodes);this.frame.replaceChildren(this.content);this.element.replaceChildren(this.frame,...(keepArrow?[this.arrow]:[]));
   this.contentKey=key;this.contentMarkup=this.content.innerHTML;this.binding?.refreshDescription();this.updatePosition();
  }
- configure(options:TooltipControllerOptions){if(this.dead)return this;this.state.configure(options);this.triggers={showOnHover:options.showOnHover!==false,showOnFocus:options.showOnFocus!==false};this.element.dataset.variant=options.variant??'default';this.rich={title:options.title??'',items:[...(options.items??[])],shortcut:options.shortcut??'',avatar:options.avatar?{...options.avatar}:undefined,image:options.image?{...options.image}:undefined};this.renderContent(options.text??this.bodyText);this.element.className=['mf-tooltip-native',this.isVisible()?'mf-tooltip--visible':'',options.className].filter(Boolean).join(' ');this.element.style.zIndex=options.zIndex===undefined?'':String(options.zIndex);if(options.layer!==this.layer){const shown=this.isVisible();this.hide(true);this.layer=options.layer;this.element.toggleAttribute('popover',this.topLayer());if(this.topLayer())this.element.setAttribute('popover','manual');this.binding.setTarget(this.target);if(shown)this.show(true);}return this;}
+ configure(options:TooltipControllerOptions){if(this.dead)return this;this.state.configure(options);this.action=options.action;this.triggers={showOnHover:options.showOnHover!==false,showOnFocus:options.showOnFocus!==false,interactive:options.variant==='rich'&&!!options.action?.label};this.element.dataset.variant=options.variant??'default';this.rich={title:options.title??'',items:[...(options.items??[])],shortcut:options.shortcut??'',avatar:options.avatar?{...options.avatar}:undefined,image:options.image?{...options.image}:undefined};this.renderContent(options.text??this.bodyText);this.element.className=['mf-tooltip-native',this.isVisible()?'mf-tooltip--visible':'',options.className].filter(Boolean).join(' ');this.element.style.zIndex=options.zIndex===undefined?'':String(options.zIndex);if(options.layer!==this.layer){const shown=this.isVisible();this.hide(true);this.layer=options.layer;this.element.toggleAttribute('popover',this.topLayer());if(this.topLayer())this.element.setAttribute('popover','manual');this.binding.setTarget(this.target);if(shown)this.show(true);}return this;}
  getPosition(){return this.position;}
  setPosition(position:TooltipPosition){if(!this.dead){this.position=position;this.updatePosition();}return this;}
  setTarget(target:HTMLElement|null){if(!this.dead)this.binding.setTarget(target);return this;}
@@ -177,6 +190,6 @@ export class TooltipController {
   this.state.destroy();this.binding.destroy();this.dead=true;this.observer?.disconnect();this.themeObserver?.disconnect();clearTimeout(this.exitTimer);this.animations.splice(0).forEach(animation=>animation.stop());
   this.element.ownerDocument.defaultView?.removeEventListener('resize',this.reposition);
   this.element.ownerDocument.removeEventListener('scroll',this.reposition,true);
-  this.scope.remove();this.element.remove();
+  this.releaseAction?.();this.scope.remove();this.element.remove();
  }
 }

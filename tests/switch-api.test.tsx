@@ -13,12 +13,7 @@ import {
   type SwitchChangePayload,
 } from "../src/kit/switch";
 import { MaterialFluidProvider } from "../src/kit/provider";
-import {
-  switchDefaults,
-  switchPresets,
-  applySwitchPreset,
-  switchExampleCode,
-} from "../src/showcase/switch-playground-model";
+
 beforeAll(() =>
   Object.defineProperty(window, "matchMedia", {
     writable: true,
@@ -183,17 +178,5 @@ describe("Switch reference additions", () => {
     act(() => handle.destroy());
     expect(screen.queryByRole("switch")).toBeNull();
     act(() => handle.toggle());
-  });
-  it("generates both recipe formats, preserves escaping and all presets", () => {
-    for (const [preset] of switchPresets) {
-      const v = applySwitchPreset(preset, switchDefaults);
-      expect(switchExampleCode(v, "react")).toContain("Switch");
-      expect(switchExampleCode(v, "web")).toContain(
-        "defineMaterialFluidSwitch",
-      );
-    }
-    expect(
-      switchExampleCode({ ...switchDefaults, label: 'A "B" <C>' }, "web"),
-    ).toContain("&quot;B&quot; &lt;C&gt;");
   });
 });

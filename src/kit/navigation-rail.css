@@ -18,7 +18,7 @@
 .mf-rail-items { display:flex; flex-direction:column; gap:4px; padding-block:4px; }
 .mf-rail-item {
   position:relative; isolation:isolate; display:block; flex:none; inline-size:100%; block-size:var(--mf-rail-item-height);
-  border:0; padding:0; background:transparent; color:inherit; font:inherit; text-decoration:none; cursor:pointer;
+  border:0; padding:0; background:transparent; color:inherit; font:inherit; font-variation-settings: inherit; text-decoration:none; cursor:pointer;
   -webkit-tap-highlight-color:transparent; border-radius:var(--mf-ui-radius,24px);
   transition:block-size var(--mf-rail-duration) var(--mf-rail-easing),color 180ms ease;
 }
@@ -32,7 +32,7 @@
   color:var(--mf-on-outline-surface); transition:inset-block-start var(--mf-rail-duration) var(--mf-rail-easing),inline-size var(--mf-rail-duration) var(--mf-rail-easing),block-size var(--mf-rail-duration) var(--mf-rail-easing),inset-inline-start var(--mf-rail-duration) var(--mf-rail-easing);
 }
 .mf-rail-indicator-fill { position:absolute; inset:0; border-radius:inherit; background:var(--mf-primary-fill); opacity:0; transform:scaleX(.45); transition:transform var(--mf-rail-duration) var(--mf-rail-easing),opacity 180ms ease; }
-.mf-rail-item[aria-current="page"] .mf-rail-indicator-fill { opacity:1; transform:scaleX(1); }
+.mf-rail-item[aria-current="page"] .mf-rail-indicator-fill { opacity:1; transform:scaleX(1); transition-delay:100ms,0s; }
 .mf-rail-item:hover:not([aria-disabled="true"]) .mf-rail-indicator-fill { opacity:.12; transform:scaleX(1); }
 .mf-rail-item[aria-current="page"]:hover .mf-rail-indicator-fill { opacity:1; }
 .mf-rail-icon { position:absolute; display:grid; place-items:center; inline-size:24px; block-size:24px; inset-inline-start:calc((var(--mf-rail-collapsed) - 24px) / 2); inset-block-start:8px; transition:inset-block-start var(--mf-rail-duration) var(--mf-rail-easing),color 180ms ease; }

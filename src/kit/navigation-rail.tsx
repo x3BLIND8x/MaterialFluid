@@ -151,7 +151,7 @@ export const NavigationRail = forwardRef<HTMLElement | NavigationRailHandle, Nav
   const [modalClosing, setModalClosing] = useState(false);
   const displayExpanded = layout === "modal" || currentExpanded;
   const previousExpanded = useRef(currentExpanded), [switching, setSwitching] = useState(false);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (layout === "modal" || previousExpanded.current === currentExpanded || !animated) { previousExpanded.current = currentExpanded; setSwitching(false); return; }
     previousExpanded.current = currentExpanded; setSwitching(true);
     const timer = setTimeout(() => setSwitching(false), boundedMotionCurve("resize").duration); return () => clearTimeout(timer);
@@ -255,7 +255,7 @@ export const NavigationRail = forwardRef<HTMLElement | NavigationRailHandle, Nav
   };
   const body = <>
     {(visibleToggle || header) && <div className="mf-rail-header">{visibleToggle && <IconButton className="mf-rail-toggle" variant="ghost" label={displayExpanded ? collapseLabel ?? (context.locale === "fa" ? "بستن پیمایش" : "Collapse navigation") : expandLabel ?? (context.locale === "fa" ? "گسترش پیمایش" : "Expand navigation")} aria-expanded={displayExpanded} aria-controls={`${id}-items`} onClick={() => model.toggle()}>{artwork(displayExpanded ? collapseIcon : expandIcon)}</IconButton>}<RailHeaderCompactContext.Provider value={!displayExpanded}>{header}</RailHeaderCompactContext.Provider></div>}
-    <DestinationSelection listRef={list} id={`${id}-items`} className="mf-rail-items" selectionClassName="mf-rail-selection" value={model.getActive()} orientation="vertical" compact={!displayExpanded} inset={displayExpanded?12:0}>{displayed=>destinations.map(item => <RailDestination key={item.id} item={{...item,active:item.id===displayed}} model={model} expanded={displayExpanded} animated={animated} sharedSelection />)}</DestinationSelection>
+    <DestinationSelection listRef={list} id={`${id}-items`} className="mf-rail-items" selectionClassName="mf-rail-selection" value={model.getActive()} orientation="vertical" compact={!displayExpanded} inset={displayExpanded?12:0} transitionDelay={animated && switching && displayExpanded ? .14 : 0}>{displayed=>destinations.map(item => <RailDestination key={item.id} item={{...item,active:item.id===displayed}} model={model} expanded={displayExpanded} animated={animated} sharedSelection />)}</DestinationSelection>
   </>;
   return layout === "modal" ? <dialog {...shared} popover="manual" ref={root as React.Ref<HTMLDialogElement>}>{body}</dialog> : <nav {...shared} hidden={hidden} ref={root}>{body}</nav>;
 });

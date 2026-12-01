@@ -2,6 +2,7 @@ import { TableColumnFilter, type TableFilterValue } from "./table-filter";
 import { IconSwap } from "./icon-swap";
 import {
   useAppearanceProps,
+  useComponentAppearance,
   type AppearanceProps,
 } from "./appearance";
 import {
@@ -58,6 +59,7 @@ export interface TableProps<T> extends AppearanceProps {
   caption: string;
   loading?: boolean;
   stripe?: "none" | "rows" | "columns";
+  presentation?: "simple" | "segmented";
   autoSize?: boolean;
   selectable?: boolean;
   filterable?: boolean;
@@ -70,6 +72,7 @@ const disabledColumnFilters: ColumnFiltersState = [];
 const disabledSorting:SortingState=[];
 
 function TableComponent<T>(rawProps: TableProps<T>,ref:Ref<HTMLDivElement|TableHandle<T>>) {
+  const appearance = useComponentAppearance();
   const {
     data:incomingData,
     columns,
@@ -78,13 +81,14 @@ function TableComponent<T>(rawProps: TableProps<T>,ref:Ref<HTMLDivElement|TableH
     caption,
     loading = false,
     stripe,
+    presentation = "simple",
     autoSize = true,
     selectable = true,
     filterable = false,
     onSelectionChange,
     className,
     draggable=false,sortOptions,searchable=true,paginated=true,
-  } = useAppearanceProps({ ...rawProps, variant: "outline" });
+  } = useAppearanceProps({ ...rawProps, variant: rawProps.variant ?? appearance.variant ?? "outline" });
 
   const { locale, dir,reducedMotion,motion } = useMaterialFluid();
   const [stored,setStored]=useState({source:incomingData,rows:incomingData});
@@ -101,8 +105,9 @@ function TableComponent<T>(rawProps: TableProps<T>,ref:Ref<HTMLDivElement|TableH
   const [localSorting,setLocalSorting]=useState<SortingState>(rawProps.defaultSorting??[]);
   const sorting=rawProps.sorting??localSorting,sortRef=useRef(sorting);sortRef.current=sorting;
   const updateSorting=(next:SortingState,notify=false)=>{if(dead.current)return;sortRef.current=next;if(latest.current.sorting===undefined)setLocalSorting(next);if(notify)latest.current.onSortingChange?.(next);};
-  const activeCustom=sortOptions?.find(option=>option.id===sorting[0]?.id);
-  const sortedData=useMemo(()=>activeCustom?[...data].sort((a,b)=>activeCustom.compare(a,b)*(sorting[0]?.desc?-1:1)):data,[data,activeCustom,sorting]);
+  const toggleColumnSort=(id:string)=>{const current=sortRef.current,existing=current.find(sort=>sort.id===id);const next=existing?(existing.desc?current.filter(sort=>sort.id!==id):current.map(sort=>sort.id===id?{...sort,desc:true}:sort)):[{id,desc:false},...current];updateSorting(next,true);};
+  const activeCustom=sortOptions?.some(option=>sorting.some(sort=>sort.id===option.id));
+  const sortedData=useMemo(()=>activeCustom?[...data].sort((a,b)=>{for(const sort of sorting){const custom=sortOptions?.find(option=>option.id===sort.id);let compared:number;if(custom)compared=custom.compare(a,b);else{const column=columns.find(item=>(item.id??('accessorKey' in item?item.accessorKey:undefined))===sort.id),read=(row:T,index:number)=>(column&&'accessorFn' in column?column.accessorFn?.(row,index):undefined)??String((column&&'accessorKey' in column?column.accessorKey:undefined)??sort.id).split('.').reduce<unknown>((value,key)=>value&&typeof value==='object'?(value as Record<string,unknown>)[key]:undefined,row);const left=read(a,data.indexOf(a)),right=read(b,data.indexOf(b));compared=typeof left==='number'&&typeof right==='number'?left-right:left==null?right==null?0:-1:right==null?1:String(left).localeCompare(String(right),locale,{numeric:true,sensitivity:'base'});}if(compared)return (sort.desc?-1:1)*compared;}return 0;}):data,[data,activeCustom,sorting,sortOptions,columns,locale]);
   const [filter, setFilter] = useState("");
   const [selection, setSelection] = useState<RowSelectionState>({});
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
@@ -159,6 +164,7 @@ function TableComponent<T>(rawProps: TableProps<T>,ref:Ref<HTMLDivElement|TableH
     probe.remove();
     setColumnSizing(current => ({ ...current, [column.id]: Math.min(column.columnDef.maxSize ?? 900, Math.max(column.columnDef.minSize ?? 120, Math.ceil(width))) }));
   };
+  const utilityColumnWidth=selectable&&draggable?76:selectable?40:draggable?32:0;
   useEffect(() => {
     if (!autoSize || !container.current) return;
     let cancelled=false;
@@ -176,7 +182,7 @@ function TableComponent<T>(rawProps: TableProps<T>,ref:Ref<HTMLDivElement|TableH
   }, [data, columns, loading, autoSize, filterable]);
   if(destroyed)return null;
   return (
-    <div ref={container} className={cx("mf-data-table", className)} data-stripe={stripe ?? localStripe} aria-busy={loading}>
+    <div ref={container} className={cx("mf-data-table", className)} data-stripe={stripe ?? localStripe} data-presentation={presentation} aria-busy={loading}>
       <div className="mf-table-toolbar">
         {searchable&&
         <SearchField
@@ -185,8 +191,8 @@ function TableComponent<T>(rawProps: TableProps<T>,ref:Ref<HTMLDivElement|TableH
           value={filter}
           onChange={(e) => {setFilter(e.target.value);table.setPageIndex(0);}}
         />}
-        {(draggable||sortOptions?.length)&&<Select size="sm" label={fa?"مرتب‌سازی":"Sort order"} value={sorting.length?`${sorting[0].id}:${sorting[0].desc?'desc':'asc'}`:'manual'} onValueChange={value=>{const split=value.lastIndexOf(':');updateSorting(value==='manual'?[]:[{id:value.slice(0,split),desc:value.slice(split+1)==='desc'}],true);}} options={[{value:'manual',label:fa?'ترتیب دستی':'Manual order'},...table.getAllLeafColumns().filter(column=>column.getCanSort()).flatMap(column=>[{value:`${column.id}:asc`,label:`${String(column.columnDef.header??column.id)} ↑`},{value:`${column.id}:desc`,label:`${String(column.columnDef.header??column.id)} ↓`}]),...(sortOptions??[]).flatMap(option=>[{value:`${option.id}:asc`,label:option.label},{value:`${option.id}:desc`,label:`${option.label} (${fa?'معکوس':'reversed'})`}])]} />}
-        <Select size="sm" label={fa?"رنگ‌بندی جدول":"Striping"} value={stripe??localStripe} onValueChange={value=>setLocalStripe(value as "none"|"rows"|"columns")} options={[{value:"none",label:fa?"بدون رنگ‌بندی":"None"},{value:"rows",label:fa?"ردیف‌های فرد":"Odd rows"},{value:"columns",label:fa?"ستون‌های فرد":"Odd columns"}]}/>
+        {(draggable||sortOptions?.length)&&<Select size={rawProps.size==="sm"?"sm":"md"} label={fa?"مرتب‌سازی":"Sort order"} value={sorting.length?`${sorting[0].id}:${sorting[0].desc?'desc':'asc'}`:'manual'} onValueChange={value=>{const split=value.lastIndexOf(':');updateSorting(value==='manual'?[]:[{id:value.slice(0,split),desc:value.slice(split+1)==='desc'}],true);}} options={[{value:'manual',label:fa?'ترتیب دستی':'Manual order'},...table.getAllLeafColumns().filter(column=>column.getCanSort()).flatMap(column=>[{value:`${column.id}:asc`,label:`${String(column.columnDef.header??column.id)} ↑`},{value:`${column.id}:desc`,label:`${String(column.columnDef.header??column.id)} ↓`}]),...(sortOptions??[]).flatMap(option=>[{value:`${option.id}:asc`,label:option.label},{value:`${option.id}:desc`,label:`${option.label} (${fa?'معکوس':'reversed'})`}])]} />}
+        <Select size={rawProps.size==="sm"?"sm":"md"} label={fa?"رنگ‌بندی جدول":"Striping"} value={stripe??localStripe} onValueChange={value=>setLocalStripe(value as "none"|"rows"|"columns")} options={[{value:"none",label:fa?"بدون رنگ‌بندی":"None"},{value:"rows",label:fa?"ردیف‌های فرد":"Odd rows"},{value:"columns",label:fa?"ستون‌های فرد":"Odd columns"}]}/>
         {selectable && (
           <span className="mf-muted" role="status">
             {table.getSelectedRowModel().rows.length.toLocaleString(locale)}{" "}
@@ -195,25 +201,21 @@ function TableComponent<T>(rawProps: TableProps<T>,ref:Ref<HTMLDivElement|TableH
         )}
       </div>
       <div className="mf-table-scroll">
-        <table style={{ tableLayout: "fixed", width: "100%", minWidth: (draggable?48:0) + (selectable ? 64 : 0) + table.getVisibleLeafColumns().reduce((sum, column, index) => sum + (index ? column.getSize() : column.columnDef.minSize ?? 120), 0) }}>
+        <table style={{ tableLayout: "fixed", width: "100%", minWidth: utilityColumnWidth + table.getVisibleLeafColumns().reduce((sum, column, index) => sum + (index ? column.getSize() : column.columnDef.minSize ?? 120), 0) }}>
           <caption>{caption}</caption>
           <colgroup>
-            {draggable&&<col style={{width:48}}/>}
-            {selectable && <col style={{ width: 64 }} />}
+            {!!utilityColumnWidth&&<col style={{width:utilityColumnWidth}}/>}
             {table.getVisibleLeafColumns().map((column, index) => <col key={column.id} data-anchor={index ? "end" : "start"} style={index ? { width: column.getSize() } : undefined} />)}
           </colgroup>
           <thead>
             {table.getHeaderGroups().map((group) => (
               <tr key={group.id}>
-                {draggable&&<th scope="col"><span className="mf-sr-only">{fa?'ترتیب ردیف':'Row order'}</span></th>}
-                {selectable && (
-                  <th scope="col">
+                {!!utilityColumnWidth&&(
+                  <th scope="col" className="mf-table-utility-cell">
+                    {draggable&&<span className="mf-sr">{fa?'ترتیب ردیف':'Row order'}</span>}
+                    {selectable&&<div className="mf-table-utility-controls">
                     <Checkbox
-                      label={
-                        <span className="mf-sr">
-                          {fa ? "انتخاب همه" : "Select all rows"}
-                        </span>
-                      }
+                      ariaLabel={fa ? "انتخاب همه" : "Select all rows"}
                       checked={
                         table.getIsAllRowsSelected()
                           ? true
@@ -225,6 +227,7 @@ function TableComponent<T>(rawProps: TableProps<T>,ref:Ref<HTMLDivElement|TableH
                         table.toggleAllRowsSelected(v === true)
                       }
                     />
+                    </div>}
                   </th>
                 )}
                 {group.headers.map((header, columnIndex) => (
@@ -244,7 +247,7 @@ function TableComponent<T>(rawProps: TableProps<T>,ref:Ref<HTMLDivElement|TableH
                     }
                   >
                     <div className="mf-table-column-heading">
-                      {header.isPlaceholder ? null : header.column.getCanSort() ? <button className="mf-table-sort" type="button" onClick={header.column.getToggleSortingHandler()}>
+                      {header.isPlaceholder ? null : header.column.getCanSort() ? <button className="mf-table-sort" type="button" onClick={() => toggleColumnSort(header.column.id)}>
                         <span>{flexRender(header.column.columnDef.header, header.getContext())}</span>
                         <IconSwap identity={String(header.column.getIsSorted())}><AnimatedIcon name={header.column.getIsSorted() === "asc" ? "arrow_upward" : header.column.getIsSorted() === "desc" ? "arrow_downward" : "unfold_more"} /></IconSwap>
                       </button> : flexRender(header.column.columnDef.header, header.getContext())}
@@ -275,7 +278,7 @@ function TableComponent<T>(rawProps: TableProps<T>,ref:Ref<HTMLDivElement|TableH
           <tbody>
             {loading ? (
               <tr>
-                <td colSpan={table.getVisibleLeafColumns().length + (selectable ? 1 : 0) + (draggable?1:0)}>
+                <td colSpan={table.getVisibleLeafColumns().length + (utilityColumnWidth?1:0)}>
                   <Progress variant="linear" indeterminate label={fa?"در حال بارگذاری…":"Loading rows…"}/>
                 </td>
               </tr>
@@ -286,18 +289,16 @@ function TableComponent<T>(rawProps: TableProps<T>,ref:Ref<HTMLDivElement|TableH
                   data-row-id={row.id}
                   data-selected={row.getIsSelected() || undefined}
                 >
-                  {draggable&&<td className="mf-table-drag-cell"><button type="button" data-table-drag="" className="mf-table-drag-handle" disabled={!manual} aria-label={`${fa?'جابجایی ردیف':'Move row'} ${row.index+1}`} title={manual?(fa?'برای جابجایی بکشید یا از کلیدهای بالا و پایین استفاده کنید':'Drag to move; use Up and Down keys to reorder'):(fa?'ترتیب دستی را انتخاب کنید':'Choose Manual order to move rows')} onKeyDown={event=>{if(['ArrowUp','ArrowDown','Home','End'].includes(event.key)){event.preventDefault();keyboardMove(row.id,event.key);}}}><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h1m6 0h1M8 12h1m6 0h1M8 19h1m6 0h1" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/></svg></button></td>}
-                  {selectable && (
-                    <td>
-                      <Checkbox
-                        label={
-                          <span className="mf-sr">{`${fa ? "انتخاب ردیف" : "Select row"} ${row.index + 1}`}</span>
-                        }
+                  {!!utilityColumnWidth&&<td className="mf-table-utility-cell">
+                    <div className="mf-table-utility-controls">
+                    {draggable&&<button type="button" data-table-drag="" className="mf-table-drag-handle" disabled={!manual} aria-label={`${fa?'جابجایی ردیف':'Move row'} ${row.index+1}`} title={manual?(fa?'برای جابجایی بکشید یا از کلیدهای بالا و پایین استفاده کنید':'Drag to move; use Up and Down keys to reorder'):(fa?'ترتیب دستی را انتخاب کنید':'Choose Manual order to move rows')} onKeyDown={event=>{if(['ArrowUp','ArrowDown','Home','End'].includes(event.key)){event.preventDefault();keyboardMove(row.id,event.key);}}}><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h1m6 0h1M8 12h1m6 0h1M8 19h1m6 0h1" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/></svg></button>}
+                    {selectable&&<Checkbox
+                        ariaLabel={`${fa ? "انتخاب ردیف" : "Select row"} ${row.index + 1}`}
                         checked={row.getIsSelected()}
                         onCheckedChange={(v) => row.toggleSelected(v === true)}
-                      />
-                    </td>
-                  )}
+                      />}
+                    </div>
+                  </td>}
                   {row.getVisibleCells().map((cell, columnIndex) => (
                     <td key={cell.id} data-anchor={columnIndex ? "end" : "start"} title={typeof cell.getValue() === "string" || typeof cell.getValue() === "number" ? String(cell.getValue()) : undefined}>
                       {flexRender(

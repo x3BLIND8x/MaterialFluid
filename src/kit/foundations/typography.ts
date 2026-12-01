@@ -46,10 +46,9 @@ export interface Fonts {
   plain: string;
 }
 
-export const defaultFonts: Fonts = {
-  brand: `"Nunito Variable", "Vazirmatn RD", sans-serif`,
-  plain: `"Nunito Variable", "Vazirmatn RD", sans-serif`,
-};
+/** Order script-specific fallbacks after the requested Latin and Persian faces. */
+export const sansFont = `"Google Sans Flex", "Vazirmatn Soft", "Noto Sans", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Thai", "Noto Sans Hebrew", "Noto Sans Armenian", "Noto Sans Georgian", "Noto Sans SC", "Noto Sans JP", "Noto Sans TC", "Noto Sans KR", "Noto Sans Math", "Noto Sans Symbols", "Noto Sans Symbols 2", "Noto Color Emoji", sans-serif`;
+export const defaultFonts: Fonts = { brand: sansFont, plain: sansFont };
 
 const baseline: Record<TypeRole, TypeStyle> = {
   "display-large": { family: "brand", size: 57, lineHeight: 64, weight: 400, tracking: -0.25 },
@@ -81,4 +80,10 @@ export const defaultTypeScale = Object.fromEntries(
   ]),
 ) as TypeScale;
 
-export const codeFont = `"JetBrains Mono Variable", monospace`;
+export const codeFont = `"Google Sans Code", "Vazir Code", "Noto Sans Mono", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Thai", "Noto Sans Hebrew", "Noto Sans Armenian", "Noto Sans Georgian", "Noto Sans SC", "Noto Sans JP", "Noto Sans TC", "Noto Sans KR", "Noto Sans Math", "Noto Sans Symbols", "Noto Sans Symbols 2", "Noto Color Emoji", monospace`;
+export const mathFont = `"Noto Sans Math", "Google Sans Flex", "Vazirmatn Soft", "Noto Sans Symbols", "Noto Sans Symbols 2", "Noto Color Emoji", sans-serif`;
+
+/** Language-specific Han preference; the same coverage remains available as fallback. */
+export const sansJapanese = sansFont.replace('"Noto Sans SC", "Noto Sans JP"', '"Noto Sans JP", "Noto Sans SC"');
+export const sansKorean = sansFont.replace('"Noto Sans SC", "Noto Sans JP", "Noto Sans TC", "Noto Sans KR"', '"Noto Sans KR", "Noto Sans SC", "Noto Sans JP", "Noto Sans TC"');
+export const sansTraditionalChinese = sansFont.replace('"Noto Sans SC", "Noto Sans JP", "Noto Sans TC"', '"Noto Sans TC", "Noto Sans SC", "Noto Sans JP"');

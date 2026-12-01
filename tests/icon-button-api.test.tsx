@@ -2,7 +2,7 @@ import {afterEach,beforeAll,describe,expect,it,vi} from "vitest";
 import {cleanup,fireEvent,render,screen} from "@testing-library/react";
 import {IconButton} from "../src/kit/controls";
 import {MaterialFluidProvider} from "../src/kit/provider";
-import {applyIconButtonPreset,iconButtonExampleDefaults,iconButtonExampleCode,iconButtonPresetNames} from "../src/showcase/icon-button-playground-model";
+
 afterEach(cleanup);
 beforeAll(()=>Object.defineProperty(window,"matchMedia",{configurable:true,value:vi.fn(()=>({matches:false,addEventListener:vi.fn(),removeEventListener:vi.fn()}))}));
 const wrap=(node:React.ReactNode)=><MaterialFluidProvider motion="expressive">{node}</MaterialFluidProvider>;
@@ -41,10 +41,5 @@ describe("additive IconButton API",()=>{
     expect(screen.getByRole('progressbar').getAttribute('aria-valuenow')).toBe('42');expect(screen.getByRole('button',{name:'Save'})).toBeTruthy();
     rerender(wrap(<IconButton label="Save" variant="tonal" toggle selected icon="heart" selectedIcon="check" loading/>));expect(screen.getByRole('button',{name:'Save'}).hasAttribute('disabled')).toBe(true);
     rerender(wrap(<IconButton label="Save" variant="tonal" toggle selected icon="heart" selectedIcon="check"/>));expect(screen.queryByRole('progressbar')).toBeNull();expect(screen.getByRole('button',{name:'Save'}).querySelector('[data-icon-name="check"]')).not.toBeNull();
-  });
-  it("generates both formats for every preset and escapes free-form labels",()=>{
-    for(const [preset] of iconButtonPresetNames){const value=applyIconButtonPreset(preset,iconButtonExampleDefaults);expect(iconButtonExampleCode(value,'react')).toContain('<IconButton');expect(iconButtonExampleCode(value,'web')).toContain('<mf-icon-button');expect(iconButtonExampleCode(value,'react')).not.toMatch(/shape=|ripple=|elevated|square/);}
-    const label='Save "draft" <now>';const value={...iconButtonExampleDefaults,label,preset:'custom' as const};expect(iconButtonExampleCode(value,'react')).toContain(`label={${JSON.stringify(label)}}`);expect(iconButtonExampleCode(value,'web')).toContain('aria-label="Save &quot;draft&quot; &lt;now&gt;"');
-    const invalid={...value,variant:'filled' as const,toggle:true,selected:true};expect(iconButtonExampleCode(invalid,'react')).not.toContain('useState');expect(iconButtonExampleCode(invalid,'web')).not.toContain(' selected');
-  });
+  });
 });

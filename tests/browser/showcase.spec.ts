@@ -261,7 +261,7 @@ test("local fonts, no external requests, and accessibility on representative pag
   expect(external).toEqual([]);
   await page.getByRole("button", { name: "Switch to Persian" }).click();
   expect(
-    await page.evaluate(() => document.fonts.check('16px "Vazirmatn RD"')),
+    await page.evaluate(() => document.fonts.check('16px "Vazirmatn Soft"')),
   ).toBe(true);
 });
 

@@ -1,2 +1,2 @@
-export {MaterialFluidProvider,useMaterialFluid} from '../provider';
-export type {MaterialFluidProviderProps} from '../provider';
+export {MaterialFluidProvider,useMaterialFluid,notificationPositions} from '../provider';
+export type {MaterialFluidProviderProps,NotificationViewportOptions,NotificationPosition} from '../provider';

@@ -1381,6 +1381,16 @@ export interface CheckboxProps
   onCheckedChange?: (checked: boolean | "indeterminate") => void;
   onChange?: (payload: CheckboxChangePayload) => void;
 }
+
+export function CheckboxTick({ size = 16 }: { size?: number }) {
+  const { motion: mode, reducedMotion } = useMaterialFluid();
+  const animated = mode === "expressive" && !reducedMotion;
+  return <svg className="mf-checkbox-tick" data-icon-name="check" viewBox="0 0 24 24" width={size} height={size} aria-hidden="true">
+    <motion.path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"
+      initial={animated ? { pathLength: 0, opacity: 0 } : false} animate={{ pathLength: 1, opacity: 1 }}
+      transition={{ duration: animated ? 0.18 : 0, ease: "easeOut" }} />
+  </svg>;
+}
 export interface CheckboxHandle extends HTMLButtonElement {
   element: HTMLLabelElement | null;
   input: HTMLInputElement | null;
@@ -1736,28 +1746,7 @@ export const Checkbox = forwardRef<
               : undefined
           }
         >
-          {current === true && (
-            <svg
-              className="mf-checkbox-tick"
-              data-icon-name="check"
-              viewBox="0 0 24 24"
-              width="16"
-              height="16"
-              aria-hidden="true"
-            >
-              <motion.path
-                d="M5 13l4 4L19 7"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="3"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                initial={animated ? { pathLength: 0, opacity: 0 } : false}
-                animate={{ pathLength: 1, opacity: 1 }}
-                transition={{ duration: animated ? 0.18 : 0, ease: "easeOut" }}
-              />
-            </svg>
-          )}
+          {current === true && <CheckboxTick />}
           {current === "indeterminate" && (
             <svg
               className="mf-checkbox-minus"

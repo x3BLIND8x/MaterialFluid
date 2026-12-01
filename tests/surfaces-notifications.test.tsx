@@ -75,13 +75,12 @@ describe("notification queue and history", () => {
     render(<MaterialFluidProvider motion="expressive"><Demo /></MaterialFluidProvider>);
     const user = userEvent.setup();
     await user.click(screen.getByRole("button", {name:"Notify"}));
-    await waitFor(() => expect(document.querySelectorAll(".mf-toast").length).toBeGreaterThan(3));
+    await waitFor(() => expect(document.querySelectorAll(".mf-toast").length).toBe(3));
     const visibleCount = document.querySelectorAll(".mf-toast").length;
     expect(visibleCount).toBeLessThan(8);
-    expect(screen.queryByText(`Update ${8 - visibleCount}`)).toBeNull();
     expect(screen.getByRole("button", {name:/more notifications/})).not.toBeNull();
     await user.click(screen.getAllByRole("button", {name:"Dismiss notification"})[0]);
-    await waitFor(() => expect(screen.getByText(`Update ${8 - visibleCount}`)).not.toBeNull());
+    await waitFor(() => expect(document.querySelectorAll(".mf-toast")).toHaveLength(visibleCount));
     expect(document.querySelectorAll(".mf-toast")).toHaveLength(visibleCount);
     await user.click(screen.getByRole("button", {name:"History"}));
     const center = screen.getByRole("dialog", {name:"Notification center"});
@@ -148,10 +147,13 @@ describe("single overlay treatment", () => {
 
 
 describe("height budget and progress timeline", () => {
-  it("fits more compact notifications than tall notifications into the same space", () => {
+  it("caps notification count and fits tall notifications into the same space", () => {
     const budget = notificationBudget(768);
-    expect(fitNotificationCount(Array(8).fill(80), budget)).toBe(5);
+    expect(fitNotificationCount(Array(8).fill(80), budget)).toBe(3);
     expect(fitNotificationCount(Array(8).fill(240), budget)).toBe(1);
+    expect(fitNotificationCount(Array(8).fill(80),budget,8,48,5)).toBe(5);
+    expect(notificationBudget(800,240)).toBe(240);
+    expect(fitNotificationCount([80,80],120)).toBe(0);
     expect(fitNotificationCount([], budget)).toBe(0);
     expect(fitNotificationCount([600], 160)).toBe(1);
   });
@@ -249,15 +251,16 @@ describe("avatar names and notification read marks", () => {
     screen.getByRole("img", {name:"Nora Chen"}).focus();
     expect((await screen.findByRole("tooltip")).textContent).toBe("Nora Chen");
   });
-  it("changes an individual notification from the unread icon to a read icon", async () => {
+  it("leaves read commands to the application and keeps the center open during clicks", async () => {
     function Demo() { const {notify} = useNotifications(); return <><Button onClick={() => notify({title:"A message"})}>Notify</Button><NotificationCenter trigger={<Button>History</Button>} /></>; }
     render(<MaterialFluidProvider motion="expressive"><Demo /></MaterialFluidProvider>);
     const user = userEvent.setup();
     await user.click(screen.getByRole("button", {name:"Notify"}));
     await user.click(screen.getByRole("button", {name:"History"}));
     const center = within(screen.getByRole("dialog", {name:"Notification center"}));
-    await user.click(center.getByRole("button", {name:"Mark as read"}));
-    expect(center.getByRole("img", {name:"Read"}).querySelector('[data-icon-name="check-check"]')).not.toBeNull();
+    expect(center.queryByRole("button", {name:/Mark.*read/i})).toBeNull();
+    await user.click(center.getByText("A message"));
+    expect(screen.getByRole("dialog", {name:"Notification center"})).not.toBeNull();
   });
 });
 

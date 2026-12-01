@@ -241,9 +241,15 @@ export function useButtonGeometry(
     const ancestorObserver = typeof MutationObserver !== "undefined"
       ? new MutationObserver(schedule) : undefined;
     for (let ancestor = button?.parentElement; ancestor; ancestor = ancestor.parentElement) {
-      ancestorObserver?.observe(ancestor, { attributes: true, attributeFilter: ["class", "open", "hidden", "popover"] });
+      ancestorObserver?.observe(ancestor, { attributes: true, attributeFilter: ancestor.classList.contains("mf-root") ? ["class", "style", "open", "hidden", "popover"] : ["class", "open", "hidden", "popover"] });
       if (ancestor.classList.contains("mf-root")) break;
     }
+    // rem-based typography can change without resizing the containing block.
+    // Observe only the document root; observing button styles would feed the animation back into measurement.
+    const rootObserver = typeof MutationObserver !== "undefined" ? new MutationObserver(schedule) : undefined;
+    if (button?.ownerDocument.documentElement) rootObserver?.observe(button.ownerDocument.documentElement, { attributes: true, attributeFilter: ["class", "style"] });
+    const fonts = button?.ownerDocument.fonts;
+    fonts?.addEventListener("loadingdone", schedule);
     measure();
     // Observe the containing block, never our animated box (which would loop).
     let container = button?.parentElement;
@@ -263,6 +269,8 @@ export function useButtonGeometry(
       cancelAnimationFrame(frame);
       contentObserver?.disconnect();
       ancestorObserver?.disconnect();
+      rootObserver?.disconnect();
+      fonts?.removeEventListener("loadingdone", schedule);
       containerObserver?.disconnect();
       window.removeEventListener("resize", schedule);
     };

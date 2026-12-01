@@ -1,11 +1,14 @@
-import {TooltipController,type TooltipAvatar,type TooltipImage} from './tooltip-controller';
+import {TooltipController,type TooltipAvatar,type TooltipImage,type TooltipAction} from './tooltip-controller';
 import {tooltipPositions,type TooltipPosition} from './tooltip-position';
 
 const ElementBase=(typeof HTMLElement==='undefined'?class{}:HTMLElement) as typeof HTMLElement;
-/** Optional native adapter; Tooltip intentionally emits no public events. */
+/** Optional native adapter; Optional actions emit an application-owned action event. */
 export class MaterialFluidTooltipElement extends ElementBase {
- static observedAttributes=['for','text','title','items','shortcut','avatar-name','avatar-src','image-src','image-alt','position','variant','show-delay','hide-delay','no-show-on-hover','no-show-on-focus'];
+ static observedAttributes=['action-label','for','text','title','items','shortcut','avatar-name','avatar-src','image-src','image-alt','position','variant','show-delay','hide-delay','no-show-on-hover','no-show-on-focus'];
  private controller:TooltipController|undefined;
+ private actionOptions:TooltipAction|undefined;
+ get action():TooltipAction|undefined{const label=this.actionOptions?.label??this.getAttribute('action-label');return label?{label,onClick:this.actionOptions?.onClick??(()=>this.dispatchEvent(new CustomEvent('action',{bubbles:true,composed:true})))}:undefined;}
+ set action(value:TooltipAction|undefined){this.actionOptions=value;this.schedule();}
  private explicit:HTMLElement|null|undefined;
  private observer:MutationObserver|undefined;
  private scheduled=false;
@@ -41,7 +44,7 @@ export class MaterialFluidTooltipElement extends ElementBase {
    this.scheduled=false;const controller=this.controller;if(controller&&this.isConnected){
     const delay=(name:string)=>{const value=this.getAttribute(name);return value===null?undefined:Number(value);};
     const variant=this.getAttribute('variant');
-    controller.configure({layer:'top',title:this.getAttribute('title')??'',avatar:this.avatar,image:this.image,items:this.items,shortcut:this.shortcut,variant:variant==='rich'?'rich':variant==='plain'?'plain':'default',showDelay:delay('show-delay'),hideDelay:delay('hide-delay'),showOnHover:!this.hasAttribute('no-show-on-hover'),showOnFocus:!this.hasAttribute('no-show-on-focus')}).setText(this.text).setPosition(this.position);this.setAttribute('aria-label',controller.getText());
+    controller.configure({layer:'top',action:this.action,title:this.getAttribute('title')??'',avatar:this.avatar,image:this.image,items:this.items,shortcut:this.shortcut,variant:variant==='rich'?'rich':variant==='plain'?'plain':'default',showDelay:delay('show-delay'),hideDelay:delay('hide-delay'),showOnHover:!this.hasAttribute('no-show-on-hover'),showOnFocus:!this.hasAttribute('no-show-on-focus')}).setText(this.text).setPosition(this.position);this.setAttribute('aria-label',controller.getText());
     if(controller.target!==this.target)controller.setTarget(this.target);
    }resolve();
   }));

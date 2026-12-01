@@ -7,7 +7,7 @@ import { InlineReveal } from "./inline-reveal";
 import { Button, type ChoiceOption } from "./controls";
 import { Menu } from "./menu";
 import { AnimatedIcon, type IconName } from "./icons";
-import { useComponentAppearance, type AppearanceProps, type ComponentSize } from "./appearance";
+import { useComponentAppearance, type AppearanceProps, type ComponentSize, type ComponentVariant } from "./appearance";
 import { ButtonCompositionContext } from "./internal-motion";
 import { useMaterialFluid } from "./provider";
 import { cx } from "./utils";
@@ -55,8 +55,8 @@ function syncChip(chip: ChipState, config: ChipConfig) {
 }
 
 /** Shared Button surfaces keep the owner press, radius, color-fade and live ripple behavior. */
-function ChipView({ chip, size, grid = false, legacy = false, content, ...dom }:
-  { chip: ChipState; size?: ComponentSize; grid?: boolean; legacy?: boolean; content?: ReactNode } & Omit<HTMLAttributes<HTMLDivElement>, "content">) {
+function ChipView({ chip, size, variant, grid = false, legacy = false, content, ...dom }:
+  { chip: ChipState; size?: ComponentSize; variant?: ComponentVariant; grid?: boolean; legacy?: boolean; content?: ReactNode } & Omit<HTMLAttributes<HTMLDivElement>, "content">) {
   const composition = useContext(ButtonCompositionContext);
   const { locale } = useMaterialFluid();
   const [dragged, setDragged] = useState(false);
@@ -69,7 +69,7 @@ function ChipView({ chip, size, grid = false, legacy = false, content, ...dom }:
   const trailingLabel = chip.getType() === "input" ? chip.config.removeLabel ?? removeLabel
     : chip.config.trailingLabel ?? (chip.config.trailingMenu || chip.config.menuItems ? optionsLabel : removeLabel);
   const menuItems = chip.getType() === "filter" ? chip.config.menuItems : undefined;
-  const secondary = <Button ref={node => { chip.secondary = node; }} size={size} variant={chip.selected ? "primary" : "outline"} toggle={false}
+  const secondary = <Button ref={node => { chip.secondary = node; }} size={size} variant={chip.selected ? "primary" : variant ?? "outline"} toggle={false}
     type="button" disabled={disabled} className="mf-chip-secondary" aria-label={trailingLabel}
     tabIndex={grid ? -1 : undefined}
     aria-haspopup={chip.getType() === "filter" && (chip.config.trailingMenu || menuItems) ? "menu" : undefined}
@@ -77,7 +77,7 @@ function ChipView({ chip, size, grid = false, legacy = false, content, ...dom }:
     onClick={event => { event.stopPropagation(); chip.activateTrailing(); }}>
     <span className="mf-chip-art" aria-hidden="true">{iconArt(chip.trailing || (chip.getType() === "filter" && (chip.config.trailingMenu || menuItems) ? "chevron-down" : "close"))}</span>
   </Button>;
-  const primary = <Button ref={node => { chip.button = node; }} size={size} variant={chip.selected ? "primary" : "outline"}
+  const primary = <Button ref={node => { chip.button = node; }} size={size} variant={chip.selected ? "primary" : variant ?? "outline"}
     toggle={false} disabled={disabled} type="button"
     aria-label={cellFocus ? undefined : chip.config.ariaLabel ?? (content ? declarationLabel(content) : chip.label)}
     role={!cellFocus && !legacy && chip.selectable ? "checkbox" : undefined}
@@ -211,9 +211,10 @@ function nativeHandle(state: ChipsState): ChipsHandle {
 
 export const Chips = forwardRef<HTMLDivElement, ChipsProps>(function Chips(props, ref) {
   const { options, chips, children, label = "", labelPosition = "start", multiSelect, selection, selectionRequired, disabled,
-    vertical, align = "left", scrollable, value, defaultValue, onValueChange, onChange, on, name, form, size, variant: _variant,
+    vertical, align = "left", scrollable, value, defaultValue, onValueChange, onChange, on, name, form, size, variant,
     className, onKeyDown, onFocus, onReorder, ...dom } = props;
   const defaults = useComponentAppearance(), { dir, motion, reducedMotion } = useMaterialFluid(), labelId = useId();
+  const effectiveVariant = variant ?? defaults.variant;
   const legacy = options !== undefined;
   const configs: ChipConfig[] = options?.map(option => ({ ...option, label: typeof option.label === "string" ? option.label : declarationLabel(option.label) }))
     ?? chips ?? chipDeclarations(children);
@@ -341,7 +342,7 @@ export const Chips = forwardRef<HTMLDivElement, ChipsProps>(function Chips(props
     {!legacy && state.label && <span id={labelId} className="mf-chip-set-label">{state.label}</span>}
     <div ref={node => { state.row = node; }} role={legacy ? undefined : "row"} className="mf-chip-row">
       {state.items.map(model => <ChipView key={model.key}
-        chip={model} size={size ?? defaults.size} grid={!legacy} legacy={legacy} content={legacy ? options?.find(option => option.value === model.getValue())?.label : undefined} />)}
+        chip={model} size={size ?? defaults.size} variant={effectiveVariant} grid={!legacy} legacy={legacy} content={legacy ? options?.find(option => option.value === model.getValue())?.label : undefined} />)}
     </div>{fields}
   </div> : null;
 });

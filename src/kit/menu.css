@@ -24,7 +24,12 @@
 /* Select, Combobox, MultiSelect and Search retain their listbox semantics. */
 .mf-root .mf-options-popup .mf-options-list { gap:0; scrollbar-gutter:auto; }
 .mf-root .mf-options-list .mf-select-item,
-.mf-root .mf-search .mf-search-option { box-sizing:border-box; min-height:var(--mf-menu-row-height); padding:8px; gap:12px; border:0; border-radius:max(6px,calc(var(--mf-ui-radius,24px) - 9px)); justify-content:flex-start; line-height:1.5; animation:none !important; filter:none; scale:1; translate:none; }
+.mf-root .mf-search .mf-search-option { box-sizing:border-box; min-height:var(--mf-menu-row-height); padding:8px; gap:12px; border:0; border-radius:max(6px,calc(var(--mf-ui-radius,24px) - 9px)); justify-content:flex-start; line-height:1.5; animation:none !important; filter:none; translate:none; }
+.mf-root .mf-menu .mf-menu-item,
+.mf-root .mf-options-list .mf-select-item,
+.mf-root .mf-search .mf-search-option,
+.mf-root .mf-fab-menu .mf-fab-menu-item { transition:background-color 160ms ease,color 160ms ease,border-radius 180ms ease,scale 100ms cubic-bezier(.2,0,0,1); }
+.mf-root :is(.mf-menu .mf-menu-item,.mf-options-list .mf-select-item,.mf-search .mf-search-option,.mf-fab-menu .mf-fab-menu-item):active:not(:disabled):not([aria-disabled="true"]) { scale:.96; transition-duration:80ms; }
 .mf-root[data-color-design] .mf-options-popup .mf-select-item[aria-selected="true"] { background:color-mix(in srgb,var(--mf-primary-fill) 14%,var(--mf-outline-surface)); color:var(--mf-on-outline-surface); }
 .mf-root[data-color-design] .mf-options-popup .mf-select-item[data-highlighted],
 .mf-root[data-color-design] .mf-options-popup .mf-select-item:hover:not([aria-disabled="true"]) { background:color-mix(in srgb,var(--mf-on-outline-surface) 8%,var(--mf-outline-surface)); color:var(--mf-on-outline-surface); }
@@ -37,7 +42,8 @@
 .mf-root .mf-search .mf-search-option:hover:not([aria-selected="true"]) { background:color-mix(in srgb,var(--mf-on-outline-surface) 8%,var(--mf-outline-surface)); color:var(--mf-on-outline-surface); }
 .mf-root .mf-search .mf-search-option .mf-animated-icon { width:24px; height:24px; flex:none; }
 .mf-root .mf-search .mf-search-group-divider { margin:8px; background:var(--mf-outline-stroke); }
-@media(prefers-reduced-motion:reduce) { .mf-root .mf-menu .mf-menu-item { transition:none; } }
+@media(prefers-reduced-motion:reduce) { .mf-root .mf-menu .mf-menu-item { transition:none; } .mf-root :is(.mf-menu .mf-menu-item,.mf-options-list .mf-select-item,.mf-search .mf-search-option,.mf-fab-menu .mf-fab-menu-item):active { scale:1; transition:none; } }
+.mf-root[data-motion="reduced"] :is(.mf-menu .mf-menu-item,.mf-options-list .mf-select-item,.mf-search .mf-search-option,.mf-fab-menu .mf-fab-menu-item):active { scale:1; transition:none; }
 
 /* Semantic groups share one surface, with a visible boundary between sections. */
 .mf-menu-group { display:flex; flex-direction:column; gap:2px; }
@@ -93,7 +99,7 @@
 .mf-menu-sub-anchor:has(.mf-menu-supporting) { block-size:56px; }
 
 /* Menu density belongs to the surface, not the nested Button's default size. */
-.mf-root .mf-menu { --mf-menu-row-height:40px;--mf-menu-supporting-height:52px;--mf-menu-row-y:6px;--mf-menu-row-x:12px; }
+.mf-root .mf-menu { --mf-menu-row-height:48px;--mf-menu-supporting-height:64px;--mf-menu-row-y:8px;--mf-menu-row-x:12px; }
 .mf-root .mf-menu.mf-scale--sm { --mf-menu-row-height:32px;--mf-menu-supporting-height:44px;--mf-menu-row-y:4px;--mf-menu-row-x:10px; }
 .mf-root .mf-menu.mf-scale--lg { --mf-menu-row-height:48px;--mf-menu-supporting-height:60px;--mf-menu-row-y:8px;--mf-menu-row-x:14px; }
 .mf-root .mf-menu .mf-menu-item.mf-button { min-block-size:var(--mf-menu-row-height);block-size:var(--mf-menu-row-height);padding:var(--mf-menu-row-y) var(--mf-menu-row-x); }
@@ -120,3 +126,8 @@
 .mf-root .mf-search .mf-search-results { padding:0;border:0;background:transparent; }
 .mf-root .mf-search-surface[data-presentation="fullscreen"] .mf-menu.mf-menu-embedded { border:0;border-radius:0;background:transparent; }
 .mf-root .mf-menu .mf-menu-item.mf-button .mf-search-suggestion-label { flex:1;min-inline-size:0; }
+
+/* Searchable choices own one scroll viewport with no reserved empty gutter. */
+.mf-root .mf-menu .mf-menu-body:has(.mf-options-list) { overflow:hidden; scrollbar-gutter:auto; }
+.mf-root .mf-menu .mf-options-list { gap:6px; scrollbar-gutter:auto; }
+.mf-root .mf-menu .mf-menu-body:has(.mf-multi-search) { gap:0; }

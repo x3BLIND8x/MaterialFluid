@@ -26,13 +26,13 @@
 .mf-tabs > .mf-tab-list > .mf-tab > [data-mf-tabs-indicator] { transition:opacity 180ms ease; }
 
 /* Rounded cards share the active panel's surface. */
-.mf-root .mf-tabs[data-hierarchy="cards"] > .mf-tab-list { width:100%; box-sizing:border-box; gap:4px; padding:6px 18px 0; border:0; border-radius:18px 18px 0 0; background:var(--mf-surface-high); align-items:stretch; }
+.mf-root .mf-tabs[data-hierarchy="cards"] > .mf-tab-list { position:relative; width:100%; box-sizing:border-box; gap:4px; padding:6px 18px 0; border:1px solid var(--mf-outline-variant); border-bottom:1px solid var(--mf-outline-variant); border-radius:18px 18px 0 0; background:var(--mf-surface-high); align-items:stretch; }
 .mf-root .mf-tabs[data-hierarchy="cards"] > .mf-tab-list > .mf-tab { min-width:88px; max-width:240px; border-radius:14px 14px 0 0; padding:12px 18px; isolation:auto; color:var(--mf-on-surface); }
 .mf-root .mf-tabs[data-hierarchy="cards"] > .mf-tab-list > .mf-tab > span:not(.mf-selection) { flex-direction:row; gap:8px; z-index:1; }
 .mf-root .mf-tabs[data-hierarchy="cards"] .mf-tab-text { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.mf-root .mf-tabs[data-hierarchy="cards"] > .mf-tab-list > .mf-tab .mf-selection { border-radius:14px 14px 0 0 !important; background:var(--mf-outline-surface) !important; z-index:0; }
+.mf-root .mf-tabs[data-hierarchy="cards"] > .mf-tab-list > .mf-tab .mf-selection { box-sizing:border-box; border:1px solid var(--mf-outline-variant); border-bottom:0; border-radius:14px 14px 0 0 !important; background:var(--mf-outline-surface) !important; z-index:0; }
 .mf-root .mf-tabs[data-hierarchy="cards"] > .mf-tab-list > .mf-tab:is([data-state="active"],[data-indicator-active="true"]) { color:var(--mf-on-outline-surface); }
-.mf-tabs[data-hierarchy="cards"] > .mf-tab-content { margin:0; padding:24px; background:var(--mf-outline-surface); color:var(--mf-on-outline-surface); border-radius:0 0 18px 18px; }
+.mf-tabs[data-hierarchy="cards"] > .mf-tab-content { margin:0; padding:24px; background:var(--mf-outline-surface); color:var(--mf-on-outline-surface); border:1px solid var(--mf-outline-variant); border-top:0; border-radius:0 0 18px 18px; }
 .mf-tabs[data-hierarchy="cards"][data-orientation="vertical"] { display:flex; align-items:stretch; }
 .mf-root .mf-tabs[data-hierarchy="cards"][data-orientation="vertical"] > .mf-tab-list { width:max-content; flex:none; padding:18px 0 18px 6px; border-radius:18px 0 0 18px; }
 .mf-root .mf-tabs[data-hierarchy="cards"][data-orientation="vertical"] > .mf-tab-list > .mf-tab,

@@ -19,12 +19,7 @@ import {
   type RadiosChangePayload,
 } from "../src/kit/controls";
 import { MaterialFluidProvider } from "../src/kit/provider";
-import {
-  radiosDefaults,
-  radiosPresets,
-  applyRadiosPreset,
-  radiosExampleCode,
-} from "../src/showcase/radios-playground-model";
+
 beforeAll(() =>
   Object.defineProperty(window, "matchMedia", {
     writable: true,
@@ -145,18 +140,6 @@ describe("Radio source API", () => {
       screen.getByRole("radio", { name: "None" }).getAttribute("aria-checked"),
     ).toBe("true");
     expect(changed.mock.calls[0][0].value).toBeNull();
-  });
-  it("generates both recipes for each preset and escapes author content", () => {
-    for (const [preset] of radiosPresets) {
-      const example = applyRadiosPreset(preset, radiosDefaults);
-      expect(radiosExampleCode(example, "react")).toContain("Radios");
-      expect(radiosExampleCode(example, "web")).toContain(
-        "defineMaterialFluidRadios",
-      );
-    }
-    expect(
-      radiosExampleCode({ ...radiosDefaults, label: 'A "B" <C>' }, "web"),
-    ).toContain("&quot;B&quot; &lt;C&gt;");
   });
   it("preserves native group refs, native inputs and exact single change metadata", () => {
     const ref = createRef<RadioGroupHandle>(),

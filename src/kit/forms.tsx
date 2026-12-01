@@ -34,7 +34,7 @@ import { cx, useControllable, setRef } from "./utils";
 import { useMaterialFluid } from "./provider";
 import { AutoHeight } from "./auto-height";
 import { RollingNumber } from "./rolling-number";
-import { localizeDigits } from "./numerals";
+import { latinDigits, localizeDigits } from "./numerals";
 import { Menu, type MenuPlacementProps } from "./menu";
 const PhoneCountrySelect = lazy(() => import("./phone-countries").then(module => ({ default: module.PhoneCountrySelect })));
 
@@ -427,6 +427,7 @@ export const TextField = forwardRef<HTMLInputElement | HTMLTextAreaElement, Text
     return <Textarea {...field} ref={ref as Ref<HTMLTextAreaElement>} />;
   }
   if (props.type === "number") return <NumberField {...props as TextFieldProps} ref={ref as Ref<HTMLInputElement>} />;
+  if (props.type === "password") return <PasswordField {...props as TextFieldProps} ref={ref as Ref<HTMLInputElement>} />;
   return <SingleLineTextField {...props as TextFieldProps} ref={ref as Ref<HTMLInputElement>} />;
 }) as ((props: MultilineTextFieldProps & RefAttributes<HTMLTextAreaElement>) => ReactNode) & typeof SingleLineTextField;
 
@@ -435,12 +436,12 @@ export const PasswordField = forwardRef<HTMLInputElement, TextFieldProps>(
     const [visible, set] = useState(false);
     const { locale } = useMaterialFluid();
     return (
-      <TextField
+      <SingleLineTextField
         {...props}
         ref={ref}
         type={visible ? "text" : "password"}
         trailing={
-          <IconButton variant="ghost" size="sm"
+          props.trailing ?? (props.trailingIcon ? undefined : <IconButton variant="ghost" size="sm"
             label={
               locale === "fa"
                 ? visible
@@ -455,7 +456,7 @@ export const PasswordField = forwardRef<HTMLInputElement, TextFieldProps>(
             onClick={() => set(!visible)}
           >
             <AnimatedIcon name={visible ? "eye-off" : "eye"} active={visible} size={16} animated />
-          </IconButton>
+          </IconButton>)
         }
       />
     );
@@ -616,6 +617,13 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
     const [open, setOpen] = useState(false);
     const [index, setIndex] = useState(0);
     const id = useId();
+    useEffect(() => {
+      const form = input.current?.form;
+      if (!form) return;
+      const reset = (event: Event) => queueMicrotask(() => { if (!event.defaultPrevented) { set(defaultValue); setQuery(""); setOpen(false); } });
+      form.addEventListener("reset", reset);
+      return () => form.removeEventListener("reset", reset);
+    }, [defaultValue, set]);
     const { locale } = useMaterialFluid();
     const results = options.filter((o) =>
       o.label.toLocaleLowerCase().includes(query.toLocaleLowerCase()),
@@ -669,6 +677,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
               className={cx("mf-choice-field", props.className)}
               ref={node => { input.current = node; setRef(ref, node); }}
               label={label}
+              name={undefined}
               maxLength={allowCustom ? props.maxLength : undefined}
               showCount={allowCustom && (open || !options.some(option => option.value === selected)) ? props.showCount : false}
               hint={<>{props.hint && <>{props.hint}<br /></>}{customHelp}</>}
@@ -705,6 +714,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
                 onClick={() => { const next = !open; if (next) { input.current?.focus(); setQuery(""); setIndex(0); } setOpen(next); }}><AnimatedIcon name="chevron-down" size={28} /></IconButton>}
             />
           </div>
+        {props.name && <input type="hidden" name={props.name} form={props.form} value={selected} disabled={disabled} />}
         <Menu autoFlip={autoFlip} layer={layer} open={open} onOpenChange={setOpen} manualOpen listbox anchor={input.current} positionTarget={anchor.current} label={label} className={props.className} width="var(--radix-popper-anchor-width)" content={
 <div id={`${id}-list`} role="listbox" aria-label={label} className="mf-options-list">
               {results.length ? (
@@ -753,10 +763,12 @@ export interface MultiSelectProps extends FieldAppearanceProps,MenuPlacementProp
   disabled?: boolean;
   className?: string;
   placeholder?: string;
+  name?: string;
+  form?: string;
 }
 export const MultiSelect = forwardRef<HTMLButtonElement, MultiSelectProps>(
   function MultiSelect(rawProps, ref) {
-    const { label, options, value, defaultValue = [], onValueChange, disabled, className, placeholder = "Select options",autoFlip,layer } = useAppearanceProps({ ...rawProps, variant: "outline" });
+    const { label, options, value, defaultValue = [], onValueChange, disabled, name, form, className, placeholder = "Select options",autoFlip,layer } = useAppearanceProps({ ...rawProps, variant: "outline" });
     const [selected, set] = useControllable(value, defaultValue, onValueChange);
     const [open, setOpen] = useState(false);
     const [query, setQuery] = useState("");
@@ -765,13 +777,21 @@ export const MultiSelect = forwardRef<HTMLButtonElement, MultiSelectProps>(
     const list = useRef<HTMLDivElement>(null);
     const anchor = useRef<HTMLDivElement>(null);
     const trigger = useRef<HTMLButtonElement>(null);
+    const initial = useRef([...defaultValue]);
+    useEffect(() => {
+      const owner = trigger.current?.form;
+      if (!owner) return;
+      const reset = (event: Event) => queueMicrotask(() => { if (!event.defaultPrevented) { set([...initial.current]); setQuery(""); setOpen(false); } });
+      owner.addEventListener("reset", reset);
+      return () => owner.removeEventListener("reset", reset);
+    }, [set]);
     const { locale, motion: mode, reducedMotion } = useMaterialFluid();
     const expressive = mode === "expressive" && !reducedMotion;
     const transition = expressive ? settledSpring({ type: "spring" as const, stiffness: 420, damping: 28, mass: .8 }) : { duration: 0 };
     return <FormField label={label} htmlFor={id} className={cx("mf-choice-field", className)}>
       <div ref={anchor}>
           <AutoHeight className="mf-select-trigger mf-multi-select-trigger" data-disabled={disabled || undefined}
-            onClick={event => { if (!disabled && !(event.target as Element).closest("button")) setOpen(true); }}>
+            onClick={event => { if (!disabled && !(event.target as Element).closest("button")) setOpen(current => !current); }}>
             <div className="mf-multi-select-content">
               <div className="mf-multi-chips" role="list" aria-label={label}>
                 <AnimatePresence initial={false} mode="popLayout">
@@ -785,15 +805,16 @@ export const MultiSelect = forwardRef<HTMLButtonElement, MultiSelectProps>(
                   </motion.span>) : <motion.span key="placeholder" className="mf-multi-placeholder" onClick={() => !disabled && setOpen(true)}>{placeholder}</motion.span>}
                 </AnimatePresence>
               </div>
-              <IconButton ref={node => { trigger.current = node; setRef(ref, node); }} id={id} onClick={()=>setOpen(current=>!current)} label={`${label}: ${locale === "fa" ? "انتخاب گزینه‌ها" : "Choose options"}`} variant="ghost" size="sm" disabled={disabled} aria-haspopup="listbox" aria-controls={open ? `${id}-list` : undefined}><AnimatedIcon name="chevron-down" size={28} /></IconButton>
+              <IconButton ref={node => { trigger.current = node; setRef(ref, node); }} id={id} form={form} onClick={()=>setOpen(current=>!current)} label={`${label}: ${locale === "fa" ? "انتخاب گزینه‌ها" : "Choose options"}`} variant="ghost" size="sm" disabled={disabled} aria-haspopup="listbox" aria-expanded={open} aria-controls={open ? `${id}-list` : undefined}><AnimatedIcon name="chevron-down" size={28} /></IconButton>
             </div>
           </AutoHeight>
         </div>
+        {name && selected.map(item => <input key={item} type="hidden" name={name} form={form} value={item} disabled={disabled} />)}
         <Menu autoFlip={autoFlip} layer={layer} open={open} onOpenChange={next=>{setOpen(next);if(!next)setQuery("");}} manualOpen listbox focusFirst anchor={trigger.current} positionTarget={anchor.current} label={label} className={className} width="var(--radix-popper-anchor-width)" content={<>
 <TextField className="mf-choice-field mf-multi-search" label={locale === "fa" ? "جستجوی گزینه‌ها" : "Search options"} placeholder={locale === "fa" ? "جستجو…" : "Search…"} value={query} disabled={disabled}
               onChange={event => setQuery(event.currentTarget.value)}
               onKeyDown={event => { if (event.key === "ArrowDown" || event.key === "ArrowUp") { event.preventDefault(); const options = list.current?.querySelectorAll<HTMLButtonElement>("button:not(:disabled)"); if (options?.length) options[event.key === "ArrowDown" ? 0 : options.length - 1].focus(); } }} />
-            <div ref={list} id={`${id}-list`} className="mf-options-list" role="listbox" aria-multiselectable="true" aria-label={label} onKeyDown={event => {
+            <div ref={list} id={`${id}-list`} className="mf-options-list mf-multiselect-content" role="listbox" aria-multiselectable="true" aria-label={label} onKeyDown={event => {
               if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
               event.preventDefault();
               const buttons = Array.from(list.current?.querySelectorAll<HTMLButtonElement>("button:not(:disabled)") ?? []);
@@ -823,6 +844,9 @@ export interface OTPInputProps
   defaultValue?: string;
   onValueChange?: (value: string) => void;
   disabled?: boolean;
+  name?: string;
+  form?: string;
+  required?: boolean;
 }
 export const OTPInput = forwardRef<HTMLDivElement, OTPInputProps>(
   function OTPInput(rawProps, ref) {
@@ -836,6 +860,9 @@ export const OTPInput = forwardRef<HTMLDivElement, OTPInputProps>(
       defaultValue = "",
       onValueChange,
       disabled,
+      name,
+      form,
+      required,
       className,
       ...props
     } = useAppearanceProps(useSizePolicy("otp-input", { ...rawProps, variant: "outline" }));
@@ -843,6 +870,13 @@ export const OTPInput = forwardRef<HTMLDivElement, OTPInputProps>(
     const [code, set] = useControllable(value, defaultValue, onValueChange);
     const helpId = useId();
     const inputs = useRef<(HTMLInputElement | null)[]>([]);
+    useEffect(() => {
+      const owner = inputs.current[0]?.form;
+      if (!owner) return;
+      const reset = (event: Event) => queueMicrotask(() => { if (!event.defaultPrevented) set(defaultValue); });
+      owner.addEventListener("reset", reset);
+      return () => owner.removeEventListener("reset", reset);
+    }, [defaultValue, set]);
     const { motion: mode, reducedMotion } = useMaterialFluid();
     const animated = mode === "expressive" && !reducedMotion;
     const [selectionIndex, setSelectionIndex] = useState<number | null>(null);
@@ -866,6 +900,7 @@ export const OTPInput = forwardRef<HTMLDivElement, OTPInputProps>(
           data-success={success && !error || undefined}
           dir="ltr"
         >
+          {name && <input type="hidden" name={name} form={form} value={code} disabled={disabled} />}
           {Array.from({ length }, (_, i) => (
             <span className="mf-otp-slot" key={i} data-animated-digit={animated && !!code[i] || undefined} data-native-selection={selectionIndex === i || undefined}>
             <input
@@ -876,6 +911,8 @@ export const OTPInput = forwardRef<HTMLDivElement, OTPInputProps>(
               aria-invalid={!!error || undefined}
               aria-describedby={hint || error ? helpId : undefined}
               className="mf-input"
+              form={form}
+              required={required}
               value={code[i] ?? ""}
               disabled={disabled}
               inputMode="numeric"
@@ -886,14 +923,14 @@ export const OTPInput = forwardRef<HTMLDivElement, OTPInputProps>(
               onBlur={() => setSelectionIndex(current => current === i ? null : current)}
               onSelect={event => setSelectionIndex(event.currentTarget.selectionStart !== event.currentTarget.selectionEnd ? i : null)}
               onChange={(e) => {
-                const digit = e.target.value.replace(/\D/g, "").slice(-1);
+                const digit = latinDigits(e.target.value).replace(/\D/g, "").slice(-1);
                 if (digit) enter(i, digit);
                 else { const next = code.split(""); next[i] = ""; set(next.join("").slice(0, length)); setSelectionIndex(null); }
               }}
               onPaste={(e) => {
                 e.preventDefault();
-                const digits = e.clipboardData
-                  .getData("text")
+                const digits = latinDigits(e.clipboardData
+                  .getData("text"))
                   .replace(/\D/g, "")
                   .slice(0, length - i);
                 const next =
@@ -904,7 +941,8 @@ export const OTPInput = forwardRef<HTMLDivElement, OTPInputProps>(
                 ]?.focus();
               }}
               onKeyDown={(e) => {
-                if (/^[0-9]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey && !e.nativeEvent.isComposing) { e.preventDefault(); enter(i, e.key); return; }
+                const digit = latinDigits(e.key);
+                if (/^[0-9]$/.test(digit) && !e.ctrlKey && !e.metaKey && !e.altKey && !e.nativeEvent.isComposing) { e.preventDefault(); enter(i, digit); return; }
                 if (e.key === "Backspace" && !code[i])
                   inputs.current[i - 1]?.focus();
                 if (e.key === "ArrowLeft") inputs.current[i - 1]?.focus();
@@ -927,7 +965,7 @@ export interface FileUploadOptions {
   onProgress: (percentage: number) => void;
 }
 export type FileInputProps = Omit<TextFieldProps, "value" | "defaultValue" | "leading" | "trailing" | "valueOverlay" | "valueOverlayActive" | "controlRef" | "size"> & {
-  size?: "sm" | "md";
+  size?: "sm" | "md" | "lg";
   /** Upload selected files. Resolve on success; reject on failure. Omit for native selection only. */
   onUpload?: (file: File, options: FileUploadOptions) => Promise<void>;
   /** Maximum selected files in multiple mode. Defaults to 5; single mode always allows 1. */
@@ -1047,7 +1085,7 @@ export const FileInput = forwardRef<HTMLInputElement, FileInputProps>(
         <button type="button" className="mf-input-wrap mf-file-surface" disabled={props.disabled}
           aria-label={`${label}: ${actionLabel}`} aria-describedby={`${description}${dropError && !hint && !error ? ` ${id}-help` : ""}`}
           aria-invalid={!!(error || dropError) || undefined} onClick={() => input.current?.click()}>
-          <span className="mf-file-upload-icon" aria-hidden="true"><AnimatedIcon name="arrow_upward" size={fieldSize === "sm" ? 22 : 30} /></span>
+          <span className="mf-file-upload-icon" aria-hidden="true"><AnimatedIcon name="arrow_upward" size={fieldSize === "sm" ? 22 : fieldSize === "lg" ? 36 : 30} /></span>
           <span className="mf-file-copy">
             <span className="mf-file-prompt">{drop === "active" ? t("Drop your files here", "فایل‌ها را اینجا رها کنید") : fieldSize === "sm" ? props.multiple ? t("Choose or drop files", "انتخاب یا رهاسازی فایل‌ها") : t("Choose or drop a file", "انتخاب یا رهاسازی فایل") : t("Choose a file or drag & drop it here", "فایل را انتخاب کنید یا اینجا بکشید و رها کنید")}</span>
             <span className="mf-file-meta"><span className="mf-file-types">{props.accept ? localizeDigits(props.accept.split(",").map(type => type.trim()).join(" · "), locale) : t("All file types supported", "همهٔ انواع فایل پذیرفته می‌شوند")}</span>

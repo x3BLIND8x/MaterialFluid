@@ -1,3 +1,4 @@
+import {Progress} from "./progress";
 import { selectionTransition } from "./selection-motion";
 import {useTabsController,type TabsControllerProps,type TabsHandle,type TabsIndicatorConfig} from './tabs-api';
 import {Badge,type BadgeProps} from './surfaces';
@@ -9,7 +10,7 @@ export {Tab} from './tabs-api';
 export type {TabsHandle,TabHandle,TabProps,TabsChangeEvent,TabConfig,TabEvents,TabsVariant,TabState,TabBadgeConfig,TabsIndicatorConfig,TabsIndicatorHandle,TabBadgeHandle} from './tabs-api';
 import { useSizePolicy } from "./appearance";
 import { Tree, type TreeItem } from "./tree";
-import { useAppearanceProps, appearanceClasses, type AppearanceProps } from "./appearance";
+import { useAppearanceProps, useComponentAppearance, appearanceClasses, type AppearanceProps } from "./appearance";
 import {
   forwardRef,
   useId,
@@ -264,6 +265,14 @@ export const Tabs = forwardRef<HTMLDivElement|TabsHandle, TabsProps>(
               className={cx('mf-tab',item.className,item.class)}
               aria-label={`${item.ariaLabel??(item.tab.getText()||item.value)}${item.tab.isBadgeVisible()?`, ${tabBadgeIsDot(item.badgeConfig)?(locale==='fa'?'اعلان جدید':'New notification'):localizeDigits(tabBadgeText(item.tab.getBadge(),item.badgeConfig),locale)}`:''}`||item.value}
               aria-controls={item.content!==undefined?ids(item).panel:undefined}
+              onFocus={event=>{
+                const tab=event.currentTarget, list=tab.closest<HTMLElement>('[role="tablist"]');
+                if (!list || !scrollable) return;
+                const itemRect=tab.getBoundingClientRect(), listRect=list.getBoundingClientRect();
+                const left=itemRect.left<listRect.left ? itemRect.left-listRect.left : itemRect.right>listRect.right ? itemRect.right-listRect.right : 0;
+                const top=itemRect.top<listRect.top ? itemRect.top-listRect.top : itemRect.bottom>listRect.bottom ? itemRect.bottom-listRect.bottom : 0;
+                if(left || top) list.scrollBy({left,top,behavior:"instant"});
+              }}
               onMouseDown={event=>{if(event.button===0&&!event.ctrlKey)event.preventDefault();}}
               onClick={event=>{if(!event.defaultPrevented)set(item.value);}}
             >
@@ -340,6 +349,7 @@ export type { PaginationProps, PaginationHandle, PaginationChangeEvent, Paginati
 export {TopAppBar} from './top-app-bar';
 export type {TopAppBarProps,TopAppBarHandle,TopAppBarType} from './top-app-bar';
 function NavBase(rawProps: NavigationProps & { kind: string }) {
+  const appearance = useComponentAppearance();
   const {
     items,
     value,
@@ -350,7 +360,7 @@ function NavBase(rawProps: NavigationProps & { kind: string }) {
     selectionId,
     className,
     ...props
-  } = useAppearanceProps({ ...rawProps, variant: "primary" });
+  } = useAppearanceProps({ ...rawProps, variant: rawProps.variant ?? appearance.variant ?? "primary" });
 
   const [selected, set] = useControllable(
     value,
@@ -410,7 +420,7 @@ export const TableOfContents = forwardRef<HTMLElement, TableOfContentsProps>(
       return () => window.removeEventListener("scroll", update);
     }, [items, set]);
     return <nav {...props} ref={ref} aria-label={label} className={cx("mf-toc", className)}>
-      <Tree iconMode={iconMode} className={appearanceClasses(className)} label={label} items={items} value={selected} defaultExpanded={headings.filter(item => item.children?.length).map(item => item.value)}
+      <Tree key={headings.filter(item=>item.children?.length).map(item=>item.value).join("/")} iconMode={iconMode} className={appearanceClasses(className)} label={label} items={items} value={selected} defaultExpanded={headings.filter(item => item.children?.length).map(item => item.value)}
         showExpandControls={false} selectBranches onValueChange={next => {
           set(next);
           document.getElementById(next)?.scrollIntoView({ behavior: mode === "expressive" && !reducedMotion ? "smooth" : "instant", block: "start" });
@@ -423,6 +433,7 @@ export interface StepperProps extends NavigationProps {
 }
 export const Stepper = forwardRef<HTMLOListElement, StepperProps>(
   function Stepper(rawProps, ref) {
+    const appearance = useComponentAppearance();
     const {
       items,
       value,
@@ -433,7 +444,7 @@ export const Stepper = forwardRef<HTMLOListElement, StepperProps>(
       selectionId,
       className,
       ...props
-    } = useAppearanceProps({ ...rawProps, variant: "primary" });
+    } = useAppearanceProps({ ...rawProps, variant: rawProps.variant ?? appearance.variant ?? "primary" });
 
     const [selected, set] = useControllable(
       value,
@@ -441,7 +452,7 @@ export const Stepper = forwardRef<HTMLOListElement, StepperProps>(
       onValueChange,
     );
     const index = items.findIndex((item) => item.value === selected);
-    const { motion: mode, reducedMotion, dir, locale } = useMaterialFluid();
+    const { motion: mode, reducedMotion, locale } = useMaterialFluid();
     const expressive = mode === "expressive" && !reducedMotion;
     const id = useId();
     return (
@@ -453,7 +464,7 @@ export const Stepper = forwardRef<HTMLOListElement, StepperProps>(
       >
         {items.map((item, i) => (
           <li key={item.value}>
-            {i < items.length - 1 && <span className="mf-step-connector" aria-hidden="true"><motion.span initial={false} animate={{ scaleX: i < index ? 1 : 0 }} style={{ transformOrigin: dir === "rtl" ? "right" : "left" }} transition={{ duration: expressive ? .28 : 0, ease: [.2, 0, 0, 1] }} /></span>}
+            {i < items.length - 1 && <span className="mf-step-connector" aria-hidden="true"><Progress variant="linear" shape="wavy" thickness={3} max={1} indeterminate={i === index} value={i < index ? 1 : 0} showStopIndicator={false} /></span>}
             <motion.button
               type="button"
               disabled={!allowNavigation || item.disabled}
@@ -465,7 +476,7 @@ export const Stepper = forwardRef<HTMLOListElement, StepperProps>(
                 data-complete={i < index || undefined}
                 aria-hidden="true"
               >
-                {i === index && <NavigationSelection id={selectionId ?? id} className="mf-step-selection" />}
+                {i === index && <motion.span aria-hidden="true" className="mf-selection mf-step-selection" layoutId={expressive ? `step-${selectionId ?? id}` : undefined} transition={{type:"tween", duration:expressive ? .28 : 0, ease:[.2,0,0,1]}} />}
                 <AnimatePresence initial={false} mode="wait">
                   {i < index ? <motion.span className="mf-step-symbol" key="complete" initial={expressive ? { opacity: 0, scale: .7 } : false} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: expressive ? .7 : 1 }} transition={{ duration: expressive ? .14 : 0 }}><AnimatedIcon name="check" size={16} animated animateOnMount /></motion.span> : <motion.span className="mf-step-symbol" key="number" initial={expressive ? { opacity: 0, scale: .8 } : false} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: expressive ? .8 : 1 }} transition={{ duration: expressive ? .1 : 0 }}>{(i + 1).toLocaleString(locale)}</motion.span>}
                 </AnimatePresence>

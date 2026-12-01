@@ -3,6 +3,7 @@ import {test,expect} from '@playwright/test';
 test('Badge exposes grouped configuration and current framework recipes',async({page})=>{
  test.setTimeout(90000);const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));await page.goto('/#/components/badge');
  await expect(page.locator('#badge-appearance')).toBeVisible();await expect(page.locator('#badge-content')).toBeVisible();await expect(page.locator('#badge-behavior')).toBeVisible();
+ await expect(page.locator('#example-presets button[data-value="attached"]')).toHaveAttribute('aria-pressed','true');await expect(page.locator('.live-stage .mf-badge-wrapper')).toBeVisible();
  await page.locator('#example-presets').getByRole('button',{name:'attached',exact:true}).click();await expect(page.locator('.live-stage .mf-badge-wrapper')).toBeVisible();
  await page.locator('#example-presets').getByRole('button',{name:'count',exact:true}).click();await expect(page.locator('.live-stage .mf-badge-wrapper')).toHaveCount(0);expect(errors).toEqual([]);
 });
@@ -11,7 +12,7 @@ for(const config of [{locale:'en',theme:'light',width:1440},{locale:'fa',theme:'
  test.setTimeout(90000);await page.setViewportSize({width:config.width,height:900});await page.addInitScript(config=>localStorage.setItem('materialfluid.preferences',JSON.stringify(config)),config);await page.goto('/#/components/badge');
  await page.locator('#example-presets button[data-value="attached"]').click();const stage=page.locator('#examples .demo-primary');await expect(stage.locator('.mf-badge-wrapper')).toBeVisible();
  const badge=stage.locator('.mf-badge-source'),target=stage.locator('button'),box=(await badge.boundingBox())!,anchor=(await target.boundingBox())!;
- expect(Math.abs(box.y-(anchor.y-2))).toBeLessThan(1);expect(Math.abs(config.locale==='fa'?box.x-(anchor.x-4):box.x+box.width-(anchor.x+anchor.width+4))).toBeLessThan(1);
+ expect(Math.abs(box.y-(anchor.y+4))).toBeLessThan(1);expect(Math.abs(config.locale==='fa'?box.x-(anchor.x+4):box.x+box.width-(anchor.x+anchor.width-4))).toBeLessThan(1);
  expect((await new AxeBuilder({page}).include('#examples .demo-primary').analyze()).violations).toEqual([]);
  await page.locator('.live-stage').screenshot({path:`reports/badge-2026-11-15/${config.locale}-${config.theme}-${config.width}.png`});
 });

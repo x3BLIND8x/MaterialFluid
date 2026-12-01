@@ -131,18 +131,20 @@
 .mf-root[data-color-design="material"] :is(.mf-navigation, .mf-tabs > .mf-tab-list) { background: var(--mf-component-surface); border-color: var(--mf-outline-variant); }
 .mf-root[data-color-design="material"] :is(.mf-navigation, .mf-pagination, .mf-stepper) .mf-selection,
 .mf-root[data-color-design="material"] .mf-tabs > .mf-tab-list > .mf-tab > .mf-selection { background: var(--mf-component-selected); }
+.mf-root[data-color-design="material"] .mf-stepper .mf-step-selection { background: var(--mf-primary-fill); }
 .mf-root[data-color-design="material"] :is(.mf-tab[data-state="active"], .mf-nav-item[aria-current="page"]) { color: var(--mf-component-on-selected); }
 .mf-root[data-color-design="material"] :is(.mf-tab, .mf-nav-item) { color: var(--mf-on-surface-variant); }
 .mf-root[data-color-design="material"] .mf-stepper .mf-step-dot { background: var(--mf-component-raised); color: var(--mf-on-surface-variant); }
 .mf-root[data-color-design="material"] .mf-stepper :is(button[aria-current="step"] .mf-step-dot, .mf-step-dot[data-complete]) { color: var(--mf-component-on-selected); }
+.mf-root[data-color-design="material"] .mf-stepper button[aria-current="step"] .mf-step-dot { color: var(--mf-on-primary-fill); }
 .mf-root[data-color-design="material"] .mf-stepper .mf-step-dot[data-complete] { background: var(--mf-component-selected); }
-.mf-root[data-color-design="material"] .mf-step-connector { background: var(--mf-outline-variant); }
+.mf-root[data-color-design="material"] .mf-step-connector { background: transparent; }
 .mf-root[data-color-design="material"] .mf-step-connector > span { background: var(--mf-primary); }
 .mf-root[data-color-design="material"] .mf-appbar { color: var(--mf-on-surface); }
 .mf-root[data-color-design="material"] .mf-link { color: var(--mf-primary) !important; }
 
 /* Reading surfaces and data. Selected rows use the same tonal selection role. */
-.mf-root[data-color-design="material"] :is(.mf-card, .mf-accordion-item, .mf-table-scroll, .mf-empty, .mf-notification-card) {
+.mf-root[data-color-design="material"] :is(.mf-card, .mf-table-scroll, .mf-empty, .mf-notification-card) {
   background: var(--mf-component-surface); color: var(--mf-on-surface); border-color: var(--mf-outline-variant);
 }
 .mf-root[data-color-design="material"] .mf-list .mf-list-row { background: var(--mf-surface); color: var(--mf-on-surface); border-color: var(--mf-outline-variant); }

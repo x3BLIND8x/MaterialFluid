@@ -60,7 +60,7 @@ describe("reference architecture with owner foundation defaults", () => {
     expect(foundationMotionCurve("press").points.at(-1)![1]).toBeCloseTo(1,2);
     expect(foundationCorners).toMatchObject({sm:14,md:24,lg:29});expect(foundationDepth.shadow).toBe("none");
     expect(typeRoles).toHaveLength(15);expect(Object.keys(foundationTypeScale)).toHaveLength(30);
-    expect(foundationTypeScale["body-large"]).toMatchObject({size:15,lineHeight:23.25});
+    expect(foundationTypeScale["body-large"]).toMatchObject({size:16,lineHeight:24});
   });
   it("retains 35 distinct shape paths and aligns/interpolates closed outlines", () => {
     expect(shapeNames).toHaveLength(35);expect(new Set(shapeNames.map(name=>shapePaths[name])).size).toBe(35);
@@ -72,7 +72,7 @@ describe("reference architecture with owner foundation defaults", () => {
   it("serializes scoped CSS with owner fonts and no elevation API", () => {
     const css=foundationThemeToCss({colorPreset:"neutral"});
     expect(css).toContain('.mf-root[data-theme="light"]');expect(css).toContain('.mf-root[data-theme="dark"]');
-    expect(css).toContain("Nunito Variable");expect(css).toContain("Vazirmatn RD");expect(css).toContain("--mf-depth-shadow: none");
+    expect(css).toContain("Google Sans Flex");expect(css).toContain("Vazirmatn Soft");expect(css).toContain("--mf-depth-shadow: none");
     expect(css).not.toContain("--ex-");expect(css).not.toContain("--mf-elevation");
     expect(()=>foundationThemeToCss({},".x { color: red }")).toThrow(/selector/);
   });

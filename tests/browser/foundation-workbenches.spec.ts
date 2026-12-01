@@ -74,7 +74,7 @@ test("shape morph has intermediate frames, a highlighted selection and one grid 
 test("accessibility examples validate, restore focus and announce repeat saves",async({page})=>{
   await page.goto("/#/foundations/accessibility");
   const open=page.getByRole("button",{name:"Open dialog",exact:true});await open.click();
-  const dialog=page.getByRole("dialog"),project=dialog.getByRole("textbox",{name:"Project name",exact:true}),confirm=dialog.getByRole("button",{name:"Confirm",exact:true}),close=dialog.getByRole("button",{name:"Close",exact:true});
+  const dialog=page.getByRole("dialog"),project=dialog.getByRole("textbox",{name:"Project name",exact:true}),confirm=dialog.getByRole("button",{name:"Confirm",exact:true}),close=dialog.getByRole("button",{name:"Close dialog",exact:true});
   await expect(project).toBeFocused();
   await page.keyboard.press("Tab");await expect(confirm).toBeFocused();
   await page.keyboard.press("Tab");await expect(close).toBeFocused();

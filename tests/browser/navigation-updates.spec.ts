@@ -65,6 +65,10 @@ test("Cards Tabs uses rounded cards connected to the active panel", async ({ pag
   await expect(tab).toHaveAttribute("aria-selected", "true");
   const shape = await tab.evaluate(el => { const s = getComputedStyle(el), indicator = el.querySelector(".mf-selection")!, panel = el.closest(".mf-tabs")!.querySelector('[role="tabpanel"][data-state="active"]')!; return { radius: s.borderTopLeftRadius, bottom: s.borderBottomLeftRadius, sameSurface: getComputedStyle(indicator).backgroundColor === getComputedStyle(panel).backgroundColor }; });
   expect(shape).toEqual({ radius: "14px", bottom: "0px", sameSurface: true });
+  await expect(tabs.locator(":scope > .mf-tab-list")).toHaveCSS("border-top-width", "1px");
+  await expect(tab.locator(".mf-selection")).toHaveCSS("border-top-width", "1px");
+  await expect(tab.locator(".mf-selection")).toHaveCSS("border-bottom-width", "0px");
+  await expect(tabs.locator('[role="tabpanel"][data-state="active"]')).toHaveCSS("border-top-width", "0px");
   await tab.focus(); await page.keyboard.press("ArrowRight"); await expect(tabs.getByRole("tab", { name: "Recent", exact: true })).toBeFocused();
   await page.keyboard.press("Enter"); await expect(tabs.getByRole("tabpanel")).toContainText("recently");
 });

@@ -15,7 +15,9 @@ Readable content targets 4.5:1, neutral text/transparent actions 7:1, interactiv
 
 ## Typography and shape
 
-Nunito Variable for Latin, Vazirmatn RD for Persian, JetBrains Mono for code. Code is LTR and bidi-isolated. Typography metrics use smooth non-spring easing. Preserve subscript/superscript, per-line rounded highlights and keyboard-key formatting.
+Google Sans Flex for Latin with ROND roundness set to 100 and Vazirmatn Soft for Persian; Google Sans Code for Latin code and Vazir Code for Persian code. Use bundled Noto Sans families for international text, Noto Sans Mono for international code, Noto Color Emoji for emoji, Noto Sans Math for mathematics, and Noto Sans Symbols and Symbols 2 for symbols. Material Symbols Rounded supplies icons. Code is LTR and bidi-isolated. Typography metrics use smooth non-spring easing. Preserve subscript/superscript, per-line rounded highlights and keyboard-key formatting.
+
+Medium is the shared default. Use Material 3 type roles (body 16/24, supporting 14/20, labels 14/20), 56px text fields and 48px action targets across treatments. Embedded actions follow the container size instead of forcing Small.
 
 Controls use 14/24/29px base radii; framed containers add their actual padding/border inset for concentric curves. Icon actions and calendar days are circular at rest. Use logical spacing in RTL. Vertical groups fill available width and reserve room for bold labels without wrapping. Field labels and checkbox/radio captions retain accessible names but do not activate controls.
 
@@ -28,3 +30,7 @@ Calendar range fill/clear uses a 140ms ease-out fade. Month navigation slides ve
 ## Showcase
 
 Use shared controls and Tree navigation. Configuration has only the four grouped sections; code/API belongs in Documentation. Content icon selection covers the optional full catalogue. Preserve responsive layouts, visible keyboard focus, readable overlays and the dotted component stage.
+
+## Composition guidance
+
+Use the Material 3 spacing scale and responsive, accessible composition guidance in `docs/material-design/foundations.md`. Keep established semantic token aliases. Choose spacing by relationship, use CSS line boxes for web text alignment, and verify enlarged text and Persian as rendered. Do not add a border or container solely to demonstrate separation.

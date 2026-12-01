@@ -1,5 +1,9 @@
 # Third-party notices
 
+## Bundled typography
+
+Google Sans Flex, Google Sans Code, Vazirmatn Soft and the bundled Noto families are provided under the SIL Open Font License 1.1. Vazir Code includes Bitstream Vera-derived font software and its upstream copyright and license. The exact font file URLs, hashes and corresponding upstream licenses are recorded in `licenses/provenance/materialfluid-fonts.json` and the adjacent license files. Files served by Google Fonts are upstream-provided webfont subsets; CJK and Persian font files are bundled without local modification. Existing Nunito, Vazirmatn RD and JetBrains Mono assets remain available for compatibility.
+
 Material Symbols Rounded FILL=0 outline and FILL=1 filled vector contours are extracted from Google's official variable font and bundled locally under Apache-2.0. A build-time script estimates centerline reveal masks for thin, fill-invariant symbols; original vector artwork remains visible. Only Wi-Fi and Bluetooth use hand-authored state/slash drawings adapted from the earlier Forma SwitchGlyph. Motion drives animation; no icon service or CDN is used.
 
 Dependency licenses are retained in node_modules and apply to their respective packages. Material Color Utilities is Apache-2.0; React, Radix, Motion, TanStack Table and React DayPicker are MIT.

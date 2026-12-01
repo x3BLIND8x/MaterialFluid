@@ -1,0 +1,5000 @@
+{
+  "catalogue": [
+    {
+      "id": "button",
+      "name": "Button",
+      "fa": "دکمه",
+      "family": "controls",
+      "description": [
+        "A clear action, with just enough movement.",
+        "یک اقدام روشن با حرکت نرم و کنترل‌شده."
+      ],
+      "code": "<Button text=\"Save changes\" />",
+      "props": [
+        {
+          "name": "variant",
+          "type": "'filled' | 'tonal' | 'outlined' | 'ghost' | 'danger'",
+          "description": [
+            "Material action treatment; previous color variants remain supported.",
+            "گونه ظاهری دکمه؛ نام‌های قبلی رنگ همچنان پشتیبانی می‌شوند."
+          ]
+        },
+        {
+          "name": "size",
+          "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+          "description": [
+            "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+            "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+          ]
+        },
+        {
+          "name": "children / text",
+          "type": "ReactNode / string",
+          "description": [
+            "Button label; children takes precedence over text.",
+            "برچسب دکمه؛ children بر text اولویت دارد."
+          ]
+        },
+        {
+          "name": "icon / leading / trailing",
+          "type": "ReactNode",
+          "description": [
+            "Registered icon name or React icon content, with optional leading/trailing slots.",
+            "نام آیکون ثبت‌شده یا محتوای React با جایگاه ابتدا و انتها."
+          ]
+        },
+        {
+          "name": "selectedIcon",
+          "type": "ReactNode | null",
+          "description": [
+            "Optional selected-state icon. Null uses the same Material symbol: outlined off, filled on, with the authored center-fill animation.",
+            "آیکون انتخاب‌شده اختیاری؛ مقدار null همان نماد را در حالت خاموش توخالی و روشن پر، با پویانمایی پرشدن نشان می‌دهد."
+          ]
+        },
+        {
+          "name": "iconPosition",
+          "type": "start | end",
+          "description": [
+            "Logical icon position, mirrored in RTL.",
+            "جای منطقی آیکون، مطابق جهت نوشتن."
+          ]
+        },
+        {
+          "name": "expandOnSelect",
+          "type": "boolean",
+          "description": [
+            "Optionally widens the selected action without scaling its content. Also available per ButtonGroup item.",
+            "افزایش عرض دکمه انتخابی بدون تغییر اندازه محتوا؛ مستقل برای هر مورد گروه."
+          ]
+        },
+        {
+          "name": "emphasize",
+          "type": "boolean",
+          "description": [
+            "Standalone toggle behavior: paired Primary colors in both states, including Filled toggles. Available per ButtonGroup item.",
+            "رفتار تأکید فقط برای دکمه انتخابی مستقل، هر مورد گروه دکمه."
+          ]
+        },
+        {
+          "name": "toggle / toggleOnClick",
+          "type": "boolean",
+          "description": [
+            "Tonal, Outlined and Ghost/Text use their treatment off and Primary on. The behavior keeps Primary in both states and also allows Filled toggles. Danger does not toggle. A parent can own selection changes.",
+            "تونال، خطی و متنی در حالت روشن رنگ اصلی دارند؛ تأکیدی در هر دو حالت اصلی است. پر و خطر انتخابی نیستند. کنترل والد ممکن است."
+          ]
+        },
+        {
+          "name": "selected / defaultSelected",
+          "type": "boolean",
+          "description": [
+            "Controlled or initial toggle state, exposed as aria-pressed.",
+            "وضعیت کنترل‌شده یا اولیه انتخاب با aria-pressed."
+          ]
+        },
+        {
+          "name": "onSelectedChange",
+          "type": "(selected: boolean) => void",
+          "description": [
+            "Selection change callback.",
+            "تابع تغییر انتخاب."
+          ]
+        },
+        {
+          "name": "onSelectionChange",
+          "type": "({ selected, value }) => void",
+          "description": [
+            "Selection event including the button value.",
+            "رویداد انتخاب همراه با مقدار دکمه."
+          ]
+        },
+        {
+          "name": "active / disabled",
+          "type": "boolean",
+          "description": [
+            "Active holds the hover background without selecting or disabling the action. Disabled blocks native activation.",
+            "وضعیت فعال یا غیرفعال بومی."
+          ]
+        },
+        {
+          "name": "progress",
+          "type": "number | null | boolean | { value?, indeterminate?, label? }",
+          "description": [
+            "Determinate percentage or unknown progress in the icon slot.",
+            "درصد پیشرفت یا پیشرفت نامعین در جای آیکون."
+          ]
+        },
+        {
+          "name": "showProgress / indeterminate",
+          "type": "boolean",
+          "description": [
+            "Explicit progress visibility and mode.",
+            "نمایش و حالت صریح پیشرفت."
+          ]
+        },
+        {
+          "name": "loadingText / progressLabel",
+          "type": "string",
+          "description": [
+            "Temporary loading text and accessible progress name.",
+            "متن موقت بارگذاری و نام دسترس‌پذیر پیشرفت."
+          ]
+        },
+        {
+          "name": "type / name / value / form",
+          "type": "native button attributes",
+          "description": [
+            "Normal action, native form submission or form reset.",
+            "اقدام معمولی، ارسال یا بازنشانی بومی فرم."
+          ]
+        },
+        {
+          "name": "ariaLabel / aria-label",
+          "type": "string",
+          "description": [
+            "Accessible name, required for icon-only content.",
+            "نام دسترس‌پذیر برای محتوای بدون متن."
+          ]
+        },
+        {
+          "name": "className / style / ref",
+          "type": "native React attributes",
+          "description": [
+            "Styling hooks and native button ref; focus, click and DOM events remain available.",
+            "تنظیم ظاهر و ref بومی؛ تمرکز، کلیک و رویدادهای DOM در دسترس هستند."
+          ]
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "description": [
+            "Disables activation and announces busy state.",
+            "جلوگیری از اجرا و اعلام وضعیت مشغول."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "demoId": "button",
+      "demoFamily": "controls"
+    },
+    {
+      "id": "icon-button",
+      "name": "IconButton",
+      "fa": "دکمه آیکون",
+      "family": "controls",
+      "description": [
+        "A compact action with configurable width and a selected-state symbol.",
+        "اقدامی کوچک با عرض قابل تنظیم و نماد وضعیت انتخاب."
+      ],
+      "code": "<IconButton label=\"Notifications\" icon=\"bell\" />",
+      "props": [
+        {
+          "name": "variant",
+          "type": "'filled' | 'tonal' | 'outlined' | 'ghost' | 'danger'",
+          "description": [
+            "Material action treatment; previous color variants remain supported.",
+            "گونه ظاهری دکمه؛ نام‌های قبلی رنگ همچنان پشتیبانی می‌شوند."
+          ]
+        },
+        {
+          "name": "size",
+          "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+          "description": [
+            "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+            "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+          ]
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": [
+            "Required accessible name.",
+            "نام دسترس‌پذیر الزامی."
+          ]
+        },
+        {
+          "name": "ariaLabel / aria-label",
+          "type": "string",
+          "description": [
+            "Accessible-name alternatives to label; describe the action.",
+            "جایگزین نام دسترس‌پذیر؛ اقدام را توصیف کنید."
+          ]
+        },
+        {
+          "name": "icon / selectedIcon",
+          "type": "ReactNode | icon name | null",
+          "description": [
+            "Optional selected icon, used only in toggle mode. Null keeps one Material symbol and animates its official outline-to-fill transition. Children remain compatible.",
+            "آیکون انتخاب‌شده اختیاری؛ null همان نماد را از توخالی به پر تبدیل می‌کند. children همچنان پشتیبانی می‌شود."
+          ]
+        },
+        {
+          "name": "selectedLabel",
+          "type": "string",
+          "description": [
+            "Optional accessible name for the selected action, such as Pause paired with Play.",
+            "نام اختیاری اقدام در حالت انتخاب‌شده؛ مانند مکث در کنار پخش."
+          ]
+        },
+        {
+          "name": "width",
+          "type": "narrow | default | wide",
+          "description": [
+            "Changes the surface width while preserving centered, fixed-size content.",
+            "عرض سطح را تغییر می‌دهد و محتوا در مرکز و با اندازه ثابت می‌ماند."
+          ]
+        },
+        {
+          "name": "toggle / toggleOnClick",
+          "type": "boolean",
+          "description": [
+            "Tonal, Outlined and Ghost/Text toggles; also permits Filled. false toggleOnClick lets a parent own selection. Danger remains an ordinary action.",
+            "انتخاب برای تونال، خطی، متنی و تأکیدی؛ امکان کنترل انتخاب توسط والد. پر و خطر اقدام عادی هستند."
+          ]
+        },
+        {
+          "name": "selected / defaultSelected",
+          "type": "boolean",
+          "description": [
+            "Controlled or initial selection. Selected alone does not enable toggle behavior.",
+            "انتخاب کنترل‌شده یا اولیه؛ selected به‌تنهایی حالت انتخابی را فعال نمی‌کند."
+          ]
+        },
+        {
+          "name": "onSelectedChange / onSelectionChange",
+          "type": "callbacks",
+          "description": [
+            "Next boolean or { selected, value }. Preventing onClick cancels the built-in selection change.",
+            "مقدار منطقی جدید یا { selected, value }؛ لغو onClick تغییر انتخاب را متوقف می‌کند."
+          ]
+        },
+        {
+          "name": "disabled / active / loading",
+          "type": "boolean",
+          "description": [
+            "Disabled or busy activation guard; Active and keyboard focus use the active action background.",
+            "جلوگیری از اجرای غیرفعال یا مشغول؛ حالت فعال و تمرکز صفحه‌کلید رنگ فعال دارند."
+          ]
+        },
+        {
+          "name": "progress",
+          "type": "number | null | boolean | object",
+          "description": [
+            "Determinate or indeterminate progress in the icon slot, sized with Appearance.",
+            "پیشرفت معین یا نامعین در جای آیکون با اندازه ظاهر."
+          ]
+        },
+        {
+          "name": "type / name / value / form",
+          "type": "native button attributes",
+          "description": [
+            "Native button, submit and reset behavior with forwarded button ref.",
+            "رفتار بومی دکمه، ارسال و بازنشانی و ref دکمه."
+          ]
+        },
+        {
+          "name": "Web Component",
+          "type": "mf-icon-button",
+          "description": [
+            "Optional materialfluid/elements entry. Properties/attributes reflect state; change carries { selected, value }.",
+            "ورودی اختیاری materialfluid/elements؛ ویژگی‌ها وضعیت را منعکس می‌کنند و change شامل { selected, value } است."
+          ]
+        },
+        {
+          "name": "Web Component methods",
+          "type": "setIcon, setSelectedIcon, setAriaLabel, setSize, setWidth, setVariant",
+          "description": [
+            "Content and appearance getters/setters; select/deselect/toggleSelected, isSelected/isToggle, enable/disable, progress/loading, focus/click, addClass/removeClass and destroy. Programmatic selection emits no change; await updateComplete for rendering.",
+            "متدهای محتوا و ظاهر، انتخاب، فعال‌سازی، پیشرفت، تمرکز و چرخه عمر. انتخاب برنامه‌ای change ارسال نمی‌کند؛ برای رندر updateComplete را منتظر بمانید."
+          ]
+        }
+      ],
+      "states": [
+        "disabled",
+        "loading"
+      ],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "demoId": "icon-button",
+      "demoFamily": "controls"
+    },
+    {
+      "id": "button-group",
+      "name": "ButtonGroup",
+      "fa": "گروه دکمه‌ها",
+      "family": "controls",
+      "description": [
+        "Related actions with standard or connected layouts and optional selection.",
+        "اقدام‌های مرتبط با ساختار جدا یا پیوسته و انتخاب اختیاری."
+      ],
+      "code": "<ButtonGroup label=\"Calendar view\" kind=\"connected\" variant=\"tonal\" selection=\"single\" required defaultValue=\"week\"><ButtonGroupItem value=\"day\">Day</ButtonGroupItem><ButtonGroupItem value=\"week\">Week</ButtonGroupItem><ButtonGroupItem value=\"month\">Month</ButtonGroupItem></ButtonGroup>",
+      "props": [
+        {
+          "name": "variant",
+          "type": "tonal | outlined | ghost | danger | text",
+          "description": [
+            "Group treatment; connected items inherit it.",
+            "گونه گروه؛ گزینه‌های متصل آن را به ارث می‌برند."
+          ]
+        },
+        {
+          "name": "size",
+          "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+          "description": [
+            "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+            "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+          ]
+        },
+        {
+          "name": "item.emphasize / item.expandOnSelect / item.toggle",
+          "type": "boolean",
+          "description": [
+            "Per-item Primary emphasis, selected width growth and independent toggle actions. No group-wide setting.",
+            "تأکید رنگ اصلی و افزایش عرض و انتخاب مستقل برای هر مورد."
+          ]
+        },
+        {
+          "name": "buttons / children",
+          "type": "ButtonGroupItemProps[] | ButtonGroupItem",
+          "description": [
+            "Items with value, text/children, icon, nullable selectedIcon, ariaLabel, selected/defaultSelected, disabled and native button attributes. Icon-only items need a name. Existing arbitrary-child frames remain compatible.",
+            "دکمه‌ها با مقدار، متن، آیکون، نام دسترس‌پذیر و وضعیت؛ قاب‌های ترکیبی قبلی حفظ شده‌اند."
+          ]
+        },
+        {
+          "name": "kind",
+          "type": "standard | connected",
+          "description": [
+            "Standard spaced actions with authored neighbor expansion; Connected uses joined outer/inner corners and a 2px gap.",
+            "جدا با گسترش هنگام فشار یا پیوسته با گوشه‌های مشترک و فاصله ۲ پیکسل."
+          ]
+        },
+        {
+          "name": "selection / required",
+          "type": "none | single | multi / boolean",
+          "description": [
+            "Native actions or pressed selections. Required prevents clearing the final selected item. Tab, Space and Enter remain native; no arrow-key selection.",
+            "اقدام عادی، انتخاب تکی یا چندتایی؛ الزامی از حذف آخرین انتخاب جلوگیری می‌کند. صفحه‌کلید بومی است."
+          ]
+        },
+        {
+          "name": "value / defaultValue",
+          "type": "string | string[] | null",
+          "description": [
+            "Controlled or initial value. Single uses a string/null; multi uses an array. getSelected always returns values in button order.",
+            "مقدار کنترل‌شده یا اولیه؛ تکی رشته و چندتایی آرایه است. ترتیب خروجی ترتیب دکمه‌هاست."
+          ]
+        },
+        {
+          "name": "variant / size",
+          "type": "filled | tonal | outlined | ghost / xs | sm | md | lg | xl",
+          "description": [
+            "Shared MaterialFluid appearance and five action sizes. No Elevated or Square treatment.",
+            "ظاهر مشترک و پنج اندازه اقدام؛ بدون گونه برجسته یا مربع."
+          ]
+        },
+        {
+          "name": "align",
+          "type": "left | center | right",
+          "description": [
+            "Vertical content alignment; the group and all items always fill their parent width.",
+            "تراز محتوا در حالت عمودی با عرض کامل."
+          ]
+        },
+        {
+          "name": "orientation / density / equalWidth",
+          "type": "horizontal | vertical / default | comfortable | compact / boolean",
+          "description": [
+            "Row/column, 4px/8px density reductions with minimum hit size, and equal button widths.",
+            "ردیف یا ستون، تراکم و عرض یکسان با حفظ اندازه قابل دسترس."
+          ]
+        },
+        {
+          "name": "labels",
+          "type": "always | selected",
+          "description": [
+            "Items with an icon and text can reveal their label only when selected; accessible names remain present.",
+            "نمایش متن همراه آیکون فقط هنگام انتخاب با حفظ نام دسترس‌پذیر."
+          ]
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": [
+            "Group disabled state preserves individually disabled buttons on enable.",
+            "غیرفعال‌سازی گروه با حفظ وضعیت مستقل دکمه‌ها؛ تأکید رفتار انتخاب است."
+          ]
+        },
+        {
+          "name": "onAction / onValueChange / onSelectionChange",
+          "type": "callbacks",
+          "description": [
+            "Action fires before a selection change. Change detail includes value, ordered values, selected native buttons and the originating event when activated.",
+            "اقدام قبل از تغییر انتخاب؛ جزئیات شامل مقدار، ترتیب و رویداد آغازگر است."
+          ]
+        },
+        {
+          "name": "ref methods",
+          "type": "ButtonGroupHandle",
+          "description": [
+            "getSelected/isSelected/select/deselect/toggle, getSelection/getKind, getButton/getButtonById, variant/orientation/density setters, enable/disable and per-button enable/disable.",
+            "متدهای انتخاب، دسترسی به دکمه، ظاهر، جهت، تراکم و فعال‌سازی."
+          ]
+        },
+        {
+          "name": "Web Components",
+          "type": "mf-button-group / mf-button-group-item",
+          "description": [
+            "Optional defineMaterialFluidButtonGroup registration. change emits { value, values }; action emits { value, index }. Methods mirror the React handle; on/off, focus, destroy and updateComplete are available.",
+            "ثبت اختیاری؛ رویدادهای تغییر و اقدام و متدهای همسان با React."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "demoId": "button-group",
+      "demoFamily": "controls"
+    },
+    {
+      "id": "toggle-group",
+      "name": "ToggleGroup",
+      "fa": "گروه تغییر وضعیت",
+      "family": "controls",
+      "description": [
+        "A segmented single-selection control with a moving selection indicator.",
+        "کنترل انتخاب تکی با نشانگر متحرک."
+      ],
+      "code": "<ToggleGroup label=\"Calendar system\" defaultValue=\"gregorian\" options={[{value:\"gregorian\",label:\"Gregorian\"},{value:\"persian\",label:\"Persian\"}]} />",
+      "props": [
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "description": [
+            "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+            "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+          ]
+        },
+        {
+          "name": "options",
+          "type": "ChoiceOption[]",
+          "description": [
+            "Unique value, label, optional icon (catalogue name or React artwork), ariaLabel and disabled per option.",
+            "مقدار یکتا، عنوان، آیکون، نام دسترس‌پذیر و وضعیت غیرفعال هر گزینه."
+          ]
+        },
+        {
+          "name": "value / defaultValue",
+          "type": "string",
+          "description": [
+            "Controlled or initial selection.",
+            "انتخاب کنترل‌شده یا اولیه."
+          ]
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "description": [
+            "Called when selection changes.",
+            "هنگام تغییر انتخاب فراخوانی می‌شود."
+          ]
+        },
+        {
+          "name": "required",
+          "type": "boolean = true",
+          "description": [
+            "Retain selection on repeat activation; false allows clearing. Does not force an initial choice or perform native constraint validation.",
+            "انتخاب را با کلیک دوباره حفظ می‌کند؛ false اجازه لغو می‌دهد. انتخاب اولیه اجباری نیست."
+          ]
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": [
+            "Disable every option and omit the form value.",
+            "همه گزینه‌ها غیرفعال و مقدار از فرم حذف می‌شود."
+          ]
+        },
+        {
+          "name": "align",
+          "type": "left | center | right",
+          "description": [
+            "Vertical content alignment; items reserve space for selected bold text.",
+            "تراز محتوای عمودی با رزرو فضای متن پررنگ."
+          ]
+        },
+        {
+          "name": "orientation / equalWidth",
+          "type": "horizontal | vertical / boolean",
+          "description": [
+            "Vertical items always fill the group width with left/center/right alignment; equalWidth only configures horizontal rows. Arrow keys follow orientation and RTL; Home/End skip disabled options.",
+            "چیدمان و عرض برابر؛ کلیدهای جهت با راست‌به‌چپ و جهت گروه هماهنگ‌اند."
+          ]
+        },
+        {
+          "name": "name / form",
+          "type": "string",
+          "description": [
+            "Successful hidden form value and optional external form id. Native reset restores the initial selection; cancelled reset is respected.",
+            "نام مقدار فرم و شناسه فرم خارجی؛ بازنشانی بومی انتخاب اولیه را برمی‌گرداند."
+          ]
+        },
+        {
+          "name": "iconOnly",
+          "type": "boolean",
+          "description": [
+            "Option labels remain accessible when icons replace visible text.",
+            "عنوان هنگام نمایش فقط آیکون همچنان دسترس‌پذیر است."
+          ]
+        },
+        {
+          "name": "onChange",
+          "type": "({value, previousValue}) => void",
+          "description": [
+            "One event per user selection change, including pointer drag and keyboard. onValueChange remains supported.",
+            "یک رویداد برای هر تغییر انتخاب با اشاره‌گر یا صفحه‌کلید."
+          ]
+        },
+        {
+          "name": "ref",
+          "type": "ToggleGroupHandle",
+          "description": [
+            "Native div plus element, getValue/setValue, getDefaultValue/setDefaultValue, getOptions/setOptions, setOptionDisabled, setRequired/isRequired, enable/disable/isDisabled, on/off(change) and destroy. Setters are quiet and chainable; options are copied defensively.",
+            "مرجع بومی به همراه روش‌های خواندن و تغییر مقدار و گزینه‌ها، فعال‌سازی و رویداد؛ روش‌ها بدون رویداد و زنجیره‌پذیرند."
+          ]
+        },
+        {
+          "name": "Web Components",
+          "type": "mf-toggle-group",
+          "description": [
+            "Register defineMaterialFluidToggleGroup from materialfluid/elements. options accepts an array property or JSON attribute. value is live; the value attribute remains the initial/reset value. default-value/defaultValue independently configures the repeat-click destination. Await updateComplete; change is a CustomEvent with detail. Attribute names use kebab-case.",
+            "ثبت عنصر با options آرایه یا JSON، مقدار زنده و مقدار پیش‌فرض مستقل، updateComplete و رویداد change دارای detail."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ]
+    },
+    {
+      "id": "split-button",
+      "name": "SplitButton",
+      "fa": "دکمه دو‌بخشی",
+      "family": "controls",
+      "description": [
+        "A primary action with related alternatives.",
+        "اقدام اصلی همراه با گزینه‌های مرتبط."
+      ],
+      "code": "<SplitButton label=\"Save\" onClick={() => console.log(\"Saved\")} menuLabel=\"Save options\" items={[{ id: \"copy\", label: \"Save a copy\" }]} />",
+      "props": [
+        {
+          "name": "size",
+          "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+          "description": [
+            "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+            "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+          ]
+        },
+        {
+          "name": "text / label / children",
+          "type": "ReactNode",
+          "description": [
+            "Primary action label; existing label remains supported.",
+            "برچسب اقدام اصلی؛ label قبلی پشتیبانی می‌شود."
+          ]
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode | IconName",
+          "description": [
+            "Optional primary icon from the full registered catalogue.",
+            "آیکون اختیاری اقدام اصلی از فهرست کامل."
+          ]
+        },
+        {
+          "name": "trailingLabel / menuLabel",
+          "type": "string",
+          "description": [
+            "Accessible alternatives button name; menuLabel is compatible.",
+            "نام دسترس‌پذیر دکمه گزینه‌ها؛ menuLabel سازگار است."
+          ]
+        },
+        {
+          "name": "groupLabel / ariaLabel",
+          "type": "string",
+          "description": [
+            "Names the pair and primary action.",
+            "نام‌گذاری گروه و اقدام اصلی."
+          ]
+        },
+        {
+          "name": "variant / size",
+          "type": "Button variant / XS–XL",
+          "description": [
+            "Shared owner appearance and five sizes; no Elevated or Square.",
+            "ظاهر مشترک و پنج اندازه بدون Elevated یا Square."
+          ]
+        },
+        {
+          "name": "items",
+          "type": "SplitButtonItem[]",
+          "description": [
+            "Items or SplitButtonItem children with id/value, text/label, icon, disabled, destructive, callbacks, nested items and item/separator/label kind. Omit for external expansion.",
+            "گزینه‌ها با مقدار، متن، آیکون، غیرفعال و تابع؛ بدون گزینه برای بازشدن خارجی."
+          ]
+        },
+        {
+          "name": "expanded / defaultExpanded",
+          "type": "boolean",
+          "description": [
+            "Controlled or initial menu state; opening keeps the shared treatment.",
+            "وضعیت کنترل‌شده یا اولیه منو."
+          ]
+        },
+        {
+          "name": "onExpandedChange / onExpand / onCollapse / onOpen / onClose / onChange",
+          "type": "callback",
+          "description": [
+            "Reports opening and dismissal, including keyboard and outside clicks.",
+            "گزارش باز و بسته‌شدن با صفحه‌کلید و کلیک بیرونی."
+          ]
+        },
+        {
+          "name": "onClick / onSelect / on",
+          "type": "callback / event map",
+          "description": [
+            "Primary action, selected item and reference event subscriptions.",
+            "اقدام اصلی، گزینه انتخاب‌شده و رویدادها."
+          ]
+        },
+        {
+          "name": "layer",
+          "type": "\"top\"",
+          "description": [
+            "Optional native top-layer menu; default uses the shared portal.",
+            "منوی اختیاری در لایه بالایی؛ پیش‌فرض پرتال مشترک است."
+          ]
+        },
+        {
+          "name": "ref",
+          "type": "SplitButtonHandle",
+          "description": [
+            "Native leading-button ref plus element/leadingElement/trailingElement; setText/getText, setIcon, setItems/getItems, expand/collapse/isExpanded, enable/disable/isDisabled, on/off and destroy.",
+            "مرجع بومی اقدام اصلی همراه عناصر، تغییر محتوا، باز و بسته‌شدن، فعال‌سازی و چرخه عمر."
+          ]
+        },
+        {
+          "name": "disabled / type / name / value / form",
+          "type": "native button props",
+          "description": [
+            "Disables both halves; primary retains submit/reset and external-form semantics.",
+            "غیرفعال‌سازی هر دو بخش و حفظ رفتار بومی فرم."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "custom": true
+    },
+    {
+      "id": "fab",
+      "name": "FAB",
+      "fa": "دکمه اقدام اصلی",
+      "family": "controls",
+      "description": [
+        "A prominent action with a generous touch target.",
+        "اقدام اصلی با هدف لمسی بزرگ."
+      ],
+      "code": "<FAB aria-label=\"Create\" icon={<AnimatedIcon name=\"add\" />} />",
+      "props": [
+        {
+          "name": "variant",
+          "type": "'filled' | 'tonal' | 'outlined' | 'ghost' | 'danger'",
+          "description": [
+            "Material action treatment; previous color variants remain supported.",
+            "گونه ظاهری دکمه؛ نام‌های قبلی رنگ همچنان پشتیبانی می‌شوند."
+          ]
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "description": [
+            "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+            "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+          ]
+        },
+        {
+          "name": "ExtendedFAB",
+          "type": "FAB page Appearance type",
+          "description": [
+            "Labelled FAB with small/medium/large sizes, paired colors, start/end icon, fixed content width or fluid full width. Owner fonts, radii, finite curves and native forms are shared.",
+            "اقدام شناور برچسب‌دار در ظاهر همین صفحه با اندازه‌ها و رنگ‌های جفت‌شده و عرض محتوا یا تمام عرض."
+          ]
+        },
+        {
+          "name": "ExtendedFAB text / ariaLabel",
+          "type": "ReactNode / string",
+          "description": [
+            "Visible text names the control, including compact mode. Only an explicit accessible name sets aria-label. Node content and native projected Web Component labels remain supported.",
+            "متن نام دسترس‌پذیر کنترل است؛ فقط نام صریح aria-label را تنظیم می‌کند."
+          ]
+        },
+        {
+          "name": "ExtendedFAB collapsed / collapseOnScroll",
+          "type": "boolean",
+          "description": [
+            "Controlled or initial compact state; scroll down by more than 10px collapses, up expands, and reaching the top expands. Compact width matches its 56/80/96px height. onCollapsedChange/onCollapse/onExpand report behavior.",
+            "جمع‌شدن کنترل‌شده یا خودکار با پیمایش و رویدادهای باز و جمع‌شدن."
+          ]
+        },
+        {
+          "name": "ExtendedFAB ref / Web Component",
+          "type": "ExtendedFABHandle / mf-extended-fab",
+          "description": [
+            "Native-compatible ref with content, value, size, width, paired color, placement, state, events and lifecycle methods; collapse/expand and isCollapsed. The element projects native label nodes, supports methods/events and native form semantics. Elevation and public motion tuning remain excluded.",
+            "مرجع بومی همراه متدهای محتوا، ظاهر، جای‌گذاری، وضعیت و رویداد؛ عنصر وب با برچسب بومی و فرم سازگار است."
+          ]
+        },
+        {
+          "name": "color",
+          "type": "FABColor",
+          "description": [
+            "Primary and Secondary paired fills, each with an explicit container treatment. Uses the active theme engine.",
+            "رنگ‌های اصلی و ثانویه جفت‌شده از موتور رنگ فعال."
+          ]
+        },
+        {
+          "name": "placement / position",
+          "type": "FABPlacement / FABPosition",
+          "description": [
+            "Logical start/end follows RTL. Physical corner aliases remain physical. Explicit placement, including none, takes precedence. Fixed corners use 16px inset.",
+            "آغاز و پایان با جهت متن تغییر می‌کنند؛ جای‌گذاری منطقی بر فیزیکی اولویت دارد."
+          ]
+        },
+        {
+          "name": "icon / ariaLabel",
+          "type": "ReactNode / string",
+          "description": [
+            "Full optional registered icon catalogue or custom icon, with an accessible action name.",
+            "آیکون انتخابی و نام دسترس‌پذیر اقدام."
+          ]
+        },
+        {
+          "name": "type / name / value / form",
+          "type": "native button attributes",
+          "description": [
+            "Native button, submit and reset actions; disabled and keyboard-visible Active behavior reuse Button.",
+            "اقدام بومی، ارسال و بازنشانی با رفتار مشترک دکمه."
+          ]
+        },
+        {
+          "name": "ref",
+          "type": "FABHandle | HTMLButtonElement",
+          "description": [
+            "Native-compatible ref with element; value/icon/size/color/variant/placement getters/setters, enable/disable/isDisabled, on/off, addClass/getClass and destroy. Native event subscriptions receive {event, originalEvent, element}.",
+            "ref سازگار با دکمه بومی و متدهای محتوا، ظاهر، جای‌گذاری، رویداد و چرخه عمر."
+          ]
+        },
+        {
+          "name": "Web Component",
+          "type": "mf-fab",
+          "description": [
+            "Optional materialfluid/elements entry; reflected attributes/properties, methods, native form semantics and updateComplete. Source color treatments use color; existing variant treatments remain compatible. No elevation or public timing controls.",
+            "ورودی اختیاری با ویژگی‌ها، متدها و رفتار فرم بومی؛ بدون ارتفاع و تنظیم زمان‌بندی."
+          ]
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "description": [
+            "Disables activation and announces the busy state.",
+            "جلوگیری از اجرا و اعلام وضعیت مشغول."
+          ]
+        },
+        {
+          "name": "success",
+          "type": "boolean",
+          "description": [
+            "On a false-to-true change, plays a centered confirmation ripple and press spring.",
+            "با تغییر از نادرست به درست، موج تأیید مرکزی و فنر فشردن را اجرا می‌کند."
+          ]
+        },
+        {
+          "name": "leading",
+          "type": "ReactNode",
+          "description": [
+            "Optional leading icon.",
+            "آیکون ابتدایی اختیاری."
+          ]
+        }
+      ],
+      "states": [
+        "disabled"
+      ],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "demoId": "fab",
+      "demoFamily": "controls"
+    },
+    {
+      "id": "extended-fab",
+      "name": "ExtendedFAB",
+      "fa": "دکمه اقدام گسترده",
+      "family": "controls",
+      "description": [
+        "An action with an icon and a text label.",
+        "اقدامی با آیکون و برچسب متنی."
+      ],
+      "code": "<ExtendedFAB text=\"Create project\" icon={<AnimatedIcon name=\"add\" />} />",
+      "props": [
+        {
+          "name": "size",
+          "type": "small | medium | large",
+          "description": [
+            "Control size.",
+            "اندازه دکمه."
+          ]
+        },
+        {
+          "name": "width",
+          "type": "fixed | fluid",
+          "description": [
+            "Width behavior.",
+            "رفتار عرض."
+          ]
+        },
+        {
+          "name": "collapsed",
+          "type": "boolean",
+          "description": [
+            "Show the compact icon state.",
+            "حالت فشرده آیکون را نشان می‌دهد."
+          ]
+        },
+        {
+          "name": "collapseOnScroll",
+          "type": "boolean",
+          "description": [
+            "Collapse while scrolling.",
+            "هنگام پیمایش جمع می‌شود."
+          ]
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": [
+            "Disable the action.",
+            "اقدام را غیرفعال می‌کند."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Use the component with its documented API.",
+        "از کامپوننت با رابط مستندشده آن استفاده کنید."
+      ],
+      "custom": true
+    },
+    {
+      "id": "fab-menu",
+      "name": "FABMenu",
+      "fa": "فهرست اقدام شناور",
+      "family": "controls",
+      "description": [
+        "Related actions opened from a floating button.",
+        "اقدام‌های مرتبط در یک فهرست شناور."
+      ],
+      "code": "<FABMenu label=\"Create\" items={[{ id: \"document\", label: \"Document\" }, { id: \"folder\", label: \"Folder\" }]} />",
+      "props": [
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "description": [
+            "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+            "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+          ]
+        },
+        {
+          "name": "label / ariaLabel / icon / closeIcon",
+          "type": "string / ReactNode",
+          "description": [
+            "Named menu trigger and close glyph from the full optional icon catalogue; action labels stay visible.",
+            "دکمه نام‌گذاری‌شده و آیکون بستن؛ برچسب اقدام‌ها همیشه دیده می‌شود."
+          ]
+        },
+        {
+          "name": "color / size",
+          "type": "primary | secondary / default | medium | large",
+          "description": [
+            "Filled or Tonal treatment and 56/80/96px FAB sizes. The open/active FAB uses Tonal color and becomes a round close action. Legacy sizes remain supported.",
+            "رنگ‌های جفت‌شده و اندازه‌های ۵۶/۸۰/۹۶؛ حالت باز به دکمه گرد بستن تبدیل می‌شود."
+          ]
+        },
+        {
+          "name": "presentation",
+          "type": "list",
+          "description": [
+            "Always opens the chip-like action list. Legacy auto/menu values resolve to list. The list chooses available space above or below the FAB.",
+            "همیشه فهرست اقدام‌های چیپ‌مانند باز می‌شود؛ مقدارهای قدیمی نیز به فهرست تبدیل می‌شوند و جای کافی بالا یا پایین انتخاب می‌شود."
+          ]
+        },
+        {
+          "name": "placement",
+          "type": "none | bottom-start | bottom-end",
+          "description": [
+            "Logical corners of the positioned container: 16px inset, 24px from 1200px. Start/end mirror RTL.",
+            "گوشه منطقی ظرف با فاصله ۱۶ یا ۲۴ پیکسل مطابق جهت نوشتار."
+          ]
+        },
+        {
+          "name": "items / FABMenuItem",
+          "type": "FABMenuItem[] / declarations",
+          "description": [
+            "Two to six related actions with id/value, text/label, optional icon, disabled and compatible callbacks. Legacy MenuItem arrays remain supported; actions are never silently truncated.",
+            "دو تا شش اقدام با مقدار، متن، آیکون و وضعیت غیرفعال؛ گزینه‌های قدیمی سازگارند."
+          ]
+        },
+        {
+          "name": "open / defaultOpen / onOpenChange",
+          "type": "boolean / callback",
+          "description": [
+            "Controlled or initial expansion. Arrow keys, Home/End, Escape, Tab, outside dismissal and focus return are shared behaviors.",
+            "بازشدن کنترل‌شده یا اولیه با پشتیبانی صفحه‌کلید و بازگشت تمرکز."
+          ]
+        },
+        {
+          "name": "onOpen / onClose / onSelect / on",
+          "type": "callbacks / event map",
+          "description": [
+            "Idempotent expansion events; select receives {id, value, item, originalEvent}.",
+            "رویدادهای باز، بسته و انتخاب با شناسه و مقدار."
+          ]
+        },
+        {
+          "name": "menu (legacy)",
+          "type": "ignored",
+          "description": [
+            "Retained for source compatibility. Use Menu with Button or IconButton for a regular menu; FAB Menu only displays its chip-like action list.",
+            "برای سازگاری حفظ شده است؛ منوی معمولی را با Button یا IconButton باز کنید."
+          ]
+        },
+        {
+          "name": "ref",
+          "type": "FABMenuHandle",
+          "description": [
+            "element/fab/list; open/close/toggle/isOpen/getPresentation, on/off, addClass/getClass, item/state methods and destroy.",
+            "دسترسی به عناصر و متدهای بازشدن، رویداد، محتوا، وضعیت و چرخه عمر."
+          ]
+        },
+        {
+          "name": "Web Components",
+          "type": "mf-fab-menu / mf-fab-menu-item",
+          "description": [
+            "Reflected open state; show/hide/toggle emit events, while setting the open property/attribute applies quietly. Declarative actions, methods, updateComplete and reconnection are supported.",
+            "وضعیت بازتاب‌یافته؛ متدها رویداد می‌فرستند ولی تغییر ویژگی آرام اعمال می‌شود."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "custom": true
+    },
+    {
+      "id": "chips",
+      "name": "Chips",
+      "fa": "تراشه‌ها",
+      "family": "controls",
+      "description": [
+        "Compact choices and filters with explicit selection.",
+        "انتخاب‌ها و فیلترهای کوچک با وضعیت روشن."
+      ],
+      "code": "<Chips label=\"Interests\" options={[{value:\"design\",label:\"Design\"},{value:\"music\",label:\"Music\"}]} />",
+      "props": [
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "description": [
+            "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+            "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+          ]
+        },
+        {
+          "name": "align / setAlign",
+          "type": "left | center | right",
+          "description": [
+            "Align vertical chip items within the full group width. React, the Web Component align attribute, and the imperative setter share the same behavior.",
+            "چینش چیپ‌های عمودی در عرض کامل گروه؛ پراپ، ویژگی عنصر وب و متد برنامه‌ای رفتار یکسان دارند."
+          ]
+        },
+        {
+          "name": "draggable / onReorder",
+          "type": "chip boolean / (chips: ChipHandle[]) => void",
+          "description": [
+            "Direct pointer/touch sorting moves the actual chip and animates neighboring slots. Release commits; Escape cancels. React onReorder receives ordered handles; Web Components emit reorder with detail.values.",
+            "مرتب‌سازی مستقیم با ماوس و لمس؛ رهاکردن ثبت می‌کند و Escape لغو می‌کند. رویداد reorder ترتیب جدید را برمی‌گرداند."
+          ]
+        },
+        {
+          "name": "chips / children / options",
+          "type": "ChipConfig[] / Chip declarations / ChoiceOption[]",
+          "description": [
+            "Four chip types; legacy options retain array selection and native button semantics.",
+            "چهار نوع تراشه؛ options قدیمی با انتخاب آرایه‌ای سازگار است."
+          ]
+        },
+        {
+          "name": "Chip.type",
+          "type": "assist | filter | input | suggestion",
+          "description": [
+            "Assist and Suggestion are actions; Filter and Input select. Input is always removable.",
+            "کمکی و پیشنهاد کنش هستند؛ فیلتر و ورودی انتخاب می‌شوند. ورودی حذف‌پذیر است."
+          ]
+        },
+        {
+          "name": "value / defaultValue",
+          "type": "string | string[] | null",
+          "description": [
+            "Single or multiple selection with nullable clearing; programmatic setters stay silent.",
+            "انتخاب تکی یا چندتایی با پاک‌سازی تهی‌پذیر و روش‌های آرام."
+          ]
+        },
+        {
+          "name": "selection / multiSelect / selectionRequired",
+          "type": "single | multiple / boolean",
+          "description": [
+            "Multiple selection is the default. Required selection refuses the last user deselection.",
+            "انتخاب چندتایی پیش‌فرض است؛ انتخاب الزامی حذف آخرین انتخاب را رد می‌کند."
+          ]
+        },
+        {
+          "name": "label / labelPosition / vertical / scrollable",
+          "type": "string / start | end / boolean",
+          "description": [
+            "Visible group label and independent layout/scrolling; grid arrows respect orientation and RTL.",
+            "برچسب گروه، چیدمان و پیمایش مستقل با پشتیبانی راست‌به‌چپ."
+          ]
+        },
+        {
+          "name": "leadingIcon / trailingIcon / avatar",
+          "type": "ReactNode or catalogue name",
+          "description": [
+            "Full optional icons; input avatar is decorative, and Suggestion ignores trailing art.",
+            "آیکون‌های کامل اختیاری؛ نمایه ورودی تزئینی است و پیشنهاد آیکون انتهایی ندارد."
+          ]
+        },
+        {
+          "name": "onTrailingClick / trailingMenu / menuItems",
+          "type": "callback / boolean / MenuItem[]",
+          "description": [
+            "Filter trailing buttons act independently. Optional Menu items use the shared keyboard-accessible popup.",
+            "کنش انتهایی مستقل است؛ محتوای منوی اختیاری از منوی مشترک استفاده می‌کند."
+          ]
+        },
+        {
+          "name": "onChange / onSelect / onRemove / on",
+          "type": "typed events",
+          "description": [
+            "User changes carry value, selected values and changed token; input removal runs item listeners before unlisting.",
+            "رویدادها مقدار و انتخاب‌ها را دارند؛ شنونده حذف پیش از خروج تراشه اجرا می‌شود."
+          ]
+        },
+        {
+          "name": "ref",
+          "type": "native div / ChipsHandle / ChipHandle",
+          "description": [
+            "Selection, content, layout, add/remove, focus, subscriptions and lifecycle APIs; arrow focus never selects.",
+            "رابط انتخاب، محتوا، چیدمان، افزودن، حذف، تمرکز و چرخه عمر؛ جهت‌نماها فقط تمرکز را جابه‌جا می‌کنند."
+          ]
+        },
+        {
+          "name": "Web Components",
+          "type": "mf-chips / mf-chip",
+          "description": [
+            "Declarations, default/live values, native successful form entries/reset and source methods are supported.",
+            "اعلان‌ها، مقدار اولیه و زنده، داده و بازنشانی فرم بومی پشتیبانی می‌شوند."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "custom": true
+    },
+    {
+      "id": "chip",
+      "name": "Chip",
+      "fa": "تراشه",
+      "family": "controls",
+      "description": [
+        "A single interactive chip.",
+        "یک تراشه تعاملی."
+      ],
+      "code": "<Chip label=\"Design\" type=\"filter\" />",
+      "props": [
+        {
+          "name": "type",
+          "type": "assist | filter | input | suggestion",
+          "description": [
+            "Chip behavior.",
+            "رفتار تراشه."
+          ]
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": [
+            "Visible label.",
+            "برچسب نمایان."
+          ]
+        },
+        {
+          "name": "selected",
+          "type": "boolean",
+          "description": [
+            "Selected state.",
+            "وضعیت انتخاب."
+          ]
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": [
+            "Disable the chip.",
+            "تراشه را غیرفعال می‌کند."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Use the component with its documented API.",
+        "از کامپوننت با رابط مستندشده آن استفاده کنید."
+      ],
+      "custom": true
+    },
+    {
+      "id": "checkbox",
+      "name": "Checkbox",
+      "fa": "کادر انتخاب",
+      "family": "forms",
+      "description": [
+        "Independent choices, including a mixed state.",
+        "انتخاب‌های مستقل با پشتیبانی از وضعیت میانی."
+      ],
+      "code": "<Checkbox label=\"Receive updates\" defaultChecked />",
+      "props": [
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "description": [
+            "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+            "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+          ]
+        },
+        {
+          "name": "label / children / ariaLabel",
+          "type": "ReactNode / string",
+          "description": [
+            "Visible or accessible naming; labels toggle the same control. labelPosition start/end follows RTL.",
+            "نام‌گذاری و کلیک برچسب با موقعیت آغاز/پایان مطابق جهت متن."
+          ]
+        },
+        {
+          "name": "indeterminate / error",
+          "type": "boolean",
+          "description": [
+            "Separate mixed display and selected model; model setters clear mixed. Error sets paired error roles and aria-invalid.",
+            "وضعیت میانی مستقل، پاک‌شدن آن با انتخاب و نقش‌های جفت‌شده خطا."
+          ]
+        },
+        {
+          "name": "onChange",
+          "type": "CheckboxChangePayload",
+          "description": [
+            "User activation reports {checked, value:boolean, valueAttribute:string, nativeEvent}. Programmatic methods and property updates remain silent; onCheckedChange stays compatible.",
+            "رویداد کاربر شامل وضعیت و مقدار فرم؛ تغییر برنامه‌ای بی‌صداست."
+          ]
+        },
+        {
+          "name": "ref",
+          "type": "CheckboxHandle | HTMLButtonElement",
+          "description": [
+            "Native button compatibility plus actual input/root, check/uncheck/toggle, selected value and value-attribute methods, indeterminate/error/label/disabled state, change/tap/swipe subscriptions and destroy.",
+            "مرجع بومی همراه ورودی واقعی و متدهای وضعیت، مقدار، برچسب و رویداد."
+          ]
+        },
+        {
+          "name": "name / value / required / form",
+          "type": "native form attributes",
+          "description": [
+            "A real checkbox input handles validation, submission, external forms and reset. Space toggles; Enter submits without toggling.",
+            "ورودی واقعی برای اعتبارسنجی، ارسال، فرم خارجی و بازنشانی؛ فاصله انتخاب و Enter ارسال می‌کند."
+          ]
+        },
+        {
+          "name": "Web Component",
+          "type": "mf-checkbox",
+          "description": [
+            "checked attribute is the default, checked property the live state; indeterminate is property-only. Defaults stop moving a dirty state until form reset. Change carries the selected boolean and separate HTML token.",
+            "ویژگی checked پیش‌فرض و خاصیت آن وضعیت جاری است؛ میانی فقط خاصیت است."
+          ]
+        },
+        {
+          "name": "CheckboxGroup / collapsible",
+          "type": "items / value / onValueChange / boolean",
+          "description": [
+            "Parent/child selection with the shared Tree guide line. collapsible adds a separate keyboard-accessible disclosure; expanded/defaultExpanded/onExpandedChange control it. Collapsing retains selections and native form entries.",
+            "انتخاب والد و فرزندان با خط راهنمای درخت؛ باز و بسته‌شدن مستقل، بدون حذف انتخاب‌ها و داده فرم."
+          ]
+        },
+        {
+          "name": "checked / defaultChecked",
+          "type": "boolean",
+          "description": [
+            "Controlled or initial checked state.",
+            "وضعیت انتخاب کنترل‌شده یا اولیه."
+          ]
+        },
+        {
+          "name": "onCheckedChange",
+          "type": "(checked: boolean) => void",
+          "description": [
+            "Called when the control changes.",
+            "هنگام تغییر کنترل فراخوانی می‌شود."
+          ]
+        },
+        {
+          "name": "checked",
+          "type": "boolean | 'indeterminate'",
+          "description": [
+            "Supports partially selected groups.",
+            "پشتیبانی از گروه‌های نیمه‌انتخاب‌شده."
+          ]
+        }
+      ],
+      "states": [
+        "disabled",
+        "selected"
+      ],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "demoId": "checkbox",
+      "demoFamily": "controls"
+    },
+    {
+      "id": "checkbox-group",
+      "name": "CheckboxGroup",
+      "fa": "گروه کادر انتخاب",
+      "family": "forms",
+      "description": [
+        "Select several related options.",
+        "چند گزینه مرتبط را انتخاب کنید."
+      ],
+      "code": "<CheckboxGroup label=\"Topics\" items={items} />",
+      "props": [
+        {
+          "name": "size",
+          "type": "sm | md | lg",
+          "description": [
+            "Control size.",
+            "اندازه کنترل."
+          ]
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": [
+            "Group label.",
+            "برچسب گروه."
+          ]
+        },
+        {
+          "name": "collapsible",
+          "type": "boolean",
+          "description": [
+            "Allow the group to collapse.",
+            "امکان جمع شدن گروه."
+          ]
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": [
+            "Disable the group.",
+            "گروه را غیرفعال می‌کند."
+          ]
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "description": [
+            "Require a selection.",
+            "انتخاب را الزامی می‌کند."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Use the component with its documented API.",
+        "از کامپوننت با رابط مستندشده آن استفاده کنید."
+      ],
+      "custom": true
+    },
+    {
+      "id": "date-picker",
+      "name": "DatePicker",
+      "fa": "انتخاب تاریخ",
+      "family": "forms",
+      "description": [
+        "A compact date choice that opens into a calendar.",
+        "انتخاب فشرده تاریخ که به تقویم باز می‌شود."
+      ],
+      "code": "<DatePicker label=\"Start date\" defaultValue=\"2026-10-14\" />",
+      "props": [
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "description": [
+            "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+            "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+          ]
+        },
+        {
+          "name": "value / defaultValue",
+          "type": "YYYY-MM-DD",
+          "description": [
+            "Gregorian date-only value.",
+            "مقدار تاریخ میلادی بدون زمان."
+          ]
+        },
+        {
+          "name": "min / max",
+          "type": "YYYY-MM-DD",
+          "description": [
+            "Inclusive selection bounds.",
+            "محدوده مجاز انتخاب."
+          ]
+        },
+        {
+          "name": "calendar",
+          "type": "'gregorian' | 'persian'",
+          "description": [
+            "Optional calendar override.",
+            "تغییر اختیاری تقویم."
+          ]
+        }
+      ],
+      "states": [
+        "disabled",
+        "invalid"
+      ],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "demoId": "date-picker",
+      "demoFamily": "forms"
+    },
+    {
+      "id": "menu",
+      "name": "Menu",
+      "fa": "منو",
+      "family": "forms",
+      "description": [
+        "Related actions, one keyboard-friendly surface.",
+        "اقدامات مرتبط در سطح مناسب صفحه‌کلید."
+      ],
+      "code": "<Menu trigger={<Button>Actions</Button>} items={actions} />",
+      "props": [
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "description": [
+            "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+            "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+          ]
+        },
+        {
+          "name": "items",
+          "type": "MenuItem[]",
+          "description": [
+            "Action labels, callbacks, and disabled states.",
+            "برچسب، تابع اقدام و وضعیت غیرفعال."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "demoId": "menu",
+      "demoFamily": "overlays"
+    },
+    {
+      "id": "radio-group",
+      "name": "RadioGroup",
+      "fa": "گروه گزینه‌ها",
+      "family": "forms",
+      "description": [
+        "Choose exactly one option from a related set.",
+        "انتخاب یک گزینه از مجموعه مرتبط."
+      ],
+      "code": "<RadioGroup label=\"Delivery\" options={options} defaultValue=\"standard\" />",
+      "props": [
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "description": [
+            "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+            "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+          ]
+        },
+        {
+          "name": "options",
+          "type": "ChoiceOption[]",
+          "description": [
+            "Value, label, and optional disabled state.",
+            "مقدار، برچسب و وضعیت غیرفعال اختیاری."
+          ]
+        },
+        {
+          "name": "value / defaultValue",
+          "type": "string",
+          "description": [
+            "Controlled or initial selection.",
+            "انتخاب کنترل‌شده یا اولیه."
+          ]
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "description": [
+            "Called when selection changes.",
+            "هنگام تغییر انتخاب فراخوانی می‌شود."
+          ]
+        },
+        {
+          "name": "direction / orientation",
+          "type": "'horizontal' | 'vertical'",
+          "description": [
+            "Direction is the source alias. RadioGroup keeps its horizontal default; Radios defaults to vertical.",
+            "جهت گروه؛ پیش‌فرض RadioGroup افقی و Radios عمودی است."
+          ]
+        },
+        {
+          "name": "labelPosition / labelBefore",
+          "type": "'start' | 'end' / boolean",
+          "description": [
+            "Logical label placement with optional per-option labelBefore overrides.",
+            "جای برچسب با امکان تنظیم مستقل هر گزینه."
+          ]
+        },
+        {
+          "name": "Radio / Radios",
+          "type": "React declarations",
+          "description": [
+            "Radio declares value, label/children, disabled and labelBefore; Radios also accepts the existing options array.",
+            "اعلان گزینه‌ها با محتوا و وضعیت مستقل؛ آرایه گزینه‌ها نیز پشتیبانی می‌شود."
+          ]
+        },
+        {
+          "name": "name / form / required",
+          "type": "string / string / boolean",
+          "description": [
+            "Native radio grouping, form values, validation and default-state reset. A missing name gets a unique group name.",
+            "گروه‌بندی بومی، مقدار فرم، اعتبارسنجی و بازنشانی."
+          ]
+        },
+        {
+          "name": "onChange",
+          "type": "(RadiosChangePayload) => void",
+          "description": [
+            "User activation reports value, selected option and the original change event once. Setters and option mutations do not emit change.",
+            "رخداد کاربر با مقدار، گزینه و رخداد بومی؛ روش‌های برنامه‌ای رخداد تغییر نمی‌فرستند."
+          ]
+        },
+        {
+          "name": "onValueChange",
+          "type": "model callback",
+          "description": [
+            "Radios carries string or null. RadioGroup retains its legacy string callback, using an empty string when cleared.",
+            "مدل Radios تهی‌پذیر است؛ RadioGroup برای سازگاری مقدار خالی می‌دهد."
+          ]
+        },
+        {
+          "name": "ref",
+          "type": "native div / RadioGroupHandle",
+          "description": [
+            "Value/selection methods, add/remove options, group/option disable controls, typed events, radios/input access, getClass and lifecycle.destroy.",
+            "ارجاع بومی با روش‌های مقدار، گزینه، ورودی‌ها و چرخه عمر."
+          ]
+        },
+        {
+          "name": "mf-radios / mf-radio",
+          "type": "optional Web Components",
+          "description": [
+            "Declarations remain in the host. The value attribute is the default; the property is live. Dynamic declarations and quiet methods preserve reset semantics.",
+            "اعلان گزینه‌ها، مقدار اولیه و زنده، تغییرات پویا و بازنشانی فرم."
+          ]
+        }
+      ],
+      "states": [
+        "disabled"
+      ],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "demoId": "radio-group",
+      "demoFamily": "controls"
+    },
+    {
+      "id": "radios",
+      "name": "Radios",
+      "fa": "گزینه‌های رادیویی",
+      "family": "forms",
+      "description": [
+        "Select one option using the reference-compatible radio group.",
+        "یک گزینه را با گروه رادیویی سازگار انتخاب کنید."
+      ],
+      "code": "<Radios label=\"Delivery\" options={options} />",
+      "props": [
+        {
+          "name": "size",
+          "type": "sm | md | lg",
+          "description": [
+            "Control size.",
+            "اندازه کنترل."
+          ]
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": [
+            "Group label.",
+            "برچسب گروه."
+          ]
+        },
+        {
+          "name": "orientation",
+          "type": "horizontal | vertical",
+          "description": [
+            "Arrangement of options.",
+            "چیدمان گزینه‌ها."
+          ]
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": [
+            "Disable the group.",
+            "گروه را غیرفعال می‌کند."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Use the component with its documented API.",
+        "از کامپوننت با رابط مستندشده آن استفاده کنید."
+      ],
+      "custom": true
+    },
+    {
+      "id": "search-field",
+      "name": "SearchField",
+      "fa": "فیلد جستجو",
+      "family": "forms",
+      "description": [
+        "A familiar place to find something specific.",
+        "محلی آشنا برای یافتن موارد مشخص."
+      ],
+      "code": "<SearchField label=\"Search\" placeholder=\"Search projects\" />",
+      "props": [
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "description": [
+            "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+            "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+          ]
+        },
+        {
+          "name": "labelPosition",
+          "type": "top | start | none",
+          "description": [
+            "Visible label placement (default top); none hides the label while preserving its accessible name.",
+            "جای برچسب بالا یا ابتدا است؛ مقدار هدف همیشه برچسب بالا دارد."
+          ]
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": [
+            "Visible field label.",
+            "برچسب قابل مشاهده."
+          ]
+        },
+        {
+          "name": "error",
+          "type": "ReactNode",
+          "description": [
+            "Validation message; marks the field invalid.",
+            "پیام خطا و وضعیت نامعتبر."
+          ]
+        },
+        {
+          "name": "hint",
+          "type": "ReactNode",
+          "description": [
+            "Supporting instructions.",
+            "راهنمای تکمیلی."
+          ]
+        }
+      ],
+      "states": [
+        "disabled",
+        "invalid"
+      ],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "demoId": "search-field",
+      "demoFamily": "forms"
+    },
+    {
+      "id": "search",
+      "name": "Search",
+      "fa": "جستجوی پیشنهادی",
+      "family": "forms",
+      "description": [
+        "Search with a list of suggestions.",
+        "جستجو همراه با فهرست پیشنهادها."
+      ],
+      "code": "<Search label=\"Search\" suggestions={[\"Projects\", \"People\"]} />",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": [
+            "Accessible field label.",
+            "برچسب دسترس‌پذیر فیلد."
+          ]
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "description": [
+            "Input placeholder.",
+            "متن راهنمای ورودی."
+          ]
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": [
+            "Disable input.",
+            "ورودی را غیرفعال می‌کند."
+          ]
+        },
+        {
+          "name": "showClearButton",
+          "type": "boolean",
+          "description": [
+            "Show the clear action.",
+            "دکمه پاک کردن را نمایش می‌دهد."
+          ]
+        },
+        {
+          "name": "expandOnFocus",
+          "type": "boolean",
+          "description": [
+            "Expand when focused.",
+            "با تمرکز باز می‌شود."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Use the component with its documented API.",
+        "از کامپوننت با رابط مستندشده آن استفاده کنید."
+      ],
+      "custom": true
+    },
+    {
+      "id": "select",
+      "name": "Select",
+      "fa": "فهرست انتخاب",
+      "family": "forms",
+      "description": [
+        "An outlined field with a scrollable list of choices.",
+        "انتخاب مشخص از مجموعه معلوم."
+      ],
+      "code": "<Select label=\"Role\" options={roles} defaultValue=\"editor\" />",
+      "props": [
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "description": [
+            "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+            "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+          ]
+        },
+        {
+          "name": "options / children",
+          "type": "SelectOptionInput[] / SelectOption",
+          "description": [
+            "Source options use id/text, disabled, icon, hasSubmenu/submenu and data. Existing value/ReactNode label options remain supported. Declarative SelectOption children use value/label (text is an alias) and nested SelectOption children. A missing value defaults to the label. Icons are catalogue names or React artwork.",
+            "گزینه‌ها با شناسه، متن، آیکون و زیرمنو؛ API قدیمی و فرزندان SelectOption نیز پشتیبانی می‌شوند."
+          ]
+        },
+        {
+          "name": "value / defaultValue",
+          "type": "string",
+          "description": [
+            "Controlled or initial selection.",
+            "انتخاب کنترل‌شده یا اولیه."
+          ]
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "description": [
+            "Called when selection changes.",
+            "هنگام تغییر انتخاب فراخوانی می‌شود."
+          ]
+        },
+        {
+          "name": "supportingText / error / required",
+          "type": "ReactNode / string | boolean / boolean",
+          "description": [
+            "Passive field label, supporting/error text and native required validation. Native forms submit option IDs, not displayed labels. Reset restores the default value.",
+            "عنوان ثابت، متن راهنما و خطا و اعتبارسنجی بومی؛ فرم شناسه گزینه را ارسال می‌کند."
+          ]
+        },
+        {
+          "name": "menu / placement / layer",
+          "type": "{container?, maxHeight?, autoFlip?} / string / 'top'",
+          "description": [
+            "Configure functional popup placement and scrolling; top layer escapes clipping ancestors. Nested options reuse the shared Menu; flat options use listbox semantics.",
+            "جانمایی و ارتفاع فهرست؛ لایه بالا از برش والد جلوگیری می‌کند. زیرمنو از Menu مشترک استفاده می‌کند."
+          ]
+        },
+        {
+          "name": "ref",
+          "type": "HTMLButtonElement & SelectHandle",
+          "description": [
+            "Keeps the real native button. textField is a button-backed label/helper, density/error, enabled-state and focus bridge; textField.input is the same button. Quiet chainable setValue/clear/setOptions; getValue/getText/getSelectedOption/getOptions; synchronous open/close/isOpen; density, disabled and error methods; typed on/off(change/open/close); destroy. Invalid values clear. Replacing options retains an existing ID and updates its text.",
+            "ارجاع دکمه بومی همراه API؛ تغییرات برنامه‌ای بی‌رویداد و رویدادهای باز و بسته شدن همگام هستند."
+          ]
+        },
+        {
+          "name": "Keyboard",
+          "type": "select-only combobox / nested menu",
+          "description": [
+            "Flat options retain trigger focus. Arrows skip disabled items without wrapping; Home/End/Page keys and typeahead move the active option. Enter/Space select, Escape cancels, Tab commits and moves onward. Nested options use menu-button keyboard behavior.",
+            "تمرکز فهرست ساده روی محرک می‌ماند؛ کلیدهای جهت، ابتدا و انتها، جستجوی تایپی، تأیید و لغو و Tab پشتیبانی می‌شوند."
+          ]
+        },
+        {
+          "name": "Web Components",
+          "type": "mf-select / mf-select-option",
+          "description": [
+            "Register defineMaterialFluidSelect from materialfluid/elements. Use options data or declarative nested children. value is live; the value attribute is the reset default. Await updateComplete after rendering. CustomEvent.detail contains selection data; native select owns forms and validation.",
+            "ثبت عنصر اختیاری با گزینه‌های داده‌ای یا فرزندان؛ مقدار زنده و پیش‌فرض مستقل و فرم و اعتبارسنجی بومی."
+          ]
+        }
+      ],
+      "states": [
+        "disabled",
+        "invalid"
+      ],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "demoId": "select",
+      "demoFamily": "forms"
+    },
+    {
+      "id": "slider",
+      "name": "Slider",
+      "fa": "لغزنده",
+      "family": "forms",
+      "description": [
+        "Free movement or stepped values, with a tactile handle.",
+        "حرکت پیوسته یا مقدار گام‌دار با دستگیره قابل لمس."
+      ],
+      "code": "<Slider label=\"Volume\" defaultValue={[60]} min={0} max={100} />",
+      "props": [
+        {
+          "name": "size",
+          "type": "'md' | 'lg' | 'xl'",
+          "description": [
+            "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+            "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+          ]
+        },
+        {
+          "name": "value / defaultValue",
+          "type": "number | number[]",
+          "description": [
+            "Numeric source values or compatible arrays; range adds a second handle. Default value remains 40.",
+            "مقدار عددی یا آرایه سازگار؛ حالت بازه دستگیره دوم دارد. پیش‌فرض ۴۰ است."
+          ]
+        },
+        {
+          "name": "range / secondValue",
+          "type": "boolean / number",
+          "description": [
+            "Independent upper endpoint, defaulting to max; handles cannot cross.",
+            "انتهای بالای مستقل با پیش‌فرض بیشینه؛ دستگیره‌ها از هم عبور نمی‌کنند."
+          ]
+        },
+        {
+          "name": "min / max / step",
+          "type": "number",
+          "description": [
+            "Bounds and min-relative snap intervals; step 0 permits continuous setters. Changing bounds clamps existing values.",
+            "کران‌ها و گام نسبت به کمینه؛ گام صفر مقدار پیوسته را می‌پذیرد."
+          ]
+        },
+        {
+          "name": "mode / snapToSteps",
+          "type": "continuous | stepped / boolean",
+          "description": [
+            "Owner free/stepped pointer motion; disabling snapping keeps keyboard step behavior.",
+            "حرکت پیوسته یا گام‌دار؛ خاموش کردن چسبندگی، گام صفحه‌کلید را حفظ می‌کند."
+          ]
+        },
+        {
+          "name": "centered / orientation / topToBottom",
+          "type": "boolean / horizontal | vertical / boolean",
+          "description": [
+            "Centered span follows the actual midpoint; vertical direction defaults to minimum at the bottom.",
+            "بازه مرکزی بر پایه میانه واقعی و جهت عمودی با کمینه در پایین."
+          ]
+        },
+        {
+          "name": "color / size",
+          "type": "primary | secondary | error / md | lg | xl",
+          "description": [
+            "Paired semantic colors with Medium, Large and Extra Large track/handle metrics.",
+            "رنگ‌های معنایی جفت‌شده با اندازه‌های متوسط، بزرگ و خیلی بزرگ مسیر و دستگیره."
+          ]
+        },
+        {
+          "name": "ticks / tickLabels",
+          "type": "boolean / string[] | Record<number,string>",
+          "description": [
+            "Bounded tick marks, with optional step-indexed or value-keyed labels.",
+            "نشانه‌های گام با برچسب آرایه‌ای یا بر پایه مقدار."
+          ]
+        },
+        {
+          "name": "showValue / valueFormatter",
+          "type": "boolean / (value:number)=>string",
+          "description": [
+            "Values remain in the heading; formatting also names the accessible value. No floating tooltip.",
+            "مقادیر در عنوان می‌مانند؛ قالب در مقدار دسترس‌پذیر هم اعمال می‌شود."
+          ]
+        },
+        {
+          "name": "label / labelPosition / ariaLabel",
+          "type": "string / start | end / string",
+          "description": [
+            "Heading above or below the track, with independent accessible handle naming.",
+            "عنوان بالا یا پایین مسیر، با نام دسترس‌پذیر مستقل."
+          ]
+        },
+        {
+          "name": "icon / iconPosition / insetIcon / insetIconAtMin",
+          "type": "ReactNode | catalogue name",
+          "description": [
+            "External artwork stays at the start. Standard sliders keep inset artwork anchored at the minimum end and above the approaching handle; an optional minimum-state symbol is supported.",
+            "آیکون بیرونی در آغاز و آیکون درون مسیر در سمت کمینه ثابت می‌ماند و بالاتر از دستگیره رسم می‌شود؛ نماد کمینه اختیاری است."
+          ]
+        },
+        {
+          "name": "onInput / onChange / onStart / onEnd",
+          "type": "(SliderEvent)=>void",
+          "description": [
+            "Live input, committed change and pointer lifecycle. Payload has slider/value/secondValue/originalEvent and Web-compatible detail. Setters are silent unless explicitly triggered.",
+            "رخداد زنده، تغییر نهایی و چرخه اشاره‌گر؛ روش‌های برنامه‌ای خاموش‌اند مگر درخواست صریح."
+          ]
+        },
+        {
+          "name": "onValueChange / onValueCommit / onSecondValueChange",
+          "type": "typed model callbacks",
+          "description": [
+            "Compatible array or numeric model updates; commit retains the owner interaction boundary.",
+            "به‌روزرسانی مدل عددی یا آرایه سازگار با مرز ثبت تعامل."
+          ]
+        },
+        {
+          "name": "ref / SliderHandle",
+          "type": "native span + source API",
+          "description": [
+            "Value/bounds/step, enable/disable, color/size, label/icons, ticks/value visibility, on/off and destroy. The native ref remains usable.",
+            "ارجاع بومی همراه روش‌های مقدار، کران، گام، وضعیت، رنگ، اندازه، برچسب، آیکون، رخداد و پایان."
+          ]
+        },
+        {
+          "name": "name / form / mf-slider",
+          "type": "native form support",
+          "description": [
+            "React numeric ranges submit name/name-end; legacy arrays preserve their existing names. Web ranges submit repeated names. Live/default properties, canceled reset, fieldset disabling and external forms are supported.",
+            "پشتیبانی فرم بومی، مقدار زنده و پیش‌فرض، بازنشانی قابل لغو، غیرفعال‌سازی و فرم بیرونی."
+          ]
+        }
+      ],
+      "states": [
+        "disabled"
+      ],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "demoId": "slider",
+      "demoFamily": "controls"
+    },
+    {
+      "id": "switch",
+      "name": "Switch",
+      "fa": "کلید",
+      "family": "forms",
+      "description": [
+        "Tap or drag to change state. The icon responds with you.",
+        "با لمس یا کشیدن وضعیت را تغییر دهید؛ آیکون نیز پاسخ می‌دهد."
+      ],
+      "code": "<Switch label=\"Wi-Fi\" icon=\"wifi\" checked={enabled} onCheckedChange={setEnabled} />",
+      "props": [
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "description": [
+            "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+            "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+          ]
+        },
+        {
+          "name": "checked / defaultChecked",
+          "type": "boolean",
+          "description": [
+            "Controlled or initial checked state.",
+            "وضعیت انتخاب کنترل‌شده یا اولیه."
+          ]
+        },
+        {
+          "name": "onCheckedChange",
+          "type": "(checked: boolean) => void",
+          "description": [
+            "Called when the control changes.",
+            "هنگام تغییر کنترل فراخوانی می‌شود."
+          ]
+        },
+        {
+          "name": "label / children / ariaLabel",
+          "type": "ReactNode / string",
+          "description": [
+            "Visible content names the switch; ariaLabel names an icon-only control.",
+            "برچسب دیداری یا نام دسترس‌پذیر برای کلید بدون متن."
+          ]
+        },
+        {
+          "name": "labelPosition",
+          "type": "'start' | 'end'",
+          "description": [
+            "Logical label placement; defaults to the existing end placement and mirrors RTL.",
+            "جای برچسب با پشتیبانی از راست‌به‌چپ."
+          ]
+        },
+        {
+          "name": "supportingText / error / required",
+          "type": "string / boolean",
+          "description": [
+            "Supporting text describes the control. Error persists when help changes; required uses native validation.",
+            "متن راهنما، خطا و اعتبارسنجی الزامی بومی."
+          ]
+        },
+        {
+          "name": "unselectedIcon",
+          "type": "ReactNode",
+          "description": [
+            "Optional separate off-state glyph; null hides it. Custom icons use the optional full catalogue.",
+            "آیکون مستقل برای وضعیت خاموش؛ تهی برای پنهان کردن."
+          ]
+        },
+        {
+          "name": "onChange",
+          "type": "(SwitchChangePayload) => void",
+          "description": [
+            "User activation emits checked, boolean value, HTML valueAttribute and the native change event. Imperative model methods are silent.",
+            "رخداد تغییر کاربر با مقدار و رخداد بومی؛ روش‌های برنامه‌ای خاموش هستند."
+          ]
+        },
+        {
+          "name": "ref",
+          "type": "native button / SwitchHandle",
+          "description": [
+            "Native-compatible ref with input/element/supportingTextElement, state/value/label/help/error, enable/disable, events and destroy methods.",
+            "ارجاع بومی با روش‌های وضعیت، برچسب، خطا و چرخه عمر."
+          ]
+        },
+        {
+          "name": "name / value / form",
+          "type": "string",
+          "description": [
+            "Native form submission, external form ownership and default-state reset.",
+            "مقادیر فرم بومی، فرم بیرونی و بازنشانی."
+          ]
+        },
+        {
+          "name": "mf-switch",
+          "type": "optional Web Component",
+          "description": [
+            "Checked attribute supplies the default; property is live. Dirty state resets with the form. React and Web recipes follow configuration.",
+            "ویژگی انتخاب مقدار اولیه و خاصیت آن وضعیت زنده را می‌دهد."
+          ]
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode | catalogue icon name | legacy animated name",
+          "description": [
+            "Optional animated state icon inside the thumb.",
+            "نماد اتصال با حرکت خطی درون دستگیره."
+          ]
+        },
+        {
+          "name": "languageLabels",
+          "type": "{ off: string; on: string }",
+          "description": [
+            "Custom letters inside the thumb, such as EN and فا. Takes priority over icon.",
+            "حروف دلخواه مانند EN و فا درون دستگیره؛ بر آیکون اولویت دارد."
+          ]
+        }
+      ],
+      "states": [
+        "disabled",
+        "selected"
+      ],
+      "notes": [
+        "Drag horizontally, tap, or press Space. RTL reverses the drag direction. Cancellation leaves the value unchanged.",
+        "افقی بکشید، لمس کنید یا فاصله را بزنید. جهت کشیدن در راست‌به‌چپ معکوس می‌شود. لغو حرکت مقدار را تغییر نمی‌دهد."
+      ],
+      "demoId": "switch",
+      "demoFamily": "controls"
+    },
+    {
+      "id": "text-field",
+      "name": "TextField",
+      "fa": "فیلد متن",
+      "family": "forms",
+      "description": [
+        "A labeled input with useful guidance and clear errors.",
+        "ورودی برچسب‌دار با راهنما و خطای روشن."
+      ],
+      "code": "<TextField label=\"Project name\" placeholder=\"Untitled project\" />",
+      "props": [
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "description": [
+            "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+            "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+          ]
+        },
+        {
+          "name": "labelPosition",
+          "type": "top | start | none",
+          "description": [
+            "Visible label placement (default top); none hides the label while preserving its accessible name.",
+            "جای برچسب بالا یا ابتدا است؛ مقدار هدف همیشه برچسب بالا دارد."
+          ]
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": [
+            "Visible field label.",
+            "برچسب قابل مشاهده."
+          ]
+        },
+        {
+          "name": "error",
+          "type": "ReactNode",
+          "description": [
+            "Validation message; marks the field invalid.",
+            "پیام خطا و وضعیت نامعتبر."
+          ]
+        },
+        {
+          "name": "hint",
+          "type": "ReactNode",
+          "description": [
+            "Supporting instructions.",
+            "راهنمای تکمیلی."
+          ]
+        },
+        {
+          "name": "type / multiline",
+          "type": "native input type / boolean",
+          "description": [
+            "Native input types including hidden. Use TextField multiline for multiple lines; the Web adapter uses type=multiline. Owner Outline/passive labels are retained.",
+            "انواع ورودی بومی، از جمله پنهان؛ در React از Textarea و در وب از type=multiline استفاده کنید."
+          ]
+        },
+        {
+          "name": "value / defaultValue / native attributes",
+          "type": "InputHTMLAttributes / TextareaHTMLAttributes",
+          "description": [
+            "Controlled or initial native text with native validation, forms, external form association, readonly/autocomplete aliases and native events. Hidden presentations retain successful values.",
+            "مقدار کنترل‌شده یا اولیه با اعتبارسنجی و فرم بومی و فرم خارجی؛ فیلد پنهان مقدار خود را در فرم حفظ می‌کند."
+          ]
+        },
+        {
+          "name": "supportingText / error",
+          "type": "ReactNode / boolean or ReactNode",
+          "description": [
+            "Supporting text aliases hint. Boolean error sets invalid semantics without inventing a message; setError(false) restores helper text displaced by a temporary error.",
+            "متن کمکی معادل hint است؛ خطای بولی وضعیت نامعتبر می‌سازد و پاک کردن خطای موقت راهنمای قبلی را برمی‌گرداند."
+          ]
+        },
+        {
+          "name": "validate / countrySelect / country / defaultCountry / onCountryChange",
+          "type": "boolean / CountryCode / callback",
+          "description": [
+            "Email, Phone and Website presets enable input validation by default. validate reports localized errors after blur or submit and clears them on valid entry. Phone uses country-aware numbering metadata; countrySelect adds a searchable country input with SVG flags and localized country names. The phone input displays and emits the national number with country-specific spacing; international pastes select the country and remove the calling code. It verifies national lengths and numbering patterns for every supported country, shows errors for overlong numbers immediately, and validates incomplete or invalid numbers on blur or submit. No phone counter is shown. country/defaultCountry and onCountryChange work outside the showcase. The optional Web adapter uses validate, country-select, country/default-country and countrychange.",
+            "نمونه‌های ایمیل، تلفن و وب‌سایت اعتبارسنجی دارند؛ تلفن انتخاب کشور با پرچم و کد تماس و نام محلی دارد و API مستقل از نمایش نمونه است."
+          ]
+        },
+        {
+          "name": "prefixText / suffixText",
+          "type": "string",
+          "description": [
+            "Decorative affixes stay outside successful native values, including multiline input.",
+            "پیشوند و پسوند جزو مقدار بومی فرم نیستند، حتی در متن چندخطی."
+          ]
+        },
+        {
+          "name": "leadingIcon / trailingIcon / trailingIconLabel",
+          "type": "ReactNode or catalogue name / string",
+          "description": [
+            "Full optional icon catalogue. A named trailing icon is an independent keyboard-accessible button, disabled with the field. Existing leading/trailing slots remain compatible.",
+            "فهرست کامل آیکون‌ها؛ آیکون انتهایی نام‌دار دکمه‌ای مستقل و قابل استفاده با صفحه‌کلید است؛ اسلات‌های قبلی حفظ شده‌اند."
+          ]
+        },
+        {
+          "name": "onTrailingClick",
+          "type": "({value, event: MouseEvent}) => void",
+          "description": [
+            "Reports the current value and native event without submitting the form or editing text automatically.",
+            "مقدار جاری و رویداد بومی را بدون ارسال فرم یا تغییر خودکار متن گزارش می‌کند."
+          ]
+        },
+        {
+          "name": "maxLength / showCount / noAsterisk",
+          "type": "number / boolean / boolean",
+          "description": [
+            "Native maxlength enables an accessible counter by default. noAsterisk only hides the visual required mark; native required remains enforced.",
+            "بیشترین طول شمارنده دسترس‌پذیر می‌سازد؛ پنهان کردن ستاره الزام بومی را حذف نمی‌کند."
+          ]
+        },
+        {
+          "name": "density / ariaLabel",
+          "type": "default | compact / string",
+          "description": [
+            "Density is a size alias: default maps to Medium, compact to Small; explicit owner size takes precedence. ariaLabel provides an accessible name without changing passive labels.",
+            "تراکم معادل اندازه متوسط یا کوچک است؛ اندازه صریح اولویت دارد. ariaLabel نام دسترس‌پذیر می‌دهد."
+          ]
+        },
+        {
+          "name": "onChange / onCommit",
+          "type": "React ChangeEvent / TextFieldValuePayload",
+          "description": [
+            "Existing React onChange stays live. onCommit reports native committed change with exactly value, isEmpty and isAutofilled.",
+            "onChange زنده React حفظ می‌شود؛ onCommit تغییر نهایی بومی را همراه مقدار و دو پرچم گزارش می‌کند."
+          ]
+        },
+        {
+          "name": "ref / native API",
+          "type": "TextFieldHandle / MultilineTextFieldHandle",
+          "description": [
+            "Native input/textarea plus element/field/input, live icon/helper/affix getters, quiet chainable get/setValue, native attributes, variant/density/label/icon/affix/helper/error/required/enabled methods, updatePositions, on/off and destroy. Keyboard listeners stay on input.addEventListener.",
+            "مرجع بومی به همراه دسترسی به ریشه و کنترل و متدهای زنجیره‌پذیر آرام، رویداد و پایان چرخه؛ رویدادهای صفحه‌کلید روی input بومی هستند."
+          ]
+        },
+        {
+          "name": "ref.on / ref.off",
+          "type": "input | change | focus | blur | trailing",
+          "description": [
+            "Closed event map: input/change have value/isEmpty/isAutofilled; focus/blur have isEmpty; trailing has value/event. Subscriptions deduplicate by identity; callback props register in the same map, so off can remove them. Teardown removes subscriptions.",
+            "نقشه بسته رویدادها با داده‌های مشخص؛ شنونده تکراری با همان مرجع افزوده نمی‌شود و هنگام پایان چرخه حذف می‌شود."
+          ]
+        },
+        {
+          "name": "Web Components",
+          "type": "mf-text-field",
+          "description": [
+            "Register defineMaterialFluidTextField from materialfluid/elements. Kebab-case attributes mirror props. value is live; the value attribute remains the initial/reset value. default-value/defaultValue independently configures the repeat-click destination. Await updateComplete; native input remains form/validation authority, with form/name/validity, select, setCustomValidity, checkValidity and reportValidity forwarding. Events use CustomEvent.detail; the inner native input/change events are not duplicated.",
+            "ثبت عنصر اختیاری؛ مقدار زنده و پیش‌فرض مستقل و updateComplete. کنترل بومی مرجع فرم و اعتبارسنجی است و رویدادها دارای detail هستند."
+          ]
+        }
+      ],
+      "states": [
+        "disabled",
+        "invalid",
+        "long"
+      ],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "demoId": "text-field",
+      "demoFamily": "forms"
+    },
+    {
+      "id": "time-picker",
+      "name": "TimePicker",
+      "fa": "انتخاب زمان",
+      "family": "forms",
+      "description": [
+        "Choose a time on a clock dial or with keyboard entry.",
+        "انتخاب زمان با صفحه ساعت یا ورود با صفحه‌کلید."
+      ],
+      "code": "<TimePicker label=\"Meeting time\" defaultValue=\"09:30\" />",
+      "props": [
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "description": [
+            "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+            "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+          ]
+        },
+        {
+          "name": "labelPosition",
+          "type": "top | start | none",
+          "description": [
+            "Visible label placement (default top); none hides the label while preserving its accessible name.",
+            "جای برچسب بالا یا ابتدا است؛ مقدار هدف همیشه برچسب بالا دارد."
+          ]
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": [
+            "Visible field label.",
+            "برچسب قابل مشاهده."
+          ]
+        },
+        {
+          "name": "error",
+          "type": "ReactNode",
+          "description": [
+            "Validation message; marks the field invalid.",
+            "پیام خطا و وضعیت نامعتبر."
+          ]
+        },
+        {
+          "name": "hint",
+          "type": "ReactNode",
+          "description": [
+            "Supporting instructions.",
+            "راهنمای تکمیلی."
+          ]
+        }
+      ],
+      "states": [
+        "disabled",
+        "invalid"
+      ],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "demoId": "time-picker",
+      "demoFamily": "forms"
+    },
+    {
+      "id": "combobox",
+      "name": "Combobox",
+      "fa": "انتخاب جستجوپذیر",
+      "family": "forms",
+      "description": [
+        "Find a choice by typing, with optional custom values.",
+        "انتخاب با جستجو و مقدار دلخواه اختیاری."
+      ],
+      "code": "<Combobox label=\"Country\" options={countries} />",
+      "props": [
+        {
+          "name": "size",
+          "type": "sm | md | lg",
+          "description": [
+            "Size",
+            "اندازه"
+          ]
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": [
+            "Label",
+            "برچسب"
+          ]
+        },
+        {
+          "name": "options",
+          "type": "typed item array",
+          "description": [
+            "Options",
+            "گزینه‌ها"
+          ]
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "description": [
+            "Placeholder",
+            "متن راهنما"
+          ]
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": [
+            "Disabled",
+            "غیرفعال"
+          ]
+        },
+        {
+          "name": "allowCustom",
+          "type": "boolean",
+          "description": [
+            "Allow custom values",
+            "مقدار دلخواه"
+          ]
+        },
+        {
+          "name": "autoFlip",
+          "type": "boolean",
+          "description": [
+            "Automatic placement",
+            "جای‌گذاری خودکار"
+          ]
+        },
+        {
+          "name": "value / defaultValue / onValueChange",
+          "type": "string / (value: string) => void",
+          "description": [
+            "Use value with onValueChange for controlled selection, or defaultValue for initial selection. Setters in the example update React state.",
+            "برای انتخاب کنترل‌شده value و onValueChange و برای مقدار اولیه defaultValue را به‌کار ببرید."
+          ]
+        },
+        {
+          "name": "name / form / reset",
+          "type": "native form contract",
+          "description": [
+            "Native form values contain selected values, never display labels. MultiSelect uses repeated entries; OTP submits one code. Form reset restores the initial value; FileInput clears its files.",
+            "مقدار فرم، مقدار انتخاب است نه متن نمایشی؛ انتخاب چندگانه چند ورودی و کد یک ورودی می‌سازد. بازنشانی مقدار اولیه را بازیابی می‌کند."
+          ]
+        },
+        {
+          "name": "ref / HTML attributes",
+          "type": "HTMLInputElement",
+          "description": [
+            "The forwarded ref points to the actual native element. Native focus, DOM events and applicable form attributes remain available.",
+            "مرجع به عنصر بومی اشاره می‌کند؛ تمرکز، رویداد و ویژگی‌های فرم مربوط در دسترس است."
+          ]
+        },
+        {
+          "name": "Web adapter",
+          "type": "mf-combobox",
+          "description": [
+            "Register the matching defineMaterialFluid function from materialfluid/elements. Assign typed props, await updateComplete, and use configure, element, focus, on/off and destroy. Selection emits change with detail.value; overlays emit openchange with detail.open.",
+            "تابع ثبت را از materialfluid/elements وارد کنید؛ props نوع‌دار، updateComplete، configure، element و پاک‌سازی در دسترس است."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "custom": true
+    },
+    {
+      "id": "multi-select",
+      "name": "MultiSelect",
+      "fa": "انتخاب چندگانه",
+      "family": "forms",
+      "description": [
+        "Search and select several options, then remove individual choices.",
+        "جستجو و انتخاب چند گزینه با حذف مستقل."
+      ],
+      "code": "<MultiSelect label=\"Skills\" options={skills} defaultValue={[\"design\"]} />",
+      "props": [
+        {
+          "name": "size",
+          "type": "sm | md | lg",
+          "description": [
+            "Size",
+            "اندازه"
+          ]
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": [
+            "Label",
+            "برچسب"
+          ]
+        },
+        {
+          "name": "options",
+          "type": "typed item array",
+          "description": [
+            "Options",
+            "گزینه‌ها"
+          ]
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "description": [
+            "Placeholder",
+            "متن راهنما"
+          ]
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": [
+            "Disabled",
+            "غیرفعال"
+          ]
+        },
+        {
+          "name": "autoFlip",
+          "type": "boolean",
+          "description": [
+            "Automatic placement",
+            "جای‌گذاری خودکار"
+          ]
+        },
+        {
+          "name": "value / defaultValue / onValueChange",
+          "type": "string[] / (value: string[]) => void",
+          "description": [
+            "Use value with onValueChange for controlled selection, or defaultValue for initial selection. Setters in the example update React state.",
+            "برای انتخاب کنترل‌شده value و onValueChange و برای مقدار اولیه defaultValue را به‌کار ببرید."
+          ]
+        },
+        {
+          "name": "name / form / reset",
+          "type": "native form contract",
+          "description": [
+            "Native form values contain selected values, never display labels. MultiSelect uses repeated entries; OTP submits one code. Form reset restores the initial value; FileInput clears its files.",
+            "مقدار فرم، مقدار انتخاب است نه متن نمایشی؛ انتخاب چندگانه چند ورودی و کد یک ورودی می‌سازد. بازنشانی مقدار اولیه را بازیابی می‌کند."
+          ]
+        },
+        {
+          "name": "ref / HTML attributes",
+          "type": "HTMLButtonElement",
+          "description": [
+            "The forwarded ref points to the actual native element. Native focus, DOM events and applicable form attributes remain available.",
+            "مرجع به عنصر بومی اشاره می‌کند؛ تمرکز، رویداد و ویژگی‌های فرم مربوط در دسترس است."
+          ]
+        },
+        {
+          "name": "Web adapter",
+          "type": "mf-multi-select",
+          "description": [
+            "Register the matching defineMaterialFluid function from materialfluid/elements. Assign typed props, await updateComplete, and use configure, element, focus, on/off and destroy. Selection emits change with detail.value; overlays emit openchange with detail.open.",
+            "تابع ثبت را از materialfluid/elements وارد کنید؛ props نوع‌دار، updateComplete، configure، element و پاک‌سازی در دسترس است."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "custom": true
+    },
+    {
+      "id": "otp-input",
+      "name": "OTPInput",
+      "fa": "کد یک‌بارمصرف",
+      "family": "forms",
+      "description": [
+        "Enter or paste a short verification code.",
+        "ورود یا چسباندن کد تأیید کوتاه."
+      ],
+      "code": "<OTPInput label=\"Verification code\" length={6} />",
+      "props": [
+        {
+          "name": "size",
+          "type": "sm | md | lg",
+          "description": [
+            "Size",
+            "اندازه"
+          ]
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": [
+            "Label",
+            "برچسب"
+          ]
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "description": [
+            "Supporting text",
+            "متن پشتیبان"
+          ]
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "description": [
+            "Code length",
+            "تعداد رقم"
+          ]
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": [
+            "Disabled",
+            "غیرفعال"
+          ]
+        },
+        {
+          "name": "success",
+          "type": "boolean",
+          "description": [
+            "Success",
+            "موفق"
+          ]
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "description": [
+            "Error message",
+            "پیام خطا"
+          ]
+        },
+        {
+          "name": "value / defaultValue / onValueChange",
+          "type": "string / (value: string) => void",
+          "description": [
+            "Use value with onValueChange for controlled selection, or defaultValue for initial selection. Setters in the example update React state.",
+            "برای انتخاب کنترل‌شده value و onValueChange و برای مقدار اولیه defaultValue را به‌کار ببرید."
+          ]
+        },
+        {
+          "name": "name / form / reset",
+          "type": "native form contract",
+          "description": [
+            "Native form values contain selected values, never display labels. MultiSelect uses repeated entries; OTP submits one code. Form reset restores the initial value; FileInput clears its files.",
+            "مقدار فرم، مقدار انتخاب است نه متن نمایشی؛ انتخاب چندگانه چند ورودی و کد یک ورودی می‌سازد. بازنشانی مقدار اولیه را بازیابی می‌کند."
+          ]
+        },
+        {
+          "name": "ref / HTML attributes",
+          "type": "HTMLDivElement",
+          "description": [
+            "The forwarded ref points to the actual native element. Native focus, DOM events and applicable form attributes remain available.",
+            "مرجع به عنصر بومی اشاره می‌کند؛ تمرکز، رویداد و ویژگی‌های فرم مربوط در دسترس است."
+          ]
+        },
+        {
+          "name": "Web adapter",
+          "type": "mf-otp-input",
+          "description": [
+            "Register the matching defineMaterialFluid function from materialfluid/elements. Assign typed props, await updateComplete, and use configure, element, focus, on/off and destroy. Selection emits change with detail.value; overlays emit openchange with detail.open.",
+            "تابع ثبت را از materialfluid/elements وارد کنید؛ props نوع‌دار، updateComplete، configure، element و پاک‌سازی در دسترس است."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "custom": true
+    },
+    {
+      "id": "file-input",
+      "name": "FileInput",
+      "fa": "انتخاب فایل",
+      "family": "forms",
+      "description": [
+        "Choose or drop files with type and count limits.",
+        "انتخاب یا کشیدن فایل با محدودیت نوع و تعداد."
+      ],
+      "code": "<FileInput label=\"Attachment\" accept=\".pdf,.png\" onUpload={uploadFile} />",
+      "props": [
+        {
+          "name": "size",
+          "type": "sm | md | lg",
+          "description": [
+            "Size",
+            "اندازه"
+          ]
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": [
+            "Label",
+            "برچسب"
+          ]
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "description": [
+            "Supporting text",
+            "متن پشتیبان"
+          ]
+        },
+        {
+          "name": "accept",
+          "type": "string",
+          "description": [
+            "Accepted file types",
+            "نوع فایل مجاز"
+          ]
+        },
+        {
+          "name": "maxFiles",
+          "type": "number",
+          "description": [
+            "Maximum files",
+            "بیشینه فایل"
+          ]
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "description": [
+            "Multiple files",
+            "چند فایل"
+          ]
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": [
+            "Disabled",
+            "غیرفعال"
+          ]
+        },
+        {
+          "name": "name / form / reset",
+          "type": "native form contract",
+          "description": [
+            "Native form values contain selected values, never display labels. MultiSelect uses repeated entries; OTP submits one code. Form reset restores the initial value; FileInput clears its files.",
+            "مقدار فرم، مقدار انتخاب است نه متن نمایشی؛ انتخاب چندگانه چند ورودی و کد یک ورودی می‌سازد. بازنشانی مقدار اولیه را بازیابی می‌کند."
+          ]
+        },
+        {
+          "name": "onChange / onUpload",
+          "type": "native change / (file, {signal, onProgress}) => Promise",
+          "description": [
+            "Selection stays local unless onUpload is provided. Supply your own upload endpoint; abort signals cancel removed or disposed files.",
+            "بدون onUpload انتخاب محلی می‌ماند؛ بارگذاری را به سرویس خود متصل کنید و لغو درخواست را رعایت کنید."
+          ]
+        },
+        {
+          "name": "ref / HTML attributes",
+          "type": "HTMLInputElement",
+          "description": [
+            "The forwarded ref points to the actual native element. Native focus, DOM events and applicable form attributes remain available.",
+            "مرجع به عنصر بومی اشاره می‌کند؛ تمرکز، رویداد و ویژگی‌های فرم مربوط در دسترس است."
+          ]
+        },
+        {
+          "name": "Web adapter",
+          "type": "mf-file-input",
+          "description": [
+            "Register the matching defineMaterialFluid function from materialfluid/elements. Assign typed props, await updateComplete, and use configure, element, focus, on/off and destroy. Selection emits change with detail.value; overlays emit openchange with detail.open.",
+            "تابع ثبت را از materialfluid/elements وارد کنید؛ props نوع‌دار، updateComplete، configure، element و پاک‌سازی در دسترس است."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "custom": true
+    },
+    {
+      "id": "breadcrumb",
+      "name": "Breadcrumb",
+      "fa": "مسیر صفحه",
+      "family": "navigation",
+      "description": [
+        "Show where this page belongs.",
+        "جایگاه این صفحه را نشان دهید."
+      ],
+      "code": "<Breadcrumb label=\"Page location\" items={[{ label: \"Projects\", href: \"/projects\" }, { label: \"Studio\" }]} />",
+      "props": [
+        {
+          "name": "size",
+          "type": "'sm' | 'md'",
+          "description": [
+            "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+            "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+          ]
+        },
+        {
+          "name": "pill",
+          "type": "boolean = false",
+          "description": [
+            "Give only parent items a rounded tonal surface. The final item (current page) stays plain, even when it has href. Separators remain outside the pills.",
+            "فقط والدها سطح رنگی کپسولی دارند؛ بخش آخر، حتی با پیوند، ساده می‌ماند. جداکننده‌ها بیرون کپسول هستند."
+          ]
+        },
+        {
+          "name": "items",
+          "type": "{ label: ReactNode; href?: string }[]",
+          "description": [
+            "Required ordered ancestry, from the broadest location to the current page. Replace the array to update the path; there is no internal selection state.",
+            "مسیر الزامی از بالاترین سطح تا صفحه فعلی؛ برای تغییر مسیر آرایه را جایگزین کنید. انتخاب داخلی ندارد."
+          ]
+        },
+        {
+          "name": "items[].label",
+          "type": "ReactNode",
+          "description": [
+            "Visible item content, including text or inline React content. Supply a meaningful accessible name when using an icon.",
+            "محتوای هر بخش، شامل متن یا محتوای React؛ برای آیکون تنها نام دسترس‌پذیر تعیین کنید."
+          ]
+        },
+        {
+          "name": "items[].href",
+          "type": "string | undefined",
+          "description": [
+            "An optional native link destination, including hash routes. Omit it for non-interactive text, normally the current page. The final item receives aria-current=page even when it has a link.",
+            "مقصد اختیاری پیوند بومی، از جمله مسیر هش؛ برای متن بدون پیوند، معمولاً صفحه فعلی، حذف شود. آخرین بخش aria-current=page دارد."
+          ]
+        },
+        {
+          "name": "label",
+          "type": "string = \"Breadcrumb\"",
+          "description": [
+            "Accessible name of the navigation landmark, not a visible heading. Localize it and distinguish multiple breadcrumb trails on one page.",
+            "نام دسترس‌پذیر ناحیه پیمایش است، نه عنوان دیداری؛ آن را ترجمه کنید و برای مسیرهای متعدد نام متمایز بدهید."
+          ]
+        },
+        {
+          "name": "className / style",
+          "type": "string / CSSProperties",
+          "description": [
+            "Applied to the root nav alongside shared classes. Use these for layout and application-specific styling.",
+            "روی nav اصلی همراه کلاس‌های مشترک اعمال می‌شوند؛ برای چیدمان و سبک برنامه استفاده کنید."
+          ]
+        },
+        {
+          "name": "Native attributes / events",
+          "type": "HTMLAttributes<HTMLElement>",
+          "description": [
+            "id, title, data-*, aria-* and native event handlers are forwarded to the nav. Link clicks bubble normally; navigation uses native anchors rather than a component selection callback.",
+            "ویژگی‌های بومی و رویدادها به nav می‌رسند. کلیک پیوند به‌صورت بومی منتشر می‌شود؛ تابع انتخاب اختصاصی ندارد."
+          ]
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLElement>",
+          "description": [
+            "The actual nav element, with native methods such as scrollIntoView(). Set tabIndex=-1 if you need to focus the landmark programmatically. There is no custom imperative handle.",
+            "ارجاع به nav واقعی با متدهای بومی مانند scrollIntoView؛ برای تمرکز برنامه‌ای tabIndex=-1 بدهید. رابط دستوری اختصاصی ندارد."
+          ]
+        },
+        {
+          "name": "Exports",
+          "type": "Breadcrumb / Breadcrumbs / BreadcrumbsProps",
+          "description": [
+            "Breadcrumb is an alias of Breadcrumbs; both use BreadcrumbsProps. This component currently has a React export only; no mf-breadcrumb Web Component is registered.",
+            "Breadcrumb نام جایگزین Breadcrumbs است و هر دو از BreadcrumbsProps استفاده می‌کنند. فعلاً خروجی React دارد و عنصر وب ثبت‌شده‌ای ندارد."
+          ]
+        }
+      ],
+      "states": [
+        "pill",
+        "long"
+      ],
+      "notes": [
+        "A named nav contains an ordered list. Separators are supplied by the component and the final item identifies the current page. Tab visits links in path order; text items are not Tab stops. Use real ancestor destinations and normally leave the current page without href. Routing belongs to your application: update items when the route changes. Locale and direction come from MaterialFluidProvider; labels and destinations remain your content. Parent pills use the shared action variants and motion; labelPosition does not create a visible label. Long content uses the shared layout rather than an automatic overflow menu.",
+        "مسیر در یک nav نام‌دار و فهرست مرتب نمایش داده می‌شود؛ جداکننده‌ها خودکار هستند و آخرین بخش صفحه فعلی را مشخص می‌کند. Tab فقط روی پیوندها توقف دارد. برای والدها مقصد واقعی بدهید و معمولاً href صفحه فعلی را حذف کنید. با تغییر مسیر برنامه، items را به‌روز کنید. زبان و جهت از MaterialFluidProvider می‌آیند؛ ترجمه متن‌ها و مقصدها بر عهده برنامه است. کپسول والدها از ظاهر و حرکت مشترک کنش‌ها استفاده می‌کند؛ labelPosition برچسب دیداری ایجاد نمی‌کند. محتوای طولانی منوی سرریز خودکار ندارد."
+      ],
+      "demoId": "breadcrumbs",
+      "demoFamily": "navigation"
+    },
+    {
+      "id": "sidebar",
+      "name": "Sidebar",
+      "fa": "نوار کناری",
+      "family": "navigation",
+      "description": [
+        "Compose navigation beside a complete workspace.",
+        "چیدمان پیمایش در کنار فضای کار کامل."
+      ],
+      "code": "<SidebarLayout variant=\"inset\" sidebar={<SidebarPanel aria-label=\"Navigation\"><NavigationRail label=\"Main navigation\" items={items} /></SidebarPanel>}><TopAppBar title=\"Projects\" /><main>Workspace</main></SidebarLayout>",
+      "props": [
+        {
+          "name": "variant",
+          "type": "sidebar | floating | inset",
+          "description": [
+            "Layout of the navigation and the full adjacent workspace.",
+            "چیدمان پیمایش و تمام فضای کاری مجاور."
+          ]
+        },
+        {
+          "name": "side",
+          "type": "start | end",
+          "description": [
+            "Logical edge of the navigation panel.",
+            "لبه منطقی پنل پیمایش."
+          ]
+        },
+        {
+          "name": "collapsible",
+          "type": "icon | offcanvas | none",
+          "description": [
+            "How the navigation collapses.",
+            "روش جمع شدن پیمایش."
+          ]
+        },
+        {
+          "name": "collapsed",
+          "type": "boolean",
+          "description": [
+            "Controls the collapsed state.",
+            "وضعیت جمع‌شده را کنترل می‌کند."
+          ]
+        },
+        {
+          "name": "keyboardShortcut",
+          "type": "boolean",
+          "description": [
+            "Enable Ctrl+B or Command+B to toggle the panel.",
+            "کلید Ctrl+B یا Command+B برای تغییر وضعیت پنل."
+          ]
+        },
+        {
+          "name": "sidebar / children",
+          "type": "ReactNode",
+          "description": [
+            "The panel and adjacent workspace.",
+            "پنل و فضای کاری مجاور."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "custom": true
+    },
+    {
+      "id": "navigation-bar",
+      "name": "NavigationBar",
+      "fa": "نوار پیمایش",
+      "family": "navigation",
+      "description": [
+        "Primary destinations in a horizontal bar.",
+        "مقصدهای اصلی در نوار افقی."
+      ],
+      "code": "<NavigationBar label=\"Main navigation\" items={destinations} />",
+      "props": [
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "description": [
+            "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+            "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+          ]
+        },
+        {
+          "name": "value / defaultValue",
+          "type": "string",
+          "description": [
+            "Controlled or initial selection.",
+            "انتخاب کنترل‌شده یا اولیه."
+          ]
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "description": [
+            "Called when selection changes.",
+            "هنگام تغییر انتخاب فراخوانی می‌شود."
+          ]
+        },
+        {
+          "name": "items",
+          "type": "NavItem[]",
+          "description": [
+            "Destinations with labels and optional icons or links.",
+            "مقصدها با برچسب و آیکون یا پیوند اختیاری."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "custom": true
+    },
+    {
+      "id": "navigation-drawer",
+      "name": "NavigationDrawer",
+      "fa": "پیمایش کناری",
+      "family": "navigation",
+      "description": [
+        "Room for named destinations and a fluid selection.",
+        "فضا برای مقصدهای نام‌دار و انتخاب روان."
+      ],
+      "code": "<NavigationDrawer label=\"Workspace\" items={destinations} />",
+      "props": [
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "description": [
+            "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+            "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+          ]
+        },
+        {
+          "name": "items",
+          "type": "NavItem[]",
+          "description": [
+            "Navigation destinations.",
+            "مقصدهای پیمایش."
+          ]
+        },
+        {
+          "name": "value / defaultValue",
+          "type": "string",
+          "description": [
+            "Controlled or initial selection.",
+            "انتخاب کنترل‌شده یا اولیه."
+          ]
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "description": [
+            "Called when selection changes.",
+            "هنگام تغییر انتخاب فراخوانی می‌شود."
+          ]
+        }
+      ],
+      "states": [
+        "long"
+      ],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "demoId": "side-navigation",
+      "demoFamily": "navigation"
+    },
+    {
+      "id": "navigation-rail",
+      "name": "NavigationRail",
+      "fa": "ریل پیمایش",
+      "family": "navigation",
+      "description": [
+        "Primary destinations with collapsed, expanded and modal layouts.",
+        "مقصدهای اصلی با چیدمان بسته، گسترده و پنجره‌ای."
+      ],
+      "code": "<NavigationRail label=\"Workspace\" items={destinations} />",
+      "props": [
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "description": [
+            "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+            "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+          ]
+        },
+        {
+          "name": "items",
+          "type": "NavItem[]",
+          "description": [
+            "Destinations with labels and optional icons.",
+            "مقصدها با برچسب و آیکون اختیاری."
+          ]
+        },
+        {
+          "name": "value / defaultValue",
+          "type": "string",
+          "description": [
+            "Controlled or initial selection.",
+            "انتخاب کنترل‌شده یا اولیه."
+          ]
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "description": [
+            "Called when selection changes.",
+            "هنگام تغییر انتخاب فراخوانی می‌شود."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "demoId": "navigation-rail",
+      "demoFamily": "navigation"
+    },
+    {
+      "id": "side-navigation",
+      "name": "SideNavigation",
+      "fa": "پیمایش کناری",
+      "family": "navigation",
+      "description": [
+        "Navigate a vertical set of destinations.",
+        "میان مقصدهای عمودی پیمایش کنید."
+      ],
+      "code": "<SideNavigation label=\"Workspace\" items={items} />",
+      "props": [
+        {
+          "name": "size",
+          "type": "sm | md | lg",
+          "description": [
+            "Control size.",
+            "اندازه کنترل."
+          ]
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": [
+            "Accessible navigation label.",
+            "برچسب دسترس‌پذیر پیمایش."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Use the component with its documented API.",
+        "از کامپوننت با رابط مستندشده آن استفاده کنید."
+      ],
+      "custom": true
+    },
+    {
+      "id": "pagination",
+      "name": "Pagination",
+      "fa": "صفحه‌بندی",
+      "family": "navigation",
+      "description": [
+        "Move through a bounded collection of pages.",
+        "پیمایش مجموعه مشخصی از صفحات."
+      ],
+      "code": "<Pagination totalPages={8} defaultPage={3} />",
+      "props": [
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "description": [
+            "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+            "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+          ]
+        },
+        {
+          "name": "totalPages",
+          "type": "number",
+          "description": [
+            "Total number of pages.",
+            "تعداد کل صفحات."
+          ]
+        },
+        {
+          "name": "page / defaultPage",
+          "type": "number",
+          "description": [
+            "One-based page index.",
+            "شماره صفحه از یک."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "demoId": "pagination",
+      "demoFamily": "navigation"
+    },
+    {
+      "id": "tabs",
+      "name": "Tabs",
+      "fa": "زبانه‌ها",
+      "family": "navigation",
+      "description": [
+        "Move between views with one continuous indicator.",
+        "جابجایی بین نماها با نشانگر پیوسته."
+      ],
+      "code": "<Tabs label=\"Project\" items={tabs} defaultValue=\"overview\" />",
+      "props": [
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "description": [
+            "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+            "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+          ]
+        },
+        {
+          "name": "items",
+          "type": "(NavItem & { content: ReactNode })[]",
+          "description": [
+            "Tabs and their corresponding panels.",
+            "زبانه‌ها و پنل‌های مرتبط."
+          ]
+        },
+        {
+          "name": "value / defaultValue",
+          "type": "string",
+          "description": [
+            "Controlled or initial selection.",
+            "انتخاب کنترل‌شده یا اولیه."
+          ]
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "description": [
+            "Called when selection changes.",
+            "هنگام تغییر انتخاب فراخوانی می‌شود."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "demoId": "tabs",
+      "demoFamily": "navigation"
+    },
+    {
+      "id": "toolbar",
+      "name": "Toolbar",
+      "fa": "نوار ابزار",
+      "family": "navigation",
+      "description": [
+        "A named group of actions with arrow-key navigation.",
+        "گروهی از ابزارها با پیمایش کلیدهای جهت‌نما."
+      ],
+      "code": "<Toolbar label=\"Document tools\"><Button>Undo</Button><Button>Redo</Button></Toolbar>",
+      "props": [
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "description": [
+            "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+            "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+          ]
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": [
+            "Accessible name of this action group.",
+            "نام دسترس‌پذیر گروه ابزارها."
+          ]
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "description": [
+            "Actions support Left/Right, Home and End focus navigation.",
+            "پیمایش ابزارها با کلیدهای جهت‌نما، Home و End."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "custom": true
+    },
+    {
+      "id": "top-app-bar",
+      "name": "TopAppBar",
+      "fa": "نوار بالای برنامه",
+      "family": "navigation",
+      "description": [
+        "Screen titles, navigation and essential page actions.",
+        "نوار بالای برنامه با عنوان صفحه، پیمایش و اقدامات اصلی."
+      ],
+      "code": "<TopAppBar title=\"Studio\" actions={<Button>Save</Button>} />",
+      "props": [
+        {
+          "name": "size",
+          "type": "'md'",
+          "description": [
+            "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+            "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+          ]
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "description": [
+            "Application or page title.",
+            "عنوان برنامه یا صفحه."
+          ]
+        },
+        {
+          "name": "actions / leading",
+          "type": "ReactNode",
+          "description": [
+            "Action and leading slots.",
+            "محل اقدامات و عناصر ابتدایی."
+          ]
+        }
+      ],
+      "states": [
+        "long"
+      ],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "demoId": "top-app-bar",
+      "demoFamily": "navigation"
+    },
+    {
+      "id": "stepper",
+      "name": "Stepper",
+      "fa": "مراحل",
+      "family": "navigation",
+      "description": [
+        "Show progress through named steps.",
+        "نمایش پیشرفت میان مراحل نام‌گذاری‌شده."
+      ],
+      "code": "<Stepper label=\"Setup\" items={steps} defaultValue=\"details\" />",
+      "props": [
+        {
+          "name": "size",
+          "type": "sm | md | lg",
+          "description": [
+            "Size",
+            "اندازه"
+          ]
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": [
+            "Label",
+            "برچسب"
+          ]
+        },
+        {
+          "name": "items",
+          "type": "typed item array",
+          "description": [
+            "Items",
+            "موارد"
+          ]
+        },
+        {
+          "name": "allowNavigation",
+          "type": "boolean",
+          "description": [
+            "Allow navigation",
+            "اجازه پیمایش"
+          ]
+        },
+        {
+          "name": "value / defaultValue / onValueChange",
+          "type": "string / (value: string) => void",
+          "description": [
+            "Use value with onValueChange for controlled selection, or defaultValue for initial selection. Setters in the example update React state.",
+            "برای انتخاب کنترل‌شده value و onValueChange و برای مقدار اولیه defaultValue را به‌کار ببرید."
+          ]
+        },
+        {
+          "name": "ref / HTML attributes",
+          "type": "HTMLOListElement",
+          "description": [
+            "The forwarded ref points to the actual native element. Native focus, DOM events and applicable form attributes remain available.",
+            "مرجع به عنصر بومی اشاره می‌کند؛ تمرکز، رویداد و ویژگی‌های فرم مربوط در دسترس است."
+          ]
+        },
+        {
+          "name": "Web adapter",
+          "type": "mf-stepper",
+          "description": [
+            "Register the matching defineMaterialFluid function from materialfluid/elements. Assign typed props, await updateComplete, and use configure, element, focus, on/off and destroy. Selection emits change with detail.value; overlays emit openchange with detail.open.",
+            "تابع ثبت را از materialfluid/elements وارد کنید؛ props نوع‌دار، updateComplete، configure، element و پاک‌سازی در دسترس است."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "custom": true
+    },
+    {
+      "id": "tree",
+      "name": "Tree",
+      "fa": "درخت",
+      "family": "navigation",
+      "description": [
+        "Navigate nested items with keyboard selection and expansion.",
+        "پیمایش موارد تو‌در‌تو با انتخاب و گسترش صفحه‌کلید."
+      ],
+      "code": "<Tree label=\"Workspace\" items={[{ value: \"projects\", label: \"Projects\", children: [{ value: \"design\", label: \"Design\" }] }]} defaultExpanded={[\"projects\"]} />",
+      "props": [
+        {
+          "name": "size",
+          "type": "sm | md | lg",
+          "description": [
+            "Size",
+            "اندازه"
+          ]
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": [
+            "Label",
+            "برچسب"
+          ]
+        },
+        {
+          "name": "items",
+          "type": "typed item array",
+          "description": [
+            "Items",
+            "موارد"
+          ]
+        },
+        {
+          "name": "iconMode",
+          "type": "all | none | parents",
+          "description": [
+            "Icons",
+            "آیکون‌ها"
+          ]
+        },
+        {
+          "name": "selectBranches",
+          "type": "boolean",
+          "description": [
+            "Select branches",
+            "انتخاب شاخه‌ها"
+          ]
+        },
+        {
+          "name": "showExpandControls",
+          "type": "boolean",
+          "description": [
+            "Expand all controls",
+            "کنترل گسترش همه"
+          ]
+        },
+        {
+          "name": "value / defaultValue / onValueChange",
+          "type": "string / (value: string) => void",
+          "description": [
+            "Use value with onValueChange for controlled selection, or defaultValue for initial selection. Setters in the example update React state.",
+            "برای انتخاب کنترل‌شده value و onValueChange و برای مقدار اولیه defaultValue را به‌کار ببرید."
+          ]
+        },
+        {
+          "name": "expanded / defaultExpanded / onExpandedChange",
+          "type": "string[] / callback",
+          "description": [
+            "Control expanded branch values independently of selection. Arrow keys follow LTR/RTL and skip disabled items.",
+            "گسترش شاخه‌ها مستقل از انتخاب است؛ کلیدهای جهت از زبان پیروی کرده و موارد غیرفعال را رد می‌کنند."
+          ]
+        },
+        {
+          "name": "ref / HTML attributes",
+          "type": "HTMLDivElement",
+          "description": [
+            "The forwarded ref points to the actual native element. Native focus, DOM events and applicable form attributes remain available.",
+            "مرجع به عنصر بومی اشاره می‌کند؛ تمرکز، رویداد و ویژگی‌های فرم مربوط در دسترس است."
+          ]
+        },
+        {
+          "name": "Web adapter",
+          "type": "mf-tree",
+          "description": [
+            "Register the matching defineMaterialFluid function from materialfluid/elements. Assign typed props, await updateComplete, and use configure, element, focus, on/off and destroy. Selection emits change with detail.value; overlays emit openchange with detail.open.",
+            "تابع ثبت را از materialfluid/elements وارد کنید؛ props نوع‌دار، updateComplete، configure، element و پاک‌سازی در دسترس است."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "custom": true
+    },
+    {
+      "id": "table-of-contents",
+      "name": "TableOfContents",
+      "fa": "فهرست مطالب",
+      "family": "navigation",
+      "description": [
+        "Link document headings and track the section being read.",
+        "پیوند عنوان‌های سند و دنبال‌کردن بخش خوانده‌شده."
+      ],
+      "code": "<TableOfContents label=\"On this page\" items={destinations} />",
+      "props": [
+        {
+          "name": "size",
+          "type": "sm | md | lg",
+          "description": [
+            "Size",
+            "اندازه"
+          ]
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": [
+            "Label",
+            "برچسب"
+          ]
+        },
+        {
+          "name": "items",
+          "type": "typed item array",
+          "description": [
+            "Items",
+            "موارد"
+          ]
+        },
+        {
+          "name": "iconMode",
+          "type": "all | none | parents",
+          "description": [
+            "Icons",
+            "آیکون‌ها"
+          ]
+        },
+        {
+          "name": "value / defaultValue / onValueChange",
+          "type": "string / (value: string) => void",
+          "description": [
+            "Use value with onValueChange for controlled selection, or defaultValue for initial selection. Setters in the example update React state.",
+            "برای انتخاب کنترل‌شده value و onValueChange و برای مقدار اولیه defaultValue را به‌کار ببرید."
+          ]
+        },
+        {
+          "name": "ref / HTML attributes",
+          "type": "HTMLElement",
+          "description": [
+            "The forwarded ref points to the actual native element. Native focus, DOM events and applicable form attributes remain available.",
+            "مرجع به عنصر بومی اشاره می‌کند؛ تمرکز، رویداد و ویژگی‌های فرم مربوط در دسترس است."
+          ]
+        },
+        {
+          "name": "Web adapter",
+          "type": "mf-table-of-contents",
+          "description": [
+            "Register the matching defineMaterialFluid function from materialfluid/elements. Assign typed props, await updateComplete, and use configure, element, focus, on/off and destroy. Selection emits change with detail.value; overlays emit openchange with detail.open.",
+            "تابع ثبت را از materialfluid/elements وارد کنید؛ props نوع‌دار، updateComplete، configure، element و پاک‌سازی در دسترس است."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "custom": true
+    },
+    {
+      "id": "accordion",
+      "name": "Accordion",
+      "fa": "بخش بازشونده",
+      "family": "surfaces",
+      "description": [
+        "Reveal details without leaving the page.",
+        "نمایش جزئیات بدون ترک صفحه."
+      ],
+      "code": "<Accordion items={sections} defaultValue=\"details\" />",
+      "props": [
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "description": [
+            "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+            "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+          ]
+        },
+        {
+          "name": "items",
+          "type": "{ value: string; title: ReactNode; content: ReactNode }[]",
+          "description": [
+            "Expandable sections.",
+            "بخش‌های بازشونده."
+          ]
+        },
+        {
+          "name": "value / defaultValue",
+          "type": "string",
+          "description": [
+            "Controlled or initial selection.",
+            "انتخاب کنترل‌شده یا اولیه."
+          ]
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "description": [
+            "Called when selection changes.",
+            "هنگام تغییر انتخاب فراخوانی می‌شود."
+          ]
+        }
+      ],
+      "states": [
+        "long"
+      ],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "demoId": "accordion",
+      "demoFamily": "surfaces"
+    },
+    {
+      "id": "avatar",
+      "name": "Avatar",
+      "fa": "نمایه",
+      "family": "surfaces",
+      "description": [
+        "A person represented by an image or initials.",
+        "نمایش فرد با تصویر یا حروف نام."
+      ],
+      "code": "<Avatar name=\"Nora Chen\" size=\"lg\" />",
+      "props": [
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "description": [
+            "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+            "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+          ]
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "description": [
+            "Accessible name and initials fallback.",
+            "نام دسترس‌پذیر و حروف جایگزین."
+          ]
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "description": [
+            "Optional image URL.",
+            "نشانی اختیاری تصویر."
+          ]
+        },
+        {
+          "name": "color",
+          "type": "MiscColor",
+          "description": [
+            "Optional identity color; otherwise chosen from the name, independently of the accent seed.",
+            "رنگ اختیاری نمایه؛ در حالت پیش‌فرض از نام و مستقل از رنگ اصلی انتخاب می‌شود."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "demoId": "avatar",
+      "demoFamily": "surfaces"
+    },
+    {
+      "id": "avatar-group",
+      "name": "AvatarGroup",
+      "fa": "گروه تصویر کاربر",
+      "family": "surfaces",
+      "description": [
+        "Represent several people together.",
+        "چند نفر را در یک گروه نشان دهید."
+      ],
+      "code": "<AvatarGroup label=\"Team\"><Avatar name=\"Nora\" /><Avatar name=\"Alex\" /></AvatarGroup>",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": [
+            "Accessible group label.",
+            "برچسب دسترس‌پذیر گروه."
+          ]
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "description": [
+            "Maximum visible avatars.",
+            "بیشترین تعداد تصویر قابل نمایش."
+          ]
+        },
+        {
+          "name": "hover",
+          "type": "boolean",
+          "description": [
+            "Enable hover interaction.",
+            "تعامل اشاره‌گر را فعال می‌کند."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Use the component with its documented API.",
+        "از کامپوننت با رابط مستندشده آن استفاده کنید."
+      ],
+      "custom": true
+    },
+    {
+      "id": "bottom-sheet",
+      "name": "BottomSheet",
+      "fa": "برگه پایین",
+      "family": "surfaces",
+      "description": [
+        "A touch-friendly surface that arrives from below.",
+        "سطح مناسب لمس که از پایین باز می‌شود."
+      ],
+      "code": "<><Button onClick={() => setOpen(true)}>Open example</Button><BottomSheet title=\"Choose an action\" open={open} onOpenChange={setOpen}><p>Select an option to continue.</p></BottomSheet></>",
+      "props": [
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "description": [
+            "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+            "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+          ]
+        },
+        {
+          "name": "open / defaultOpen",
+          "type": "boolean",
+          "description": [
+            "Controlled or initial visibility.",
+            "نمایش کنترل‌شده یا اولیه."
+          ]
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "description": [
+            "Visibility change callback.",
+            "تابع تغییر وضعیت نمایش."
+          ]
+        },
+        {
+          "name": "trigger",
+          "type": "ReactNode",
+          "description": [
+            "A focusable element that opens the surface.",
+            "عنصر قابل تمرکز برای باز کردن لایه."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "demoId": "bottom-sheet",
+      "demoFamily": "overlays"
+    },
+    {
+      "id": "card",
+      "name": "Card",
+      "fa": "کارت",
+      "family": "surfaces",
+      "description": [
+        "A flat surface for related content.",
+        "سطحی تخت برای محتوای مرتبط."
+      ],
+      "code": "<Card variant=\"outlined\"><h3>Project notes</h3><p>A place for ideas.</p></Card>",
+      "props": [
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "description": [
+            "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+            "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+          ]
+        }
+      ],
+      "states": [
+        "long"
+      ],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "demoId": "card",
+      "demoFamily": "surfaces"
+    },
+    {
+      "id": "card-expandable",
+      "name": "CardExpandable",
+      "fa": "بخش بازشونده کارت",
+      "family": "surfaces",
+      "description": [
+        "Reveal supporting content in a card.",
+        "محتوای تکمیلی را در کارت نشان دهید."
+      ],
+      "code": "<CardExpandable open><p>More details</p></CardExpandable>",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "description": [
+            "Whether the content is expanded.",
+            "باز بودن محتوا."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Use the component with its documented API.",
+        "از کامپوننت با رابط مستندشده آن استفاده کنید."
+      ],
+      "custom": true
+    },
+    {
+      "id": "carousel",
+      "name": "Carousel",
+      "fa": "چرخ‌وفلک",
+      "family": "surfaces",
+      "description": [
+        "Browse a collection with buttons, keyboard or dragging.",
+        "مرور مجموعه با دکمه، صفحه‌کلید یا کشیدن."
+      ],
+      "code": "<Carousel label=\"Highlights\" slides={[<p key=\"one\">First highlight</p>, <p key=\"two\">Second highlight</p>]} />",
+      "props": [
+        {
+          "name": "slides",
+          "type": "ReactNode[]",
+          "description": [
+            "Slide content; inactive slides are hidden from focus.",
+            "محتوای اسلایدها؛ موارد غیرفعال تمرکز نمی‌گیرند."
+          ]
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": [
+            "Accessible name of the collection.",
+            "نام دسترس‌پذیر مجموعه."
+          ]
+        },
+        {
+          "name": "orientation",
+          "type": "horizontal | vertical",
+          "description": [
+            "Scroll and arrow-key direction.",
+            "جهت حرکت و کلیدهای پیمایش."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "custom": true
+    },
+    {
+      "id": "code-block",
+      "name": "CodeBlock",
+      "fa": "بلوک کد",
+      "family": "surfaces",
+      "description": [
+        "Readable source with copying, wrapping and line numbers.",
+        "کد خوانا با کپی، شکست خط و شماره خطوط."
+      ],
+      "code": "<CodeBlock code={\"const greeting = 42;\"} language=\"typescript\" />",
+      "props": [
+        {
+          "name": "code",
+          "type": "string",
+          "description": [
+            "Source to display and copy.",
+            "کد برای نمایش و کپی."
+          ]
+        },
+        {
+          "name": "language",
+          "type": "string",
+          "description": [
+            "Displayed language caption.",
+            "عنوان زبان کد."
+          ]
+        },
+        {
+          "name": "lineNumbers / wrap",
+          "type": "boolean",
+          "description": [
+            "Independent line numbering and wrapping.",
+            "شماره‌گذاری و شکست خط مستقل."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "custom": true
+    },
+    {
+      "id": "dialog",
+      "name": "Dialog",
+      "fa": "پنجره گفتگو",
+      "family": "surfaces",
+      "description": [
+        "A focused surface for a task that needs attention.",
+        "سطح متمرکز برای کاری نیازمند توجه."
+      ],
+      "code": "<Dialog title=\"Edit project\" description=\"Update the project details.\" trigger={<Button>Edit</Button>}><TextField label=\"Project name\" defaultValue=\"Studio\" /></Dialog>",
+      "props": [
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "description": [
+            "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+            "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+          ]
+        },
+        {
+          "name": "open / defaultOpen",
+          "type": "boolean",
+          "description": [
+            "Controlled or initial visibility.",
+            "نمایش کنترل‌شده یا اولیه."
+          ]
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "description": [
+            "Visibility change callback.",
+            "تابع تغییر وضعیت نمایش."
+          ]
+        },
+        {
+          "name": "trigger",
+          "type": "ReactNode",
+          "description": [
+            "A focusable element that opens the surface.",
+            "عنصر قابل تمرکز برای باز کردن لایه."
+          ]
+        },
+        {
+          "name": "title / description",
+          "type": "ReactNode",
+          "description": [
+            "Accessible heading and supporting description.",
+            "عنوان و توضیح دسترس‌پذیر."
+          ]
+        }
+      ],
+      "states": [
+        "long"
+      ],
+      "notes": [
+        "Focus is trapped while open and restored to the trigger on close. Escape dismisses the dialog.",
+        "تمرکز هنگام نمایش در پنجره نگه داشته و پس از بستن به بازکننده برگردانده می‌شود. Escape پنجره را می‌بندد."
+      ],
+      "demoId": "dialog",
+      "demoFamily": "overlays"
+    },
+    {
+      "id": "divider",
+      "name": "Divider",
+      "fa": "جداکننده",
+      "family": "surfaces",
+      "description": [
+        "A quiet boundary between related sections.",
+        "مرزی آرام میان بخش‌های مرتبط."
+      ],
+      "code": "<Divider />",
+      "props": [
+        {
+          "name": "size",
+          "type": "'md'",
+          "description": [
+            "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+            "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "demoId": "divider",
+      "demoFamily": "surfaces"
+    },
+    {
+      "id": "list",
+      "name": "List",
+      "fa": "فهرست",
+      "family": "surfaces",
+      "description": [
+        "Structured rows with room for supporting detail.",
+        "ردیف‌های منظم با فضای جزئیات تکمیلی."
+      ],
+      "code": "<List items={items} />",
+      "props": [
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "description": [
+            "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+            "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+          ]
+        },
+        {
+          "name": "items",
+          "type": "ListProps[\"items\"]",
+          "description": [
+            "Stable IDs, titles, descriptions, and optional actions.",
+            "شناسه پایدار، عنوان، توضیح و اقدام اختیاری."
+          ]
+        }
+      ],
+      "states": [
+        "empty",
+        "long"
+      ],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "demoId": "list",
+      "demoFamily": "surfaces"
+    },
+    {
+      "id": "side-sheet",
+      "name": "SideSheet",
+      "fa": "پنل کناری",
+      "family": "surfaces",
+      "description": [
+        "Supporting details beside the main content.",
+        "جزئیات تکمیلی در کنار محتوای اصلی."
+      ],
+      "code": "<SideSheet title=\"Details\" trigger={<Button>Open details</Button>}><p>Supporting information.</p></SideSheet>",
+      "props": [
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "description": [
+            "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+            "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+          ]
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "description": [
+            "Accessible sheet heading.",
+            "عنوان دسترس‌پذیر پنل."
+          ]
+        },
+        {
+          "name": "open / defaultOpen",
+          "type": "boolean",
+          "description": [
+            "Controlled or initial visibility.",
+            "نمایش کنترل‌شده یا اولیه."
+          ]
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "description": [
+            "Visibility change callback.",
+            "تابع تغییر وضعیت نمایش."
+          ]
+        },
+        {
+          "name": "trigger",
+          "type": "ReactNode",
+          "description": [
+            "A focusable element that opens the surface.",
+            "عنصر قابل تمرکز برای باز کردن لایه."
+          ]
+        },
+        {
+          "name": "side",
+          "type": "start | end",
+          "description": [
+            "Logical viewport edge; follows reading direction.",
+            "لبه منطقی صفحه مطابق جهت نوشتار."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "custom": true
+    },
+    {
+      "id": "table",
+      "name": "Table",
+      "fa": "جدول داده",
+      "family": "surfaces",
+      "description": [
+        "Find, sort, select, and page through real rows.",
+        "یافتن، مرتب‌سازی، انتخاب و صفحه‌بندی ردیف‌ها."
+      ],
+      "code": "<Table caption=\"Team members\" data={people} columns={columns} getRowId={row => row.id} />",
+      "props": [
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "description": [
+            "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+            "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+          ]
+        },
+        {
+          "name": "presentation",
+          "type": "'simple' | 'segmented'",
+          "description": [
+            "Choose a rounded table outline or individually rounded cells.",
+            "انتخاب قاب گرد جدول یا سلول‌های جداگانه با گوشه‌های گرد."
+          ]
+        },
+        {
+          "name": "filterable",
+          "type": "boolean",
+          "description": [
+            "Enable per-column text and value filters.",
+            "فعال کردن فیلتر متن و مقدار برای هر ستون."
+          ]
+        },
+        {
+          "name": "data",
+          "type": "T[]",
+          "description": [
+            "Rows supplied by the consuming application.",
+            "ردیف‌های تأمین‌شده توسط برنامه."
+          ]
+        },
+        {
+          "name": "columns",
+          "type": "ColumnDef<T>[]",
+          "description": [
+            "Typed column definitions.",
+            "تعریف نوع‌دار ستون‌ها."
+          ]
+        },
+        {
+          "name": "onSelectionChange",
+          "type": "(rows: T[]) => void",
+          "description": [
+            "Selected source rows.",
+            "ردیف‌های انتخاب‌شده منبع."
+          ]
+        }
+      ],
+      "states": [
+        "empty",
+        "loading",
+        "long",
+        "filters"
+      ],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "demoId": "data-table",
+      "demoFamily": "surfaces"
+    },
+    {
+      "id": "card-group",
+      "name": "CardGroup",
+      "fa": "گروه کارت‌ها",
+      "family": "surfaces",
+      "description": [
+        "Choose one or several options presented as descriptive cards.",
+        "انتخاب یک یا چند گزینه به شکل کارت توضیح‌دار."
+      ],
+      "code": "<CardGroup label=\"Choose a focus\" options={[{ value: \"design\", label: \"Design\", symbol: \"🎨\" }, { value: \"build\", label: \"Build\", symbol: \"🛠️\" }]} defaultValue=\"design\" />",
+      "props": [
+        {
+          "name": "size",
+          "type": "sm | md | lg",
+          "description": [
+            "Size",
+            "اندازه"
+          ]
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": [
+            "Label",
+            "برچسب"
+          ]
+        },
+        {
+          "name": "options",
+          "type": "typed item array",
+          "description": [
+            "Options",
+            "گزینه‌ها"
+          ]
+        },
+        {
+          "name": "selectionMode",
+          "type": "single | multiple",
+          "description": [
+            "Selection",
+            "انتخاب"
+          ]
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": [
+            "Disabled",
+            "غیرفعال"
+          ]
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "description": [
+            "Required",
+            "الزامی"
+          ]
+        },
+        {
+          "name": "value / defaultValue / onValueChange",
+          "type": "string | string[] / callback by selectionMode",
+          "description": [
+            "Use value with onValueChange for controlled selection, or defaultValue for initial selection. Setters in the example update React state.",
+            "برای انتخاب کنترل‌شده value و onValueChange و برای مقدار اولیه defaultValue را به‌کار ببرید."
+          ]
+        },
+        {
+          "name": "name / form / reset",
+          "type": "native form contract",
+          "description": [
+            "Native form values contain selected values, never display labels. MultiSelect uses repeated entries; OTP submits one code. Form reset restores the initial value; FileInput clears its files.",
+            "مقدار فرم، مقدار انتخاب است نه متن نمایشی؛ انتخاب چندگانه چند ورودی و کد یک ورودی می‌سازد. بازنشانی مقدار اولیه را بازیابی می‌کند."
+          ]
+        },
+        {
+          "name": "ref / HTML attributes",
+          "type": "HTMLFieldSetElement",
+          "description": [
+            "The forwarded ref points to the actual native element. Native focus, DOM events and applicable form attributes remain available.",
+            "مرجع به عنصر بومی اشاره می‌کند؛ تمرکز، رویداد و ویژگی‌های فرم مربوط در دسترس است."
+          ]
+        },
+        {
+          "name": "Web adapter",
+          "type": "mf-card-group",
+          "description": [
+            "Register the matching defineMaterialFluid function from materialfluid/elements. Assign typed props, await updateComplete, and use configure, element, focus, on/off and destroy. Selection emits change with detail.value; overlays emit openchange with detail.open.",
+            "تابع ثبت را از materialfluid/elements وارد کنید؛ props نوع‌دار، updateComplete، configure، element و پاک‌سازی در دسترس است."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "custom": true
+    },
+    {
+      "id": "drawer",
+      "name": "Drawer",
+      "fa": "کشوی محتوا",
+      "family": "surfaces",
+      "description": [
+        "Open focused content from a logical edge with swipe dismissal.",
+        "بازکردن محتوای متمرکز از لبه منطقی و بستن با کشیدن."
+      ],
+      "code": "<><Button onClick={() => setOpen(true)}>Open example</Button><Drawer title=\"Project settings\" open={open} onOpenChange={setOpen}><p>Manage your project settings.</p></Drawer></>",
+      "props": [
+        {
+          "name": "side",
+          "type": "start | end",
+          "description": [
+            "Side",
+            "لبه"
+          ]
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "description": [
+            "Title",
+            "عنوان"
+          ]
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "description": [
+            "Open",
+            "باز"
+          ]
+        },
+        {
+          "name": "open / defaultOpen / onOpenChange / trigger",
+          "type": "boolean / callback / ReactNode",
+          "description": [
+            "A focusable trigger opens the surface; controlled state follows all user dismissal paths. Closing restores focus to the opener.",
+            "آغازگر قابل تمرکز سطح را باز می‌کند؛ بستن از همه مسیرها وضعیت را همگام و تمرکز را بازمی‌گرداند."
+          ]
+        },
+        {
+          "name": "ref / HTML attributes",
+          "type": "HTMLDivElement",
+          "description": [
+            "The forwarded ref points to the actual native element. Native focus, DOM events and applicable form attributes remain available.",
+            "مرجع به عنصر بومی اشاره می‌کند؛ تمرکز، رویداد و ویژگی‌های فرم مربوط در دسترس است."
+          ]
+        },
+        {
+          "name": "Web adapter",
+          "type": "mf-drawer",
+          "description": [
+            "Register the matching defineMaterialFluid function from materialfluid/elements. Assign typed props, await updateComplete, and use configure, element, focus, on/off and destroy. Selection emits change with detail.value; overlays emit openchange with detail.open.",
+            "تابع ثبت را از materialfluid/elements وارد کنید؛ props نوع‌دار، updateComplete، configure، element و پاک‌سازی در دسترس است."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "custom": true
+    },
+    {
+      "id": "alert",
+      "name": "Alert",
+      "fa": "پیام وضعیت",
+      "family": "feedback",
+      "description": [
+        "Useful feedback with a clear next step.",
+        "بازخورد مفید با گام بعدی روشن."
+      ],
+      "code": "<Alert title=\"Changes saved\" tone=\"success\">Your work is up to date.</Alert>",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "description": [
+            "Feedback heading.",
+            "عنوان بازخورد."
+          ]
+        },
+        {
+          "name": "tone",
+          "type": "'info' | 'success' | 'warning' | 'error'",
+          "description": [
+            "Message urgency.",
+            "اهمیت پیام."
+          ]
+        }
+      ],
+      "states": [
+        "long"
+      ],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "demoId": "alert",
+      "demoFamily": "feedback"
+    },
+    {
+      "id": "notification-center",
+      "name": "NotificationCenter",
+      "fa": "مرکز اعلان‌ها",
+      "family": "feedback",
+      "description": [
+        "A notification sidebar with message history, images, replies, and actions.",
+        "نوار جانبی اعلان‌ها با سابقه پیام، تصویر، پاسخ و اقدام."
+      ],
+      "code": "<NotificationCenter trigger={<Button>Open notifications</Button>} />",
+      "props": [
+        {
+          "name": "open / defaultOpen",
+          "type": "boolean",
+          "description": [
+            "Controlled or initial visibility.",
+            "نمایش کنترل‌شده یا اولیه."
+          ]
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "description": [
+            "Visibility change callback.",
+            "تابع تغییر وضعیت نمایش."
+          ]
+        },
+        {
+          "name": "trigger",
+          "type": "ReactNode",
+          "description": [
+            "A focusable element that opens the surface.",
+            "عنصر قابل تمرکز برای باز کردن لایه."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "demoId": "notification-center",
+      "demoFamily": "feedback"
+    },
+    {
+      "id": "badge",
+      "name": "Badge",
+      "fa": "نشان",
+      "family": "feedback",
+      "description": [
+        "A compact label for status and counts.",
+        "برچسب کوچک برای وضعیت و تعداد."
+      ],
+      "code": "<Badge tone=\"primary\">New</Badge>",
+      "props": [
+        {
+          "name": "size",
+          "type": "'sm' | 'md'",
+          "description": [
+            "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+            "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+          ]
+        },
+        {
+          "name": "tone",
+          "type": "'neutral' | 'primary' | 'success' | 'warning' | 'info' | 'error'",
+          "description": [
+            "Semantic treatment.",
+            "ظاهر معنایی."
+          ]
+        },
+        {
+          "name": "color",
+          "type": "MiscColor",
+          "description": [
+            "Optional paired color from the shared miscellaneous palette.",
+            "رنگ اختیاری از جفت‌رنگ‌های پالت مشترک متفرقه."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "demoId": "badge",
+      "demoFamily": "surfaces"
+    },
+    {
+      "id": "loading",
+      "name": "Loading",
+      "fa": "نشانگر انتظار",
+      "family": "feedback",
+      "description": [
+        "A small signal that work is still happening.",
+        "نشانه کوچک ادامه انجام کار."
+      ],
+      "code": "<Loading ariaLabel=\"Loading projects\" />",
+      "props": [
+        {
+          "name": "size",
+          "type": "number",
+          "description": [
+            "Indicator size in pixels.",
+            "اندازه نشانگر بر حسب پیکسل."
+          ]
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "description": [
+            "Accessible label for the loading indicator.",
+            "برچسب دسترس‌پذیر برای نشانگر بارگیری."
+          ]
+        },
+        {
+          "name": "contained",
+          "type": "boolean",
+          "description": [
+            "Show the indicator in a container.",
+            "نشانگر را درون یک محفظه نمایش می‌دهد."
+          ]
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "description": [
+            "Optional determinate progress between 0 and 1.",
+            "مقدار پیشرفت اختیاری بین ۰ و ۱."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "demoId": "spinner",
+      "demoFamily": "feedback"
+    },
+    {
+      "id": "progress",
+      "name": "Progress",
+      "fa": "پیشرفت",
+      "family": "feedback",
+      "description": [
+        "A known value, or an honest indeterminate state.",
+        "مقدار معلوم یا وضعیت نامعین روشن."
+      ],
+      "code": "<Progress label=\"Uploading\" value={65} />",
+      "props": [
+        {
+          "name": "size",
+          "type": "'md'",
+          "description": [
+            "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+            "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+          ]
+        },
+        {
+          "name": "presentation",
+          "type": "wavy | segmented",
+          "description": [
+            "Continuous or segmented waves; either supports optional showStatus, status and remaining.",
+            "موج متحرک، بخش‌بندی یا ردیف وضعیت با درصد و زمان باقی‌مانده اختیاری."
+          ]
+        },
+        {
+          "name": "segments",
+          "type": "number | ProgressSegment[]",
+          "description": [
+            "Segment count or weighted, optionally labeled stages; default 8.",
+            "تعداد بخش‌ها؛ پیش‌فرض ۸."
+          ]
+        },
+        {
+          "name": "status / remaining",
+          "type": "ReactNode",
+          "description": [
+            "Status-row content; remaining time comes from your application.",
+            "محتوای ردیف وضعیت؛ زمان باقی‌مانده را برنامه شما تعیین می‌کند."
+          ]
+        },
+        {
+          "name": "wave",
+          "type": "ProgressWaveOptions",
+          "description": [
+            "Wave length, height, speed, direction, stroke and track thickness, and incremental amplitude. Default: 60px / 20px / 31px per second toward the tail / 5px / 20px / incremental.",
+            "تنظیم طول، ارتفاع، سرعت، جهت و ضخامت موج و مسیر، با دامنه افزایشی."
+          ]
+        },
+        {
+          "name": "value",
+          "type": "number | undefined",
+          "description": [
+            "Omit when progress is unknown.",
+            "برای پیشرفت نامعلوم حذف شود."
+          ]
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "description": [
+            "Maximum value; default 100.",
+            "بیشینه؛ پیش‌فرض ۱۰۰."
+          ]
+        }
+      ],
+      "states": [
+        "loading"
+      ],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "demoId": "progress",
+      "demoFamily": "feedback"
+    },
+    {
+      "id": "snackbar",
+      "name": "Snackbar",
+      "fa": "اعلان",
+      "family": "feedback",
+      "description": [
+        "Rich notifications with actions, replies and provider-scoped history.",
+        "به‌روزرسانی کوتاه و قابل بستن."
+      ],
+      "code": "<><Button onClick={() => setOpen(true)}>Open example</Button><Snackbar open={open} onOpenChange={setOpen} message=\"Project saved\" /></>",
+      "props": [
+        {
+          "name": "message",
+          "type": "string",
+          "description": [
+            "Message text.",
+            "متن پیام."
+          ]
+        },
+        {
+          "name": "position",
+          "type": "center | start | end",
+          "description": [
+            "Logical position.",
+            "موقعیت منطقی."
+          ]
+        },
+        {
+          "name": "dismissible",
+          "type": "boolean",
+          "description": [
+            "Show a dismiss action.",
+            "دکمه بستن را نمایش می‌دهد."
+          ]
+        },
+        {
+          "name": "open / onOpenChange",
+          "type": "boolean / callback",
+          "description": [
+            "Controlled visibility.",
+            "نمایش کنترل‌شده."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "demoId": "toast",
+      "demoFamily": "feedback"
+    },
+    {
+      "id": "toast",
+      "name": "Toast",
+      "fa": "اعلان",
+      "family": "feedback",
+      "description": [
+        "Rich notifications with actions, replies and provider-scoped history.",
+        "به‌روزرسانی کوتاه و قابل بستن."
+      ],
+      "code": "<><Button onClick={() => setOpen(true)}>Open example</Button><Toast open={open} onOpenChange={setOpen} title=\"Project saved\" /></>",
+      "props": [
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "description": [
+            "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
+            "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
+          ]
+        },
+        {
+          "name": "open / defaultOpen",
+          "type": "boolean",
+          "description": [
+            "Controlled or initial visibility.",
+            "نمایش کنترل‌شده یا اولیه."
+          ]
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "description": [
+            "Visibility change callback.",
+            "تابع تغییر وضعیت نمایش."
+          ]
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "description": [
+            "Auto-dismiss delay in milliseconds.",
+            "زمان بسته شدن خودکار به میلی‌ثانیه."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "demoId": "toast",
+      "demoFamily": "feedback"
+    },
+    {
+      "id": "tooltip",
+      "name": "Tooltip",
+      "fa": "راهنمای کوتاه",
+      "family": "feedback",
+      "description": [
+        "Supplementary context on hover or keyboard focus.",
+        "توضیح تکمیلی هنگام اشاره یا تمرکز صفحه‌کلید."
+      ],
+      "code": "<Tooltip side=\"top\" text=\"Notifications\"><IconButton label=\"Notifications\"><AnimatedIcon name=\"bell\" /></IconButton></Tooltip>",
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "description": [
+            "Tooltip text.",
+            "متن راهنما."
+          ]
+        },
+        {
+          "name": "side",
+          "type": "top | bottom | left | right",
+          "description": [
+            "Preferred side of the target.",
+            "سمت ترجیحی راهنما."
+          ]
+        },
+        {
+          "name": "variant",
+          "type": "default | plain | rich",
+          "description": [
+            "Tooltip presentation.",
+            "نمایش راهنما."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "demoId": "tooltip",
+      "demoFamily": "overlays"
+    },
+    {
+      "id": "skeleton",
+      "name": "Skeleton",
+      "fa": "جای‌نگهدار بارگذاری",
+      "family": "feedback",
+      "description": [
+        "Reserve space while content loads.",
+        "حفظ جای محتوا هنگام بارگذاری."
+      ],
+      "code": "<Skeleton width=\"70%\" height={20} />",
+      "props": [
+        {
+          "name": "width",
+          "type": "number",
+          "description": [
+            "Width",
+            "عرض"
+          ]
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "description": [
+            "Height",
+            "ارتفاع"
+          ]
+        },
+        {
+          "name": "rounded",
+          "type": "boolean",
+          "description": [
+            "Rounded",
+            "گرد"
+          ]
+        },
+        {
+          "name": "ref / HTML attributes",
+          "type": "HTMLDivElement",
+          "description": [
+            "The forwarded ref points to the actual native element. Native focus, DOM events and applicable form attributes remain available.",
+            "مرجع به عنصر بومی اشاره می‌کند؛ تمرکز، رویداد و ویژگی‌های فرم مربوط در دسترس است."
+          ]
+        },
+        {
+          "name": "Web adapter",
+          "type": "mf-skeleton",
+          "description": [
+            "Register the matching defineMaterialFluid function from materialfluid/elements. Assign typed props, await updateComplete, and use configure, element, focus, on/off and destroy. Selection emits change with detail.value; overlays emit openchange with detail.open.",
+            "تابع ثبت را از materialfluid/elements وارد کنید؛ props نوع‌دار، updateComplete، configure، element و پاک‌سازی در دسترس است."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "custom": true
+    },
+    {
+      "id": "animated-icon",
+      "name": "AnimatedIcon",
+      "fa": "آیکون متحرک",
+      "family": "feedback",
+      "description": [
+        "Use a registered symbol with an accessible name and shared motion.",
+        "نماد ثبت‌شده با نام دسترس‌پذیر و حرکت مشترک."
+      ],
+      "code": "<IconButton label=\"Wi-Fi\"><AnimatedIcon name=\"wifi\" size={32} /></IconButton>",
+      "props": [
+        {
+          "name": "size",
+          "type": "number",
+          "description": [
+            "Size in pixels",
+            "اندازه به پیکسل"
+          ]
+        },
+        {
+          "name": "name",
+          "type": "wifi | home | notifications | add",
+          "description": [
+            "Icon name",
+            "نام آیکون"
+          ]
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": [
+            "Label",
+            "برچسب"
+          ]
+        },
+        {
+          "name": "animated",
+          "type": "boolean",
+          "description": [
+            "Animate",
+            "پویانمایی"
+          ]
+        },
+        {
+          "name": "active",
+          "type": "boolean",
+          "description": [
+            "Active",
+            "فعال"
+          ]
+        },
+        {
+          "name": "ref / HTML attributes",
+          "type": "HTMLSpanElement",
+          "description": [
+            "The forwarded ref points to the actual native element. Native focus, DOM events and applicable form attributes remain available.",
+            "مرجع به عنصر بومی اشاره می‌کند؛ تمرکز، رویداد و ویژگی‌های فرم مربوط در دسترس است."
+          ]
+        },
+        {
+          "name": "Web adapter",
+          "type": "mf-animated-icon",
+          "description": [
+            "Register the matching defineMaterialFluid function from materialfluid/elements. Assign typed props, await updateComplete, and use configure, element, focus, on/off and destroy. Selection emits change with detail.value; overlays emit openchange with detail.open.",
+            "تابع ثبت را از materialfluid/elements وارد کنید؛ props نوع‌دار، updateComplete، configure، element و پاک‌سازی در دسترس است."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Supports keyboard operation and visible focus. Set an accessible label for icon-only actions.",
+        "پیمایش با صفحه‌کلید و تمرکز قابل مشاهده پشتیبانی می‌شود. برای دکمه‌های بدون متن، برچسب دسترس‌پذیر تعیین کنید."
+      ],
+      "custom": true
+    },
+    {
+      "id": "icon-swap",
+      "name": "IconSwap",
+      "fa": "تغییر آیکون",
+      "family": "feedback",
+      "description": [
+        "Crossfade between two icon states.",
+        "میان دو وضعیت آیکون گذار ایجاد کنید."
+      ],
+      "code": "<IconSwap identity=\"on\"><AnimatedIcon name=\"wifi\" /></IconSwap>",
+      "props": [
+        {
+          "name": "size",
+          "type": "number",
+          "description": [
+            "Size of the icon slot.",
+            "اندازه فضای آیکون."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Use the component with its documented API.",
+        "از کامپوننت با رابط مستندشده آن استفاده کنید."
+      ],
+      "custom": true
+    },
+    {
+      "id": "rolling-number",
+      "name": "RollingNumber",
+      "fa": "عدد متحرک",
+      "family": "feedback",
+      "description": [
+        "Animate changing digits while retaining readable text.",
+        "رقم‌های در حال تغییر را با حفظ متن خوانا متحرک کنید."
+      ],
+      "code": "<RollingNumber value={42} />",
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "description": [
+            "Number to display.",
+            "عدد قابل نمایش."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Use the component with its documented API.",
+        "از کامپوننت با رابط مستندشده آن استفاده کنید."
+      ],
+      "custom": true
+    },
+    {
+      "id": "morphing-label",
+      "name": "MorphingLabel",
+      "fa": "برچسب متغیر",
+      "family": "feedback",
+      "description": [
+        "Transition between short pieces of text.",
+        "میان متن‌های کوتاه گذار ایجاد کنید."
+      ],
+      "code": "<MorphingLabel text=\"Ready\" animated />",
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "description": [
+            "Text to display.",
+            "متن قابل نمایش."
+          ]
+        },
+        {
+          "name": "animated",
+          "type": "boolean",
+          "description": [
+            "Animate text changes.",
+            "تغییر متن را متحرک می‌کند."
+          ]
+        }
+      ],
+      "states": [],
+      "notes": [
+        "Use the component with its documented API.",
+        "از کامپوننت با رابط مستندشده آن استفاده کنید."
+      ],
+      "custom": true
+    }
+  ],
+  "families": [
+    {
+      "id": "controls",
+      "label": [
+        "Actions",
+        "اقدام‌ها"
+      ]
+    },
+    {
+      "id": "forms",
+      "label": [
+        "Selection & input",
+        "انتخاب و ورودی"
+      ]
+    },
+    {
+      "id": "navigation",
+      "label": [
+        "Navigation",
+        "پیمایش"
+      ]
+    },
+    {
+      "id": "surfaces",
+      "label": [
+        "Containment",
+        "محتوا"
+      ]
+    },
+    {
+      "id": "feedback",
+      "label": [
+        "Communication",
+        "اطلاع‌رسانی"
+      ]
+    }
+  ]
+}

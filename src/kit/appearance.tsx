@@ -77,7 +77,7 @@ export function useAppearanceProps<
   const normalizedVariant =
     chosenVariant && (aliases[chosenVariant as LegacyVariant] ?? chosenVariant);
   const existingSize = className?.match(/\bmf-scale--(xs|sm|md|lg|xl)\b/)?.[1] as ComponentSize | undefined;
-  const chosenSize = size ?? existingSize ?? defaults.size;
+  const chosenSize = size ?? existingSize ?? defaults.size ?? "md";
   return {
     ...rest,
     ...(options.preserveVariant ? { variant } : {}),

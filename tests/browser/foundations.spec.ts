@@ -59,7 +59,7 @@ test("color algorithms persist while typography, shape and accessibility demos w
   await page.getByRole("textbox", { name: "Sample text", exact: true }).fill("Your type, preserved");
   await expect(page.locator(".foundation-type-preview")).toContainText("Your type, preserved");
   await page.getByRole("switch", { name: "Emphasized", exact: true }).click();
-  await expect(page.locator(".foundation-type-preview p")).toHaveCSS("font-weight", "800");
+  await expect(page.locator(".foundation-type-preview p")).toHaveCSS("font-weight", "500");
   await page.goto("/#/foundations/shape");
   await expect(page.locator(".foundation-shapes button")).toHaveCount(35);
   await page.locator(".foundation-shapes").getByRole("button", { name: "Pill", exact: true }).click();

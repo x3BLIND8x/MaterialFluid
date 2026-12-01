@@ -1,4 +1,7 @@
 .mf-appbar-dom-slot { display:contents; }
+/* Legacy title/actions must reflow when enlarged text no longer fits one row. */
+.mf-root .mf-appbar:not(.mf-top-app-bar) { flex-wrap:wrap; min-width:0; }
+.mf-root .mf-appbar:not(.mf-top-app-bar) > div { min-width:0; max-width:100%; }
 .mf-root .mf-top-app-bar[data-appbar-type] { box-sizing:border-box; display:grid; grid-template-columns:auto minmax(0,1fr) auto; grid-template-rows:64px; align-items:center; width:100%; min-width:0; height:64px; min-height:64px; padding:0 16px; gap:0 24px; border:0; border-radius:var(--mf-ui-radius,24px); background:var(--mf-surface); color:var(--mf-on-surface); box-shadow:none; transition:height var(--mf-appbar-duration) var(--mf-appbar-curve),grid-template-rows var(--mf-appbar-duration) var(--mf-appbar-curve),background-color 160ms ease; }
 .mf-root .mf-top-app-bar > .mf-top-app-bar-main { display:contents; }
 .mf-root .mf-top-app-bar .mf-top-app-bar-leading { grid-column:1;grid-row:1;display:flex;align-items:center;gap:8px;min-width:0; }

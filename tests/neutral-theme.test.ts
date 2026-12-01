@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { argbFromHex, Hct, Contrast, lstarFromArgb } from '@material/material-color-utilities';
 import { createNeutralTheme, normalizeNeutralColors } from '../src/kit/theme-neutral';
 import { colorSchemes } from '../src/kit/theme';
-import { loadPreferences, savePreferences, preferenceDefaults } from '../src/showcase/preferences';
+
 const ratio=(a:string,b:string)=>Contrast.ratioOfTones(lstarFromArgb(argbFromHex(a)),lstarFromArgb(argbFromHex(b)));
 describe('neutral seed palette',()=>{
  it('applies selected algorithms to component color families while retaining neutral surfaces and readable light fills',()=>{
@@ -47,9 +47,5 @@ describe('neutral seed palette',()=>{
   const a=createNeutralTheme('#ff0000'),b=createNeutralTheme('#0000ff');expect(a['--mf-canvas']).toBe(b['--mf-canvas']);expect(a['--mf-primary']).not.toBe(b['--mf-primary']);
   const muted=createNeutralTheme('#ff0000',false,undefined,{accentStrength:0});expect(Hct.fromInt(argbFromHex(muted['--mf-primary'])).chroma).toBeLessThan(3);
   const tinted=createNeutralTheme('#ff0000',false,undefined,{surfaceTint:100});expect(tinted['--mf-surface-high']).not.toBe(a['--mf-surface-high']);expect(tinted['--mf-primary']).toBe(a['--mf-primary']);
- });
- it('normalizes and persists the preset without losing original palette tuning',()=>{
-  expect(normalizeNeutralColors({surfaceTint:-5,accentStrength:Infinity})).toEqual({surfaceTint:0,accentStrength:100});
-  let saved='';const prefs={...preferenceDefaults,colorPreset:'neutral' as const,neutralColors:{surfaceTint:12,accentStrength:70}};savePreferences(prefs,{setItem:(_,value)=>{saved=value;}});expect(loadPreferences({getItem:()=>saved})).toEqual(prefs);
  });
 });

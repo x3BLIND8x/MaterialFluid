@@ -20,6 +20,13 @@ export function createFoundationTheme({ seed = "#eedd96", dark = false, colorSch
   const colors = colorDesign === "previous" ? createPreviousTheme(seed, dark, colorBehavior)
     : colorPreset === "neutral" ? createNeutralTheme(seed, dark, colorBehavior, neutralColors, colorScheme)
       : createTheme(seed, dark, colorBehavior, colorScheme);
+  if (colorDesign === "previous") {
+    const inverse = createTheme(seed, dark, colorBehavior, colorScheme);
+    for (const role of ["inverse-surface", "inverse-on-surface", "inverse-primary"]) {
+      colors[`--mf-${role}`] = inverse[`--mf-${role}`];
+      colors[`--mf-palette-${role}`] = inverse[`--mf-${role}`];
+    }
+  }
   // Keep old token names readable without exposing a third accent family.
   for (const key of Object.keys(colors)) {
     if (!key.includes("tertiary")) continue;

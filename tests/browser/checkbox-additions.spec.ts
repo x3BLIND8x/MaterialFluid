@@ -2,6 +2,7 @@ import {test,expect,type Page} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import type {MaterialFluidCheckboxElement} from '../../src/kit/elements';
 const pick=async(page:Page,section:string,value:string)=>page.locator(`${section} button[data-value="${value}"]`).click();
+test('medium checkbox restores its 23px visual size',async({page})=>{await page.goto('/#/components/checkbox');const box=page.locator('.checkbox-preview [role="checkbox"]').first();await expect(box).toBeVisible();await expect(box).toHaveCSS('width','23px');await expect(box).toHaveCSS('height','23px');});
 test('Checkbox tick stays visible after its first reveal through the whole spring settle',async({page})=>{
  await page.addInitScript(()=>localStorage.setItem('materialfluid.preferences',JSON.stringify({locale:'en',motion:'expressive'})));await page.goto('/#/components/checkbox');const box=page.locator('.checkbox-preview [role="checkbox"]').first();await box.click();
  const visible=await box.evaluate(async element=>{const frames:boolean[]=[];for(let index=0;index<90;index++){await new Promise(resolve=>requestAnimationFrame(resolve));frames.push(getComputedStyle(element.querySelector('.mf-checkbox-mark')!).visibility==='visible');}return frames;});

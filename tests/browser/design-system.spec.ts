@@ -56,12 +56,15 @@ test("field icon buttons start circular, compress their radius, and restore it",
   }
 });
 
-for(const theme of ["light","dark"])test(`Switch swaps paired colors and Tree uses neutral ink (${theme})`,async({page})=>{
+for(const theme of ["light","dark"])test(`Switch pairs colors and Tree active rows use primary (${theme})`,async({page})=>{
   await page.goto("/");await page.evaluate(theme=>localStorage.setItem("materialfluid.preferences",JSON.stringify({theme,locale:"en",motion:"minimal"})),theme);await page.reload();
   const tree=page.locator(".catalogue-tree");
-  const ink=await tree.evaluate(el=>{const probe=document.createElement("span");probe.style.color="var(--mf-on-surface)";el.append(probe);const value=getComputedStyle(probe).color;probe.remove();return value;});
-  await expect(tree.locator("a[role=treeitem]").first()).toHaveCSS("color",ink);
-  await expect(tree.getByRole("button",{name:"Expand all",exact:true})).toHaveCSS("color",ink);
+  const colors=await tree.evaluate(el=>{const probe=document.createElement("span");el.append(probe);probe.style.color="var(--mf-on-surface)";const ink=getComputedStyle(probe).color;probe.style.color="var(--mf-on-primary-fill)";const activeInk=getComputedStyle(probe).color;probe.style.backgroundColor="var(--mf-primary-fill)";const primary=getComputedStyle(probe).backgroundColor;probe.remove();return {ink,activeInk,primary};});
+  const active=tree.locator('a[role="treeitem"][aria-selected="true"]');
+  await expect(active).toHaveCSS("color",colors.activeInk);
+  await expect(active.locator(".mf-tree-selection")).toHaveCSS("background-color",colors.primary);
+  await expect(tree.locator('a[role="treeitem"][aria-selected="false"]').first()).toHaveCSS("color",colors.ink);
+  await expect(tree.getByRole("button",{name:"Expand all",exact:true})).toHaveCSS("color",colors.ink);
   await page.goto("/#/components/switch");
   const control=page.locator(".demo-primary .mf-switch").first();
   const off=await control.evaluate(el=>({track:getComputedStyle(el).backgroundColor,thumb:getComputedStyle(el.querySelector(".mf-switch-thumb")!).backgroundColor}));

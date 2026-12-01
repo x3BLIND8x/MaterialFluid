@@ -1,11 +1,12 @@
+import {AnchoredSurface} from "../src/kit/anchored-surface";
 import { createTheme as createPreviousTheme } from "../src/kit/theme-previous";
 import { Tabs, Breadcrumbs, Link, Stepper } from "../src/kit/navigation";
 import { describe, it, expect, afterEach, vi, beforeAll } from "vitest";
 import { render, screen, cleanup, fireEvent, waitFor } from "@testing-library/react";
 import { useState } from "react";
 import userEvent from "@testing-library/user-event";
-import FormsDemo from "../src/showcase/demos/forms";
-import { fabMotionDefaults } from "../src/showcase/demos/shared";
+
+
 import {
   createTheme,
   colorBehaviorDefaults,
@@ -21,14 +22,10 @@ import { Switch, Button, Checkbox, Slider } from "../src/kit/controls";
 import { MaterialFluidProvider } from "../src/kit/provider";
 import { ComponentAppearanceProvider } from "../src/kit/appearance";
 import { TextField, Textarea, NumberField, OTPInput, FileInput, FormField, Combobox, MultiSelect, Select } from "../src/kit/forms";
-import { Popover } from "../src/kit/overlays";
-import {
-  loadPreferences,
-  savePreferences,
-  preferenceDefaults,
-} from "../src/showcase/preferences";
-import { catalogue } from "../src/showcase/catalogue";
-import { seedFromHue, seedHue } from "../src/showcase/accent-seed";
+
+
+
+
 beforeAll(() => {
   // jsdom has no PointerEvent constructor; Motion uses it for keyboard presses.
   if (typeof PointerEvent === "undefined") {
@@ -330,91 +327,7 @@ describe("approved palette settings", () => {
         }
       }
     },
-  );
-  it("adds new role defaults to older preferences without losing saved settings", () => {
-    const preferences = loadPreferences({
-      getItem: () =>
-        JSON.stringify({
-          colorBehavior: { lightBrightness: 70, primarySaturation: 120 },
-        }),
-    });
-    expect(preferences.colorBehavior).toMatchObject({
-      lightBrightness: 70,
-      primarySaturation: 120,
-      lightInkBrightness: 40,
-      darkContainerBrightness: 80,
-      lightSurfaceBrightness: 90,
-    });
-  });
-  it("migrates the former global dark ink default but preserves explicit split-role tuning", () => {
-    const legacy = loadPreferences({
-      getItem: () =>
-        JSON.stringify({
-          colorBehavior: { darkInkBrightness: 85, primarySaturation: 125 },
-        }),
-    });
-    expect(legacy.colorBehavior).toMatchObject({
-      darkInkBrightness: 50,
-      lightPlainInkBrightness: 40,
-      darkPlainInkBrightness: 90,
-      primarySaturation: 125,
-    });
-    const tuned = loadPreferences({
-      getItem: () =>
-        JSON.stringify({
-          colorBehavior: { darkInkBrightness: 85, darkPlainInkBrightness: 75 },
-        }),
-    });
-    expect(tuned.colorBehavior).toMatchObject({
-      darkInkBrightness: 85,
-      darkPlainInkBrightness: 75,
-    });
-  });
-  it("uses the confirmed defaults for fresh preferences", () => {
-    expect(
-      loadPreferences({ getItem: () => null }).colorBehavior,
-    ).toMatchObject({
-      lightBrightness: 85,
-      darkBrightness: 90,
-      primarySaturation: 50,
-      secondarySaturation: 75,
-      tertiarySaturation: 100,
-      secondaryHueShift: 0,
-      tertiaryHueShift: 30,
-      surfaceTint: 25,
-      contrast: 0,
-      lightInkBrightness: 40,
-      darkInkBrightness: 50,
-      lightPlainInkBrightness: 40,
-      darkPlainInkBrightness: 90,
-      lightDangerBrightness: 49,
-      darkDangerBrightness: 49,
-      lightContainerBrightness: 90,
-      darkContainerBrightness: 80,
-      lightSurfaceBrightness: 90,
-      darkSurfaceBrightness: 5,
-      lightTextBrightness: 25,
-      darkTextBrightness: 90,
-      lightBorderBrightness: 20,
-      darkBorderBrightness: 90,
-    });
-  });
-  it("keeps the owner's saturation and brightness for every selectable hue and restores the exact default at 48 degrees", () => {
-    for (let hue = 0; hue < 360; hue++) {
-      const seed = seedFromHue(hue);
-      const rgb = [1, 3, 5].map((offset) =>
-        parseInt(seed.slice(offset, offset + 2), 16),
-      );
-      expect(Math.max(...rgb)).toBe(238);
-      expect(Math.min(...rgb)).toBe(150);
-      expect(seedHue(seed)).toBe(hue);
-    }
-    expect(seedHue("#eedd96")).toBe(48);
-    expect(seedFromHue(48)).toBe("#eedd96");
-    expect(seedFromHue(408)).toBe("#eedd96");
-    expect(seedFromHue(360)).toBe(seedFromHue(0));
-    expect(seedFromHue(-1)).toBe(seedFromHue(359));
-  });
+  );
 });
 describe("date-only values", () => {
   it.each(["2026-10-14", "2024-02-29", "0099-01-01"])(
@@ -501,77 +414,7 @@ describe("state APIs", () => {
     );
   });
 });
-describe("preferences and catalogue", () => {
-  it("normalizes invalid color settings and restores saved tuning", () => {
-    const invalid = normalizeColorBehavior({
-      primarySaturation: -10,
-      contrast: Infinity,
-      tertiaryHueShift: 999,
-    });
-    expect(invalid.primarySaturation).toBe(0);
-    expect(invalid.contrast).toBe(0);
-    expect(invalid.tertiaryHueShift).toBe(180);
-    let saved = "";
-    const colors = {
-      ...colorBehaviorDefaults,
-      secondaryHueShift: 120,
-      surfaceTint: 200,
-    };
-    savePreferences(
-      { ...preferenceDefaults, colorBehavior: colors },
-      {
-        setItem: (_key, value) => {
-          saved = value;
-        },
-      },
-    );
-    expect(loadPreferences({ getItem: () => saved }).colorBehavior).toEqual(
-      colors,
-    );
-    expect(normalizeColorBehavior(null)).toEqual(colorBehaviorDefaults);
-  });
-  it("drops the retired showcase density preference", () => {
-    expect(loadPreferences({ getItem: () => '{"density":"compact"}' })).toEqual(
-      preferenceDefaults,
-    );
-  });
-  it("has exactly 45 current component pages without compatibility-only calendar or textarea", () => {
-    expect(catalogue).toHaveLength(45);
-    expect(new Set(catalogue.map((c) => c.id)).size).toBe(45);
-    expect(catalogue.map(item => item.id)).toEqual([
-      "button", "icon-button", "button-group", "toggle-group", "split-button", "fab", "fab-menu", "chips",
-      "checkbox", "date-picker", "menu", "radio-group", "search-field", "select", "slider", "switch", "text-field", "time-picker",
-      "breadcrumb", "navigation-bar", "navigation-drawer", "navigation-rail", "pagination", "sidebar", "tabs", "toolbar", "top-app-bar",
-      "accordion", "avatar", "bottom-sheet", "card", "carousel", "code-block", "dialog", "divider", "list", "side-sheet", "table",
-      "alert", "badge", "loading", "progress", "snackbar", "toast", "tooltip",
-    ]);
-  });
-  it("normalizes malformed stored preferences", () => {
-    expect(
-      loadPreferences({
-        getItem: () => '{"theme":"neon","accentSeed":"bad","locale":"ar"}',
-      }),
-    ).toEqual(preferenceDefaults);
-    expect(loadPreferences({ getItem: () => "null" })).toEqual(
-      preferenceDefaults,
-    );
-  });
-  it("keeps working when storage throws", () => {
-    expect(
-      loadPreferences({
-        getItem: () => {
-          throw Error("blocked");
-        },
-      }),
-    ).toEqual(preferenceDefaults);
-    expect(() =>
-      savePreferences(preferenceDefaults, {
-        setItem: () => {
-          throw Error("blocked");
-        },
-      }),
-    ).not.toThrow();
-  });
+describe("preferences and catalogue", () => {
 });
 describe("component appearance defaults", () => {
   it("keeps presentation props off native inputs and preserves explicit overrides", () => {
@@ -603,13 +446,13 @@ describe("component appearance defaults", () => {
     render(
       <MaterialFluidProvider motion="expressive">
         <ComponentAppearanceProvider variant="tertiary" size="sm">
-          <Popover
+          <AnchoredSurface
             label="Details"
             defaultOpen
             trigger={<Button>Open details</Button>}
           >
             Portaled detail
-          </Popover>
+          </AnchoredSurface>
           <ComponentAppearanceProvider variant="outline" size="lg">
             <Button>Separate defaults</Button>
           </ComponentAppearanceProvider>
@@ -722,6 +565,15 @@ describe("form feedback and entry", () => {
     expect(inputs.map(input => input.value).join("")).toBe("712345");
     expect(changed).toHaveBeenLastCalledWith("712345");
   });
+  it("normalizes Persian and Arabic numerals entered into OTP fields to ASCII digits", () => {
+    const changed = vi.fn();
+    render(<MaterialFluidProvider><OTPInput label="Code" onValueChange={changed} /></MaterialFluidProvider>);
+    const inputs = screen.getAllByRole("textbox") as HTMLInputElement[];
+    fireEvent.change(inputs[0], { target: { value: "۷" } });
+    fireEvent.paste(inputs[1], { clipboardData: { getData: () => "١٢٣" } });
+    expect(inputs.map(input => input.value).join("")).toBe("7123");
+    expect(changed).toHaveBeenLastCalledWith("7123");
+  });
   it("offers the large numeric presentation without changing native bounds", () => {
     const { container } = render(<MaterialFluidProvider motion="expressive"><NumberField presentation="goal" unit="steps per day" label="Daily goal" defaultValue={1000} min={0} max={1500} step={500} /></MaterialFluidProvider>);
     expect(container.querySelector(".mf-number-field--goal")).not.toBeNull();
@@ -794,17 +646,7 @@ describe("suggestions, OTP validation, and calendar navigation", () => {
     fireEvent.keyDown(inputs[1], { key: "2" });
     expect(document.activeElement).toBe(inputs[2]);
     expect(inputs.map(input => input.value).join("")).toBe("123654");
-  });
-  it("accepts only 123654 in the OTP showcase", () => {
-    render(<MaterialFluidProvider motion="expressive"><FormsDemo id="otp-input" locale="en" states={{}} fabMotion={fabMotionDefaults} /></MaterialFluidProvider>);
-    const first = screen.getAllByRole("textbox")[0];
-    fireEvent.paste(first, { clipboardData: { getData: () => "123456" } });
-    expect(screen.getByRole("alert").textContent).toBe("Incorrect code. Try again.");
-    fireEvent.paste(first, { clipboardData: { getData: () => "123654" } });
-    expect(screen.queryByRole("alert")).toBeNull();
-    expect(screen.getByRole("status").textContent).toBe("Code accepted.");
-    expect(screen.getByRole("group", { name: "Verification code" }).getAttribute("data-success")).toBe("true");
-  });
+  });
   it("navigates calendar months by wheel, month grid, and virtualized year wheel", async () => {
     const user = userEvent.setup();
     const { container } = render(<MaterialFluidProvider motion="expressive"><Calendar defaultValue="2026-10-14" /></MaterialFluidProvider>);

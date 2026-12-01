@@ -5,7 +5,7 @@ import {createSnackbarQueue} from '../src/kit/snackbar-queue';
 describe('Snackbar source lifecycle and queue',()=>{
  beforeEach(()=>vi.useFakeTimers());
  afterEach(()=>vi.useRealTimers());
- function setup(){const queue=createSnackbarQueue();return {queue,make:(message:string,extra:Partial<ConstructorParameters<typeof SnackbarModel>[0]>={})=>new SnackbarModel({message,duration:0,...extra},queue)};}
+ function setup(){const queue=createSnackbarQueue(200);return {queue,make:(message:string,extra:Partial<ConstructorParameters<typeof SnackbarModel>[0]>={})=>new SnackbarModel({message,duration:0,...extra},queue)};}
  it('publishes synchronous state and ordered events, with idempotent activation',()=>{
   const {make}=setup(),model=make('Saved'),events:string[]=[];
   for(const type of ['open','close','dismiss'] as const)model.on(type,event=>events.push(`${type}:${model.getSnapshot().state}:${event.reason??''}`));
@@ -43,10 +43,17 @@ describe('Snackbar source lifecycle and queue',()=>{
   const {make}=setup(),a=make('a',{duration:1000}),closed=vi.fn();a.on('close',closed);a.show();vi.advanceTimersByTime(900);a.setDuration(1000);
   vi.advanceTimersByTime(999);expect(closed).not.toHaveBeenCalled();vi.advanceTimersByTime(1);expect(closed).toHaveBeenCalledWith({reason:'timeout',originalEvent:null});
  });
- it('starts a queued countdown only when the item becomes visible',()=>{
-  const {make}=setup(),a=make('a'),b=make('b',{duration:1000});a.show();b.show();vi.advanceTimersByTime(10000);
-  expect(b.getSnapshot().state).toBe('queued');a.close();vi.advanceTimersByTime(200);expect(b.getSnapshot().state).toBe('visible');
-  vi.advanceTimersByTime(999);expect(b.getSnapshot().state).toBe('visible');vi.advanceTimersByTime(1);expect(b.getSnapshot().state).toBe('hidden');
+ it('expires waiting messages from assignment without ever opening them',()=>{
+  const {make,queue}=setup(),a=make('a'),b=make('b',{duration:1000}),opened=vi.fn();b.on('open',opened);
+  a.show();b.show();vi.advanceTimersByTime(1000);expect(b.getSnapshot().state).toBe('hidden');expect(opened).not.toHaveBeenCalled();expect(queue.getLength()).toBe(1);
+  a.close();vi.advanceTimersByTime(200);expect(b.getSnapshot().state).toBe('hidden');
+ });
+ it('shows one and promotes FIFO with only the remaining assigned lifetime',()=>{
+  const queue=createSnackbarQueue(),models=Array.from({length:3},(_,index)=>new SnackbarModel({message:String(index),duration:index===1?2000:0},queue));
+  models.forEach(model=>model.show());expect(models.map(model=>model.getSnapshot().state)).toEqual(['visible','queued','queued']);
+  vi.advanceTimersByTime(800);models[0].close();vi.advanceTimersByTime(200);expect(models[1].getSnapshot().state).toBe('visible');
+  vi.advanceTimersByTime(999);expect(models[1].getSnapshot().state).toBe('visible');vi.advanceTimersByTime(1);expect(models[1].getSnapshot().state).toBe('hidden');
+  vi.advanceTimersByTime(200);expect(models[2].getSnapshot().state).toBe('visible');queue.clear();
  });
  it('keeps explicit durations while reactive action changes resolve automatic durations',()=>{
   const queue=createSnackbarQueue(),a=new SnackbarModel({message:'Saved'},queue);

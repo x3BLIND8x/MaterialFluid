@@ -1,6 +1,6 @@
 .mf-root .mf-datepicker-field { display:flex; align-items:center; gap:4px; padding-inline:8px 3px; }
 .mf-datepicker-field > .mf-input { flex:1; min-width:0; width:0; }
-.mf-root .mf-datepicker-surface { display:none; box-sizing:border-box; flex-direction:column; gap:12px; padding:12px; border:1px solid var(--mf-outline-stroke); border-radius:calc(var(--mf-ui-radius,24px) + 13px); background:var(--mf-outline-surface); color:var(--mf-on-outline-surface); font:inherit; max-height:calc(100dvh - 16px); overflow:auto; }
+.mf-root .mf-datepicker-surface { display:none; box-sizing:border-box; flex-direction:column; gap:12px; padding:12px; border:1px solid var(--mf-outline-stroke); border-radius:calc(var(--mf-ui-radius,24px) + 13px); background:var(--mf-outline-surface); color:var(--mf-on-outline-surface); font:inherit; font-variation-settings: inherit; max-height:calc(100dvh - 16px); overflow:auto; }
 .mf-root .mf-datepicker-surface:is([open],:popover-open) { display:flex; }
 .mf-root .mf-datepicker-surface[data-presentation="docked"] { position:fixed; inset:var(--mf-picker-top) auto auto var(--mf-picker-left); margin:0; max-width:calc(100vw - 16px); }
 .mf-datepicker-surface::backdrop { background:rgb(0 0 0 / .32); }

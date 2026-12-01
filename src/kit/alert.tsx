@@ -31,7 +31,7 @@ export const Alert=forwardRef<HTMLDivElement|AlertHandle,AlertProps>(function Al
  return <div {...props} ref={node} hidden={!visible||props.hidden} role={props.role??(current.tone==='error'||current.tone==='warning'?'alert':'status')} aria-atomic="true" data-alert-tone={current.tone} data-alert-variant={variant} className={cx('mf-alert','mf-alert-source',className)} style={{...miscColorStyle(statusColors[current.tone]),...style}}>
  {icon!==null&&<span className="mf-alert-symbol" aria-hidden="true"><AnimatedIcon name={icon??icons[current.tone]}/></span>}
  <div className="mf-alert-message">{current.title&&<strong>{current.title}</strong>}{current.content&&<div className="mf-alert-description">{current.content}</div>}</div>
- {!!actions.length&&<div className="mf-alert-actions">{actions.map((action,index)=><Button key={index} variant={action.variant??'text'} size="sm" disabled={action.disabled} onClick={()=>{action.onClick?.();if(action.closeOnClick)close();}}>{action.text}</Button>)}</div>}
- {dismissible&&<IconButton className="mf-alert-dismiss" variant="ghost" size="sm" label={locale==='fa'?'بستن اعلان':'Dismiss alert'} onClick={close}><AnimatedIcon name="close"/></IconButton>}
+ {!!actions.length&&<div className="mf-alert-actions">{actions.map((action,index)=><Button key={index} variant={action.variant??'text'} size="md" disabled={action.disabled} onClick={()=>{action.onClick?.();if(action.closeOnClick)close();}}>{action.text}</Button>)}</div>}
+ {dismissible&&<IconButton className="mf-alert-dismiss" variant="ghost" size="md" label={locale==='fa'?'بستن اعلان':'Dismiss alert'} onClick={close}><AnimatedIcon name="close"/></IconButton>}
  </div>;
 });

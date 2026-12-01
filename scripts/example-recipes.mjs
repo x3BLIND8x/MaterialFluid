@@ -1,3 +1,5 @@
+import {additionalDefinitions,additionalExample,localizeAdditional} from "../src/showcase/additional-component-model.ts";
+import {additionalExampleCode} from "../src/showcase/additional-component-recipes.ts";
 import {alertPresets,applyAlertPreset,alertExampleCode} from "../src/showcase/alert-playground-model.ts";
 import {loadingIndicatorPresets,applyLoadingIndicatorPreset,localizeLoadingIndicator,loadingIndicatorExampleCode} from "../src/showcase/loading-indicator-playground-model.ts";
 import {snackbarPresets,applySnackbarPreset,localizeSnackbar,snackbarExampleCode} from "../src/showcase/snackbar-playground-model.ts";
@@ -46,6 +48,11 @@ await mkdir(folder, { recursive: true });
 for (const entry of catalogue) {
   await writeFile(`${folder}/${entry.id}.tsx`, usageFor(entry));
   await writeFile(`${folder}/${entry.id}-appearance.tsx`, usageFor(entry, {variant:"tertiary", size:"sm"}));
+}
+for (const definition of additionalDefinitions) for (const fa of [false,true]) {
+  const example=localizeAdditional(additionalExample(definition.id),fa);
+  await writeFile(`${folder}/${definition.id}-${fa}-api.tsx`,additionalExampleCode(definition.id,example,"react",fa));
+  await writeFile(`${folder}/${definition.id}-${fa}-api.html`,additionalExampleCode(definition.id,example,"web",fa));
 }
 const buttonExamples = [
   ...buttonPresetNames.map(([preset]) => applyButtonPreset(preset, buttonExampleDefaults)),
@@ -564,13 +571,11 @@ for (const [index, example] of datePickerExamples.entries()) {
 }
 await writeFile(`${folder}/datepicker-methods.tsx`, `
 import {createRef} from "react";
-import {DatePicker,DateRangePicker,type DatePickerHandle,type CalendarHandle,Calendar,type DatePickerEvents} from "materialfluid";
+import {DatePicker,type DatePickerHandle,type DatePickerEvents} from "materialfluid";
 import {defineMaterialFluidDatePicker} from "materialfluid/elements";
-const ref=createRef<DatePickerHandle>(), native=createRef<HTMLButtonElement>(), calendar=createRef<CalendarHandle>();
+const ref=createRef<DatePickerHandle>(), native=createRef<HTMLButtonElement>();
 const changed:DatePickerEvents["change"]=event=>console.log(event.value,event.rangeEndDate,event.formattedValue,event.iso);
 const modern=<DatePicker ref={ref} selectionMode="range" value={{start:"2026-09-10",end:new Date(2026,8,15)}} variant="modal" onChange={changed} required name="stay" form="external"/>;
-const legacy=<DateRangePicker ref={native} value={{from:"2026-09-10",to:"2026-09-15"}} onValueChange={range=>console.log(range.from)} label="Stay"/>;
-const shared=<Calendar ref={calendar} initialView="year" locale="fr-FR" specialDates={[{date:"2026-09-12",disabled:true}]}/>;
 ref.current?.setValue(["2026-09-10","2026-09-15"]).open().close().clear().enable().disable().setReadOnly(true).setRequired(true).setMinDate("2026-09-01").setMaxDate(undefined).setSupportingText(null).setAriaLabel("Booking").on("change",changed).off("change",changed);
 ref.current?.getValue();ref.current?.input.focus();ref.current?.reportValidity();ref.current?.checkValidity();ref.current?.getFormattedValue();ref.current?.isReadOnly();ref.current?.isDisabled();ref.current?.getClass("input");ref.current?.calendar.goToDate("2026-09-10");ref.current?.calendar.nextMonth();ref.current?.calendar.prevMonth();ref.current?.calendar.nextYear();ref.current?.calendar.prevYear();ref.current?.calendar.showMonthView();ref.current?.calendar.showYearView();ref.current?.calendar.showDayView();ref.current?.calendar.getCurrentView();ref.current?.lifecycle.destroy();
 defineMaterialFluidDatePicker();const host=document.createElement("mf-datepicker");host.value="2026-09-10";host.defaultValue="2026-09-12";host.setValue("2026-09-15").show().close().setMinDate(new Date(2026,8,1)).setMaxDate(undefined).setRequired(true).setSupportingText(null).setReadOnly(false).on("change",changed).off("change",changed);host.checkValidity();host.reportValidity();void host.updateComplete;

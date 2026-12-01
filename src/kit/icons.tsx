@@ -37,7 +37,7 @@ export const AnimatedIcon = forwardRef<HTMLSpanElement, AnimatedIconProps>(
   function AnimatedIcon(rawProps, ref) {
     const {
       name = "plus",
-      size: requestedSize = 22,
+      size: requestedSize = 24,
       animated = true,
       animateOnMount = false,
       active = false,
@@ -51,7 +51,7 @@ export const AnimatedIcon = forwardRef<HTMLSpanElement, AnimatedIconProps>(
     const size =
       typeof requestedSize === "number"
         ? requestedSize
-        : { sm: 16, md: 22, lg: 32 }[requestedSize];
+        : { sm: 16, md: 24, lg: 32 }[requestedSize];
     const { motion: mode, reducedMotion, buttonMotion } = useMaterialFluid();
     const expressive = (ICON_ANIMATIONS_ENABLED || rawProps.animated === true) && animated && mode === "expressive" && !reducedMotion;
     const element = useRef<HTMLSpanElement | null>(null);

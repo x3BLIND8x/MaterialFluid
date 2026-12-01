@@ -1,14 +1,15 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-const newPages = ["card", "split-button", "fab-menu", "chips", "navigation-bar", "sidebar", "toolbar", "carousel", "code-block", "side-sheet"];
+const newPages = ["card", "split-button", "fab-menu", "chips", "navigation-bar", "toolbar", "carousel", "code-block", "side-sheet"];
 
 test("catalogue has one ordered list and working new interactions", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".reference-tree")).toHaveCount(0);
-  await expect(page.locator(".catalogue-tree a[role=treeitem]")).toHaveCount(45);
-  await expect(page.locator(".catalogue-tree")).not.toContainText(/shadcn|Notification Center|OTP Input/);
-  for (const id of ["time-picker", "date-picker", "search-field"]) {
+  await expect(page.locator(".catalogue-tree a[role=treeitem]")).toHaveCount(57);
+  await expect(page.locator(".catalogue-tree")).not.toContainText(/shadcn/);
+  await expect(page.locator('.catalogue-tree a[href="#/components/sidebar"]')).toHaveCount(1);
+  for (const id of ["time-picker", "date-picker", "search-field", "notification-center"]) {
     await expect(page.locator(`.catalogue-tree a[href="#/components/${id}"]`)).toHaveCount(1);
   }
   await page.goto("/#/components/split-button");
