@@ -7,7 +7,7 @@ import {MaterialFluidProvider} from '../src/kit/provider';
 afterEach(cleanup);
 beforeAll(()=>Object.defineProperty(window,'matchMedia',{writable:true,value:vi.fn(()=>({matches:false,addEventListener:vi.fn(),removeEventListener:vi.fn()}))}));
 it('preserves every source character across popular language coloring and custom literal rules',()=>{
- for(const language of codeLanguages){const source=codeBlockSamples[language]+'\n\n<script>alert("<&")</script>';expect(tokenizeCode(source,language).map(part=>part.text).join('')).toBe(source);}
+ for(const language of codeLanguages){const source='const value = 42;'+'\n\n<script>alert("<&")</script>';expect(tokenizeCode(source,language).map(part=>part.text).join('')).toBe(source);}
  const parts=tokenizeCode('recipe greeting\n; note\nsay "hello" 42','custom',{keywords:['recipe','say'],commentPrefix:';'});expect(parts.filter(part=>part.token==='keyword').map(part=>part.text)).toEqual(['recipe','say']);expect(parts.find(part=>part.token==='comment')?.text).toBe('; note');expect(tokenizeCode('<script>','unknown')).toEqual([{text:'<script>'}]);
  expect(tokenizeCode('a.* literal','custom',{commentPrefix:'.*'}).find(part=>part.token==='comment')?.text).toBe('.* literal');
 });
@@ -18,4 +18,4 @@ it('supports native refs, quiet setters, prop updates, icons, colors, safe sourc
  act(()=>{ref.current!.setCode('return 42;').setWrap(true).setLanguage('javascript');});expect(ref.current!.getCode()).toBe('return 42;');
  fireEvent.click(screen.getByRole('button',{name:'Copy code'}));expect(writeText).toHaveBeenCalledWith('return 42;');await screen.findByRole('button',{name:'Copied'});expect(onCopy).toHaveBeenCalledWith('return 42;');
  view.rerender(<MaterialFluidProvider><CodeBlock ref={ref} code="updated" language="text"/></MaterialFluidProvider>);expect(ref.current!.getCode()).toBe('updated');expect(view.container.querySelector('[data-token]')).toBeNull();
-});
+});

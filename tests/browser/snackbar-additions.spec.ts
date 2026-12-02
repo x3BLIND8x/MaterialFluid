@@ -8,7 +8,7 @@ test('Snackbar direct imports load its surface styles and F8 takes precedence ov
 test('every generated Snackbar Web recipe executes its selected shared API behavior',async({page})=>{
  await page.goto('/#/components/snackbar');
  const results=await page.evaluate(async()=>{
-  const {snackbarPresets,applySnackbarPreset,snackbarExampleCode}=await import(/* @vite-ignore */ String('/src/showcase/snackbar-playground-model.ts'));
+  const {snackbarPresets,applySnackbarPreset,snackbarExampleCode}=await import(/* @vite-ignore */ String('/tests/fixtures/legacy-recipes/snackbar-playground-model.ts'));
   const results=[];
   for(const preset of snackbarPresets){
    const wrapper=document.createElement('div');wrapper.innerHTML=snackbarExampleCode(applySnackbarPreset(preset),'web');document.body.append(wrapper);

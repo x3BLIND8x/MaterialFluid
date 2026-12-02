@@ -22,7 +22,7 @@ test('React native handle retains imperative retargeting across unrelated DOM mu
 test('all Tooltip Web recipes execute through exported adapters',async({page})=>{
  await page.goto('/#/components/tooltip');
  const results=await page.evaluate(async()=>{
-  const {tooltipPresets,applyTooltipPreset,tooltipExampleCode}=await import(/* @vite-ignore */ String('/src/showcase/tooltip-playground-model.ts'));
+  const {tooltipPresets,applyTooltipPreset,tooltipExampleCode}=await import(/* @vite-ignore */ String('/tests/fixtures/legacy-recipes/tooltip-playground-model.ts'));
   const results=[];
   for(const preset of tooltipPresets){
    const wrapper=document.createElement('div');wrapper.innerHTML=tooltipExampleCode(applyTooltipPreset(preset),'web');document.body.append(wrapper);

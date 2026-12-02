@@ -29,7 +29,8 @@ describe("reference architecture with owner foundation defaults", () => {
     expect(baseline).toHaveLength(24);
     for (const {seed,dark,preset,tokens} of baseline) {
       const current=createFoundationTheme({seed,dark,colorPreset:preset});
-      for (const [role,value] of Object.entries(tokens)) expect(current[role], `${seed} ${dark} ${preset} ${role}`).toBe(role.includes("tertiary") ? current[role.replace("tertiary", "secondary")] : value);
+      for (const [role,value] of Object.entries(tokens)) { if (role === "--mf-inverse-primary" || role === "--mf-palette-inverse-primary") continue; expect(current[role], `${seed} ${dark} ${preset} ${role}`).toBe(role.includes("tertiary") ? current[role.replace("tertiary", "secondary")] : value); }
+      expect(contrastRatio(current["--mf-inverse-primary"], current["--mf-inverse-surface"]), `${seed} ${dark} ${preset} inverse contrast`).toBeGreaterThanOrEqual(4.5);
     }
   });
   it("maps every legacy tertiary token to Secondary in both designs and presets", () => {

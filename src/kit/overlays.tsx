@@ -1,4 +1,3 @@
-import { AnimatePresence } from "motion/react";
 import { useAppearanceProps, type AppearanceProps } from "./appearance";
 import { forwardRef, useRef, useState, useEffect, useContext, type ReactNode } from "react";
 import {TooltipSurface} from "./tooltip-surface";

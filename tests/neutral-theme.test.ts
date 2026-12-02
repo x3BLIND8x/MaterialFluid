@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { argbFromHex, Hct, Contrast, lstarFromArgb } from '@material/material-color-utilities';
-import { createNeutralTheme, normalizeNeutralColors } from '../src/kit/theme-neutral';
+import { createNeutralTheme } from '../src/kit/theme-neutral';
 import { colorSchemes } from '../src/kit/theme';
 
 const ratio=(a:string,b:string)=>Contrast.ratioOfTones(lstarFromArgb(argbFromHex(a)),lstarFromArgb(argbFromHex(b)));

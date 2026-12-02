@@ -25,7 +25,7 @@ test("selected rail pill waits briefly before growing into the expanded rail", a
 test("all Rail Web recipes run against the exported adapter", async ({ page }) => {
   await page.goto("/#/components/navigation-rail");
   const results = await page.evaluate(async () => {
-    const { railPresets, applyRailPreset, railExampleCode } = await import(/* @vite-ignore */ String("/src/showcase/navigation-rail-playground-model.ts")); const results = [];
+    const { railPresets, applyRailPreset, railExampleCode } = await import(/* @vite-ignore */ String("/tests/fixtures/legacy-recipes/navigation-rail-playground-model.ts")); const results = [];
     for (const preset of railPresets) {
       const config = applyRailPreset(preset), wrapper = document.createElement("div"); wrapper.innerHTML = railExampleCode(config, "web"); document.body.append(wrapper);
       for (const script of Array.from(wrapper.querySelectorAll("script"))) {

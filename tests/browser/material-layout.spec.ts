@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
-import { catalogue } from "../../src/showcase/catalogue";
+import { readFileSync } from "node:fs";
+const { catalogue } = JSON.parse(readFileSync(new URL("../../src/showcase/catalogue.json", import.meta.url), "utf8")) as { catalogue: { id: string; name: string; family: string }[] };
 
 for (const viewport of [
   { width: 1440, height: 1000 },

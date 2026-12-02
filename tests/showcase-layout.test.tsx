@@ -2,6 +2,8 @@ import { afterEach, it, expect } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import App from "../src/showcase/App";
 
+Object.defineProperty(window, "matchMedia", { configurable: true, value: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) });
+
 afterEach(() => { cleanup(); localStorage.clear(); });
 
 it("renders the new component workbench with its reusable layout selector", async () => {

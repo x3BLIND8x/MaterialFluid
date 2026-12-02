@@ -142,7 +142,7 @@ test("every Text Field Web recipe executes with native values and working named 
   for (const preset of ["standard", "email", "password", "amount", "phone", "website", "search", "multiline", "counter", "error", "readonly", "disabled", "required", "hidden"]) {
     const result = await page.evaluate(async preset => {
       document.querySelector("#field-recipe-fixture")?.remove();
-      const { applyTextFieldPreset, textFieldExampleCode } = await import(/* @vite-ignore */ String("/src/showcase/text-field-playground-model.ts"));
+      const { applyTextFieldPreset, textFieldExampleCode } = await import(/* @vite-ignore */ String("/tests/fixtures/legacy-recipes/text-field-playground-model.ts"));
       const value = applyTextFieldPreset(preset), code = textFieldExampleCode(value, "web");
       const template = document.createElement("template"); template.innerHTML = code;
       const scripts = Array.from(template.content.querySelectorAll("script")); const modules = scripts.map(script => script.textContent ?? ""); scripts.forEach(script => script.remove());

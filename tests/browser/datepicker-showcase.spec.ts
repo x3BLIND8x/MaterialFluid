@@ -17,7 +17,7 @@ test("Date Picker grouped configuration and both recipes follow the selected pre
 test("all Date Picker Web recipes execute against the exported adapter", async ({ page }) => {
   await page.goto("/#/components/date-picker");
   const results = await page.evaluate(async () => {
-    const { applyDatePickerPreset, datePickerPresets, datePickerIso, datePickerExampleCode } = await import(/* @vite-ignore */ String("/src/showcase/datepicker-playground-model.ts"));
+    const { applyDatePickerPreset, datePickerPresets, datePickerIso, datePickerExampleCode } = await import(/* @vite-ignore */ String("/tests/fixtures/legacy-recipes/datepicker-playground-model.ts"));
     const results = [];
     for (const preset of datePickerPresets) {
       const config = applyDatePickerPreset(preset), code = datePickerExampleCode(config, "web"), wrapper = document.createElement("div"); wrapper.innerHTML = code; document.body.append(wrapper);

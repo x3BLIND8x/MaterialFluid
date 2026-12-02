@@ -1,6 +1,9 @@
 /** Insert the live scalar configuration after the example's authored props. */
 export function configuredReactExample(code: string, componentName: string, overrides: Record<string, unknown>): string {
-  const values = Object.entries(overrides).filter(([, value]) => value !== undefined);
+  const normalized = { ...overrides };
+  if (componentName === 'Accordion' && overrides.type === 'multiple' && normalized.defaultValue === undefined) normalized.defaultValue = ['details'];
+  if (componentName === 'CardGroup' && overrides.selectionMode === 'multiple' && normalized.defaultValue === undefined) normalized.defaultValue = ['design'];
+  const values = Object.entries(normalized).filter(([, value]) => value !== undefined);
   if (!values.length) return code;
   const name = componentName === 'Sidebar' ? 'SidebarLayout' : componentName;
   const match = new RegExp(`<${name}(?=[\\s/>])`).exec(code);
@@ -21,7 +24,13 @@ export function configuredReactExample(code: string, componentName: string, over
     if (character === '}') { depth--; continue; }
     if (character === '>' && depth === 0) {
       const insertion = code[index - 1] === '/' ? index - 1 : index;
-      return `${code.slice(0, insertion).trimEnd()} {...${JSON.stringify(Object.fromEntries(values))}}${code.slice(insertion)}`;
+      let opening = code.slice(match.index, insertion);
+      for (const [property] of values) {
+        const escapedName = property.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const attribute = new RegExp(`\\s+${escapedName}(?:\\s*=\\s*(?:"[^"]*"|'[^']*'|\\{[^{}]*(?:\\{[^{}]*\\}[^{}]*)*\\}|[^\\s>]+))?(?=\\s|$)`, 'g');
+        opening = opening.replace(attribute, '');
+      }
+      return `${code.slice(0, match.index)}${opening.trimEnd()} {...${JSON.stringify(Object.fromEntries(values))}}${code.slice(insertion)}`;
     }
   }
   return code;
@@ -47,7 +56,7 @@ const persianCopy: Record<string, string> = {
 
 /** A complete React example matching the selected scalar settings. */
 export function reactRecipe(entry: { id:string; name:string; code:string }, overrides: Record<string, unknown>, fa:boolean): string {
-  let body = configuredReactExample(entry.code, entry.name, overrides);
+  const body = configuredReactExample(entry.code, entry.name, overrides);
   const components = new Set([...body.matchAll(/<([A-Z][A-Za-z0-9]*)\b/g)].map(match => match[1]));
   components.add('MaterialFluidProvider');
   const fixtures = Object.entries(fixtureDefinitions).filter(([name]) => new RegExp(`\\{\\s*${name}\\s*\\}`).test(body)).map(([, declaration]) => declaration);

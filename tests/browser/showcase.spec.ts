@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import {catalogue} from "../../src/showcase/catalogue";
+import { readFileSync } from "node:fs";
+const { catalogue } = JSON.parse(readFileSync(new URL("../../src/showcase/catalogue.json", import.meta.url), "utf8")) as { catalogue: { id: string; name: string; family: string }[] };
 test("all catalogue pages render without runtime errors or overflow", async ({
   page,
 }) => {

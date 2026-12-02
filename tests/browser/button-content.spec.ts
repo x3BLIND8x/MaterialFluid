@@ -1,5 +1,4 @@
 import { test, expect } from "@playwright/test";
-import { selectSize } from "./helpers";
 
 for (const config of [
   { locale: "en", theme: "light", width: 1440 },
@@ -9,10 +8,10 @@ for (const config of [
 ]) {
   test(`button content stays fixed during press and release: ${config.locale} ${config.theme} ${config.width}`, async ({ page }) => {
     await page.setViewportSize({ width: config.width, height: 900 });
-    await page.addInitScript(value => localStorage.setItem("materialfluid.preferences", JSON.stringify(value)), { ...config, motion: "expressive" });
+    await page.addInitScript(value => localStorage.setItem("materialfluid.showcase.display", JSON.stringify(value)), { ...config, motion: "expressive" });
     for (const route of ["button", "icon-button"]) {
       await page.goto(`/#/components/${route}`);
-      const button = page.locator(".showcase-canvas button.mf-button").first();
+      const button = page.locator(".stage button.mf-button").first();
       await expect(button).toBeVisible();
       await page.evaluate(() => document.fonts.ready);
       await button.scrollIntoViewIfNeeded();
@@ -45,9 +44,9 @@ for (const config of [
         for (const field of ["width", "height", "x", "y"] as const) expect(Math.abs(sample[field] - initial[field]), `${route} ${field}`).toBeLessThan(.6);
       }
       await expect.poll(() => button.evaluate(element => new DOMMatrixReadOnly(getComputedStyle(element).transform).a)).toBeCloseTo(1, 2);
-      await selectSize(page, "sm");
+      await page.getByRole("combobox", { name: "size", exact: true }).click();
+      await page.getByRole("option", { name: "sm", exact: true }).click();
       await expect.poll(() => button.evaluate(element => (element as HTMLElement).offsetHeight)).toBeCloseTo(28, 0);
-      await page.screenshot({ path: `reports/button-content-2026-11-08/${route}-${config.locale}-${config.theme}-${config.width}.png`, fullPage: true });
     }
   });
 }

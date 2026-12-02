@@ -92,7 +92,7 @@ case "table-of-contents": return (<TableOfContents label={t("On this page","در
 case "accordion": return (<Accordion items={sections} defaultValue="details" />);
 case "avatar": return (<Avatar name="Nora Chen" size="lg" />);
 case "avatar-group": return (<AvatarGroup label={t("Team","تیم")}><Avatar name="Nora"/><Avatar name="Alex"/><Avatar name="Sam"/></AvatarGroup>);
-case "bottom-sheet": return (<><Button onClick={() => setOpen(true)}>{t("Open example","باز کردن نمونه")}</Button><BottomSheet title={t("Choose an action","یک اقدام انتخاب کنید")} open={open} onOpenChange={setOpen}><p>{t("Select an option to continue.","برای ادامه یک گزینه انتخاب کنید.")}</p></BottomSheet></>);
+case "bottom-sheet": return (<BottomSheet title={t("Choose an action","یک اقدام انتخاب کنید")} trigger={<Button>{t("Open example","باز کردن نمونه")}</Button>}><p>{t("Select an option to continue.","برای ادامه یک گزینه انتخاب کنید.")}</p></BottomSheet>);
 case "card": return (<Card variant="outlined"><h3>{t("Project notes","یادداشت‌های پروژه")}</h3><p>{t("A place for ideas.","جایی برای ایده‌ها.")}</p></Card>);
 case "card-expandable": return (<><Button onClick={() => setEnabled(!enabled)}>{enabled?t('Collapse','جمع کردن'):t('Expand','باز کردن')}</Button><CardExpandable open={enabled}><p>{t('More details','جزئیات بیشتر')}</p></CardExpandable></>);
 case "carousel": return (<Carousel label={t("Highlights","برگزیده‌ها")} slides={[<p key="one">{t("First highlight","برگزیده اول")}</p>, <p key="two">{t("Second highlight","برگزیده دوم")}</p>]} />);

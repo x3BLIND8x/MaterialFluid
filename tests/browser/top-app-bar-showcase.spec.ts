@@ -10,7 +10,7 @@ test('Top App Bar grouped configuration, manual behavior and documentation recip
 
 test('all Top App Bar Web recipes execute using shared IconButton and retained slots',async({page})=>{
  test.setTimeout(90000);await page.goto('/#/components/top-app-bar');const results=await page.evaluate(async()=>{
- const {topBarPresets,applyTopBarPreset,topBarExampleCode}=await import(/* @vite-ignore */ String('/src/showcase/top-app-bar-playground-model.ts'));const results=[];
+ const {topBarPresets,applyTopBarPreset,topBarExampleCode}=await import(/* @vite-ignore */ String('/tests/fixtures/legacy-recipes/top-app-bar-playground-model.ts'));const results=[];
  for(const preset of topBarPresets){const wrapper=document.createElement('div');wrapper.innerHTML=topBarExampleCode(applyTopBarPreset(preset),'web');document.body.append(wrapper);
  for(const script of wrapper.querySelectorAll('script')){const source=script.textContent!.replace('import "materialfluid/styles.css";','').replaceAll('"materialfluid/elements"',JSON.stringify(location.origin+'/src/kit/elements.tsx')).replaceAll('"materialfluid/icons"',JSON.stringify(location.origin+'/src/kit/material-icons.ts')).replaceAll('"materialfluid"',JSON.stringify(location.origin+'/src/kit/index.ts'));const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));try{await import(/* @vite-ignore */ url);}finally{URL.revokeObjectURL(url);}}
  const host=wrapper.querySelector('mf-top-app-bar')!;await host.updateComplete;results.push({preset,type:host.type,title:host.getTitle(),leading:host.getLeadingContainer()?.querySelectorAll('mf-icon-button').length,trailing:host.getTrailingContainer()?.querySelectorAll('mf-icon-button').length});host.destroy();wrapper.remove();await Promise.resolve();}return results;

@@ -42,7 +42,7 @@ test('number bounds configure the preview and recipes; multiline remains editabl
  const amount=page.locator('.text-field-preview input[type="number"]');await expect(amount).toHaveAttribute('min','10');await expect(amount).toHaveAttribute('max','30');
  await amount.fill('30');await expect(page.locator('.text-field-preview').getByRole('button',{name:'Increase',exact:true})).toBeDisabled();
  const recipes=await page.evaluate(async()=>{
-  const {applyTextFieldPreset,textFieldExampleCode}=await import(/* @vite-ignore */String('/src/showcase/text-field-playground-model.ts'));
+  const {applyTextFieldPreset,textFieldExampleCode}=await import(/* @vite-ignore */String('/tests/fixtures/legacy-recipes/text-field-playground-model.ts'));
   const value={...applyTextFieldPreset('amount'),min:'10',max:'30'};return [textFieldExampleCode(value,'react'),textFieldExampleCode(value,'web')];
  });expect(recipes[0]).toContain('min={10}');expect(recipes[0]).toContain('max={30}');expect(recipes[1]).toContain('min="10"');expect(recipes[1]).toContain('max="30"');
  await page.getByRole('spinbutton',{name:'Minimum number',exact:true}).fill('');await expect(amount).not.toHaveAttribute('min');

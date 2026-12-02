@@ -9,8 +9,6 @@ import userEvent from "@testing-library/user-event";
 
 import {
   createTheme,
-  colorBehaviorDefaults,
-  normalizeColorBehavior,
 } from "../src/kit/theme";
 import {
   themeFromSourceColor,
@@ -327,7 +325,7 @@ describe("approved palette settings", () => {
         }
       }
     },
-  );
+  );
 });
 describe("date-only values", () => {
   it.each(["2026-10-14", "2024-02-29", "0099-01-01"])(
@@ -414,8 +412,7 @@ describe("state APIs", () => {
     );
   });
 });
-describe("preferences and catalogue", () => {
-});
+
 describe("component appearance defaults", () => {
   it("keeps presentation props off native inputs and preserves explicit overrides", () => {
     render(
@@ -460,8 +457,8 @@ describe("component appearance defaults", () => {
       </MaterialFluidProvider>,
     );
     const popup = screen.getByRole("dialog", { name: "Details" });
-    expect(popup.className).toContain("mf-variant--outline");
-    expect(popup.className).toContain("mf-scale--sm");
+    expect(popup.querySelector(".mf-tooltip-native-surface")?.className).toContain("mf-variant--outline");
+    expect(popup.querySelector(".mf-tooltip-native-surface")?.className).toContain("mf-scale--sm");
     expect(
       screen.getByRole("button", { name: "Separate defaults" }).className,
     ).toContain("mf-variant--outline");
@@ -646,7 +643,7 @@ describe("suggestions, OTP validation, and calendar navigation", () => {
     fireEvent.keyDown(inputs[1], { key: "2" });
     expect(document.activeElement).toBe(inputs[2]);
     expect(inputs.map(input => input.value).join("")).toBe("123654");
-  });
+  });
   it("navigates calendar months by wheel, month grid, and virtualized year wheel", async () => {
     const user = userEvent.setup();
     const { container } = render(<MaterialFluidProvider motion="expressive"><Calendar defaultValue="2026-10-14" /></MaterialFluidProvider>);

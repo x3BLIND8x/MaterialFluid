@@ -53,7 +53,7 @@ test("every generated Slider Web preset executes against the optional adapter", 
   await page.goto("/#/components/slider"); await expect(page.locator(".slider-preview")).toBeVisible();
   for (const preset of ["standard", "volume", "centered", "range", "stepped", "vertical", "disabled"]) {
     await page.evaluate(async preset => {
-      const { sliderDefaults, applySliderPreset, sliderExampleCode } = await import(/* @vite-ignore */ String("/src/showcase/slider-playground-model.ts"));
+      const { sliderDefaults, applySliderPreset, sliderExampleCode } = await import(/* @vite-ignore */ String("/tests/fixtures/legacy-recipes/slider-playground-model.ts"));
       const code = sliderExampleCode(applySliderPreset(preset, sliderDefaults), "web");
       const [markup, module] = code.split('<script type="module">');
       const fixture = document.createElement("div"); fixture.id = "slider-generated"; fixture.innerHTML = markup; document.body.prepend(fixture);

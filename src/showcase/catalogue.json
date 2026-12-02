@@ -3711,7 +3711,7 @@
         "A touch-friendly surface that arrives from below.",
         "سطح مناسب لمس که از پایین باز می‌شود."
       ],
-      "code": "<><Button onClick={() => setOpen(true)}>Open example</Button><BottomSheet title=\"Choose an action\" open={open} onOpenChange={setOpen}><p>Select an option to continue.</p></BottomSheet></>",
+      "code": "<BottomSheet title=\"Choose an action\" trigger={<Button>Open example</Button>}><p>Select an option to continue.</p></BottomSheet>",
       "props": [
         {
           "name": "size",

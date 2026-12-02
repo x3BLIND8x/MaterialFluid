@@ -1,6 +1,6 @@
 # Material layout
 
-All 55 current catalogue components use the shared Medium default. Removed standalone components stay removed; grouped features use their parent component's layout.
+The showcase catalog currently contains 68 entries. Component defaults follow their documented APIs and shared appearance policies.
 
 Material 3 typography and interaction sizes apply across treatments. MaterialFluid keeps its bundled fonts, paired colors, flat rounded surfaces and authored motion. Custom components use the nearest Material interaction and typography roles rather than claiming an official Material specification.
 

@@ -1,4 +1,4 @@
-import {MotionPreviewContext} from './internal-motion';import {motionEngine} from './motion-engine';import {motion} from 'motion/react';import {useAppearanceProps,type AppearanceProps} from './appearance';import {forwardRef,useRef,useContext,type ReactNode,type HTMLAttributes} from 'react';import * as DialogPrimitive from '@radix-ui/react-dialog';import {useMaterialFluid} from './provider';import {cx,setRef} from './utils';import {IconButton} from './controls';import {AnimatedIcon} from './icons';import {Portal} from './portal';
+import {MotionPreviewContext} from './internal-motion';import {motionEngine} from './motion-engine';import {motion} from 'motion/react';import {useAppearanceProps,type AppearanceProps} from './appearance';import {forwardRef,useRef,useContext,useInsertionEffect,type ReactNode,type HTMLAttributes} from 'react';import * as DialogPrimitive from '@radix-ui/react-dialog';import {useMaterialFluid} from './provider';import {cx,setRef} from './utils';import {IconButton} from './controls';import {AnimatedIcon} from './icons';import {Portal} from './portal';
 export interface LegacyDialogProps
   extends Omit<HTMLAttributes<HTMLDivElement>, "title">, AppearanceProps {
   trigger?: ReactNode;
@@ -34,6 +34,13 @@ export const LegacyDialog = forwardRef<HTMLDivElement, LegacyDialogProps>(
 
     const { locale, motion: mode, reducedMotion } = useMaterialFluid();
     const content = useRef<HTMLDivElement | null>(null);
+    const opener = useRef<HTMLElement | null>(null);
+    useInsertionEffect(() => {
+      if (open && !trigger) {
+        const active = document.activeElement;
+        opener.current = active instanceof HTMLElement && active !== document.body ? active : null;
+      }
+    }, [open, trigger]);
     return (
       <DialogPrimitive.Root
         open={open}
@@ -52,6 +59,12 @@ export const LegacyDialog = forwardRef<HTMLDivElement, LegacyDialogProps>(
             onOpenAutoFocus={event => {
               const first = content.current?.querySelector<HTMLElement>('.mf-dialog-body :is(input:not([type="hidden"]),textarea,select,button,a[href],[tabindex="0"]):not(:disabled):not([tabindex="-1"]), .mf-dialog-footer button:not(:disabled)');
               if (first) { event.preventDefault(); first.focus({ preventScroll: true }); }
+            }}
+            onCloseAutoFocus={event => {
+              if (!trigger && opener.current?.isConnected) {
+                event.preventDefault();
+                opener.current.focus({ preventScroll: true });
+              }
             }}
             onKeyDown={event => {
               props.onKeyDown?.(event);

@@ -28,7 +28,7 @@ test("Toggle Group configuration, drag, keyboard and both recipes follow the new
 test("Toggle Group Web adapter executes the recipe, keeps quiet setters and native form reset", async ({ page }) => {
   await page.goto("/#/components/toggle-group");
   await page.evaluate(async () => {
-    const { toggleGroupDefaults, toggleGroupExampleCode } = await import(/* @vite-ignore */ String("/src/showcase/toggle-group-playground-model.ts"));
+    const { toggleGroupDefaults, toggleGroupExampleCode } = await import(/* @vite-ignore */ String("/tests/fixtures/legacy-recipes/toggle-group-playground-model.ts"));
     const code = toggleGroupExampleCode(toggleGroupDefaults, "web");
     const script = code.split('<script type="module">')[1].split("</script>")[0].replace('import "materialfluid/styles.css";', '').replace('"materialfluid/elements"', JSON.stringify(location.origin + "/src/kit/elements.tsx"));
     const form = document.createElement("form"); form.id = "web-toggle-fixture"; form.innerHTML = code.split("</script>")[1]; document.body.append(form);

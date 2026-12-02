@@ -7,7 +7,7 @@ test("generated Chips Web recipes execute menu actions, avatars and full catalog
   await page.goto("/#/components/chips");
   for (const preset of ["menu", "avatars", "icons"]) {
     await page.evaluate(async preset => {
-      const { chipsDefaults, applyChipsPreset, chipsExampleCode } = await import(/* @vite-ignore */ String("/src/showcase/chips-playground-model.ts"));
+      const { chipsDefaults, applyChipsPreset, chipsExampleCode } = await import(/* @vite-ignore */ String("/tests/fixtures/legacy-recipes/chips-playground-model.ts"));
       const value = preset === "icons" ? { ...chipsDefaults, leading: "rocket_launch", trailing: "close" } : applyChipsPreset(preset, chipsDefaults);
       const code = chipsExampleCode(value, "web");
       const [markup, module] = code.split('<script type="module">');

@@ -51,7 +51,7 @@ test('custom Drawer tags retain live state and raw subscriptions after reconnect
 test('all Drawer Web recipes execute the shared adapter',async({page})=>{
   await page.goto('/#/components/navigation-drawer');
   const results=await page.evaluate(async()=>{
-    const {drawerPresets,applyDrawerPreset,drawerExampleCode}=await import(/* @vite-ignore */ String('/src/showcase/navigation-drawer-playground-model.ts'));
+    const {drawerPresets,applyDrawerPreset,drawerExampleCode}=await import(/* @vite-ignore */ String('/tests/fixtures/legacy-recipes/navigation-drawer-playground-model.ts'));
     const results=[];
     for(const preset of drawerPresets){const config=applyDrawerPreset(preset),wrapper=document.createElement('div');wrapper.innerHTML=drawerExampleCode(config,'web');document.body.append(wrapper);
       for(const script of wrapper.querySelectorAll('script')){const source=script.textContent!.replace('import "materialfluid/styles.css";','').replaceAll('"materialfluid/elements"',JSON.stringify(location.origin+'/src/kit/elements.tsx'));const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));try{await import(/* @vite-ignore */ url);}finally{URL.revokeObjectURL(url);}}

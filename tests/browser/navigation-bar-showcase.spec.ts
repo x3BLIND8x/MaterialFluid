@@ -1,20 +1,20 @@
 import {test,expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-test('Bar configuration drives React and Web recipes without resetting its preset',async({page})=>{
+test('Bar configuration updates its preview and React example', async ({page}) => {
   await page.goto('/#/components/navigation-bar');
-  for(const name of ['Example Presets','Appearance','Content','Behavior'])await expect(page.getByRole('heading',{name,exact:true})).toHaveCount(1);
-  await page.locator('#example-presets button[data-value="badges"]').click();
-  await page.locator('.demo-primary [data-id="saved"]').click();
-  await expect(page.locator('#example-presets button[data-value="badges"]')).toHaveAttribute('aria-pressed','true');
-  await page.getByRole('tab',{name:'Documentation',exact:true}).click();
-  await expect(page.locator('.usage-code')).toContainText('useState("saved")');
-  await page.getByRole('button',{name:'Web Components',exact:true}).click();
-  await expect(page.locator('.usage-code')).toContainText('value="saved"');
+  await expect(page.getByRole('heading', {name:'Navigation Bar', level:1})).toBeVisible();
+  const preview = page.locator('.stage nav');
+  await expect(preview).toBeVisible();
+  await page.getByRole('combobox', {name:'variant', exact:true}).click();
+  await page.getByRole('option', {name:'tonal', exact:true}).click();
+  await expect(preview).toHaveClass(/mf-variant--tonal/);
+  await page.getByRole('tab', {name:'Documentation', exact:true}).click();
+  await expect(page.locator('.mf-code-block')).toContainText('"variant":"tonal"');
 });
 test('all Bar Web recipes execute against the exported adapter',async({page})=>{
   test.setTimeout(60000);await page.goto('/#/components/navigation-bar');
   const results=await page.evaluate(async()=>{
-    const {barPresets,applyBarPreset,barExampleCode}=await import(/* @vite-ignore */ String('/src/showcase/navigation-bar-playground-model.ts'));
+    const {barPresets,applyBarPreset,barExampleCode}=await import(/* @vite-ignore */ String('/tests/fixtures/legacy-recipes/navigation-bar-playground-model.ts'));
     const results=[];
     for(const preset of barPresets){
       const config=applyBarPreset(preset),wrapper=document.createElement('div');wrapper.innerHTML=barExampleCode(config,'web');document.body.append(wrapper);

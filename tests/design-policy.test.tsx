@@ -54,7 +54,7 @@ describe("shared design policy", () => {
       ).size,
     ).toBeGreaterThan(2);
   });
-  it("keeps unsupported group sizes out of OTP and badge presentation", () => {
+  it("applies supported input sizes while constraining badge size", () => {
     render(
       <MaterialFluidProvider>
         <ComponentAppearanceProvider size="lg">
@@ -64,19 +64,14 @@ describe("shared design policy", () => {
         </ComponentAppearanceProvider>
       </MaterialFluidProvider>,
     );
-    expect(screen.getByRole("group", { name: "Code" }).className).toContain(
-      "mf-scale--md",
-    );
-    expect(screen.getByRole("group", { name: "Code" }).className).not.toContain(
-      "mf-scale--lg",
-    );
+    expect(screen.getByRole("group", { name: "Code" }).className).toContain("mf-scale--lg");
     expect(screen.getByText("Ready").className).toContain("mf-scale--md");
-    expect(sizesForComponent("otp-input")).toEqual(["sm", "md"]);
+    expect(sizesForComponent("otp-input")).toEqual(["sm", "md", "lg"]);
     expect(sizesForComponent("progress")).toEqual(["md"]);
-    expect(sizesForComponent("file-input")).toEqual(["sm", "md"]);
+    expect(sizesForComponent("file-input")).toEqual(["sm", "md", "lg"]);
     expect(
       screen.getByLabelText("Attachment").closest(".mf-field")?.className,
-    ).toContain("mf-scale--md");
+    ).toContain("mf-scale--lg");
   });
   it("renders four weeks for February 2026 without adding a blank row", () => {
     const { container } = render(

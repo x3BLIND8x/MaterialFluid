@@ -47,7 +47,7 @@ test("all Search Web recipes execute with native forms and declared suggestions"
   await page.goto("/#/components/search-field");
   await expect(page.locator(".search-preview").getByRole("combobox")).toBeVisible();
   const results = await page.evaluate(async () => {
-    const { applySearchPreset, searchPresets, searchExampleCode } = await import(/* @vite-ignore */ String("/src/showcase/search-playground-model.ts"));
+    const { applySearchPreset, searchPresets, searchExampleCode } = await import(/* @vite-ignore */ String("/tests/fixtures/legacy-recipes/search-playground-model.ts"));
     const results = [];
     for (const preset of searchPresets) {
       const config = applySearchPreset(preset), code = searchExampleCode(config, "web");

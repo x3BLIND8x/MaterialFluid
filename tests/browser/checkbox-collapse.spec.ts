@@ -51,7 +51,7 @@ test("parent disclosure is keyboard accessible and keeps form values with the Tr
 test("generated collapsible Web recipe expands without changing selection", async ({ page }) => {
   await page.goto("/#/components/checkbox");
   await page.evaluate(async () => {
-    const { checkboxDefaults, applyCheckboxPreset, checkboxExampleCode } = await import(/* @vite-ignore */ String("/src/showcase/checkbox-playground-model.ts"));
+    const { checkboxDefaults, applyCheckboxPreset, checkboxExampleCode } = await import(/* @vite-ignore */ String("/tests/fixtures/legacy-recipes/checkbox-playground-model.ts"));
     const value = applyCheckboxPreset("parent", checkboxDefaults);
     const code = checkboxExampleCode({ ...value, expanded: false }, "web");
     const [markup, body] = code.split('<script type="module">');

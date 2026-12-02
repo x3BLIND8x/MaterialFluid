@@ -1,6 +1,7 @@
 import { selectSize } from "./helpers";
 import { test, expect, type Locator } from "@playwright/test";
-import { catalogue } from "../../src/showcase/catalogue";
+import { readFileSync } from "node:fs";
+const { catalogue } = JSON.parse(readFileSync(new URL("../../src/showcase/catalogue.json", import.meta.url), "utf8")) as { catalogue: { id: string; name: string; family: string }[] };
 
 test("slider outlines follow keyboard focus and stay hidden after mouse release", async ({ page }) => {
   await page.goto("/#/components/slider");
