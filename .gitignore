@@ -4,7 +4,8 @@ dist/
 showcase-dist/
 test-results/
 playwright-report/
-.impeccable/review/
+.impeccable/*
+!.impeccable/design-full.mdreview/
 *.tgz
 *.log
 
@@ -15,7 +16,8 @@ playwright-report/
 .codex/
 .agents/
 .aws/
-.impeccable/
+.impeccable/*
+!.impeccable/design-full.md
 *.zip
 *.tar
 coverage/
