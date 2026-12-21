@@ -1,4 +1,3 @@
-import { selectSize } from "./helpers";
 import { readFileSync } from "node:fs";
 import type { ButtonMotionSettings } from "../../src/kit/provider";
 // Read the shared numeric defaults without importing browser-only color dependencies into Node.
