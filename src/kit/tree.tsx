@@ -45,7 +45,7 @@ function TreeBranchGroup({id, animated, children}: {id: string; animated: boolea
   const present = useIsPresent();
   const {dir}=useMaterialFluid();
   const offset=dir==='rtl'?16:-16;
-  const reveal=animated?motionTransition("dialog"):{duration:0};
+  const reveal=animated?motionTransition("state"):{duration:0};
   return <motion.div id={id} role="group" inert={!present} aria-hidden={!present || undefined} className="mf-tree-group" initial={animated ? { height: 0, opacity: 0, x:offset } : false} animate={{ height: "auto", opacity: 1, x:0 }} exit={{ height: 0, opacity: 0, x:offset }} transition={{...reveal,height:{duration:animated?.24:0,ease:[.2,0,0,1]},opacity:{duration:animated?.12:0}}}>{children}</motion.div>;
 }
 
@@ -117,8 +117,8 @@ export const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(rawProps
     next?.focus();
   };
   const renderItems = (itemsToRender: TreeItem[], depth = 0,windowIndex?:number): ReactNode[] => itemsToRender.map(item => {
-    const showIcon = iconMode === "all" || (iconMode === "parents" && depth === 0);
     const branch = !!item.children?.length;
+    const showIcon = iconMode === "all" || (iconMode === "parents" && branch);
     const isOpen = branch && open.includes(item.value);
     const isSelected = (!branch || selectBranches) && selected === item.value;
     const common = {
@@ -141,7 +141,7 @@ export const Tree = forwardRef<HTMLDivElement, TreeProps>(function Tree(rawProps
         if (!branch || selectBranches) setSelected(item.value);
       },
     };
-    const content = <>{isSelected && <motion.span className="mf-tree-selection" aria-hidden="true" layoutId={animated ? `${treeId}-selection` : undefined} transition={animated ? selectionTransition : { duration: 0 }} />}{branch && <span className="mf-tree-chevron" aria-hidden="true"><motion.span animate={{ rotate: isOpen ? 90 : (dir === "rtl" ? 180 : 0) }} transition={animated ? motionTransition("resize") : { duration: 0 }}><AnimatedIcon name="chevron-right" size={18} /></motion.span></span>}{showIcon && item.icon && <span className="mf-tree-icon" aria-hidden="true">{item.icon}</span>}<span className="mf-tree-label">{item.label}</span>{branch && <span className="mf-tree-count" aria-hidden="true">{item.children!.length.toLocaleString(locale)}</span>}</>;
+    const content = <>{isSelected && <motion.span className="mf-tree-selection" aria-hidden="true" layoutId={animated ? `${treeId}-selection` : undefined} transition={animated ? selectionTransition : { duration: 0 }} />}{branch && <span className="mf-tree-chevron" aria-hidden="true"><motion.span animate={{ rotate: isOpen ? 90 : (dir === "rtl" ? 180 : 0) }} transition={animated ? motionTransition("spatial") : { duration: 0 }}><AnimatedIcon name="chevron-right" size={18} /></motion.span></span>}{showIcon && item.icon && <span className="mf-tree-icon" aria-hidden="true">{item.icon}</span>}<span className="mf-tree-label">{item.label}</span>{branch && <span className="mf-tree-count" aria-hidden="true">{item.children!.length.toLocaleString(locale)}</span>}</>;
     return <div className="mf-tree-node" key={item.value} data-mf-window-index={virtualized?windowIndex:undefined} style={virtualized?{...windowing.rowStyle(windowIndex!),paddingInlineStart:depth*20}:undefined}>
       {item.href && !branch ? <a {...common} href={item.disabled ? undefined : item.href}>{content}</a> : <button {...common} type="button" disabled={item.disabled}>{content}</button>}
       {branch && !virtualized && <AnimatePresence initial={false}>{isOpen && <TreeBranchGroup id={`${treeId}-${encodeURIComponent(item.value)}`} animated={animated}>{renderItems(item.children!, depth + 1)}</TreeBranchGroup>}</AnimatePresence>}

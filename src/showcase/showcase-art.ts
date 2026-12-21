@@ -1,0 +1,1 @@
+export const projectImage = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><rect width="320" height="180" fill="#19273f"/><circle cx="238" cy="61" r="44" fill="#f3cb78"/><path d="M0 180 110 58 206 180M110 180 200 91 320 180" fill="#7ea69f"/></svg>');

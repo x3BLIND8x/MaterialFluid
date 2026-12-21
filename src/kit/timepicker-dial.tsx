@@ -6,7 +6,7 @@ import { TimePickerModel, roundTimeStep, type TimePickerUnit } from "./timepicke
 import { cx } from "./utils";
 import "./timepicker.css";
 
-const curve = boundedMotionCurve("resize");
+const curve = boundedMotionCurve("spatial");
 /** Clock behavior from floor/material (MIT), rendered with owner roles and finite curves. */
 export function TimePickerDial({ model, unit, onAdvance, instant = false }: { model: TimePickerModel; unit: TimePickerUnit; onAdvance: () => void; instant?: boolean }) {
   useSyncExternalStore(model.subscribe, model.getVersion, model.getVersion);
@@ -59,10 +59,10 @@ export function TimePickerDial({ model, unit, onAdvance, instant = false }: { mo
     </button>;
   });
   return <div ref={face} className="mf-time-dial" role="listbox" aria-label={fa ? unit === "hour" ? "ساعت" : unit === "minute" ? "دقیقه" : "ثانیه" : unit === "hour" ? "Hour" : unit === "minute" ? "Minute" : "Second"} data-dragging={dragging || undefined} data-motion={animated || undefined} data-direction={back ? "back" : "forward"}
-    style={{ "--mf-time-motion-duration":`${curve.duration}ms`, "--mf-time-motion-ease":curve.easing } as CSSProperties}
+    style={{ "--mf-time-motion-duration":`${curve.duration}ms`, "--mf-time-motion-ease":"cubic-bezier(0.2, 0, 0, 1)" } as CSSProperties}
     onPointerDown={event => { if (event.button !== 0 || model.isDisabled() || model.config.readOnly) return; clearTimeout(advance.current); pointer.current = { x:event.clientX,y:event.clientY }; event.currentTarget.setPointerCapture(event.pointerId); model.beginGesture(); choose(pointerValue(event),false); }}
     onPointerMove={event => { if (!pointer.current) return; if (Math.hypot(event.clientX-pointer.current.x,event.clientY-pointer.current.y)>4) setDragging(true); choose(pointerValue(event),false); }}
-    onPointerUp={event => { if (!pointer.current) return; const picked = choose(pointerValue(event),false); pointer.current=null; setDragging(false); model.endGesture(); if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId); if (picked && unit === "hour") advance.current=setTimeout(onAdvance,animated ? curve.duration : 0); }}
+    onPointerUp={event => { if (!pointer.current) return; const picked = choose(pointerValue(event),false); pointer.current=null; setDragging(false); model.endGesture(); if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId); if (picked && (unit === "hour" || unit === "minute" && model.config.showSeconds)) advance.current=setTimeout(onAdvance,animated ? curve.duration : 0); }}
     onPointerCancel={() => { pointer.current=null; setDragging(false); model.endGesture(); }}
     onKeyDown={event => {
       const option=(event.target as HTMLElement).closest<HTMLElement>("[data-value]"), index=values.indexOf(Number(option?.dataset.value)); if (index<0) return;

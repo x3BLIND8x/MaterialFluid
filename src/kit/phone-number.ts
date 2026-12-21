@@ -47,3 +47,10 @@ export function verifyNationalPhone(value: string, country: CountryCode): "TOO_S
   const parsed = parsePhoneNumberFromString(international);
   return !lengthError && parsed?.country === country && parsed.isValid() ? undefined : "INVALID";
 }
+
+/** Format an ordinary phone field while preserving an entered international prefix. */
+export function formatPhone(value: unknown, country: CountryCode) {
+  const text = latinDigits(String(value ?? ""));
+  const normalized = (text.trimStart().startsWith("+") ? "+" : "") + text.replace(/\D/g, "");
+  return normalized ? new AsYouType(country).input(normalized) : "";
+}

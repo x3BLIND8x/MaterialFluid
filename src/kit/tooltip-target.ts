@@ -34,14 +34,14 @@ export class TooltipTarget {
  getAnchor(){return this.anchor;}
  menuOpen(){return !!(this.requested?.matches('[aria-expanded="true"]')||this.requested?.querySelector('[aria-expanded="true"]')||this.anchor?.matches('[aria-expanded="true"]'));}
  canShow(){return !this.dead&&!!this.requested?.isConnected&&!!this.anchor?.isConnected&&!this.menuOpen();}
- private hideIfInactive=()=>{const triggers=this.triggers();if(!(triggers.showOnHover&&this.hovered)&&!(triggers.showOnFocus&&this.focused)&&!this.surfaceHovered&&!this.surfaceFocused)this.state.hide();};
+ private hideIfInactive=()=>{const triggers=this.triggers();if(this.pressed&&this.anchor?.getAttribute('role')==='slider')return;if(!(triggers.showOnHover&&this.hovered)&&!(triggers.showOnFocus&&this.focused)&&!this.surfaceHovered&&!this.surfaceFocused)this.state.hide();};
  private enter=()=>{this.hovered=true;if(this.triggers().showOnHover)this.state.show();};
  private leave=()=>{this.hovered=false;if(this.triggers().showOnHover)this.hideIfInactive();};
  private focus=()=>{this.focused=true;if(this.triggers().showOnFocus&&!this.pressed)this.state.show();};
  private blur=(event:FocusEvent)=>{this.focused=false;if(this.surface.contains(event.relatedTarget as Node))return;if(this.triggers().showOnFocus)this.hideIfInactive();};
- private press=()=>{this.pressed=true;this.state.hide(true);};
- private release=()=>{this.pressed=false;};
- private click=()=>{this.state.hide(true);};
+ private press=()=>{this.pressed=true;if(this.anchor?.getAttribute('role')==='slider')this.state.show(true);else this.state.hide(true);};
+ private release=()=>{const slider=this.pressed&&this.anchor?.getAttribute('role')==='slider';this.pressed=false;if(slider)this.state.hide(true);};
+ private click=()=>{if(this.anchor?.getAttribute('role')!=='slider')this.state.hide(true);};
  private key=(event:KeyboardEvent)=>{if(event.key==='Tab'&&!event.shiftKey&&this.triggers().interactive&&this.state.isVisible()){const button=this.surface.querySelector<HTMLButtonElement>('button');if(button){event.preventDefault();button.focus();return;}}if(event.key==='Enter'||event.key===' ')this.state.hide(true);};
  private escape=(event:KeyboardEvent)=>{if(event.key==='Escape'&&this.state.isVisible()){event.preventDefault();event.stopPropagation();if(this.surface.contains(this.document.activeElement))this.anchor?.focus({preventScroll:true});this.state.hide(true);}};
  private focusSurface=()=>{this.surfaceFocused=true;this.state.enterSurface();};

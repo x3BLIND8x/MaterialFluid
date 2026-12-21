@@ -3,7 +3,7 @@ import { animate, useMotionValue } from "motion/react";
 import { motionTransition, type MotionPurpose } from "./bounded-motion";
 
 /** A retargetable value with the same finite timeline as layout transitions. */
-export function useCurveValue(initial: number, purpose: MotionPurpose = "resize") {
+export function useCurveValue(initial: number, purpose: MotionPurpose = "state") {
   const value = useMotionValue(initial);
   const active = useRef<ReturnType<typeof animate> | null>(null);
   const setTarget = useCallback((next: number) => {

@@ -1,4 +1,4 @@
-import {MotionPreviewContext} from './internal-motion';import {motionEngine} from './motion-engine';import {motion} from 'motion/react';import {useAppearanceProps,type AppearanceProps} from './appearance';import {forwardRef,useRef,useContext,useInsertionEffect,type ReactNode,type HTMLAttributes} from 'react';import * as DialogPrimitive from '@radix-ui/react-dialog';import {useMaterialFluid} from './provider';import {cx,setRef} from './utils';import {IconButton} from './controls';import {AnimatedIcon} from './icons';import {Portal} from './portal';
+import {motionTransition} from './bounded-motion';import {MotionPreviewContext} from './internal-motion';import {motionEngine} from './motion-engine';import {motion} from 'motion/react';import {useAppearanceProps,type AppearanceProps} from './appearance';import {forwardRef,useRef,useContext,useInsertionEffect,type ReactNode,type HTMLAttributes} from 'react';import * as DialogPrimitive from '@radix-ui/react-dialog';import {useMaterialFluid} from './provider';import {cx,setRef} from './utils';import {IconButton} from './controls';import {AnimatedIcon} from './icons';import {Portal} from './portal';
 export interface LegacyDialogProps
   extends Omit<HTMLAttributes<HTMLDivElement>, "title">, AppearanceProps {
   trigger?: ReactNode;
@@ -12,6 +12,7 @@ export interface LegacyDialogProps
   motionScale?: boolean;
   /** Slide edge surfaces upward from below the viewport. */
   motionFromBottom?: boolean;
+  onCloseAutoFocus?: DialogPrimitive.DialogContentProps["onCloseAutoFocus"];
 }
 export const LegacyDialog = forwardRef<HTMLDivElement, LegacyDialogProps>(
   function Dialog(rawProps, ref) {
@@ -27,6 +28,7 @@ export const LegacyDialog = forwardRef<HTMLDivElement, LegacyDialogProps>(
       dragHandle,
       motionScale = true,
       motionFromBottom = false,
+      onCloseAutoFocus,
       children,
       className,
       ...props
@@ -61,7 +63,8 @@ export const LegacyDialog = forwardRef<HTMLDivElement, LegacyDialogProps>(
               if (first) { event.preventDefault(); first.focus({ preventScroll: true }); }
             }}
             onCloseAutoFocus={event => {
-              if (!trigger && opener.current?.isConnected) {
+              onCloseAutoFocus?.(event);
+              if (!event.defaultPrevented && !trigger && opener.current?.isConnected) {
                 event.preventDefault();
                 opener.current.focus({ preventScroll: true });
               }
@@ -87,7 +90,7 @@ export const LegacyDialog = forwardRef<HTMLDivElement, LegacyDialogProps>(
             className={cx("mf-dialog mf-motion-surface", !motionScale && "mf-motion-no-scale", className)}
             asChild
           >
-            <motion.div {...motionEngine.dialog(mode === "expressive" && !reducedMotion, motionSettings, motionScale, motionFromBottom && typeof window !== "undefined" ? window.innerHeight : 0)}>
+            <motion.div {...motionEngine.dialog(mode === "expressive" && !reducedMotion, motionSettings, motionScale, motionFromBottom && typeof window !== "undefined" ? window.innerHeight : 0)} transition={mode === "expressive" && !reducedMotion ? motionTransition("state") : {duration:0}}>
             {dragHandle}
             <div className="mf-dialog-heading">
               <DialogPrimitive.Title>{title}</DialogPrimitive.Title>

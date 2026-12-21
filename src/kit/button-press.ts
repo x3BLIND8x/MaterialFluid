@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, type RefObject } from "react";
 import { boundedMotionCurve, motionTransition } from "./bounded-motion";
 import { animate, useMotionValue, type MotionValue } from "motion/react";
 
-const pressPeak = Math.max(1, ...boundedMotionCurve("press").points.map(([, value]) => value));
+const pressPeak = Math.max(1, ...boundedMotionCurve("feedback").points.map(([, value]) => value));
 
 function constrainedPressScale(requested: number, element?: HTMLElement | null) {
   const depth = Math.max(0, Math.min(1, 1 - requested));
@@ -63,7 +63,7 @@ export function useButtonPressAnimation(
       animation.current = animate(scale, [from, 1, depth], { duration: .08, times: [0, .25, 1], ease: "easeOut" });
     } else {
       animation.current = animate(scale, depth,
-        motionTransition("press"));
+        motionTransition("feedback"));
     }
   }, [scale, element, targetScale]);
 
@@ -79,7 +79,7 @@ export function useButtonPressAnimation(
       if (sequence.current !== current) return;
       animation.current?.stop();
       animation.current = animate(scale, 1,
-        motionTransition("press"));
+        motionTransition("feedback"));
       releaseTimer.current = null;
     };
     if (elapsed < QUICK_PRESS_THRESHOLD_MS) {

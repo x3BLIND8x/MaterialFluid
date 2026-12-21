@@ -40,20 +40,20 @@ export interface SplitButtonHandle extends HTMLButtonElement {
   off(event:SplitButtonEventType,handler:(event:SplitButtonEvent)=>void):SplitButtonHandle;
   destroy():void;
 }
-interface PartProps extends ButtonProps { end?:boolean; expanded?:boolean; inner:number; activeInner:number; }
-const Part=forwardRef<HTMLButtonElement,PartProps>(function Part({end=false,expanded=false,inner,activeInner,onPointerEnter,onPointerLeave,onFocus,onBlur,...props},ref){
-  const [hover,setHover]=useState(false),[focus,setFocus]=useState(false);
+interface PartProps extends ButtonProps { end?:boolean; expanded?:boolean; inner:number; }
+const Part=forwardRef<HTMLButtonElement,PartProps>(function Part({end=false,expanded=false,inner,onPointerEnter,onPointerLeave,...props},ref){
+  const [hover,setHover]=useState(false);
   const {motion:mode,reducedMotion}=useMaterialFluid();
-  const corner=useCurveValue(inner);
-  useLayoutEffect(()=>{const goal=hover||focus?activeInner:inner;if(mode!=="expressive"||reducedMotion)corner.jump(goal);else if(corner.get()!==goal)corner.setTarget(goal);},[hover,focus,inner,activeInner,corner,mode,reducedMotion]);
-  return <ButtonCompositionContext.Provider value={{size:false,color:true,press:true,ripple:true,corners:end&&expanded?undefined:{first:!end,last:end,vertical:false,inner:corner}}}>
-    <Button {...props} ref={ref} onPointerEnter={event=>{setHover(true);onPointerEnter?.(event);}} onPointerLeave={event=>{setHover(false);onPointerLeave?.(event);}} onFocus={event=>{setFocus(true);onFocus?.(event);}} onBlur={event=>{setFocus(false);onBlur?.(event);}}/>
+  const rounded=useCurveValue(0);
+  useLayoutEffect(()=>{const goal=hover&&!props.disabled&&!props.loading?0.5:0;if(mode!=="expressive"||reducedMotion)rounded.jump(goal);else rounded.setTarget(goal);},[hover,props.disabled,props.loading,rounded,mode,reducedMotion]);
+  return <ButtonCompositionContext.Provider value={{size:false,color:true,press:true,ripple:true,corners:end&&expanded?undefined:{first:!end,last:end,vertical:false,inner,rounded}}}>
+    <Button {...props} ref={ref} onPointerEnter={event=>{if(event.pointerType!=='touch'&&event.buttons===0)setHover(true);onPointerEnter?.(event);}} onPointerLeave={event=>{if(event.pointerType!=='touch')setHover(false);onPointerLeave?.(event);}}/>
   </ButtonCompositionContext.Provider>;
 });
 export const SplitButton=forwardRef<HTMLButtonElement|SplitButtonHandle,SplitButtonProps>(function SplitButton(rawProps,ref){
-  const defaults=useComponentAppearance(),{motion:mode,reducedMotion,locale,dir}=useMaterialFluid();
+  const defaults=useComponentAppearance(),{motion:mode,reducedMotion,locale,dir:providerDir}=useMaterialFluid();
   const [overrides,setOverrides]=useState<Partial<SplitButtonProps>>({});
-  const {label,text,children,menuLabel,trailingLabel,groupLabel,items:providedItems,layer,autoFlip,expanded:controlled,defaultExpanded=false,onExpandedChange,onExpand,onCollapse,onOpen,onClose,onChange,onSelect,on,disabled=false,variant=defaults.variant??"filled",size:requestedSize=defaults.size??"sm",className,onClick,icon,...props}={...rawProps,...overrides};
+  const {label,text,children,menuLabel,trailingLabel,groupLabel,items:providedItems,layer,autoFlip,menuAppearance,expanded:controlled,defaultExpanded=false,onExpandedChange,onExpand,onCollapse,onOpen,onClose,onChange,onSelect,on,disabled=false,variant=defaults.variant??"filled",size:requestedSize=defaults.size??"md",className,onClick,icon,dir=providerDir,...props}={...rawProps,...overrides};
   const content=splitChildren(children),declarations=content.filter(child=>isValidElement(child)&&child.type===SplitButtonItem),leadingContent=content.filter(child=>!isValidElement(child)||child.type!==SplitButtonItem);
   const declared=(child:ReactNode,index:number):SplitButtonItem=>{
     const {value,id,children,...item}=(child as React.ReactElement<SplitButtonItemProps>).props;
@@ -95,18 +95,18 @@ export const SplitButton=forwardRef<HTMLButtonElement|SplitButtonHandle,SplitBut
       destroy:()=>{dead.current=true;change(false);listeners.current.clear();setDestroyed(true);},
     });
   });
-  const rotate=useCurveValue(current.current?180:0,"popup"),offset=useCurveValue(0,"popup");
+  const rotate=useCurveValue(current.current?180:0,"spatial"),offset=useCurveValue(0,"spatial");
   useLayoutEffect(()=>{const angle=current.current?180:0,x=current.current?0:({xs:1,sm:1,md:2,lg:2,xl:3})[size]*(dir==="rtl"?1:-1);if(mode!=="expressive"||reducedMotion){rotate.jump(angle);offset.jump(x);}else{rotate.setTarget(angle);offset.setTarget(x);}},[expanded,disabled,size,dir,mode,reducedMotion,rotate,offset]);
-  const inner=({xs:4,sm:4,md:8,lg:12,xl:16})[size],activeInner=({xs:8,sm:10,md:12,lg:18,xl:20})[size];
+  const inner=({xs:4,sm:8,md:8,lg:16,xl:20})[size];
   const menuItems=(entries:SplitButtonItem[]):MenuItem[]=>entries.map(item=>({...item,label:item.label??item.text??item.id,items:item.items?menuItems(item.items):undefined,onSelect:event=>{original.current=event??null;item.onSelect?.(event);emit("select",{item,value:item.id});}}));
-  const trigger=<Part ref={trailing} end expanded={current.current} inner={inner} activeInner={activeInner} type="button" className="mf-split-button-trailing" size={size} variant={variant} disabled={disabled} aria-label={trailingName} aria-haspopup={hasMenu||items.length?"menu":"true"} aria-expanded={current.current}
+  const trigger=<Part ref={trailing} dir={dir} end expanded={current.current} inner={inner} color={!props.toggle ? props.color : undefined} type="button" className="mf-split-button-trailing" size={size} variant={variant} disabled={disabled} aria-label={trailingName} aria-haspopup={hasMenu||items.length?"menu":"true"} aria-expanded={current.current}
     onPointerDownCapture={event=>{original.current=event.nativeEvent;}} onKeyDownCapture={event=>{original.current=event.nativeEvent;}}
     onClick={hasMenu||items.length?undefined:event=>{original.current=event.nativeEvent;change(!current.current);}}>
     <motion.span className="mf-split-button-chevron" style={{rotate,x:offset}} aria-hidden="true"><AnimatedIcon name="chevron-down"/></motion.span>
   </Part>;
   if(destroyed)return null;
-  return <div ref={root} role="group" aria-label={groupLabel||(typeof caption==="string"&&caption?caption:trailingName)} aria-disabled={disabled||undefined} data-expanded={current.current||undefined} className={cx("mf-split-button",`mf-scale--${size}`,className)}>
-    <Part {...props} ref={leading} className="mf-split-button-leading" size={size} variant={variant} disabled={disabled} inner={inner} activeInner={activeInner} icon={icon} ariaLabel={props.ariaLabel||(caption==null||caption===""?(locale==="fa"?"اقدام اصلی":"Primary action"):undefined)} onClick={event=>{original.current=event.nativeEvent;onClick?.(event);if(!event.defaultPrevented)emit("click");}}><span className="mf-split-button-label">{caption}</span></Part>
-    {hasMenu||items.length?<Menu autoFlip={autoFlip} label={trailingName} open={current.current} onOpenChange={change} size={size==="xs"?"sm":size==="xl"?"lg":size} layer={layer} align="end" sideOffset={4} trigger={trigger} items={menuItems(items)}/>:trigger}
+  return <div ref={root} role="group" dir={dir} aria-label={groupLabel||(typeof caption==="string"&&caption?caption:trailingName)} aria-disabled={disabled||undefined} data-expanded={current.current||undefined} className={cx("mf-split-button",`mf-scale--${size}`,className)}>
+    <Part {...props} ref={leading} dir={dir} className="mf-split-button-leading" size={size} variant={variant} disabled={disabled} inner={inner} icon={icon} ariaLabel={props.ariaLabel||(caption==null||caption===""?(locale==="fa"?"اقدام اصلی":"Primary action"):undefined)} onClick={event=>{original.current=event.nativeEvent;onClick?.(event);if(!event.defaultPrevented)emit("click");}}>{caption==null||caption===""?undefined:<span className="mf-split-button-label">{caption}</span>}</Part>
+    {hasMenu||items.length?<Menu autoFlip={autoFlip} menuAppearance={menuAppearance} dir={dir==='rtl'||dir==='ltr'?dir:providerDir} label={trailingName} open={current.current} onOpenChange={change} layer={layer} align="end" sideOffset={4} trigger={trigger} items={menuItems(items)}/>:trigger}
   </div>;
 });

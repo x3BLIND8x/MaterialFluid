@@ -16,11 +16,10 @@ test('Web bar keeps live selection, dynamic declarations and quiet setters',asyn
   await expect.poll(()=>bar.locator('.mf-rail-icon').first().evaluate(node=>getComputedStyle(node).position)).toBe('relative');
   await bar.evaluate(node=>{(node as HTMLElement).style.width='320px';});
   await expect.poll(()=>bar.locator('.mf-rail-icon').first().evaluate(node=>getComputedStyle(node).position)).toBe('absolute');
-  const centered=await bar.locator('.mf-rail-item').first().evaluate(node=>{
-    const item=node.getBoundingClientRect(),icon=node.querySelector('.mf-rail-icon')!.getBoundingClientRect(),pill=node.querySelector('.mf-rail-indicator')!.getBoundingClientRect();
+  await expect.poll(()=>bar.locator('.mf-rail-item').first().evaluate(node=>{
+    const item=node.getBoundingClientRect(),icon=node.querySelector('.mf-rail-icon')!.getBoundingClientRect(),pill=node.closest('.mf-navigation-bar-items')!.querySelector('.mf-navigation-bar-selection')!.getBoundingClientRect();
     return {icon:Math.abs(icon.x+icon.width/2-item.x-item.width/2),pill:Math.abs(pill.x+pill.width/2-item.x-item.width/2)};
-  });
-  expect(centered.icon).toBeLessThan(1);expect(centered.pill).toBeLessThan(1);
+  })).toEqual({icon:expect.closeTo(0,0),pill:expect.closeTo(0,0)});
   await expect(bar.getByRole('button',{name:'Home',exact:true})).toHaveAttribute('aria-current','page');
   await bar.getByRole('button',{name:'Mail',exact:true}).click();
   await bar.evaluate(async(node:MaterialFluidNavigationBarElement)=>{node.defaultValue='home';node.setBadge('mail',true,'Unread');await node.updateComplete;});

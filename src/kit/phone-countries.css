@@ -1,7 +1,53 @@
 .mf-country-flag { display:block; width:24px; height:16px; flex:none; border-radius:3px; }
-.mf-root .mf-phone-country { display:flex; align-items:center; gap:4px; flex:0 0 100px; width:100px; min-width:0; align-self:center; }
-.mf-root .mf-phone-country .mf-phone-country-flag { min-width:28px; width:28px; min-height:32px; height:32px; padding:2px; border:0; outline:0; box-shadow:none; background:transparent; }
+.mf-root .mf-phone-country { display:flex; align-items:center; gap:4px; flex:0 0 56px; width:56px; min-width:0; align-self:center; }
+.mf-root .mf-phone-country .mf-phone-country-flag { min-width:100%; width:100%; min-height:56px; height:56px; padding:0; border:0; outline:0; box-shadow:none; background:var(--mf-surface-container-high); }
 .mf-root .mf-phone-country .mf-phone-country-input { flex:1; width:0; min-width:0; height:32px; padding:0; border:0; outline:0; box-shadow:none; background:transparent; color:inherit; font:inherit; font-variation-settings: inherit; }
-.mf-root .mf-phone-country .mf-country-flag { width:24px; height:16px; }
+.mf-root .mf-phone-country .mf-country-flag { width:32px; height:22px; }
 .mf-root .mf-menu .mf-phone-country-options { max-block-size:min(310px, calc(var(--radix-popper-available-height, 100dvh) - 12px)); overflow-y:auto; scrollbar-gutter:auto; }
 .mf-root .mf-phone-country-menu .mf-menu-body { overflow:hidden; }
+
+.mf-root .mf-phone-field-layout { display:flex; align-items:flex-start; gap:8px; min-width:0; width:100%; }
+.mf-root .mf-phone-field-layout > .mf-field { flex:1 1 0; min-width:0; }
+.mf-root .mf-phone-field-layout > .mf-phone-country { flex:0 0 56px; justify-content:center; box-sizing:border-box; min-height:56px; padding:0; color:var(--mf-on-surface); }
+
+
+.mf-root .mf-phone-country-search { padding:8px 12px; }
+.mf-root .mf-phone-country-search .mf-phone-country-input { box-sizing:border-box; width:100%; min-width:0; height:40px; padding:0 12px; border:0; border-radius:12px; outline:0; background:var(--mf-surface-container-high); color:inherit; font:inherit; }
+
+.mf-root .mf-phone-country .mf-phone-country-flag:hover:not(:disabled) { background:color-mix(in srgb, var(--mf-surface-container-high) 92%, var(--mf-on-surface)); }
+.mf-root .mf-phone-country-search .mf-search { width:100%; }
+
+.mf-root .mf-phone-country .mf-phone-country-flag:focus-visible { outline:2px solid var(--mf-primary-plain-ink); outline-offset:2px; }
+.mf-root .mf-phone-country .mf-phone-country-flag svg.mf-country-flag { width:32px !important; height:22px !important; }
+
+.mf-root .mf-phone-country[data-appearance="surface"] .mf-phone-country-flag { background:var(--mf-surface); }
+.mf-root .mf-phone-country[data-appearance="outlined"] .mf-phone-country-flag { background:transparent; border:1px solid var(--mf-outline-stroke); }
+.mf-root .mf-phone-country[data-appearance="surface"] .mf-phone-country-flag:hover:not(:disabled) { background:color-mix(in srgb, var(--mf-surface) 92%, var(--mf-on-surface)); }
+.mf-root .mf-phone-country[data-appearance="outlined"] .mf-phone-country-flag:hover:not(:disabled) { background:color-mix(in srgb, transparent 92%, var(--mf-on-surface)); }
+.mf-root .mf-phone-field-layout:has(> .mf-field:not(.mf-text-field-floating):not(.mf-label--none)) > .mf-phone-country { align-self:flex-start; margin-block-start:calc(var(--mf-type-body-small-size, .75rem) * var(--mf-type-body-small-line-height, 1.333333) + 12px); }
+.mf-root .mf-phone-field-layout > .mf-phone-country { align-self:flex-start; }
+.mf-root .mf-phone-field-layout > .mf-field > .mf-field-label { text-align:left; }
+.mf-root .mf-phone-field-layout > .mf-field.mf-text-field-floating > .mf-field-label { inset-inline-start:12px; }
+.mf-root .mf-phone-field-layout:has(> .mf-phone-country) > .mf-field:not(.mf-text-field-floating) > .mf-field-label { margin-inline-start:-64px; }
+.mf-root .mf-phone-field-layout:has(> .mf-phone-country) > .mf-field.mf-text-field-floating > .mf-field-label { inset-inline-start:-52px; }
+.mf-root .mf-phone-field-layout:has(> .mf-phone-country) { gap:2px; }
+.mf-root .mf-phone-field-layout:has(> .mf-phone-country) .mf-phone-country-flag { border-start-end-radius:6px !important; border-end-end-radius:6px !important; }
+.mf-root .mf-phone-field-layout:has(> .mf-phone-country) > .mf-field > .mf-input-wrap { border-start-start-radius:6px; border-end-start-radius:6px; }
+.mf-root .mf-phone-field-layout:has(> .mf-phone-country) > .mf-field.mf-text-field-floating:not(.mf-field-separated-pills) > .mf-field-label { inset-inline-start:12px; }
+.mf-root .mf-phone-field-layout:has(> .mf-phone-country) > .mf-field.mf-field-separated-pills > .mf-field-label { inset-inline-start:-58px; }
+.mf-root .mf-phone-field-layout:has(> .mf-phone-country) > .mf-field:not(.mf-text-field-floating) > .mf-field-label { margin-inline-start:-58px; }
+.mf-root .mf-phone-field-layout:has(> .mf-phone-country) > .mf-field.mf-field-separated-pills:not(:focus-within):not(:has(input:not(:placeholder-shown))) > .mf-field-label { inset-inline-start:12px; }
+.mf-root .mf-phone-field-layout:has(> .mf-phone-country) > .mf-field.mf-field-separated-pills:is(:focus-within,:has(input:not(:placeholder-shown))) > .mf-field-label { inset-inline-start:-32px; }
+.mf-country-flag { width:24px; height:24px; border-radius:8px; }
+.mf-root .mf-phone-country .mf-phone-country-flag svg.mf-country-flag { width:32px !important; height:32px !important; border-radius:10px; }
+
+.mf-root .mf-phone-country .mf-phone-country-flag svg.mf-country-flag { border-radius:50%; }
+.mf-root .mf-phone-country-options .mf-country-flag { width:24px; height:16px; border-radius:3px; }
+.mf-root .mf-phone-country-options .mf-country-flag { border-radius:6px; }
+.mf-root .mf-phone-field-layout .mf-input-wrap > [data-field-trailing-icon] { flex:none; align-self:center; }
+.mf-root .mf-phone-field-layout .mf-text-field-floating:not(:focus-within):not(:has(input:not(:placeholder-shown))) > .mf-field-label { max-inline-size:calc(100% - 64px); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.mf-root .mf-phone-field-layout .mf-field-label { z-index:1; }
+.mf-root .mf-phone-field-layout [data-field-trailing-icon] { position:relative; z-index:2; }
+.mf-root .mf-phone-field-layout .mf-text-field-leading:not(:focus-within):not(:has(input:not(:placeholder-shown))) > .mf-field-label { inset-inline-start:calc(var(--mf-field-inset, 12px) + var(--mf-field-icon-size, 24px) + 10px) !important; }
+
+.mf-root .mf-phone-field-layout:has(> .mf-phone-country) > .mf-field.mf-field-separated-pills > .mf-field-footer > [data-field-error] { margin-inline-start:calc(var(--mf-notch-inset, 24px) - 58px); }

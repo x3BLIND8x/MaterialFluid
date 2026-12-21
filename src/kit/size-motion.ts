@@ -190,7 +190,7 @@ export function useSizeMotion(
       }
       if (!targets.length) return;
       // Sample once, then let native animations share the same spring timeline.
-      const curve = boundedMotionCurve("resize");
+      const curve = boundedMotionCurve("spatial");
       const samples = curve.points.map(([, value]) => value);
       const duration = curve.duration;
       for (const { element, metrics } of targets) {

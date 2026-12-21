@@ -2,9 +2,9 @@ import {test,expect} from '@playwright/test';
 import type {NavigationBarHandle} from '../../src/kit/navigation-bar';
 test('Navigation Bar selection and focus are independent',async({page})=>{
   await page.goto('/#/components/navigation-bar');
-  const preview=page.locator('.demo-primary');
+  const preview=page.locator('.stage');
   await expect(preview.locator('nav')).toBeVisible();
-  const items=preview.locator('[data-id]');await expect(items).toHaveCount(3);
+  const items=preview.locator('[data-id]');await expect(items).toHaveCount(2);
   await items.first().focus();await page.keyboard.press('ArrowRight');await expect(items.nth(1)).toBeFocused();
   await page.keyboard.press('Enter');await expect(items.nth(1)).toHaveAttribute('aria-current','page');
 });

@@ -42,7 +42,7 @@ export function drawerClass(part:string){
   const destination:Record<string,string>={item:'item','active-indicator':'indicator','item-icon':'icon','item-label':'label','item-badge':'badge'};
   return destination[suffix]?`mf-rail-${destination[suffix]}`:`mf-navigation-drawer-${suffix}`;
 }
-const slide=boundedMotionCurve('dialog'),resize=boundedMotionCurve('resize');
+const slide=boundedMotionCurve('spatial'),resize=boundedMotionCurve('spatial');
 export const NavigationDrawer=forwardRef<HTMLElement|NavigationDrawerHandle,NavigationDrawerProps>(function NavigationDrawer(rawProps,forwardedRef){
   const {variant:inputVariant,...appearanceInput}=rawProps;
   const variant=inputVariant==='modal'?'modal':'standard';

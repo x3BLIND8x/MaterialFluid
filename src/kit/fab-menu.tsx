@@ -24,7 +24,7 @@ import { ButtonCompositionContext } from "./internal-motion";
 import { boundedMotionCurve } from "./bounded-motion";
 import { useCurveValue } from "./curve-value";
 import { cx } from "./utils";
-export type FABMenuColor = "primary" | "secondary" | "tertiary";
+export type FABMenuColor = "primary" | "secondary" | "tertiary" | "neutral";
 export type FABMenuPresentation = "auto" | "list" | "menu";
 export type FABMenuPlacement = "none" | "bottom-start" | "bottom-end";
 export type FABMenuItem = Omit<MenuItem, "label" | "icon"> & {
@@ -113,22 +113,17 @@ export interface FABMenuHandle {
   isDisabled(): boolean;
   destroy(): void;
 }
-const curve = boundedMotionCurve("popup");
+const curve = boundedMotionCurve("spatial");
 /** Nearest-first reveal and top-first exit on MaterialFluid's finite popup curve. */
 export function fabMenuStagger(
   count: number,
   opening: boolean,
   reduced = false,
 ) {
-  return Array.from({ length: count }, (_, index) => {
-    if (reduced || count < 2) return 0;
-    const progress = opening
-      ? Math.min(count - index, Math.max(count - 1, 1)) / count
-      : index / count;
-    for (let ms = 0; ms <= curve.duration; ms++)
-      if (curve.at(ms) >= progress) return ms;
-    return Math.ceil(curve.duration);
-  });
+  const interval = reduced ? 0 : Math.min(65, 325 / Math.max(1, count - 1));
+  return Array.from({ length: count }, (_, index) =>
+    Math.round(interval * (opening ? count - 1 - index : index)),
+  );
 }
 const flatten = (children: ReactNode): ReactNode[] =>
   Children.toArray(children).flatMap((child) =>
@@ -160,7 +155,7 @@ export const FABMenu = forwardRef<FABMenuHandle, FABMenuProps>(
       items: providedItems,
       children,
       color: askedColor = "primary",
-      size: askedSize = "default",
+      size: askedSize = "medium",
       presentation: askedPresentation = "auto",
       placement: askedPlacement = "none",
       disabled = false,
@@ -173,7 +168,7 @@ export const FABMenu = forwardRef<FABMenuHandle, FABMenuProps>(
       onSelect,
       on,
       menu,
-      autoFlip,layer='top',
+      autoFlip,layer='top',menuAppearance,
       variant: triggerVariant,
       className,
       ...props
@@ -192,8 +187,8 @@ export const FABMenu = forwardRef<FABMenuHandle, FABMenuProps>(
       "l",
     ].includes(askedSize)
       ? askedSize
-      : "default";
-    const color: FABMenuColor = askedColor === "tertiary" ? "secondary" : ["primary", "secondary"].includes(
+      : "medium";
+    const color: FABMenuColor = askedColor === "tertiary" ? "secondary" : ["primary", "secondary", "neutral"].includes(
       askedColor,
     )
       ? askedColor
@@ -273,8 +268,8 @@ export const FABMenu = forwardRef<FABMenuHandle, FABMenuProps>(
       api = useRef<FABMenuHandle>(null),
       lastEvent = useRef<Event | undefined>(undefined),
       pointerIntent = useRef(false);
-    const delays = useRef<number[]>([]);
-    delays.current = fabMenuStagger(items.length, expandedList, !expressive);
+    const listItems = items.filter(item => !item.kind || item.kind === "item");
+    const delays = fabMenuStagger(listItems.length, expandedList, !expressive);
     function emit<K extends keyof FABMenuEvents>(
       name: K,
       event?: FABMenuSelection,
@@ -542,7 +537,7 @@ export const FABMenu = forwardRef<FABMenuHandle, FABMenuProps>(
           fab.current = node;
         }}
         variant={triggerVariant ?? "filled"}
-        color={color === "secondary" ? "secondary-container" : "primary"}
+        color={color === "neutral" ? "neutral" : color === "secondary" ? "secondary-container" : "primary"}
         size={size}
         icon={(expandedList ? closeIcon : icon) || null}
         ariaLabel={
@@ -615,8 +610,9 @@ export const FABMenu = forwardRef<FABMenuHandle, FABMenuProps>(
           {
             ...props.style,
             "--mf-fab-menu-duration": `${expressive ? curve.duration : 0}ms`,
+            "--mf-fab-menu-fade": expressive ? "120ms" : "0ms",
             "--mf-fab-menu-curve": curve.easing,
-            "--mf-fab-menu-exit": `${expressive ? Math.max(0, ...delays.current) + curve.duration : 0}ms`,
+            "--mf-fab-menu-exit": `${expressive ? Math.max(0, ...delays) + curve.duration : 0}ms`,
           } as CSSProperties
         }
         onKeyDown={(event) => {
@@ -647,6 +643,7 @@ export const FABMenu = forwardRef<FABMenuHandle, FABMenuProps>(
               onOpenChange={(next) => change(next)}
               layer={layer}
               autoFlip={autoFlip}
+              menuAppearance={menuAppearance}
               side="top"
               align={placement === "bottom-start" ? "start" : "end"}
               sideOffset={4}
@@ -680,11 +677,9 @@ export const FABMenu = forwardRef<FABMenuHandle, FABMenuProps>(
           }}
         >
           <ButtonCompositionContext.Provider
-            value={{ size: false, press: true, color: true, ripple: true }}
+            value={{ size: false, press: true, color: true, ripple: true, radius: 28 }}
           >
-            {items
-              .filter((item) => !item.kind || item.kind === "item")
-              .map((item, index) => (
+            {listItems.map((item, index) => (
                 <Button
                   key={item.id}
                   role="menuitem"
@@ -694,7 +689,8 @@ export const FABMenu = forwardRef<FABMenuHandle, FABMenuProps>(
                   className="mf-fab-menu-item"
                   style={
                     {
-                      "--mf-fab-menu-delay": `${delays.current[index] ?? 0}ms`,
+                      "--mf-fab-menu-delay": `${delays[index]}ms`,
+                      "--mf-fab-menu-delay-below": `${delays[delays.length - 1 - index]}ms`,
                     } as CSSProperties
                   }
                   icon={item.icon || null}

@@ -16,22 +16,22 @@ test("optional Toggle Group retains its selection for a smooth fade, then remove
   const opacity = await alpha.evaluate(async element => { (element as HTMLElement).click(); await new Promise(resolve => setTimeout(resolve, 60)); const pill = element.closest(".mf-toggle-group")!.querySelector(".mf-toggle-group-selection"); return pill ? Number(getComputedStyle(pill).opacity) : -1; });
   expect(opacity).toBeGreaterThan(0); expect(opacity).toBeLessThan(1); await expect(alpha).toHaveAttribute("aria-pressed", "false"); await expect(group.locator(".mf-toggle-group-selection")).toHaveCount(0);
 });
-test("Toggle Group repeat activation returns to an enabled default for pointer and keyboard", async ({ page }) => {
+test("Required Toggle Group retains its selection on repeated pointer and keyboard activation", async ({ page }) => {
   const group = await mountToggle(page, { defaultValue: "a", required: true }), alpha = group.getByRole("button", { name: "Alpha", exact: true }), beta = group.getByRole("button", { name: "Beta", exact: true });
-  await expect(alpha).toHaveAttribute("aria-pressed", "true"); await beta.click(); await beta.click(); await expect(alpha).toHaveAttribute("aria-pressed", "true");
-  await beta.focus(); await beta.press("Space"); await expect(beta).toHaveAttribute("aria-pressed", "true"); await beta.press("Enter"); await expect(alpha).toHaveAttribute("aria-pressed", "true");
-  await alpha.click(); await expect(alpha).toHaveAttribute("aria-pressed", "true");
+  await expect(alpha).toHaveAttribute("aria-pressed", "true"); await beta.click(); await beta.click(); await expect(beta).toHaveAttribute("aria-pressed", "true");
+  await beta.focus(); await beta.press("Space"); await expect(beta).toHaveAttribute("aria-pressed", "true"); await beta.press("Enter"); await expect(beta).toHaveAttribute("aria-pressed", "true");
+  await beta.press("Home"); await expect(alpha).toHaveAttribute("aria-pressed", "true");
 });
 test("disabled defaults cannot be selected and reduced motion clears immediately", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" }); const group = await mountToggle(page, { defaultValue: "c" }), beta = group.getByRole("button", { name: "Beta", exact: true });
   await beta.click(); await beta.click(); await expect(group.locator('[aria-pressed="true"]')).toHaveCount(0); await expect(group.locator(".mf-toggle-group-selection")).toHaveCount(0);
 });
-test("Web Toggle Group exposes a separate default return value", async ({ page }) => {
+test("Web Toggle Group retains its required selection with a separate default value", async ({ page }) => {
   await page.goto("/#/components/toggle-group"); await page.evaluate(async () => {
     const { defineMaterialFluidToggleGroup } = await import(/* @vite-ignore */ String("/src/kit/elements.tsx")); defineMaterialFluidToggleGroup();
     const host = document.createElement("mf-toggle-group"); host.id = "web-return-fixture"; host.setAttribute("label", "Web fallback"); host.setAttribute("value", "b"); host.setAttribute("default-value", "a"); host.options = [{ value: "a", label: "Alpha" }, { value: "b", label: "Beta" }]; document.body.prepend(host); await host.updateComplete;
   });
-  const host = page.locator("#web-return-fixture"); await host.getByRole("button", { name: "Beta", exact: true }).click(); await expect(host.getByRole("button", { name: "Alpha", exact: true })).toHaveAttribute("aria-pressed", "true");
+  const host = page.locator("#web-return-fixture"); await host.getByRole("button", { name: "Beta", exact: true }).click(); await expect(host.getByRole("button", { name: "Beta", exact: true })).toHaveAttribute("aria-pressed", "true");
 });
 for (const preset of ["favorite"]) test(`IconButton ${preset} uses shared parameters and retains its preset on activation`, async ({ page }) => {
   await page.goto("/#/components/icon-button"); await page.locator(`#example-presets button[data-value="${preset}"]`).click();

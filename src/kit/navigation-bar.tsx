@@ -32,7 +32,7 @@ function declarations(children:ReactNode):NavigationBarItemConfig[]{return Child
   if(!isValidElement(child))return [];if(child.type===Fragment)return declarations((child.props as {children:ReactNode}).children);
   if(child.type!==NavigationBarItem)return [];const {value,label,children:text,...rest}=child.props as NavigationBarItemProps;return [{...rest,id:value,label:label??text}];
 });}
-const curve=boundedMotionCurve("resize");
+const curve=boundedMotionCurve("spatial");
 export const NavigationBar=forwardRef<HTMLElement|NavigationBarHandle,NavigationBarProps>(function NavigationBar(rawProps,ref){
   const {items:supplied,children,value,defaultValue,onValueChange:_valueChange,onChange:_change,onSelect:_select,onVisibilityChange:_visibility,on:_on,itemLayout="auto",hideOnScroll=false,label,ariaLabel,selectionId:_selectionId,className,...native}=useAppearanceProps(rawProps);
   const context=useMaterialFluid(),animated=context.motion==="expressive"&&!context.reducedMotion;

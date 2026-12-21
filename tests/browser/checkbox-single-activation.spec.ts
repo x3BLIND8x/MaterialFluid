@@ -26,6 +26,8 @@ test("checked glyph clicks toggle off once even when the owner commits before bu
     await expect(box).toHaveAttribute("aria-checked", "false");
     expect(await form.evaluate(node => new FormData(node as HTMLFormElement).get("choice"))).toBeNull();
     await form.locator(".mf-checkbox-label").click();
+    await expect(box).toHaveAttribute("aria-checked", "false");
+    await box.click();
     await expect(box).toHaveAttribute("aria-checked", "true");
     await box.click();
     await expect(box).toHaveAttribute("aria-checked", "false");

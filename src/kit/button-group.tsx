@@ -8,18 +8,36 @@ import { useMaterialFluid } from "./provider";
 import { useCurveValue } from "./curve-value";
 import { cx } from "./utils";
 
-function GroupShape({ active, connected, first, last, vertical, inner, children }: { active: boolean; connected: boolean; first: boolean; last: boolean; vertical: boolean; inner: number; children: ReactNode }) {
+type GroupActionProps = ButtonProps & {
+  connected: boolean;
+  first: boolean;
+  last: boolean;
+  vertical: boolean;
+  inner: number;
+};
+
+function GroupAction({ connected, first, last, vertical, inner, onPointerEnter, onPointerLeave, ...props }: GroupActionProps) {
   const { motion, reducedMotion } = useMaterialFluid();
-  const rounded = useCurveValue(active ? 1 : 0);
+  const [hovered, setHovered] = useState(false);
+  const rounding = props.selected ? 1 : connected && hovered && !props.disabled && !props.loading ? 0.5 : 0;
+  const rounded = useCurveValue(rounding);
   useLayoutEffect(() => {
-    if (motion === "expressive" && !reducedMotion) rounded.setTarget(active ? 1 : 0);
-    else rounded.jump(active ? 1 : 0);
-  }, [active, motion, reducedMotion, rounded]);
+    if (motion === "expressive" && !reducedMotion) rounded.setTarget(rounding);
+    else rounded.jump(rounding);
+  }, [rounding, motion, reducedMotion, rounded]);
   return <ButtonCompositionContext.Provider value={{ size:false,color:true,press:true,ripple:true,selection:true,
-    corners: connected ? { first,last,vertical,inner,rounded } : undefined }}>{children}</ButtonCompositionContext.Provider>;
+    corners: connected ? { first,last,vertical,inner,rounded } : undefined }}>
+    <Button {...props} onPointerEnter={event => {
+      if (connected && event.pointerType !== 'touch' && event.buttons === 0) setHovered(true);
+      onPointerEnter?.(event);
+    }} onPointerLeave={event => {
+      if (event.pointerType !== 'touch') setHovered(false);
+      onPointerLeave?.(event);
+    }}/>
+  </ButtonCompositionContext.Provider>;
 }
 
-export type ButtonGroupVariant = Exclude<ComponentVariant, "filled" | "primary"> | "text";
+export type ButtonGroupVariant = ComponentVariant | "text";
 export type ButtonGroupValue = string | string[] | null;
 export type ButtonGroupSelection = "none" | "single" | "multi";
 export type ButtonGroupKind = "standard" | "connected";
@@ -33,6 +51,7 @@ export interface ButtonGroupChangeDetail {
   button?: HTMLButtonElement; originalEvent?: Event;
 }
 export interface ButtonGroupProps extends Omit<HTMLAttributes<HTMLDivElement>, "color" | "defaultValue" | "onChange">, Omit<AppearanceProps, "size" | "variant"> {
+  color?: "neutral" | "primary";
   label?: string; ariaLabel?: string; size?: ButtonSizeInput; variant?: ButtonGroupVariant;
   buttons?: ButtonGroupItemProps[];
   kind?: ButtonGroupKind; selection?: ButtonGroupSelection; required?: boolean;
@@ -95,14 +114,15 @@ const ActionGroup = forwardRef<ButtonGroupHandle, ButtonGroupProps>(function Act
   const [overrides, setOverrides] = useState<Partial<ButtonGroupProps>>({});
   const [independentSelection, setIndependentSelection] = useState<Record<string,boolean>>({});
   const [itemDisabled, setItemDisabled] = useState<Record<number, boolean>>({});
+  const [rowEdges, setRowEdges] = useState<{first:boolean;last:boolean}[]>([]);
   const {
-    label, ariaLabel, buttons, children, kind = "standard", selection = "none", required = false,
+    label, ariaLabel, buttons, children, color, kind = "standard", selection = "none", required = false,
     labels = "always", orientation = "horizontal", align = "left", density = "default", equalWidth = false, disabled = false,
-    value, defaultValue, onValueChange, onSelectionChange, onAction, variant: requestedVariant = "outlined", size: requestedSize,
+    value, defaultValue, onValueChange, onSelectionChange, onAction, variant: requestedVariant = "filled", size: requestedSize,
     className, style, onClick, ...props
   } = { ...rawProps, ...overrides };
-  const variant = ["filled", "primary"].includes(requestedVariant as string) ? "tonal" : requestedVariant;
-  const size = normalizeButtonSize(requestedSize ?? defaults.size ?? "sm");
+  const variant = requestedVariant;
+  const size = normalizeButtonSize(requestedSize ?? defaults.size ?? "md");
   const items = (buttons ?? groupChildren(children).map(child => child.props)).map((item,index)=>({...item,value:item.value ?? item.id ?? String(index)}));
   const [uncontrolled, setUncontrolled] = useState<string[]>(() => array(defaultValue ?? items.filter(item => item.selected || item.defaultSelected).map(item => item.value)));
   const normalize = (values: string[]) => {
@@ -160,24 +180,42 @@ const ActionGroup = forwardRef<ButtonGroupHandle, ButtonGroupProps>(function Act
     measure();void document.fonts?.ready.then(measure);
     return()=>{alive=false;element.style.removeProperty("--mf-group-equal-min");for(const button of actions())button.style.removeProperty("--mf-group-label-min");};
   },[equalWidth,kind,size,density,labels,contents]);
+  // Connected groups may wrap; each rendered row needs its own outer corners.
+  useLayoutEffect(() => {
+    const element = root.current;
+    if (!element || kind !== "connected" || orientation !== "horizontal") return;
+    const update = () => {
+      const nodes = actions();
+      const tops = nodes.map(node => node.offsetTop);
+      const next = nodes.map((_, index) => ({
+        first: index === 0 || Math.abs(tops[index] - tops[index - 1]) > 1,
+        last: index === nodes.length - 1 || Math.abs(tops[index] - tops[index + 1]) > 1,
+      }));
+      setRowEdges(previous => previous.length === next.length && previous.every((edge, index) => edge.first === next[index].first && edge.last === next[index].last) ? previous : next);
+    };
+    update();
+    const observer = typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(update);
+    observer?.observe(element);
+    for (const node of actions()) observer?.observe(node);
+    return () => observer?.disconnect();
+  }, [kind, orientation, equalWidth, size, density, contents]);
   const targetButton = (target: EventTarget | null) => target instanceof Element ? target.closest<HTMLButtonElement>(".mf-group-action") : null;
   const inner = ({xs:4,sm:8,md:8,lg:16,xl:20})[size];
   return <div {...props} ref={root} role="group" aria-label={label ?? ariaLabel ?? props["aria-label"] ?? "Button group"} aria-disabled={disabled || undefined}
-    className={cx("mf-button-group",`mf-scale--${size}`,className)} data-kind={kind} data-selection={selection} data-orientation={orientation} data-density={density} data-equal-width={equalWidth || undefined}
-    style={{"--mf-group-align":align,"--mf-group-height":`${({xs:24,sm:28,md:48,lg:58,xl:96})[size]}px`,"--mf-group-gap":`${({xs:18,sm:12,md:8,lg:8,xl:8})[size]}px`,...style} as CSSProperties}
+    className={cx("mf-button-group",`mf-scale--${size}`,className)} data-kind={kind} data-selection={selection} data-group-variant={variant} data-orientation={orientation} data-density={density} data-equal-width={equalWidth || undefined}
+    style={{"--mf-group-align":align,"--mf-group-height":`${({xs:32,sm:40,md:56,lg:96,xl:136})[size]}px`,"--mf-group-gap":`${({xs:18,sm:12,md:8,lg:8,xl:8})[size]}px`,...style} as CSSProperties}
     onClick={event=>{onClick?.(event);const button=targetButton(event.target);if(event.defaultPrevented||disabled||!button||button.disabled)return;const index=actions().indexOf(button);if(index<0)return;const target=String(items[index].value);onAction?.({value:target,index,button,originalEvent:event.nativeEvent});if(!event.defaultPrevented)change(target,!current.current.includes(target),event.nativeEvent);}}>
     {items.map((item,index)=>{
       const {value: itemValue, selected:_selected, defaultSelected:_defaultSelected, children: content, text, className, ...itemProps}=item;
       const independent=selection==="none"&&!!item.toggle;
       const active=independent?(item.selected ?? independentSelection[String(itemValue)] ?? item.defaultSelected ?? false):selected.includes(String(itemValue)), caption=content??text, iconOnly=caption==null||caption==="";
-      return <GroupShape key={itemValue ?? index} active={active} connected={kind==="connected"} first={index===0} last={index===items.length-1} vertical={orientation==="vertical"} inner={inner}>
-        <Button {...itemProps} value={itemValue} id={item.id} variant={variant} size={size} toggle={selection!=="none" || !!item.toggle} toggleOnClick={independent ? item.toggleOnClick : false} selected={active} emphasize={item.emphasize}
+      return <GroupAction key={itemValue ?? index} connected={kind==="connected"} first={orientation === "horizontal" ? rowEdges[index]?.first ?? index===0 : index===0} last={orientation === "horizontal" ? rowEdges[index]?.last ?? index===items.length-1 : index===items.length-1} vertical={orientation==="vertical"} inner={inner}
+          {...itemProps} color={selection === "none" ? item.color ?? color : undefined} dir={item.dir ?? props.dir} value={itemValue} id={item.id} variant={variant} size={size} toggle={selection!=="none" || !!item.toggle} toggleOnClick={independent ? item.toggleOnClick : false} selected={active} emphasize={item.emphasize}
           onSelectedChange={state=>{if(independent)setIndependentSelection(previous=>({...previous,[String(itemValue)]:state}));item.onSelectedChange?.(state);}}
           disabled={disabled || (itemDisabled[index] ?? item.disabled)} aria-label={item.ariaLabel ?? item["aria-label"] ?? (typeof caption==="string"?caption:iconOnly?String(itemValue):undefined)}
           className={cx("mf-group-action",iconOnly&&"mf-icon-button",active&&"mf-group-action--selected",className)} data-group-value={String(itemValue)}>
           {labels==="selected"&&item.icon&&caption?<GroupLabel visible={active}>{caption}</GroupLabel>:caption}
-        </Button>
-      </GroupShape>;
+      </GroupAction>;
     })}
   </div>;
 });

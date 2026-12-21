@@ -1,9 +1,10 @@
 import { catalogue } from "../src/showcase/catalogue.ts";
 import { reactRecipe } from "../src/showcase/recipe.ts";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, rm, writeFile } from "node:fs/promises";
 import { spawnSync } from "node:child_process";
 
-const folder = ".cache/package-smoke/examples";
+const folder = ".cache/package-smoke/examples-current";
+await rm(folder, { recursive: true, force: true });
 await mkdir(folder, { recursive: true });
 for (const entry of catalogue) {
   for (const locale of ["en", "fa"]) {
@@ -28,7 +29,7 @@ for (const entry of catalogue) {
   for (const property of controls) {
     if (property.name === "variant" || !/^[a-zA-Z][\w]*$/.test(property.name)) continue;
     const type = property.type.trim();
-    const values = type === "boolean" ? [true, false] : type === "number" ? [1] : type === "string" ? ["Example"] : type.split("|").map(value => value.trim().replace(/^['"]|['"]$/g, ""));
+    const values = type === "boolean" ? [true, false] : type === "true" ? [true] : type === "false" ? [false] : type === "number" ? [1] : type === "string" ? ["Example"] : type.split("|").map(value => value.trim().replace(/^['"]|['"]$/g, ""));
     if (!values.length || values.length > 12 || values.some(value => typeof value === "string" && type !== "string" && (!/^[a-z][a-z0-9-]*$/.test(value) || ["string","number","boolean","undefined","null"].includes(value)))) continue;
     for (const [index, value] of values.entries()) {
       await writeFile(`${folder}/${entry.id}-scalar-${property.name}-${index}.tsx`, reactRecipe(entry, {[property.name]:value}, false));
@@ -62,7 +63,7 @@ if (!accordion) throw Error("Missing Accordion");
 await writeFile(`${folder}/accordion-items-configured.tsx`, reactRecipe(accordion, {type:"multiple", items:[{value:"first",title:"First",content:"Content"}], defaultValue:["first"]}, false));
 await writeFile(".cache/package-smoke/tsconfig.examples.json", JSON.stringify({
   compilerOptions: { target: "ES2022", module: "ESNext", moduleResolution: "Bundler", jsx: "react-jsx", strict: true, skipLibCheck: true, noEmit: true, esModuleInterop: true },
-  include: ["examples/*.tsx"]
+  include: ["examples-current/*.tsx"]
 }));
 const result = spawnSync(process.execPath, ["node_modules/typescript/bin/tsc", "-p", ".cache/package-smoke/tsconfig.examples.json"], { encoding: "utf8" });
 if (result.status !== 0) throw Error(result.stdout || result.stderr);

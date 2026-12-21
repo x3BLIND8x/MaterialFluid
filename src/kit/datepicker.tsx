@@ -6,10 +6,11 @@ import { lockPickerModal } from "./picker-modal";
 import { forwardRef, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import {createCalendarMath,calendarBounds} from "./calendar-engine";
 
-import { Calendar, type CalendarHandle, type CalendarSystem, type DateRangeValue } from "./dates";
+import { Calendar, CalendarYearList, type CalendarHandle, type CalendarSystem, type DateRangeValue } from "./dates";
 import { useComponentAppearance } from "./appearance";
 import { FormField, TextField, type FieldAppearanceProps } from "./forms";
 import { Button, IconButton } from "./controls";
+import { ButtonCompositionContext } from "./internal-motion";
 import { AnimatedIcon, type IconName } from "./icons";
 import { useMaterialFluid } from "./provider";
 import { cx, setRef } from "./utils";
@@ -24,9 +25,12 @@ export interface DatePickerEvents extends DatePickerStateEvents {
   swipe: (event: { direction: "left" | "right"; deltaX: number; deltaY: number }) => void;
 }
 export interface DatePickerProps extends FieldAppearanceProps, DatePickerStateConfig {
-  className?: string; style?: CSSProperties;
+  className?: string; style?: CSSProperties; floatingLabel?: boolean;
   shortcuts?: readonly DatePickerShortcut[];
   presentation?: "field" | "button"; openOnFieldClick?: boolean;
+  menuAppearance?: "neutral" | "surface" | "filled" | "tonal";
+  initialMode?: "calendar" | "input";
+  dateView?: "calendar" | "wheel";
   label?: string; ariaLabel?: string; placeholder?: string; supportingText?: string;
   defaultValue?: DatePickerInput | null; onValueChange?: (value: string | undefined) => void;
   onChange?: DatePickerEvents["change"]; onOpen?: DatePickerEvents["open"]; onClose?: DatePickerEvents["close"]; on?: Partial<DatePickerEvents>;
@@ -43,7 +47,7 @@ export type DatePickerHandle = HTMLButtonElement & {
   on<K extends keyof DatePickerEvents>(name: K, callback: DatePickerEvents[K]): DatePickerHandle;
   off<K extends keyof DatePickerEvents>(name: K, callback: DatePickerEvents[K]): DatePickerHandle; destroy(): void;
 };
-const curve = boundedMotionCurve("popup");
+const curve = boundedMotionCurve("spatial");
 const toIso = (date: Date | null | undefined) => date ? pickerIso(date) : undefined;
 const sameInput = (a: DatePickerInput | null | undefined, b: DatePickerInput | null | undefined) => a === b || JSON.stringify(a) === JSON.stringify(b);
 
@@ -66,6 +70,7 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(functio
   const [destroyed, setDestroyed] = useState(false), [typed, setTyped] = useState(() => model.getFormattedValue()), [error, setError] = useState("");
   const [support, setSupport] = useState<string | null | undefined>(props.supportingText), [explicitName, setExplicitName] = useState(props.ariaLabel);
   const [entries, setEntries] = useState<[string, string]>(["", ""]), [inputMode, setInputMode] = useState(false);
+  const [rangeWheelStep, setRangeWheelStep] = useState<"start" | "end">("start");
   const math = useMemo(() => createCalendarMath(calendar,{numerals:"latn"}), [calendar]);
   const mathCurrent = useRef(math); mathCurrent.current = math;
   const generated = useId(), id = `mf-date-${generated}`, title = props.label || t("Select date", "انتخاب تاریخ");
@@ -78,7 +83,7 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(functio
   const quickDates=useMemo(()=>opened?(props.shortcuts??[]).flatMap(id=>{
     const option=datePickerShortcutOptions.find(item=>item.id===id);if(!option)return [];
     const dates=shortcutDates(id,calendar,locale,model.mode);return [{...option,dates,unavailable:!dates.every(date=>model.isAllowed(date))}];
-  }):[],[opened,props.shortcuts,calendar,locale,model.mode,minimum,maximum,props.specialDates]);
+  }):[],[opened,props.shortcuts,calendar,locale,model.mode,minimum,maximum,props.specialDates,props.disabledRanges]);
   const disabled = !!model.config.disabled, readOnly = !!model.config.readOnly;
   const fieldReadOnly=readOnly||props.allowInput===false||/MMM/.test(model.format);
   const fieldFormat=model.mode==="range"?`${model.format} - ${model.format}`:model.format;
@@ -106,7 +111,7 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(functio
   });
   useLayoutEffect(() => {
     const old = previous.current;
-    for (const key of ["variant", "selectionMode", "calendar", "locale", "dateFormat", "allowInput", "specialDates", "closeOnSelect", "initialView"] as const) if (old[key] !== resolved[key]) Object.assign(model.config, { [key]: resolved[key] });
+    for (const key of ["variant", "selectionMode", "calendar", "locale", "dateFormat", "allowInput", "specialDates", "disabledRanges", "closeOnSelect", "initialView"] as const) if (old[key] !== resolved[key]) Object.assign(model.config, { [key]: resolved[key] });
     if (old.initialView !== props.initialView) model.view = variant === "fullscreen" ? "day" : props.initialView ?? "day";
     if (old.disabled !== props.disabled) model.setDisabled(!!props.disabled);
     if (old.readOnly !== props.readOnly) model.setReadOnly(!!props.readOnly);
@@ -132,8 +137,9 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(functio
   useLayoutEffect(() => {
     const changed: DatePickerEvents["change"] = event => { setTyped(event.formattedValue); setError(""); latest.current.onValueChange?.(event.iso || undefined); emit("change", event); };
     const onOpen: DatePickerEvents["open"] = event => {
+      setRangeWheelStep("start");
       const draft = model.getDraft(), format = (date: Date | null) => formatPickerDate(date, model.format, model.config.locale, model.config.calendar);
-      setEntries([model.mode==="multiple"?draft.dates.map(format).join(", "):format(draft.start), format(draft.end)]); setInputMode(false); emit("open", event);
+      setEntries([model.mode==="multiple"?draft.dates.map(format).join(", "):format(draft.start), format(draft.end)]); setInputMode(latest.current.initialMode === "input" && latest.current.allowInput !== false && latest.current.variant !== "modal"); emit("open", event);
     };
     const onClose: DatePickerEvents["close"] = event => { setTyped(model.getFormattedValue()); emit("close", event); };
     model.on("change", changed).on("open", onOpen).on("close", onClose);
@@ -251,7 +257,8 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(functio
   const renderIcon = (icon: ReactNode) => icon === "" ? null : typeof icon === "string" ? <AnimatedIcon name={icon as IconName} /> : icon;
   const select = (iso: string, event: import("react").MouseEvent | import("react").KeyboardEvent) => model.select(parsePickerDate(iso)!, "key" in event && event.key === "Enter" && model.mode === "single" || !!model.config.closeOnSelect);
   const specialDates = props.specialDates?.flatMap(item => { const date = parsePickerDate(item.date); return date ? [{ ...item, date: pickerIso(date) }] : []; });
-  const calendarProps = { calendar, locale, size, min: minimum, max: maximum, disabled, specialDates, showOutsideDays: true, dates:draft.dates.map(date=>pickerIso(date)), value: toIso(draft.start), selection: model.mode, range: { from: toIso(draft.start), to: toIso(draft.end) }, onDaySelect: select };
+  const disabledRanges = props.disabledRanges?.flatMap(item => { const from=parsePickerDate(item.from),to=parsePickerDate(item.to); return from && to && from <= to ? [{from:pickerIso(from),to:pickerIso(to)}] : []; });
+  const calendarProps = { calendar, locale, size, min: minimum, max: maximum, disabled, specialDates, disabledRanges, showOutsideDays: true, dates:draft.dates.map(date=>pickerIso(date)), value: toIso(draft.start), selection: model.mode, range: { from: toIso(draft.start), to: toIso(draft.end) }, onDaySelect: select };
   const selectedAnchor=navigation.current ?? draft.start ?? draft.dates[0];
   if(selectedAnchor)lastCalendarAnchor.current=selectedAnchor;
   let initial = selectedAnchor ?? lastCalendarAnchor.current;
@@ -260,10 +267,11 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(functio
   const headlineFormat=model.mode==="range"&&draft.start&&draft.end&&math.getYear(draft.start)===math.getYear(draft.end)?"D MMM":"D MMM YYYY";
   const changeEntries = (values: [string, string]) => { setEntries(values); model.setEntries(values[0], values[1]); };
   const toggleInput = () => {
-    if (variant==="modal" || props.allowInput===false || inputMode && !model.canConfirm()) return;
+    if (variant==="modal" || props.allowInput===false) return;
+    if (inputMode) model.clearEntryErrors();
     const current = model.getDraft(); setEntries([model.mode==="multiple"?current.dates.map(date=>formatPickerDate(date,model.format,locale,calendar)).join(", "):formatPickerDate(current.start, model.format, locale, calendar), formatPickerDate(current.end, model.format, locale, calendar)]); setInputMode(!inputMode);
   };
-  return <FormField ref={root} label={presentation==="field"?title:undefined} htmlFor={id} size={size} labelPosition={props.labelPosition} className={cx("mf-date-field mf-datepicker", props.className)} style={props.style}
+  return <FormField ref={root} label={presentation==="field"?title:undefined} htmlFor={id} size={size} fieldAppearance={props.fieldAppearance ?? "filled"} labelPosition={props.labelPosition} className={cx("mf-date-field mf-datepicker", presentation === "field" && props.floatingLabel !== false && "mf-input-floating-choice", props.className)} data-field-has-value={presentation === "field" && (/[0-9۰-۹٠-٩]/.test(typed) || opened) || undefined} style={props.style}
     hint={presentation==="field"?props.hint ?? (support || model.format):undefined} error={props.error ?? error} required={model.config.required} descriptionId={`${id}-help`}
       onTouchStart={event => { const point = event.touches[0]; if (point) touch.current = { x: point.clientX, y: point.clientY, dx: 0, dy: 0 }; }}
       onTouchMove={event => { if (touch.current && event.touches[0]) { touch.current.dx = event.touches[0].clientX - touch.current.x; touch.current.dy = event.touches[0].clientY - touch.current.y; } }}
@@ -273,12 +281,12 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(functio
     onKeyDown={event => { if (!surface.current?.contains(event.target as Node)) emit("keydown", { event: event.nativeEvent, originalEvent: event.nativeEvent, element: root.current! }); }}>
     <div ref={presentation==="field"?field:undefined} hidden={presentation!=="field"} className="mf-input-wrap mf-datepicker-field">
       {props.leadingIcon && <span className="mf-field-icon-slot" aria-hidden="true">{renderIcon(props.leadingIcon)}</span>}
-      <input {...fieldEntry} onClick={event=>{fieldEntry.onClick?.(event);if(props.openOnFieldClick&&!disabled&&!readOnly&&!event.defaultPrevented)openPicker();}} ref={input} id={id} className="mf-input" value={typed} placeholder={props.placeholder ?? dateEntryPattern(fieldFormat)?.mask ?? fieldFormat} aria-label={props.ariaLabel} aria-haspopup={props.openOnFieldClick?"dialog":undefined} aria-expanded={props.openOnFieldClick?opened:undefined} aria-controls={props.openOnFieldClick?`${id}-dialog`:undefined} aria-describedby={`${id}-help`} aria-invalid={!!(error || props.error) || undefined} disabled={disabled} readOnly={fieldReadOnly} onBlur={commitField} onKeyDown={event=>{if(props.openOnFieldClick&&!disabled&&!readOnly&&event.altKey&&event.key==="ArrowDown"){event.preventDefault();openPicker();return;}fieldEntry.onKeyDown?.(event);if(event.defaultPrevented||fieldReadOnly)return;if(event.key==="Enter"){event.preventDefault();commitField();}else if(event.key==="Escape"&&!opened){setTyped(model.getFormattedValue());setError("");}}} required={model.config.required&&presentation==="field"} onInvalid={event=>{event.preventDefault();setError(t("Select a date.","تاریخی انتخاب کنید."));}} autoComplete="off" />
-      <IconButton ref={presentation==="field"?trigger:undefined} hidden={readOnly} type="button" size={size} variant="ghost" label={t("Choose date", "انتخاب تاریخ")} disabled={disabled || readOnly} aria-haspopup="dialog" aria-controls={`${id}-dialog`} aria-expanded={opened} onClick={() => model.isOpen() ? model.close() : openPicker()}>{renderIcon(props.trailingIcon ?? "calendar_month")}</IconButton>
+      <input {...fieldEntry} onClick={event=>{fieldEntry.onClick?.(event);if(props.openOnFieldClick&&!disabled&&!readOnly&&!event.defaultPrevented)openPicker();}} ref={input} id={id} className="mf-input" value={typed} placeholder={props.placeholder ?? dateEntryPattern(fieldFormat)?.mask ?? fieldFormat} aria-label={props.ariaLabel} aria-haspopup={props.openOnFieldClick?"dialog":undefined} aria-expanded={props.openOnFieldClick?opened:undefined} aria-controls={props.openOnFieldClick?`${id}-dialog`:undefined} aria-describedby={`${id}-help`} aria-invalid={!!(error || props.error) || undefined} disabled={disabled} readOnly={fieldReadOnly} onBlur={() => { commitField(); if (!/[0-9۰-۹٠-٩]/.test(typed)) setTyped(""); }} onKeyDown={event=>{if(props.openOnFieldClick&&!disabled&&!readOnly&&event.altKey&&event.key==="ArrowDown"){event.preventDefault();openPicker();return;}fieldEntry.onKeyDown?.(event);if(event.defaultPrevented||fieldReadOnly)return;if(event.key==="Enter"){event.preventDefault();commitField();}else if(event.key==="Escape"&&!opened){setTyped(model.getFormattedValue());setError("");}}} required={model.config.required&&presentation==="field"} onInvalid={event=>{event.preventDefault();setError(t("Select a date.","تاریخی انتخاب کنید."));}} autoComplete="off" />
+      <ButtonCompositionContext.Provider value={{size:false,color:true,press:true,ripple:true}}><IconButton ref={presentation==="field"?trigger:undefined} hidden={readOnly} type="button" size={size} variant="ghost" label={t("Choose date", "انتخاب تاریخ")} disabled={disabled || readOnly} aria-haspopup="dialog" aria-controls={`${id}-dialog`} aria-expanded={opened} onClick={() => model.isOpen() ? model.close() : openPicker()}>{renderIcon(props.trailingIcon ?? "calendar_month")}</IconButton></ButtonCompositionContext.Provider>
     </div>
-    {presentation==="button"&&<div ref={field} className="mf-datepicker-button-trigger"><Button ref={trigger} type="button" size={size} aria-label={props.ariaLabel||`${t("Choose date","انتخاب تاریخ")}: ${title}`} disabled={disabled||readOnly} aria-haspopup="dialog" aria-expanded={opened} aria-controls={`${id}-dialog`} onClick={()=>model.isOpen()?model.close():openPicker()}>{renderIcon(props.leadingIcon??props.trailingIcon??"calendar_month")}{buttonLabel||title}</Button></div>}
+    {presentation==="button"&&<div ref={field} className="mf-datepicker-button-trigger"><ButtonCompositionContext.Provider value={{size:false,color:true,press:true,ripple:true}}><Button ref={trigger} type="button" size={size} aria-label={props.ariaLabel||`${t("Choose date","انتخاب تاریخ")}: ${title}`} disabled={disabled||readOnly} aria-haspopup="dialog" aria-expanded={opened} aria-controls={`${id}-dialog`} onClick={()=>model.isOpen()?model.close():openPicker()}>{renderIcon(props.leadingIcon??props.trailingIcon??"calendar_month")}{buttonLabel||title}</Button></ButtonCompositionContext.Provider></div>}
     <input ref={proxy} className="mf-sr" tabIndex={-1} aria-hidden="true" data-date-picker-value="" name={props.name} form={props.form} value={iso} readOnly={!model.config.required || readOnly} required={model.config.required && !readOnly} disabled={disabled} onChange={() => {}} onInvalid={event => { event.preventDefault(); setError(t("Select a date.", "تاریخی انتخاب کنید.")); if(presentation==="button"){trigger.current?.focus();openPicker();}else input.current?.focus(); }} />
-    <dialog ref={surface} id={`${id}-dialog`} className={`mf-datepicker-surface mf-date-popover mf-scale--${size}`} aria-label={explicitName || title} data-animate={context.motion === "expressive" && !context.reducedMotion || undefined} style={{ "--mf-datepicker-ease": curve.easing, "--mf-datepicker-duration": `${curve.duration}ms` } as CSSProperties}
+    <dialog ref={surface} id={`${id}-dialog`} className={`mf-datepicker-surface mf-date-popover mf-scale--${size}`} data-menu-appearance={props.menuAppearance === "tonal" ? "surface" : props.menuAppearance === "filled" ? "neutral" : props.menuAppearance ?? "neutral"} aria-label={explicitName || title} data-animate={context.motion === "expressive" && !context.reducedMotion || undefined} style={{ "--mf-datepicker-ease": curve.easing, "--mf-datepicker-duration": `${curve.duration}ms` } as CSSProperties}
       onKeyDownCapture={event => {
         const day = (event.target as Element).closest<HTMLElement>("[data-date]"); if (!day?.dataset.date) return;
         const date = parsePickerDate(day.dataset.date)!;
@@ -293,8 +301,14 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(functio
         {quickDates.map(option=><Button key={option.id} type="button" variant="tonal" size="md" disabled={disabled||readOnly||option.unavailable} onClick={()=>{navigation.current=null;model.applyDates(option.dates);}}>{fa?option.fa:option.label}</Button>)}
       </div>}
       {opened && (inputMode ? <div className="mf-datepicker-entries">{(model.mode === "range" ? [0, 1] : [0]).map(index => <TextField key={index} data-entry={index} {...dateEntryProps(entries[index],model.mode==="multiple"?"":model.format,next=>changeEntries(index ? [entries[0],next] : [next,entries[1]]),locale)} label={index ? t("End date", "تاریخ پایان") : t("Date", "تاریخ")} value={entries[index]} placeholder={dateEntryPattern(model.format)?.mask ?? model.format} error={!!model.entryErrors[index]} supportingText={model.entryErrors[index] ? t("Enter a valid date within the limits.", "تاریخی معتبر در بازه مجاز وارد کنید.") : model.format} onKeyDown={(event: import("react").KeyboardEvent<HTMLInputElement>) => { dateEntryProps(entries[index],model.format,next=>changeEntries(index ? [entries[0],next] : [next,entries[1]]),locale).onKeyDown?.(event);if(event.defaultPrevented)return;if (event.key === "Enter") { event.preventDefault(); model.confirm(); } }} />)}</div>
+        : props.dateView === "wheel" && (model.mode === "single" || model.mode === "range") ? <div className="mf-datepicker-wheel-area"><div className="mf-datepicker-wheels" dir="ltr">{(() => { const date=(model.mode === "range" && rangeWheelStep === "end" ? draft.end ?? draft.start : draft.start) ?? initial, year=math.getYear(date), month=math.getMonth(date), day=math.differenceInCalendarDays(date,math.startOfMonth(date))+1, days=math.differenceInCalendarDays(math.endOfMonth(date),math.startOfMonth(date))+1, months=math.differenceInCalendarMonths(math.endOfYear(date),math.startOfYear(date))+1; const choose=(part:"year"|"month"|"day",next:number)=>{const target=part==="year"?math.setYear(date,next):part==="month"?math.setMonth(date,next-1):math.addDays(math.startOfMonth(date),next-1);if(model.mode === "range") { const start = rangeWheelStep === "start" ? target : draft.start ?? target; const end = rangeWheelStep === "end" ? target : draft.end && draft.end >= target ? draft.end : target; model.setWheelRange(start,end); } else model.select(target,false);}; return ([{part:"day" as const,value:day,min:1,max:days,label:t("Day","روز")},{part:"month" as const,value:month+1,min:1,max:months,label:t("Month","ماه")},{part:"year" as const,value:year,min:math.getYear(parsePickerDate(minimum) ?? bounds.min),max:math.getYear(parsePickerDate(maximum) ?? bounds.max),label:t("Year","سال")}]).map(item=><CalendarYearList key={item.part} year={item.value} min={item.min} max={item.max} locale={fa?"fa":"en"} label={item.label} disabled={disabled||readOnly} onSelect={next=>choose(item.part,next)} onScrollSelect={next=>choose(item.part,next)}/>); })()}</div></div>
         : variant === "fullscreen" ? <div className="mf-datepicker-full-calendar"><Calendar {...calendarProps} ref={calendarRef} initialMonth={toIso(initial)} initialView="day" /></div> : <Calendar {...calendarProps} ref={calendarRef} initialMonth={toIso(initial)} initialView={model.view} />)}
-      {(modal || inputMode) && <div className="mf-datepicker-footer"><Button variant="ghost" size={size} onClick={() => model.close()}>{t("Cancel", "انصراف")}</Button><Button variant="filled" size={size} disabled={!model.canConfirm()} onClick={() => model.confirm()}>{variant === "fullscreen" ? t("Save", "ذخیره") : t("OK", "تأیید")}</Button></div>}
+      {opened && props.dateView === "wheel" && model.mode === "range" && !inputMode && <div className="mf-datepicker-range-wheel-controls">
+        <span aria-live="polite">{rangeWheelStep === "start" ? t("Start date", "تاریخ شروع") : t("End date", "تاریخ پایان")}</span>
+        {rangeWheelStep === "end" && <Button variant="ghost" size="sm" onClick={() => setRangeWheelStep("start")}>{t("Back", "بازگشت")}</Button>}
+        {rangeWheelStep === "start" ? <Button variant="filled" size="sm" disabled={!model.isAllowed(draft.start ?? initial)} onClick={() => { if (!draft.start) model.setWheelRange(initial,initial); setRangeWheelStep("end"); }}>{t("Next", "بعدی")}</Button> : <Button variant="filled" size="sm" disabled={!model.canConfirm()} onClick={() => model.confirm()}>{t("Done", "انجام شد")}</Button>}
+      </div>}
+      {(modal || inputMode) && !(props.dateView === "wheel" && model.mode === "range" && !inputMode) && <div className="mf-datepicker-footer"><Button variant="ghost" size={size} onClick={() => model.close()}>{t("Cancel", "انصراف")}</Button><Button variant="filled" size={size} disabled={!model.canConfirm()} onClick={() => model.confirm()}>{variant === "fullscreen" ? t("Save", "ذخیره") : t("OK", "تأیید")}</Button></div>}
     </dialog>
   </FormField>;
 });

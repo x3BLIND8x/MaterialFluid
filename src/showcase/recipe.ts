@@ -30,10 +30,22 @@ export function configuredReactExample(code: string, componentName: string, over
         const attribute = new RegExp(`\\s+${escapedName}(?:\\s*=\\s*(?:"[^"]*"|'[^']*'|\\{[^{}]*(?:\\{[^{}]*\\}[^{}]*)*\\}|[^\\s>]+))?(?=\\s|$)`, 'g');
         opening = opening.replace(attribute, '');
       }
-      return `${code.slice(0, match.index)}${opening.trimEnd()} {...${JSON.stringify(Object.fromEntries(values))}}${code.slice(insertion)}`;
+      const attributes = values.map(([property, value]) => {
+        if (property === 'style' && hasCustomStyle(value)) {
+          return `style={${JSON.stringify(value)} as CSSProperties}`;
+        }
+        const rendered = typeof value === 'string' && !/["\r\n]/.test(value)
+          ? JSON.stringify(value)
+          : `{${JSON.stringify(value)}}`;
+        return `${property}=${rendered}`;
+      }).join(' ');
+      return `${code.slice(0, match.index)}${opening.trimEnd()} ${attributes}${code.slice(insertion)}`;
     }
   }
   return code;
+}
+function hasCustomStyle(style: unknown): boolean {
+  return !!style && typeof style === 'object' && Object.keys(style).some(key => key.startsWith('--'));
 }
 const fixtureDefinitions: Record<string, string> = {
   options:'const options = [{ value: "standard", label: "Standard" }, { value: "express", label: "Express" }];',
@@ -55,17 +67,21 @@ const persianCopy: Record<string, string> = {
 };
 
 /** A complete React example matching the selected scalar settings. */
-export function reactRecipe(entry: { id:string; name:string; code:string }, overrides: Record<string, unknown>, fa:boolean): string {
+export function reactRecipe(entry: { id:string; name:string; code:string }, overrides: Record<string, unknown>, fa:boolean, options?: { state?: string[]; usesStyleType?: boolean }): string {
   const body = configuredReactExample(entry.code, entry.name, overrides);
   const components = new Set([...body.matchAll(/<([A-Z][A-Za-z0-9]*)\b/g)].map(match => match[1]));
   components.add('MaterialFluidProvider');
   const fixtures = Object.entries(fixtureDefinitions).filter(([name]) => new RegExp(`\\{\\s*${name}\\s*\\}`).test(body)).map(([, declaration]) => declaration);
-  const state: string[] = [];
+  const state = [...(options?.state ?? [])];
   if (/\{open\}|\{setOpen\}/.test(body)) state.push('  const [open, setOpen] = useState(false);');
   if (/\{enabled\}|\{setEnabled\}/.test(body)) state.push('  const [enabled, setEnabled] = useState(true);');
-  const hasSelectedIcon = ['icon','selectedIcon','unselectedIcon','name'].some(name => typeof overrides[name] === 'string');
+  const builtinButtonIcons = ['plus', 'heart', 'arrow-right', 'mail', 'settings'];
+  const hasSelectedIcon = ['icon','selectedIcon','unselectedIcon','name'].some(name => {
+    const value = overrides[name];
+    return typeof value === 'string' && !builtinButtonIcons.includes(value);
+  }) || (Array.isArray(overrides.buttons) && overrides.buttons.some(button => typeof button.icon === 'string'));
   const registration = hasSelectedIcon ? '\nimport { materialIcons } from "materialfluid/icons";\nimport { registerMaterialIcons } from "materialfluid";\n\nregisterMaterialIcons(materialIcons);' : '';
-  let result = `${state.length ? 'import { useState } from "react";\n' : ''}import { ${[...components].sort().join(', ')} } from "materialfluid";\nimport "materialfluid/styles.css";\nimport "materialfluid/fonts.css";${registration}\n\n${fixtures.length ? `${fixtures.join('\n')}\n\n` : ''}export function Example() {\n${state.length ? `${state.join('\n')}\n` : ''}  return (\n    <MaterialFluidProvider>\n      ${body}\n    </MaterialFluidProvider>\n  );\n}`;
+  let result = `${state.length ? 'import { useState } from "react";\n' : ''}${hasCustomStyle(overrides.style) || options?.usesStyleType ? 'import type { CSSProperties } from "react";\n' : ''}import { ${[...components].sort().join(', ')} } from "materialfluid";\nimport "materialfluid/styles.css";\nimport "materialfluid/fonts.css";${registration}\n\n${fixtures.length ? `${fixtures.join('\n')}\n\n` : ''}export function Example() {\n${state.length ? `${state.join('\n')}\n` : ''}  return (\n    <MaterialFluidProvider>\n      ${body}\n    </MaterialFluidProvider>\n  );\n}`;
   if (fa) for (const [en, persian] of Object.entries(persianCopy).sort((a,b) => b[0].length-a[0].length)) result = result.replaceAll(`"${en}"`, `"${persian}"`).replaceAll(`>${en}<`, `>${persian}<`);
   return result;
 }

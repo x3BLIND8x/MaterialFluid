@@ -13,13 +13,14 @@ const options = [{ value: "a", label: "Alpha" }, { value: "b", label: "Beta", di
 const wrap = (child: React.ReactNode) => <MaterialFluidProvider motion="expressive">{child}</MaterialFluidProvider>;
 
 describe("ToggleGroup owner API", () => {
-  it("keeps required selection, returns to the configured default, and emits once per real change", () => {
+  it("keeps required selection and clears optional selection on repeat activation", () => {
     const change = vi.fn(), value = vi.fn();
     const { rerender } = render(wrap(<ToggleGroup label="View" options={options} defaultValue="a" onValueChange={value} onChange={change} />));
     fireEvent.click(screen.getByRole("button", { name: "Alpha" })); expect(change).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: "Gamma" })); expect(value).toHaveBeenCalledExactlyOnceWith("c"); expect(change).toHaveBeenCalledExactlyOnceWith({ value: "c", previousValue: "a" });
+    fireEvent.click(screen.getByRole("button", { name: "Gamma" })); expect(change).toHaveBeenCalledTimes(1);
     rerender(wrap(<ToggleGroup label="View" options={options} defaultValue="a" required={false} onChange={change} />));
-    fireEvent.click(screen.getByRole("button", { name: "Gamma" })); expect(change).toHaveBeenLastCalledWith({ value: "a", previousValue: "c" });
+    fireEvent.click(screen.getByRole("button", { name: "Gamma" })); expect(change).toHaveBeenLastCalledWith({ value: "", previousValue: "c" });
   });
   it("uses roving keyboard focus, skips disabled options and respects vertical and RTL arrows", () => {
     const { rerender } = render(wrap(<ToggleGroup label="View" options={options} defaultValue="a" dir="rtl" />));

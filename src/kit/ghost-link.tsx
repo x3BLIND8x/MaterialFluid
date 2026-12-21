@@ -28,7 +28,7 @@ export const GhostLink = forwardRef<HTMLAnchorElement, AnchorHTMLAttributes<HTML
     observer.observe(element);
     return () => observer.disconnect();
   }, [restRadius]);
-  const press = useCurveValue(0, "press");
+  const press = useCurveValue(0, "feedback");
   useEffect(() => { if (expressive) press.setTarget(held ? 1 : 0); else press.jump(0); }, [held, expressive, press]);
   const radius = useTransform(() => Math.max(6, restRadius.get() * (1 - (expressive ? press.get() : reducedMotion ? 0 : rippleDepth.get()) * buttonMotion.pressDepth * buttonMotion.radiusDepthRatio / 100)));
   useMotionValueEvent(radius, "change", value => { if (node.current) node.current.style.borderRadius = `${value}px`; });

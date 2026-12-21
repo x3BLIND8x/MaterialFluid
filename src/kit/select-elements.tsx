@@ -1,12 +1,13 @@
 import { createRoot, type Root } from "react-dom/client";
 import { flushSync } from "react-dom";
 import { Select, type SelectHandle, type SelectOption } from "./select";
+import { parseInputFieldAppearance, parseMenuAppearance } from "./input-appearance";
 import { MaterialFluidProvider } from "./provider";
 import { findSelectOption, selectOptionEntries } from "./select-options";
 
 const ElementBase = (typeof HTMLElement === "undefined" ? class {} : HTMLElement) as typeof HTMLElement;
 export class MaterialFluidSelectElement extends ElementBase {
-  static observedAttributes = ["options", "value", "label", "aria-label", "placeholder", "supporting-text", "error", "disabled", "required", "name", "form", "size", "density", "leading-icon", "placement", "layer", "max-height", "auto-flip", "theme", "locale", "motion", "dir"];
+  static observedAttributes = ["field-appearance", "menu-appearance", "options", "value", "label", "aria-label", "placeholder", "supporting-text", "error", "disabled", "required", "name", "form", "size", "density", "leading-icon", "placement", "layer", "max-height", "auto-flip", "theme", "locale", "motion", "dir"];
   private root?: Root;
   private mount?: HTMLDivElement;
   private handle: SelectHandle | null = null;
@@ -81,7 +82,7 @@ export class MaterialFluidSelectElement extends ElementBase {
             options={this.options} value={this.live ?? ""} onValueChange={value => { this.live = value || null; this.dirty = true; this.schedule(); }}
             placeholder={this.getAttribute("placeholder") ?? undefined} supportingText={this.getAttribute("supporting-text") ?? undefined}
             error={this.flag("error") ? this.errorMessage ?? true : false} disabled={this.disabled} required={this.required} name={this.getAttribute("name") ?? undefined} form={this.getAttribute("form") ?? undefined}
-            size={this.size} density={this.getAttribute("density") ?? undefined} leadingIcon={this.getAttribute("leading-icon") ?? undefined}
+            size={this.size} fieldAppearance={parseInputFieldAppearance(this.getAttribute("field-appearance"))} menuAppearance={parseMenuAppearance(this.getAttribute("menu-appearance"))} density={this.getAttribute("density") ?? undefined} leadingIcon={this.getAttribute("leading-icon") ?? undefined}
             dir={this.getAttribute("dir") === "rtl" ? "rtl" : undefined} placement={this.getAttribute("placement") ?? undefined} layer={this.getAttribute("layer") === "top" ? "top" : undefined}
             menu={{ maxHeight: this.getAttribute("max-height") ?? undefined, autoFlip: this.getAttribute("auto-flip") !== "false" }}
             on={{ change: event => dispatch("change", { value: event.value, text: event.text, option: event.option }), open: () => dispatch("open", {}), close: () => dispatch("close", {}) }} />

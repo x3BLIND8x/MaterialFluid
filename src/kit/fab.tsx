@@ -3,7 +3,7 @@ import {Button,type ButtonProps} from "./controls";
 import {useComponentAppearance} from "./appearance";
 import {fabSizes,type ButtonSizeInput} from "./component-policy";
 import {cx} from "./utils";
-export const fabColors=["primary-container","secondary-container","primary","secondary"] as const;
+export const fabColors=["neutral","primary-container","secondary-container","primary","secondary"] as const;
 export type FABColor=(typeof fabColors)[number] | "tertiary" | "tertiary-container";
 export type FABSize=ButtonSizeInput|(typeof fabSizes)[number];
 export type FABPosition="top-right"|"top-left"|"bottom-right"|"bottom-left";
@@ -32,7 +32,7 @@ export const FAB=forwardRef<HTMLButtonElement|FABHandle,FABProps>(function FAB(r
   const {size:requestedSize,color:requestedColor,variant:requestedVariant,placement,position,icon,disabled=false,className,...props}={...rawProps,...overrides};
   const container=requestedVariant?.endsWith("-container")?requestedVariant as FABColor:undefined;
   const modern=requestedColor!==undefined||container!==undefined;
-  const size=requestedSize??(modern?"default":defaults.size??"lg");
+  const size=requestedSize??(modern?"medium":defaults.size??"medium");
   const reference=fabSizes.includes(size as (typeof fabSizes)[number]);
   const requestedRole=requestedColor??container??((!requestedVariant||[...fabColors,"tertiary"].includes(requestedVariant))?(requestedVariant as FABColor??"primary"):undefined);
   const color=requestedRole==="tertiary"?"secondary":requestedRole==="tertiary-container"?"secondary-container":requestedRole;

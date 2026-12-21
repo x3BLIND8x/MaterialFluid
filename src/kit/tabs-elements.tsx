@@ -40,7 +40,7 @@ export class MaterialFluidTabsElement extends ElementBase {
   get element(){return this.handle;}
   get value(){return this.handle?this.handle.getValue():this.live;}set value(value:string|null){this.setActiveTab(value);}
   get defaultValue(){return this.getAttribute('value');}set defaultValue(value:string|null){if(value===null)this.removeAttribute('value');else this.setAttribute('value',value);}
-  get variant():'cards'|'ghost'|'primary'{const value=this.getAttribute('variant');return value==='primary'||value==='ghost'?value:'cards';}set variant(value:'cards'|'ghost'|'primary'){this.setAttribute('variant',value);}
+  get variant():'cards'|'pills'|'ghost'|'primary'{const value=this.getAttribute('variant');return value==='primary'||value==='ghost'||value==='pills'?value:'cards';}set variant(value:'cards'|'pills'|'ghost'|'primary'){this.setAttribute('variant',value);}
   get orientation():'horizontal'|'vertical'{return this.getAttribute('orientation')==='vertical'?'vertical':'horizontal';}set orientation(value:'horizontal'|'vertical'){this.setAttribute('orientation',value);}
   get autoActivate(){return this.flag('auto-activate');}set autoActivate(value:boolean){this.setAttribute('auto-activate',String(value));}
   get scrollable(){return this.flag('scrollable',true);}set scrollable(value:boolean){this.setAttribute('scrollable',String(value));}

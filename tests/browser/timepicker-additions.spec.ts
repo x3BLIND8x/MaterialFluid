@@ -45,7 +45,7 @@ test("Time Picker modal supports both 24-hour dial rings and pointer auto-advanc
 test("Time Picker source setters are quiet, synchronous and preserve canonical seconds",async({page})=>{
   const fixture=await mount(page,{showSeconds:true});
   const result=await page.evaluate(()=>{const {time,timeEvents}=window as unknown as Fixture,api=time.current;return {native:api instanceof HTMLInputElement,chain:api.setValue("23:12:45").setFormat("12h").setType("dial").setOrientation("horizontal").setTitle("Alarm")===api,value:api.value,form:new FormData(document.querySelector<HTMLFormElement>("#time-form")!).get("meeting"),events:timeEvents.length};});
-  expect(result).toEqual({native:true,chain:true,value:"11:12:45",form:"23:12:45",events:0});
+  expect(result).toEqual({native:true,chain:true,value:"11:12:45 PM",form:"23:12:45",events:0});
   await fixture.getByRole("button",{name:"Open time",exact:true}).click();await expect(fixture.getByRole("dialog",{name:"Alarm"})).toBeVisible();
   await page.evaluate(()=>(window as unknown as Fixture).time.current.disable());await expect(fixture.getByRole("dialog")).not.toBeVisible();
 });
@@ -178,7 +178,21 @@ for(const locale of ['en','fa'])test(`field uses editable time segments ${locale
 test('12-hour masked field commits its period and quiet setters refresh the display',async({page})=>{
  const fixture=await mount(page,{presentation:'field',format:'12h',defaultValue:''});const input=fixture.getByRole('textbox',{name:'Meeting',exact:true});
  await input.focus();await input.press('p');await input.pressSequentially('1130');await input.press('Enter');
- expect(await page.evaluate(()=>(window as unknown as Fixture).time.current.getValue())).toBe('23:30');await expect(input).toHaveValue('11:30');
- await page.evaluate(()=>(window as unknown as Fixture).time.current.setValue('07:15'));await expect(input).toHaveValue('07:15');
- await input.focus();await input.press('ControlOrMeta+A');await input.press('1');await fixture.getByRole('button',{name:'Reset time',exact:true}).click();await expect(input).toHaveValue('');
+ expect(await page.evaluate(()=>(window as unknown as Fixture).time.current.getValue())).toBe('23:30');await expect(input).toHaveValue('11:30 PM');
+ await page.evaluate(()=>(window as unknown as Fixture).time.current.setValue('07:15'));await expect(input).toHaveValue('07:15 AM');
+ await input.focus();await input.press('ControlOrMeta+A');await input.press('1');await fixture.locator('form').evaluate(form=>(form as HTMLFormElement).reset());await expect(input).toHaveValue('');
+});
+
+test("12-hour entry selects the editable period after the minutes",async({page})=>{
+  const fixture=await mount(page,{format:"12h",defaultValue:""});
+  const field=fixture.getByRole("textbox",{name:"Meeting",exact:true});
+  await expect(field).toHaveAttribute("placeholder","--:-- --");
+  await field.focus();
+  await field.pressSequentially("0945");
+  await expect(field).toHaveValue("09:45 --");
+  expect(await field.evaluate(input=>[(input as HTMLInputElement).selectionStart,(input as HTMLInputElement).selectionEnd])).toEqual([6,8]);
+  await field.press("p");
+  await expect(field).toHaveValue("09:45 PM");
+  await field.press("Enter");
+  await expect(fixture.locator("[data-time-picker-value]")).toHaveValue("21:45");
 });

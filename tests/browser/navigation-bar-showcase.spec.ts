@@ -9,7 +9,7 @@ test('Bar configuration updates its preview and React example', async ({page}) =
   await page.getByRole('option', {name:'tonal', exact:true}).click();
   await expect(preview).toHaveClass(/mf-variant--tonal/);
   await page.getByRole('tab', {name:'Documentation', exact:true}).click();
-  await expect(page.locator('.mf-code-block')).toContainText('"variant":"tonal"');
+  await expect(page.locator('.mf-code-block')).toContainText('variant="tonal"');
 });
 test('all Bar Web recipes execute against the exported adapter',async({page})=>{
   test.setTimeout(60000);await page.goto('/#/components/navigation-bar');
@@ -30,12 +30,11 @@ test('all Bar Web recipes execute against the exported adapter',async({page})=>{
 });
 for(const config of [{locale:'en',theme:'light',width:1440},{locale:'fa',theme:'dark',width:1440},{locale:'en',theme:'dark',width:390},{locale:'fa',theme:'light',width:390}])test(`Bar preview ${config.locale} ${config.theme} ${config.width}`,async({page})=>{
   await page.setViewportSize({width:config.width,height:950});
-  await page.addInitScript(config=>localStorage.setItem('materialfluid.preferences',JSON.stringify({...config,motion:'expressive'})),config);
+  await page.addInitScript(config=>localStorage.setItem('materialfluid.showcase.display',JSON.stringify({...config,motion:'expressive'})),config);
   await page.goto('/#/components/navigation-bar');
-  const preview=page.locator('.demo-primary');await expect(preview.locator('nav')).toBeVisible();
-  await page.locator('#example-presets button[data-value="badges"]').click();
+  const preview=page.locator('.stage');await expect(preview.locator('nav')).toBeVisible();
   await page.waitForTimeout(600);
-  expect((await new AxeBuilder({page}).include('.demo-primary').analyze()).violations).toEqual([]);
+  expect((await new AxeBuilder({page}).include('.stage').analyze()).violations).toEqual([]);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
   await preview.screenshot({path:`reports/navigation-bar-2026-11-11/${config.locale}-${config.theme}-${config.width}.png`});
   await page.emulateMedia({reducedMotion:'reduce'});

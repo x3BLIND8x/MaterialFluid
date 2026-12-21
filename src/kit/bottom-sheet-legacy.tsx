@@ -1,4 +1,4 @@
-import {forwardRef,useRef,useState,useEffect} from 'react';import {animate,useMotionValue,useMotionValueEvent} from 'motion/react';import {LegacyDialog as Dialog,type LegacyDialogProps} from './dialog-legacy';import {motionEngine} from './motion-engine';import {useControllable,cx,setRef} from './utils';import {useMaterialFluid} from './provider';
+import {forwardRef,useRef,useState,useEffect} from 'react';import {animate,useMotionValue,useMotionValueEvent} from 'motion/react';import {LegacyDialog as Dialog,type LegacyDialogProps} from './dialog-legacy';import {motionTransition} from './bounded-motion';import {useControllable,cx,setRef} from './utils';import {useMaterialFluid} from './provider';
 export const LegacyBottomSheet = forwardRef<HTMLDivElement, LegacyDialogProps>(function BottomSheet(
   { className, onOpenChange, open, defaultOpen = false, ...props }, ref,
 ) {
@@ -16,7 +16,7 @@ export const LegacyBottomSheet = forwardRef<HTMLDivElement, LegacyDialogProps>(f
     if (visible) { settling.current?.stop(); offset.set(0); setExpanded(false); element.current?.removeAttribute("data-drag-dismiss"); }
   }, [visible, offset]);
   useEffect(() => () => settling.current?.stop(), []);
-  const settle = () => { settling.current?.stop(); settling.current = animate(offset, 0, motionEngine.layout(expressive)); };
+  const settle = () => { settling.current?.stop(); settling.current = animate(offset, 0, expressive ? motionTransition('state') : {duration:0}); };
   const end = (event: React.PointerEvent<HTMLDivElement>, cancel = false) => {
     const start = pointer.current;
     if (!start || start.id !== event.pointerId) return;

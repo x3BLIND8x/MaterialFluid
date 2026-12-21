@@ -154,7 +154,7 @@ export const NavigationRail = forwardRef<HTMLElement | NavigationRailHandle, Nav
   useLayoutEffect(() => {
     if (layout === "modal" || previousExpanded.current === currentExpanded || !animated) { previousExpanded.current = currentExpanded; setSwitching(false); return; }
     previousExpanded.current = currentExpanded; setSwitching(true);
-    const timer = setTimeout(() => setSwitching(false), boundedMotionCurve("resize").duration); return () => clearTimeout(timer);
+    const timer = setTimeout(() => setSwitching(false), boundedMotionCurve("spatial").duration); return () => clearTimeout(timer);
   }, [currentExpanded, animated, layout]);
   const previousItems = useRef(items), restoreDestinationFocus = useRef<string | null>(null);
   useLayoutEffect(() => {
@@ -217,7 +217,7 @@ export const NavigationRail = forwardRef<HTMLElement | NavigationRailHandle, Nav
         // Keep the actual artwork in the top layer while releasing native modal inertness.
         setModalClosing(true); dialog.inert = true; dialog.setAttribute('aria-hidden','true');
         dialog.close(); releaseModal(); dialog.showPopover();
-        closeTimer = setTimeout(finishClose, boundedMotionCurve("dialog").duration);
+        closeTimer = setTimeout(finishClose, boundedMotionCurve("spatial").duration);
       } else if (!dialog.matches(':popover-open') || closeTimer === undefined) finishClose();
     };
     const cancel = (event: Event) => { event.preventDefault(); model.collapse(); };
@@ -235,7 +235,7 @@ export const NavigationRail = forwardRef<HTMLElement | NavigationRailHandle, Nav
     restoreDestinationFocus.current = null;
   }, [destinations]);
   if (destroyed) return null;
-  const resize = boundedMotionCurve("resize"), popup = boundedMotionCurve("dialog");
+  const resize = boundedMotionCurve("spatial"), popup = boundedMotionCurve("spatial");
   const hidden = !currentExpanded && hideWhenCollapsed && layout !== "modal", visibleToggle = showToggle ?? !legacy;
   const shared: HTMLAttributes<HTMLElement> & { "data-expanded": boolean; "data-motion": boolean; "data-layout": string; "data-switching": boolean; "data-closing": boolean } = {
     ...native, className: cx("mf-rail", className), "aria-label": ariaLabel ?? label ?? (context.locale === "fa" ? "پیمایش اصلی" : "Primary navigation"), "data-expanded": displayExpanded, "data-motion": animated, "data-layout": layout, "data-switching": layout !== "modal" && switching, "data-closing": layout === "modal" && modalClosing,

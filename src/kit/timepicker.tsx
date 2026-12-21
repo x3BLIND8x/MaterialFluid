@@ -11,6 +11,7 @@ import { TimePickerModel, type TimePickerStateConfig, type TimePickerStateEvents
 import { localizeDigits, latinDigits } from "./numerals";
 import { dateEntryProps, editDateEntry } from "./date-entry-mask";
 import { timeEntryDisplay, parseTimeEntry } from "./time-entry";
+import { CalendarYearList } from "./dates";
 import { cx, setRef } from "./utils";
 import "./timepicker.css";
 
@@ -22,7 +23,7 @@ export interface TimePickerEvents extends TimePickerStateEvents {
 }
 export interface TimePickerProps extends Omit<TextFieldProps, "type" | "onChange" | "onCancel" | "onClose"> {
   hourFormat?: 12 | 24; type?: TimePickerType | "time"; format?: TimePickerFormat; orientation?: TimePickerOrientation;
-  presentation?: "field" | "dialog"; showSeconds?: boolean; minTime?:string; maxTime?:string; minuteStep?:number; secondStep?:number;
+  presentation?: "field" | "dialog"; showSeconds?: boolean; infiniteWheels?: boolean; menuAppearance?: "neutral" | "surface" | "filled" | "tonal"; minTime?:string; maxTime?:string; minuteStep?:number; secondStep?:number;
   title?:string; open?:boolean; defaultOpen?:boolean; onOpenChange?: (open:boolean) => void;
   cancelText?:string; confirmText?:string; clockIcon?:ReactNode; keyboardIcon?:ReactNode;
   onChange?:ChangeEventHandler<HTMLInputElement>; onValueChange?: (value:string) => void;
@@ -40,12 +41,12 @@ export type TimePickerHandle = HTMLInputElement & {
   on<K extends keyof TimePickerEvents>(name:K, callback:TimePickerEvents[K]):TimePickerHandle; off<K extends keyof TimePickerEvents>(name:K, callback:TimePickerEvents[K]):TimePickerHandle;
   destroy():void; readonly lifecycle:{destroy():void};
 };
-const popup = boundedMotionCurve("dialog"), resize = boundedMotionCurve("resize");
+const popup = boundedMotionCurve("spatial"), resize = boundedMotionCurve("spatial");
 export const TimePicker = forwardRef<HTMLInputElement,TimePickerProps>(function TimePicker(props,ref) {
   const context=useMaterialFluid(), appearance=useComponentAppearance(), fa=context.locale === "fa", t=(en:string,per:string) => fa ? per : en;
   const size=props.size ?? appearance.size ?? "md", field=props.presentation !== "dialog";
   const current = String(props.value ?? props.defaultValue ?? ""), step=Number(props.step), readOnly=props.readOnly ?? props.readonly;
-  const resolved:TimePickerStateConfig = { value:current, type:props.type === "dial" ? "dial" : props.type === "input" ? "input" : field ? "input" : "dial", format:props.format ?? (props.hourFormat === 12 ? "12h" : props.hourFormat === 24 || field ? "24h" : "12h"), orientation:props.orientation,
+  const resolved:TimePickerStateConfig = { value:current, type:props.type === "dial" ? "dial" : props.type === "input" ? "input" : props.type === "wheel" ? "wheel" : field ? "input" : "dial", format:props.format ?? (props.hourFormat === 12 ? "12h" : props.hourFormat === 24 || field ? "24h" : "12h"), orientation:props.orientation,
     title:props.title ?? t("Set time","تنظیم زمان"), ariaLabel:props.ariaLabel, disabled:props.disabled, readOnly,
     showSeconds:props.showSeconds ?? (field && (current.split(":").length === 3 || props.step === "any") || Number.isFinite(step) && step>0 && step<60), minTime:props.minTime ?? String(props.min ?? ""), maxTime:props.maxTime ?? String(props.max ?? ""), minuteStep:props.minuteStep ?? (step>=60 ? Math.max(1,Math.round(step/60)) : 1), secondStep:props.secondStep ?? (step>0 && step<60 ? Math.max(1,Math.round(step)) : 1) };
   const [model]=useState(() => new TimePickerModel(resolved)); useSyncExternalStore(model.subscribe,model.getVersion,model.getVersion);
@@ -54,11 +55,32 @@ export const TimePicker = forwardRef<HTMLInputElement,TimePickerProps>(function 
   const [destroyed,setDestroyed]=useState(false), [unit,setUnit]=useState<TimePickerUnit>("hour"), [instant,setInstant]=useState(false), [entry,setEntry]=useState<Partial<Record<TimePickerUnit,string>>>({}), [error,setError]=useState(false);
   const configured=useRef(new Map<keyof TimePickerEvents,Set<TimePickerEvents[keyof TimePickerEvents]>>()), handlers=useRef(new Map<keyof TimePickerEvents,Set<TimePickerEvents[keyof TimePickerEvents]>>());
   const [fieldText,setFieldText]=useState<string|null>(null),[fieldError,setFieldError]=useState("");
-  const [fieldPeriod,setFieldPeriod]=useState<"AM"|"PM"|null>(null);
+  const [fieldPeriod,setFieldPeriod]=useState<"AM"|"PM"|"--"|null>(null);
+  function editPeriodField(node:HTMLInputElement, text:string, action="insert") {
+    const pattern=model.config.showSeconds?"HH:mm:ss":"HH:mm";
+    const length=pattern.length, start=node.selectionStart??0, end=node.selectionEnd??start;
+    const periodText=/(?:^|[^a-z])([ap])m?\s*$/i.exec(text)?.[1]?.toLowerCase();
+    if (action==="insert" && !periodText && (!/\d/.test(latinDigits(text)) || start>length)) return;
+    if (action!=="insert" && start>length) {
+      node.value=node.value.slice(0,length)+" --";
+      setFieldPeriod("--");setFieldText(node.value.slice(0,length));setFieldError("");
+      node.setSelectionRange(length+1,length+3);
+      return;
+    }
+    const next=periodText && !/\d/.test(latinDigits(text))
+      ? {value:node.value.slice(0,length)||pattern.replace(/HH|mm|ss/g,"--"),caret:Math.min(start,length)}
+      : editDateEntry(node.value.slice(0,length),pattern,Math.min(start,length),Math.min(end,length),text,action);
+    const numeric=localizeDigits(next.value,fieldLocale.current);
+    const part=periodText ? periodText==="p"?"PM":"AM" : end>length && start<length ? "--" : node.value.slice(length+1)==="AM" ? "AM" : node.value.slice(length+1)==="PM" ? "PM" : "--";
+    node.value=numeric+" "+part;
+    setFieldText(numeric);setFieldPeriod(part);setFieldError("");
+    if (next.caret===length) node.setSelectionRange(length+1,length+3);
+    else node.setSelectionRange(next.caret,next.caret);
+  }
   const notifying=useRef(false),fieldLocale=useRef(context.locale);fieldLocale.current=context.locale;
   const id=useId(), opened=model.isOpen(), draft=model.getDraft(), value=model.getValue(), type=model.getType(), format=model.getFormat();
   const emit=<K extends keyof TimePickerEvents>(name:K,...args:Parameters<TimePickerEvents[K]>) => { for (const callback of [...(handlers.current.get(name) ?? [])]) (callback as (...values:Parameters<TimePickerEvents[K]>)=>void)(...args); };
-  const writeFields=() => { const value=model.getValue(); if (input.current) Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value")?.set?.call(input.current,timeEntryDisplay(value,model.getFormat(),!!model.config.showSeconds,fieldLocale.current)+(model.config.readOnly && value && model.getFormat()==="12h" ? ` ${model.getTimeObject().period}` : "")); if (proxy.current) proxy.current.value=value; };
+  const writeFields=() => { const value=model.getValue(); if (input.current) Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value")?.set?.call(input.current,timeEntryDisplay(value,model.getFormat(),!!model.config.showSeconds,fieldLocale.current)+(field && value && model.getFormat()==="12h" ? ` ${model.getTimeObject().period}` : "")); if (proxy.current) proxy.current.value=value; };
   useLayoutEffect(() => {
     const direct={confirm:props.onConfirm,cancel:props.onCancel,open:props.onOpen,close:props.onClose};
     for (const name of ["input","change","confirm","cancel","open","close","click","keydown","tap","swipe"] as const) {
@@ -146,7 +168,9 @@ export const TimePicker = forwardRef<HTMLInputElement,TimePickerProps>(function 
     // mobile/Persian insertion from restoring the caret onto a literal colon.
     const before=(event:InputEvent)=>{
       if(node.readOnly||!event.cancelable||!event.data||!event.inputType.startsWith("insert"))return;
-      event.preventDefault();if(!/\d/.test(latinDigits(event.data)))return;
+      event.preventDefault();
+      if (model.getFormat()==="12h") { editPeriodField(node,event.data);return; }
+      if(!/\d/.test(latinDigits(event.data)))return;
       const pattern=model.config.showSeconds?"HH:mm:ss":"HH:mm";
       const next=editDateEntry(node.value,pattern,node.selectionStart??0,node.selectionEnd??0,event.data);
       const display=localizeDigits(next.value,fieldLocale.current);
@@ -157,7 +181,9 @@ export const TimePicker = forwardRef<HTMLInputElement,TimePickerProps>(function 
   },[field,model,destroyed]);
   useLayoutEffect(()=>{
     if (!field || !input.current) return;
-    const invalid=fieldText!==null && (parseTimeEntry(fieldText,format,!!model.config.showSeconds,fieldPeriod??model.getTimeObject().period)===null || !!props.required && !/\d/.test(latinDigits(fieldText)));
+    const digitsPresent=fieldText!==null && /\d/.test(latinDigits(fieldText));
+    const missingPeriod=format==="12h" && (fieldPeriod==="--" || !fieldPeriod && !value);
+    const invalid=fieldText!==null && (parseTimeEntry(fieldText,format,!!model.config.showSeconds,fieldPeriod==="AM"||fieldPeriod==="PM"?fieldPeriod:model.getTimeObject().period)===null || digitsPresent && missingPeriod || !!props.required && !digitsPresent);
     input.current.setCustomValidity(model.config.readOnly ? "" : fieldError || (invalid ? t("Enter a complete, valid time.","زمان کامل و معتبر وارد کنید.") : ""));
   });
   const touch=useRef<{x:number;y:number;dx:number;dy:number} | null>(null);
@@ -168,30 +194,42 @@ export const TimePicker = forwardRef<HTMLInputElement,TimePickerProps>(function 
   const unitValue=(value:TimePickerUnit)=>value === "hour" ? format === "24h" ? draft.hours : draft.hours%12 || 12 : value === "minute" ? draft.minutes : draft.seconds;
   const inputEntry=(unit:TimePickerUnit,text:string,commit=false)=>{setInstant(true);setUnit(unit);setEntry(commit ? {} : old=>({...old,[unit]:text}));model.edit(unit,text,commit);};
   const selectUnit=(value:TimePickerUnit)=>{setInstant(false);setEntry({});setUnit(value);};
-  const { hourFormat:_hourFormat,type:_type,format:_format,orientation:_orientation,presentation:_presentation,showSeconds:_seconds,minTime:_min,maxTime:_max,minuteStep:_minuteStep,secondStep:_secondStep,title:_title,open:_open,defaultOpen:_defaultOpen,onOpenChange:_openChange,cancelText:_cancelText,confirmText:_confirmText,clockIcon:_clockIcon,keyboardIcon:_keyboardIcon,onValueChange:_valueChange,onConfirm:_confirm,onCancel:_cancel,onOpen:_onOpen,onClose:_close,on:_on,trailingIcon:_trailingIcon,...fieldProps }=props;
+  const { hourFormat:_hourFormat,type:_type,format:_format,orientation:_orientation,presentation:_presentation,showSeconds:_seconds,infiniteWheels:_infiniteWheels,menuAppearance:_menuAppearance,minTime:_min,maxTime:_max,minuteStep:_minuteStep,secondStep:_secondStep,title:_title,open:_open,defaultOpen:_defaultOpen,onOpenChange:_openChange,cancelText:_cancelText,confirmText:_confirmText,clockIcon:_clockIcon,keyboardIcon:_keyboardIcon,onValueChange:_valueChange,onConfirm:_confirm,onCancel:_cancel,onOpen:_onOpen,onClose:_close,on:_on,trailingIcon:_trailingIcon,...fieldProps }=props;
   const seconds=!!model.config.showSeconds,pattern=seconds?"HH:mm:ss":"HH:mm";
-  const period=fieldPeriod??model.getTimeObject().period;
+  const period=fieldPeriod==="AM"||fieldPeriod==="PM"?fieldPeriod:model.getTimeObject().period;
   const displayed=timeEntryDisplay(value,format,seconds,context.locale);
   const typed=fieldText??displayed;
+  const hasPeriod=field && format==="12h";
+  const periodPart=fieldPeriod ?? (value ? period : "--");
+  const shown=hasPeriod && typed ? `${typed} ${periodPart}` : typed;
   const fieldEntry=dateEntryProps(typed,pattern,next=>{setFieldText(next);setFieldError("");},context.locale);
   const commitField=()=>{
     if (locked || !field || fieldText===null && fieldPeriod===null) return;
     const next=parseTimeEntry(typed,format,seconds,period);
-    if (next===null) {setFieldError(t("Enter a complete, valid time.","زمان کامل و معتبر وارد کنید."));return;}
+    if (next===null || hasPeriod && next && periodPart==="--") {setFieldError(t("Enter a complete, valid time.","زمان کامل و معتبر وارد کنید."));return;}
     model.commitEntry(next);setFieldText(null);setFieldPeriod(null);setFieldError("");setError(false);
   };
   const fieldKey=(event:import("react").KeyboardEvent<HTMLInputElement>)=>{
     props.onKeyDown?.(event);if(event.defaultPrevented||locked)return;
     if(event.altKey&&event.key==="ArrowDown"){event.preventDefault();commitField();model.open();return;}
-    if(format==="12h"&&/^[ap]$/i.test(event.key)){event.preventDefault();setFieldPeriod(event.key.toLowerCase()==="p"?"PM":"AM");return;}
+    const input=event.currentTarget;
+    if (hasPeriod && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      const action=event.key==="Backspace"?"backspace":event.key==="Delete"?"delete":"insert";
+      if (action!=="insert" || event.key.length===1) {
+        event.preventDefault();editPeriodField(input,action==="insert"?event.key:"",action);return;
+      }
+    }
     fieldEntry.onKeyDown?.(event);if(event.defaultPrevented)return;
-    const starts=seconds?[0,3,6]:[0,3],input=event.currentTarget;
+    const starts=seconds?[0,3,6]:[0,3];
+    if (hasPeriod) starts.push(pattern.length+1);
     const selected=Math.min(starts.length-1,Math.floor((input.selectionStart??0)/3));
     if(["ArrowLeft","ArrowRight","Home","End"].includes(event.key)){
       event.preventDefault();const index=event.key==="Home"?0:event.key==="End"?starts.length-1:Math.max(0,Math.min(starts.length-1,selected+(event.key==="ArrowRight"?1:-1)));
       input.setSelectionRange(starts[index],starts[index]+2);
     }else if(event.key==="ArrowUp"||event.key==="ArrowDown"){
-      event.preventDefault();const parts=(typed||pattern.replace(/HH|mm|ss/g,"--")).split(":");
+      event.preventDefault();
+      if (hasPeriod && selected===starts.length-1) {editPeriodField(input,periodPart==="AM"?"P":"A");return;}
+      const parts=(typed||pattern.replace(/HH|mm|ss/g,"--")).split(":");
       const minimum=selected===0&&format==="12h"?1:0,maximum=selected===0?(format==="12h"?12:23):59;
       const amount=selected===0?1:selected===1?model.minuteStep:model.secondStep;
       parts[selected]=String(Math.max(minimum,Math.min(maximum,(Number(latinDigits(parts[selected]))||minimum)+(event.key==="ArrowUp"?amount:-amount)))).padStart(2,"0");
@@ -205,8 +243,9 @@ export const TimePicker = forwardRef<HTMLInputElement,TimePickerProps>(function 
     onKeyDown={event=>{if(!dialog.current?.contains(event.target as Node))emit("keydown",{event:event.nativeEvent,originalEvent:event.nativeEvent,element:root.current!});}}
     onTouchStart={event=>{const point=event.touches[0];if(point)touch.current={x:point.clientX,y:point.clientY,dx:0,dy:0};}} onTouchMove={event=>{const point=event.touches[0];if(touch.current&&point){touch.current.dx=point.clientX-touch.current.x;touch.current.dy=point.clientY-touch.current.y;}}}
     onTouchEnd={event=>{const point=touch.current;touch.current=null;emit("tap",{type:event.type,target:event.target,clientX:0,clientY:0,preventDefault:()=>event.preventDefault()});if(point&&Math.abs(point.dx)>40&&Math.abs(point.dx)>Math.abs(point.dy))emit("swipe",{direction:point.dx>0?"right":"left",deltaX:point.dx,deltaY:point.dy});}}>
-    <TextField {...fieldProps} {...fieldEntry} ref={input} className={cx(props.className,"mf-time-field mf-choice-field")} type={field?"text":"hidden"} name={undefined} form={props.form} value={model.config.readOnly ? `${displayed}${format==="12h"&&value?` ${period}`:""}` : typed} defaultValue={undefined} size={size} disabled={disabled} readOnly={!!model.config.readOnly} required={props.required && !model.config.readOnly}
-      suffixText={!model.config.readOnly&&format==="12h" ? `${period}${props.suffixText?` ${props.suffixText}`:""}` : props.suffixText}
+    <TextField {...fieldProps} {...fieldEntry} ref={input} className={cx(props.className,"mf-time-field mf-choice-field")} type={field?"text":"hidden"} name={undefined} form={props.form} value={shown} defaultValue={undefined} size={size} disabled={disabled} readOnly={!!model.config.readOnly} required={props.required && !model.config.readOnly}
+      placeholder={props.placeholder ?? (seconds ? "--:--:--" : "--:--") + (hasPeriod ? " --" : "")}
+      suffixText={props.suffixText}
       error={props.error ?? (fieldError || (error ? t("Select a time.","زمانی انتخاب کنید.") : undefined))}
       validate={false}
       valueOverlay={undefined} valueOverlayActive={false}
@@ -220,16 +259,23 @@ export const TimePicker = forwardRef<HTMLInputElement,TimePickerProps>(function 
           finally {set?.call(node,display);}
         }
       }}
-      onFocus={event=>{props.onFocus?.(event);fieldEntry.onFocus?.(event);}}
+      onFocus={event=>{
+        props.onFocus?.(event);
+        if (!hasPeriod || locked || typed) {fieldEntry.onFocus?.(event);return;}
+        const mask=pattern.replace(/HH|mm|ss/g,"--");
+        event.currentTarget.value=mask+" --";setFieldText(mask);event.currentTarget.setSelectionRange(0,0);
+      }}
+      onPaste={event=>{if(hasPeriod && !locked){event.preventDefault();editPeriodField(event.currentTarget,event.clipboardData.getData("text"));}else fieldEntry.onPaste?.(event);}}
       onBlur={event=>{commitField();props.onBlur?.(event);}}
-      onClick={event=>{props.onClick?.(event);if(!event.defaultPrevented)fieldEntry.onClick?.(event);}}
+      onClick={event=>{props.onClick?.(event);if(!event.defaultPrevented){const node=event.currentTarget;if(hasPeriod&&!locked&&/[0-9۰-۹٠-٩]/.test(node.value)&&(node.selectionStart??0)>pattern.length&&node.selectionStart===node.selectionEnd)node.setSelectionRange(pattern.length+1,pattern.length+3);else fieldEntry.onClick?.(event);}}}
+      inputMode={hasPeriod ? "text" : fieldEntry.inputMode}
       onKeyDown={fieldKey}
       trailing={model.config.readOnly ? undefined : <IconButton variant="ghost" size={size} label={t("Choose time","انتخاب زمان")} disabled={locked} aria-haspopup="dialog" aria-controls={`${id}-dialog`} aria-expanded={opened} onClick={()=>{commitField();model.toggle();}}>{art(props.trailingIcon ?? "chevron-down")}</IconButton>}/>
     <input ref={proxy} data-time-picker-value="" className="mf-sr" aria-hidden="true" tabIndex={-1} name={props.name} form={props.form} value={value} readOnly={!props.required || !!model.config.readOnly} required={props.required && !model.config.readOnly} disabled={disabled} onChange={()=>{}} onInvalid={event=>{event.preventDefault();setError(true);if(field)input.current?.focus();else model.open();}}/>
-    <dialog ref={dialog} id={`${id}-dialog`} className={`mf-timepicker-dialog mf-scale--${size}`} aria-label={model.config.ariaLabel || model.getTitle() || t("Select time","انتخاب زمان")} data-type={type} data-orientation={model.getOrientation()} data-motion={context.motion === "expressive" && !context.reducedMotion || undefined}
+    <dialog ref={dialog} id={`${id}-dialog`} className={`mf-timepicker-dialog mf-scale--${size}`} data-menu-appearance={props.menuAppearance === "tonal" ? "surface" : props.menuAppearance === "filled" ? "neutral" : props.menuAppearance ?? "neutral"} aria-label={model.config.ariaLabel || model.getTitle() || t("Select time","انتخاب زمان")} data-type={type} data-orientation={model.getOrientation()} data-motion={context.motion === "expressive" && !context.reducedMotion || undefined}
       style={{"--mf-time-dialog-ease":popup.easing,"--mf-time-dialog-duration":`${popup.duration}ms`,"--mf-time-motion-ease":resize.easing,"--mf-time-motion-duration":`${resize.duration}ms`} as CSSProperties}
       onClick={event=>{if(event.target===event.currentTarget){const box=event.currentTarget.getBoundingClientRect();if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)model.cancel();}}}>
-      {opened&&<>{error&&<p role="alert">{t("Select a time.","زمانی انتخاب کنید.")}</p>}<p className="mf-timepicker-title">{model.getTitle()||t("Select time","انتخاب زمان")}</p><div className="mf-timepicker-body"><div className="mf-timepicker-selectors"><div className="mf-timepicker-fields" dir="ltr" role={type === "dial" ? "radiogroup" : undefined} aria-label={type === "dial" ? t("Time unit","بخش زمان") : undefined}>
+      {opened&&<>{error&&<p role="alert">{t("Select a time.","زمانی انتخاب کنید.")}</p>}<p className="mf-timepicker-title">{model.getTitle()||t("Select time","انتخاب زمان")}</p><div className="mf-timepicker-body">{type === "wheel" ? <div className="mf-timepicker-wheels" dir="ltr">{units.map(part=>{const step=part === "minute" ? model.minuteStep : part === "second" ? model.secondStep : 1, min=part === "hour" && format === "12h" ? 1 : 0, max=part === "hour" ? format === "12h" ? 12 : 23 : Math.floor(59/step), selected=part === "hour" ? unitValue(part) : Math.round(unitValue(part)/step);const count=max-min+1, infinite=!!props.infiniteWheels, unwrap=(value:number)=>infinite ? min+(value%count) : value;const choose=(value:number)=>{const actual=unwrap(value);model.pick(part,part === "hour" ? actual : actual*step);};return <CalendarYearList key={part} year={infinite ? count*50+selected-min : selected} min={infinite ? 0 : min} max={infinite ? count*101-1 : max} label={unitLabel(part)} formatValue={value=>String(part === "hour" ? unwrap(value) : unwrap(value)*step).padStart(2,"0")} locale={fa ? "fa" : "en"} disabled={disabled || !!readOnly} onSelect={choose} onScrollSelect={choose}/>;})}{format === "12h" && <CalendarYearList key="period" year={(props.infiniteWheels ? 100 : 0)+(draft.period === "PM" ? 1 : 0)} min={0} max={props.infiniteWheels ? 201 : 1} label={t("Period","بازه زمانی")} formatValue={value=>value%2 === 0 ? "AM" : "PM"} locale={fa ? "fa" : "en"} disabled={disabled || !!readOnly || !model.periodAllowed(draft.period === "AM" ? "PM" : "AM")} onSelect={value=>model.setPeriod(value%2 === 0 ? "AM" : "PM")} onScrollSelect={value=>model.setPeriod(value%2 === 0 ? "AM" : "PM")}/>}</div> : <><div className="mf-timepicker-selectors"><div className="mf-timepicker-fields" dir="ltr" role={type === "dial" ? "radiogroup" : undefined} aria-label={type === "dial" ? t("Time unit","بخش زمان") : undefined}>
         {units.map((part,index)=><div key={part} data-unit={part} className="mf-timepicker-unit">{index>0&&<span className="mf-timepicker-separator" aria-hidden="true">:</span>}{type === "input" ? <NumberField presentation="goal" size={size} label={unitLabel(part)} value={entry[part] ?? String(unitValue(part)).padStart(2,"0")} min={part === "hour" && format === "12h" ? 1 : 0} max={part === "hour" ? format === "12h" ? 12 : 23 : 59} step={part === "hour" ? 1 : part === "minute" ? model.minuteStep : model.secondStep} onChange={event=>{
           const text=event.currentTarget.value, legacy=field && props.type === undefined && props.format === undefined;
           const max=part === "hour" ? format === "12h" ? 12 : 23 : 59, min=part === "hour" && format === "12h" ? 1 : 0;
@@ -237,8 +283,8 @@ export const TimePicker = forwardRef<HTMLInputElement,TimePickerProps>(function 
           inputEntry(part,text);
         }} onBlur={event=>inputEntry(part,event.currentTarget.value,true)} onKeyDown={event=>{if(event.key==="Enter"){event.preventDefault();inputEntry(part,event.currentTarget.value,true);}}}/> : <button type="button" className="mf-timepicker-unit-button" role="radio" aria-label={unitLabel(part)} aria-checked={unit===part} tabIndex={unit===part?0:-1} onClick={()=>selectUnit(part)} onKeyDown={event=>{const delta=["ArrowRight","ArrowDown"].includes(event.key)?1:["ArrowLeft","ArrowUp"].includes(event.key)?-1:0;if(delta||event.key==="Home"||event.key==="End"){event.preventDefault();const next=units[event.key==="Home"?0:event.key==="End"?units.length-1:(index+delta+units.length)%units.length];selectUnit(next);dialog.current?.querySelector<HTMLElement>(`[data-unit="${next}"] button`)?.focus();}}}><strong>{localizeDigits(String(unitValue(part)).padStart(2,"0"),context.locale)}</strong><span>{unitLabel(part)}</span></button>}</div>)}
       </div>{format === "12h" && <ToggleGroup size={size} orientation="vertical" align="center" label={t("Period","بازه زمانی")} className="mf-time-period" value={draft.period} onValueChange={value=>{setInstant(false);setEntry({});model.setPeriod(value as "AM"|"PM");}} options={[{value:"AM",label:"AM",disabled:!model.periodAllowed("AM")},{value:"PM",label:"PM",disabled:!model.periodAllowed("PM")}]} />}</div>
-      {type === "dial"&&<TimePickerDial model={model} unit={unit} instant={instant} onAdvance={()=>selectUnit("minute")}/>}</div>
-      <div className="mf-timepicker-actions"><IconButton variant="ghost" size={size} label={type === "dial" ? t("Toggle input picker","نمای تایپ") : t("Toggle dial picker","نمای ساعت")} onClick={()=>{setEntry({});setInstant(false);model.setType(type === "dial" ? "input" : "dial");}}>{art(type === "dial" ? props.keyboardIcon ?? "keyboard" : props.clockIcon ?? "schedule")}</IconButton><span className="mf-timepicker-actions-spacer"/><Button variant="ghost" size={size} onClick={()=>model.cancel()}>{props.cancelText ?? t("Cancel","انصراف")}</Button><Button variant="filled" size={size} onClick={()=>{setEntry({});setError(false);model.confirm();}}>{props.confirmText ?? (field ? t("Apply time","تأیید زمان") : t("OK","تأیید"))}</Button></div></>}
+      {type === "dial"&&<TimePickerDial model={model} unit={unit} instant={instant} onAdvance={()=>selectUnit(unit === "hour" ? "minute" : "second")}/>}</>}</div>
+      <div className="mf-timepicker-actions">{type !== "wheel" && <IconButton variant="ghost" size={size} label={type === "dial" ? t("Toggle input picker","نمای تایپ") : t("Toggle dial picker","نمای ساعت")} onClick={()=>{setEntry({});setInstant(false);model.setType(type === "dial" ? "input" : "dial");}}>{art(type === "dial" ? props.keyboardIcon ?? "keyboard" : props.clockIcon ?? "schedule")}</IconButton>}<span className="mf-timepicker-actions-spacer"/><Button variant="ghost" size={size} onClick={()=>model.cancel()}>{props.cancelText ?? t("Cancel","انصراف")}</Button><Button variant="filled" size={size} onClick={()=>{setEntry({});setError(false);model.confirm();}}>{props.confirmText ?? (field ? t("Apply time","تأیید زمان") : t("OK","تأیید"))}</Button></div></>}
     </dialog>
   </div>;
 });

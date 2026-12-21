@@ -2,6 +2,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { flushSync } from "react-dom";
 import { createElement, type ComponentProps, type ReactNode } from "react";
 import { Combobox, MultiSelect, OTPInput, FileInput } from "./forms";
+import { parseInputFieldAppearance, parseMenuAppearance } from "./input-appearance";
 import { CardGroup } from "./surfaces";
 import { Skeleton } from "./feedback";
 import { Stepper, TableOfContents } from "./navigation";
@@ -55,6 +56,11 @@ export class MaterialFluidAdditionalElement<
   static observedAttributes = [
     "label",
     "disabled",
+    "field-appearance",
+    "menu-appearance",
+    "chip-color",
+    "chip-overflow",
+    "chip-max-height",
     "open",
     "locale",
     "theme",
@@ -182,6 +188,16 @@ export class MaterialFluidAdditionalElement<
     if (this.hasAttribute("label")) props.label = this.getAttribute("label");
     if (this.hasAttribute("disabled"))
       props.disabled = this.getAttribute("disabled") !== "false";
+    if (["Combobox", "MultiSelect", "OTPInput"].includes(this.componentName) && this.hasAttribute("field-appearance"))
+      props.fieldAppearance = parseInputFieldAppearance(this.getAttribute("field-appearance"));
+    if (["Combobox", "MultiSelect"].includes(this.componentName) && this.hasAttribute("menu-appearance"))
+      props.menuAppearance = parseMenuAppearance(this.getAttribute("menu-appearance"));
+    if (this.componentName === "MultiSelect" && this.hasAttribute("chip-max-height"))
+      props.chipMaxHeight = Number(this.getAttribute("chip-max-height"));
+    if (this.componentName === "MultiSelect" && this.hasAttribute("chip-overflow"))
+      props.chipOverflow = this.getAttribute("chip-overflow") === "wrap" ? "wrap" : "scroll";
+    if (this.componentName === "MultiSelect" && this.hasAttribute("chip-color"))
+      props.chipColor = this.getAttribute("chip-color");
     if (this.hasAttribute("open"))
       props.open = this.getAttribute("open") !== "false";
     const emit = (name: string, detail: unknown) =>

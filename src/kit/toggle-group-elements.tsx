@@ -1,11 +1,12 @@
 import { createRoot, type Root } from "react-dom/client";
 import { flushSync } from "react-dom";
-import { ToggleGroup, type ChoiceOption, type ToggleGroupHandle, type ToggleGroupChange } from "./controls";
+import { ToggleGroup, type ChoiceOption, type ToggleGroupHandle, type ToggleGroupChange, type ToggleGroupVariant } from "./controls";
 import { MaterialFluidProvider } from "./provider";
+import { buttonSizes, type ButtonSize } from "./component-policy";
 
 const ElementBase = (typeof HTMLElement === "undefined" ? class {} : HTMLElement) as typeof HTMLElement;
 export class MaterialFluidToggleGroupElement extends ElementBase {
-  static observedAttributes = ["options", "value", "default-value", "label", "size", "disabled", "required", "orientation", "align", "equal-width", "icon-only", "name", "form", "dir", "theme", "locale", "motion", "accent-seed", "color-preset"];
+  static observedAttributes = ["options", "value", "default-value", "label", "size", "variant", "disabled", "required", "orientation", "align", "equal-width", "icon-only", "name", "form", "dir", "theme", "locale", "motion", "accent-seed", "color-preset"];
   private root?: Root;
   private handle: ToggleGroupHandle | null = null;
   private choices?: ChoiceOption[];
@@ -51,7 +52,7 @@ export class MaterialFluidToggleGroupElement extends ElementBase {
           colorPreset={(this.getAttribute("color-preset") ?? outer?.dataset.colorPreset) === "neutral" ? "neutral" : "standard"}>
           <ToggleGroup ref={node => { this.handle = node as ToggleGroupHandle | null; }} label={this.label} options={this.options}
             value={this.live} defaultValue={this.getAttribute("default-value") ?? undefined} size={this.size} required={this.required} disabled={this.disabled}
-            iconOnly={this.iconOnly} orientation={this.orientation} align={this.align} equalWidth={this.equalWidth}
+            variant={this.variant} iconOnly={this.iconOnly} orientation={this.orientation} align={this.align} equalWidth={this.equalWidth}
             name={this.getAttribute("name") ?? undefined} form={this.getAttribute("form") ?? undefined}
             dir={this.getAttribute("dir") === "rtl" ? "rtl" : undefined}
             onChange={detail => {
@@ -79,8 +80,13 @@ export class MaterialFluidToggleGroupElement extends ElementBase {
   set defaultValue(value: string) { this.setAttribute("default-value", value); }
   get label() { return this.getAttribute("label") ?? "Options"; }
   set label(value: string) { this.setAttribute("label", value); }
-  get size(): "sm" | "md" | "lg" { const value = this.getAttribute("size"); return value === "sm" || value === "lg" ? value : "md"; }
-  set size(value: "sm" | "md" | "lg") { this.setAttribute("size", value); }
+  get size(): ButtonSize { return buttonSizes.find(size => size === this.getAttribute("size")) ?? "md"; }
+  set size(value: ButtonSize) { this.setAttribute("size", value); }
+  get variant(): ToggleGroupVariant {
+    const value = this.getAttribute("variant");
+    return value === "outlined" || value === "tonal" || value === "elevated" || value === "ghost" ? value : "filled";
+  }
+  set variant(value: ToggleGroupVariant) { this.setAttribute("variant", value); }
   get disabled() { return this.flag("disabled"); }
   set disabled(value: boolean) { this.toggleAttribute("disabled", value); }
   get required() { return this.getAttribute("required") !== "false"; }

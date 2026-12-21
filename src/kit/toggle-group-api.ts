@@ -73,11 +73,7 @@ export function useToggleGroupApi(props: ToggleGroupProps, ref: Ref<HTMLDivEleme
   const choose = (value: string, allowClear = true) => {
     const state = live.current;
     if (!alive.current || state.props.disabled || !state.props.options.some(option => option.value === value && !option.disabled)) return;
-    const fallback = state.props.defaultValue;
-    const validDefault = fallback !== undefined && state.props.options.some(option => option.value === fallback && !option.disabled);
-    const next = allowClear && value === state.selected
-      ? validDefault ? fallback! : state.props.required === false ? "" : value
-      : value;
+    const next = allowClear && value === state.selected && state.props.required === false ? "" : value;
     if (next === state.selected) return;
     const detail = { value: next, previousValue: state.selected };
     live.current.selected = next;

@@ -9,7 +9,7 @@
 .mf-root .mf-menu-leading > :is(svg,.mf-animated-icon) { width:24px; height:24px; }
 .mf-menu-text { display:flex; flex-direction:column; flex:1; min-width:0; overflow-wrap:anywhere; }
 .mf-menu-supporting,.mf-menu-shortcut { font-size:.875em; color:var(--mf-on-surface-variant); }
-.mf-menu-shortcut { flex:none; margin-inline-start:12px; white-space:nowrap; }
+.mf-menu-shortcut { flex:none; min-inline-size:4em; text-align:end; margin-inline-start:12px; white-space:nowrap; }
 .mf-root .mf-menu-sub-arrow { flex:none; width:20px; height:20px; margin-inline-start:auto; }
 .mf-menu-sub-arrow:dir(rtl) { rotate:180deg; }
 .mf-root .mf-menu .mf-menu-item[data-highlighted] { background:color-mix(in srgb,var(--mf-on-outline-surface) 8%,var(--mf-outline-surface)); color:var(--mf-on-outline-surface); }
@@ -22,14 +22,13 @@
 .mf-root .mf-menu .mf-menu-label { padding:8px; color:var(--mf-on-surface-variant); font-weight:600; font-size:.875em; }
 
 /* Select, Combobox, MultiSelect and Search retain their listbox semantics. */
-.mf-root .mf-options-popup .mf-options-list { gap:0; scrollbar-gutter:auto; }
+.mf-root .mf-options-popup .mf-options-list { gap:2px; scrollbar-gutter:auto; }
 .mf-root .mf-options-list .mf-select-item,
 .mf-root .mf-search .mf-search-option { box-sizing:border-box; min-height:var(--mf-menu-row-height); padding:8px; gap:12px; border:0; border-radius:max(6px,calc(var(--mf-ui-radius,24px) - 9px)); justify-content:flex-start; line-height:1.5; animation:none !important; filter:none; translate:none; }
 .mf-root .mf-menu .mf-menu-item,
 .mf-root .mf-options-list .mf-select-item,
-.mf-root .mf-search .mf-search-option,
-.mf-root .mf-fab-menu .mf-fab-menu-item { transition:background-color 160ms ease,color 160ms ease,border-radius 180ms ease,scale 100ms cubic-bezier(.2,0,0,1); }
-.mf-root :is(.mf-menu .mf-menu-item,.mf-options-list .mf-select-item,.mf-search .mf-search-option,.mf-fab-menu .mf-fab-menu-item):active:not(:disabled):not([aria-disabled="true"]) { scale:.96; transition-duration:80ms; }
+.mf-root .mf-search .mf-search-option { transition:background-color 160ms ease,color 160ms ease,border-radius 180ms ease,scale 100ms cubic-bezier(.2,0,0,1); }
+.mf-root :is(.mf-menu .mf-menu-item,.mf-options-list .mf-select-item,.mf-search .mf-search-option):active:not(:disabled):not([aria-disabled="true"]) { scale:.96; transition-duration:80ms; }
 .mf-root[data-color-design] .mf-options-popup .mf-select-item[aria-selected="true"] { background:color-mix(in srgb,var(--mf-primary-fill) 14%,var(--mf-outline-surface)); color:var(--mf-on-outline-surface); }
 .mf-root[data-color-design] .mf-options-popup .mf-select-item[data-highlighted],
 .mf-root[data-color-design] .mf-options-popup .mf-select-item:hover:not([aria-disabled="true"]) { background:color-mix(in srgb,var(--mf-on-outline-surface) 8%,var(--mf-outline-surface)); color:var(--mf-on-outline-surface); }
@@ -100,8 +99,6 @@
 
 /* Menu density belongs to the surface, not the nested Button's default size. */
 .mf-root .mf-menu { --mf-menu-row-height:48px;--mf-menu-supporting-height:64px;--mf-menu-row-y:8px;--mf-menu-row-x:12px; }
-.mf-root .mf-menu.mf-scale--sm { --mf-menu-row-height:32px;--mf-menu-supporting-height:44px;--mf-menu-row-y:4px;--mf-menu-row-x:10px; }
-.mf-root .mf-menu.mf-scale--lg { --mf-menu-row-height:48px;--mf-menu-supporting-height:60px;--mf-menu-row-y:8px;--mf-menu-row-x:14px; }
 .mf-root .mf-menu .mf-menu-item.mf-button { min-block-size:var(--mf-menu-row-height);block-size:var(--mf-menu-row-height);padding:var(--mf-menu-row-y) var(--mf-menu-row-x); }
 .mf-root .mf-menu .mf-menu-item.mf-button:has(.mf-menu-supporting),.mf-root .mf-menu .mf-menu-sub-anchor:has(.mf-menu-supporting) { min-block-size:var(--mf-menu-supporting-height);block-size:var(--mf-menu-supporting-height); }
 
@@ -129,5 +126,19 @@
 
 /* Searchable choices own one scroll viewport with no reserved empty gutter. */
 .mf-root .mf-menu .mf-menu-body:has(.mf-options-list) { overflow:hidden; scrollbar-gutter:auto; }
-.mf-root .mf-menu .mf-options-list { gap:6px; scrollbar-gutter:auto; }
+.mf-root .mf-menu .mf-options-list { gap:2px; scrollbar-gutter:auto; }
 .mf-root .mf-menu .mf-menu-body:has(.mf-multi-search) { gap:0; }
+
+.mf-root .mf-menu .mf-menu-item:is([aria-checked="true"],[aria-selected="true"]) :is(.mf-menu-shortcut,.mf-menu-supporting) { color:inherit; }
+
+.mf-root .mf-menu.mf-menu-surface[data-menu-variant="baseline"]:not([data-menu-color="vibrant"]) { --mf-menu-background:var(--mf-surface-container);--mf-menu-foreground:var(--mf-on-surface); }
+.mf-root .mf-menu.mf-menu-surface[data-menu-variant="vertical"] { --mf-menu-background:var(--mf-inverse-surface);--mf-menu-foreground:var(--mf-inverse-on-surface); }
+.mf-root .mf-menu[data-menu-variant="vertical"] :is(.mf-menu-supporting,.mf-menu-shortcut,.mf-menu-label) { color:inherit; }
+html .mf-root .mf-menu.mf-menu-surface[data-menu-variant][data-menu-appearance="neutral"]:not([data-menu-color="vibrant"]) { --mf-menu-background:var(--mf-surface-container-low); --mf-menu-foreground:var(--mf-on-surface); }
+html .mf-root .mf-menu.mf-menu-surface[data-menu-variant][data-menu-appearance="surface"]:not([data-menu-color="vibrant"]) { --mf-menu-background:var(--mf-surface); --mf-menu-foreground:var(--mf-on-surface); }
+
+/* Center the full-sized Material icon slot in every menu row. */
+.mf-root .mf-menu :is(.mf-menu-leading,.mf-menu-trailing) { display:inline-grid; place-items:center; align-self:center; inline-size:24px; block-size:24px; flex:none; line-height:0; }
+.mf-root .mf-menu :is(.mf-menu-leading,.mf-menu-trailing) > :is(svg,.mf-animated-icon) { display:block; inline-size:24px; block-size:24px; }
+.mf-root .mf-menu .mf-menu-item.mf-button .mf-button-content { align-items:center; }
+.mf-root .mf-menu .mf-multi-search { box-sizing:border-box; width:100%; min-width:0; padding:4px 4px 8px; }

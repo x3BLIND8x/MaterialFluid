@@ -1,5 +1,5 @@
 // Time Picker behavior adapted from floor/material (MIT); see THIRD_PARTY_NOTICES.md.
-export type TimePickerType = "dial" | "input";
+export type TimePickerType = "dial" | "input" | "wheel";
 export type TimePickerFormat = "12h" | "24h";
 export type TimePickerOrientation = "vertical" | "horizontal";
 export type TimePickerUnit = "hour" | "minute" | "second";
@@ -93,7 +93,7 @@ export class TimePickerModel {
   }
   enable() { if (!this.dead) { this.config.disabled = false; this.update(); } return this; }
   disable() { if (!this.dead) { this.cancel(); this.config.disabled = true; this.update(); } return this; }
-  setType(type: TimePickerType) { if (!this.dead && (type === "dial" || type === "input")) { this.config.type = type; this.update(); } return this; }
+  setType(type: TimePickerType) { if (!this.dead && (type === "dial" || type === "input" || type === "wheel")) { this.config.type = type; this.update(); } return this; }
   getType() { return this.config.type ?? "dial"; }
   setFormat(format: TimePickerFormat) { if (!this.dead && (format === "12h" || format === "24h")) { this.config.format = format; this.update(); } return this; }
   getFormat() { return this.config.format ?? "12h"; }

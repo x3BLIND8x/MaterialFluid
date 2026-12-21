@@ -31,18 +31,19 @@ export interface SearchProps extends SearchModelConfig, FieldAppearanceProps, Om
   label?: string;
   defaultValue?: string;
   children?: ReactNode;
+  emptyContent?: ReactNode;
   onValueChange?: (value: string) => void;
 }
-const configurationKeys = new Set(["virtualized", "label", "labelPosition", "size", "className", "style", "children", "defaultValue", "onValueChange", "ariaLabel", "value", "initialState", "viewMode", "variant", "leadingIcon", "trailingItems", "suggestions", "showClearButton", "expandOnFocus", "collapseOnBlur", "minWidth", "maxWidth", "fullWidth", "on", "onInput", "onSubmit", "onClear", "onSuggestionSelect", "onExpand", "onCollapse", "type"]);
+const configurationKeys = new Set(["virtualized", "label", "labelPosition", "size", "className", "style", "children", "emptyContent", "defaultValue", "onValueChange", "ariaLabel", "value", "initialState", "viewMode", "variant", "fieldAppearance", "menuAppearance", "behavior", "modal", "leadingIcon", "trailingItems", "suggestions", "minCharacters", "maxResults", "showClearButton", "expandOnFocus", "collapseOnBlur", "minWidth", "maxWidth", "fullWidth", "on", "onInput", "onSubmit", "onClear", "onSuggestionSelect", "onExpand", "onCollapse", "type"]);
 const sameSuggestions = (a: SearchSuggestionInput[], b: SearchSuggestionInput[]) => a.length === b.length && a.every((item, index) => {
   const other = b[index];
   if (typeof item === "string" || typeof other === "string") return item === other;
-  return item.text === other.text && item.value === other.value && item.icon === other.icon && item.group === other.group && item.supportingText === other.supportingText;
+  return item.text === other.text && item.value === other.value && item.icon === other.icon && item.group === other.group && item.supportingText === other.supportingText && item.disabled === other.disabled;
 });
 
 const SearchResult=forwardRef<HTMLDivElement,{children:ReactNode;animated?:boolean}>(function SearchResult({children,animated=false},ref){
   const present=useIsPresent();
-  return <motionElement.div ref={ref} layout={animated?'position':false} initial={{opacity:animated?0:1}} animate={{opacity:1}} exit={{opacity:0}} transition={{opacity:{duration:animated ? .1 : 0},layout:{duration:animated ? .18 : 0,ease:'easeOut'}}} inert={!present||undefined} aria-hidden={!present||undefined} className="mf-search-result">{children}</motionElement.div>;
+  return <motionElement.div ref={ref} layout={animated?'position':false} initial={{opacity:animated?0:1}} animate={{opacity:1}} exit={{opacity:0}} transition={{opacity:{duration:animated ? .18 : 0},layout:{duration:animated ? .32 : 0,ease:[.2,0,0,1]}}} inert={!present||undefined} aria-hidden={!present||undefined} className="mf-search-result">{children}</motionElement.div>;
 });
 function SearchResultsPresence({virtualized,children}:{virtualized?:boolean;children:ReactNode}){
   return virtualized?<>{children}</>:<AnimatePresence initial={false} mode="popLayout">{children}</AnimatePresence>;
@@ -52,7 +53,7 @@ export const Search = forwardRef<HTMLInputElement, SearchProps>(function Search(
   const { locale, dir: providerDir, motion, reducedMotion } = useMaterialFluid();
   const fa = locale === "fa", t = (en: string, per: string) => fa ? per : en;
   const suggestions = useMemo(() => props.suggestions ?? searchSuggestionsFromChildren(props.children), [props.suggestions, props.children]);
-  const resolved = { ...props, suggestions, placeholder: props.placeholder ?? t("Search", "جستجو"), ariaLabel: props.ariaLabel ?? props["aria-label"] ?? props.label };
+  const resolved = { ...props, expandOnFocus: props.behavior === "filter" ? false : props.expandOnFocus, suggestions, placeholder: props.placeholder ?? t("Search", "جستجو"), ariaLabel: props.ariaLabel ?? props["aria-label"] ?? props.label };
   const [model] = useState(() => new SearchModel({ ...resolved, value: props.value ?? props.defaultValue ?? "" }));
   useSyncExternalStore(model.subscribe, model.getVersion, model.getVersion);
   const previous = useRef(resolved), latest = useRef(props); latest.current = props;
@@ -97,8 +98,10 @@ export const Search = forwardRef<HTMLInputElement, SearchProps>(function Search(
     if (resolved.ariaLabel !== before.ariaLabel) model.setPlaceholder(model.getPlaceholder());
     if (resolved.variant !== before.variant) model.setVariant(resolved.variant ?? "contained");
     if (resolved.viewMode !== before.viewMode) model.setViewMode(resolved.viewMode ?? "docked");
+    if (resolved.behavior === "filter" && resolved.behavior !== before.behavior) model.collapse();
     if (resolved.disabled !== before.disabled) { if (resolved.disabled) model.collapse().disable(); else model.enable(); }
     if (!sameSuggestions(resolved.suggestions, before.suggestions)) model.setSuggestions(resolved.suggestions);
+    if (resolved.minCharacters !== before.minCharacters || resolved.maxResults !== before.maxResults) model.refreshResultLimits();
     if (resolved.leadingIcon !== before.leadingIcon) model.setLeadingIcon(resolved.leadingIcon ?? "search");
     if (resolved.trailingItems !== before.trailingItems) model.setTrailingItems(resolved.trailingItems ?? []);
     previous.current = resolved;
@@ -117,6 +120,8 @@ export const Search = forwardRef<HTMLInputElement, SearchProps>(function Search(
     return () => { owner?.removeEventListener("reset", reset); window.removeEventListener("pageshow", restore); };
   });
   const items=model.getFilteredSuggestions(),expanded=model.isExpanded();
+  const belowMinimum=model.getValue().trim().length < Math.max(0, props.minCharacters ?? 0);
+  const minimumMessage=fa ? `حداقل ${(props.minCharacters ?? 0).toLocaleString("fa-IR")} نویسه وارد کنید` : `Enter at least ${props.minCharacters} characters`;
   const resultKeys=useRef(new WeakMap<SearchSuggestionData,number>()),nextResultKey=useRef(0);
   const resultKey=(item:SearchSuggestionData)=>{let key=resultKeys.current.get(item);if(key===undefined){key=nextResultKey.current++;resultKeys.current.set(item,key);}return key;};
   const animateResults=motion==='expressive'&&!reducedMotion;
@@ -136,7 +141,7 @@ export const Search = forwardRef<HTMLInputElement, SearchProps>(function Search(
     // A list that fits at its final height needs no temporary scrollbar while
     // expanding. Keep real scrolling when the final results exceed max-height.
     if(node.scrollHeight<=node.clientHeight+1)node.dataset.heightResizing='';
-    const animation=node.animate([{height:`${from}px`},{height:`${to}px`}],{duration:120,easing:"ease-out",fill:"both"});
+    const animation=node.animate([{height:`${from}px`},{height:`${to}px`}],{duration:320,easing:"cubic-bezier(.2,0,0,1)",fill:"both"});
     resultsResize.current=animation;
     animation.onfinish=()=>{if(resultsResize.current===animation){animation.cancel();resultsResize.current=null;delete node.dataset.heightResizing;}};
   },[items,expanded,motion,reducedMotion]);
@@ -157,13 +162,13 @@ export const Search = forwardRef<HTMLInputElement, SearchProps>(function Search(
   const inputProps = Object.fromEntries(Object.entries(props).filter(([key]) => !configurationKeys.has(key))) as InputHTMLAttributes<HTMLInputElement>;
   const style = { ...props.style, "--mf-search-min-width": `${props.minWidth ?? 360}px`, "--mf-search-max-width": `${props.maxWidth ?? 720}px` } as CSSProperties;
   return <FormField ref={root} label={props.label ?? ""} labelPosition={props.label ? props.labelPosition ?? "top" : "none"} htmlFor={id} role="search" aria-label={model.getAccessibleName()} dir={props.dir ?? providerDir} className={cx("mf-search", className)} size={size} style={style}
-    data-state={model.getState()} data-search-variant={model.getVariant()} data-full-width={props.fullWidth || undefined} data-animate={motion === "expressive" && !reducedMotion || undefined}
+    data-state={model.getState()} data-search-variant={model.getVariant()} data-search-appearance={props.fieldAppearance === "tonal" ? "surface" : props.fieldAppearance === "filled" ? "neutral" : props.fieldAppearance ?? "neutral"} data-menu-appearance={props.menuAppearance === "tonal" ? "surface" : props.menuAppearance === "filled" ? "neutral" : props.menuAppearance ?? "neutral"} data-full-width={props.fullWidth || undefined} data-animate={motion === "expressive" && !reducedMotion || undefined}
     onBlurCapture={() => model.scheduleBlurCollapse()}>
     <div ref={anchor} className="mf-search-anchor">
       <dialog ref={surface} aria-label={model.getAccessibleName()} className="mf-search-surface">
         <div className="mf-search-header mf-input-wrap">
-          <IconButton data-search-action="leading" type="button" variant="ghost" size={size} disabled={disabled} tabIndex={disabled ? -1 : 0} aria-disabled={disabled || undefined} label={expanded ? t("Go back", "بازگشت") : t("Search", "جستجو")} onClick={() => expanded ? model.collapse() : model.expand()}>{icon(expanded ? (props.dir ?? providerDir) === "rtl" ? "arrow-right" : "arrow-left" : model.getLeadingIcon())}</IconButton>
-          <input {...inputProps} ref={input} id={id} type="search" role="combobox" className="mf-input mf-search-input" defaultValue={props.defaultValue ?? initial.current} placeholder={model.getPlaceholder()} aria-label={model.getAccessibleName()} aria-expanded={expanded} aria-haspopup="listbox" aria-controls={listId} aria-activedescendant={expanded ? activeOptionId : undefined}
+          <IconButton data-search-action="leading" type="button" variant="ghost" size={size} disabled={disabled} tabIndex={disabled ? -1 : 0} aria-disabled={disabled || undefined} label={expanded ? t("Go back", "بازگشت") : t("Search", "جستجو")} onClick={() => expanded ? model.collapse() : model.config.expandOnFocus === false ? model.focus() : model.expand()}>{icon(expanded ? (props.dir ?? providerDir) === "rtl" ? "arrow-right" : "arrow-left" : model.getLeadingIcon())}</IconButton>
+          <input {...inputProps} ref={input} id={id} type="search" role={props.behavior === "filter" ? "searchbox" : "combobox"} className="mf-input mf-search-input" defaultValue={props.defaultValue ?? initial.current} placeholder={model.getPlaceholder()} aria-label={model.getAccessibleName()} aria-expanded={props.behavior === "filter" ? undefined : expanded} aria-haspopup={props.behavior === "filter" ? undefined : "listbox"} aria-controls={props.behavior === "filter" ? undefined : listId} aria-activedescendant={expanded ? activeOptionId : undefined}
             name={props.name} form={props.form} disabled={disabled} required={props.required} readOnly={props.readOnly} autoComplete={props.autoComplete ?? "off"} autoFocus={false} maxLength={props.maxLength} inputMode={props.inputMode}
             onInput={event => { model.setValue(event.currentTarget.value, true, event.nativeEvent); if (model.config.expandOnFocus !== false && event.currentTarget.getRootNode() && event.currentTarget.matches(":focus")) model.expand(); }}
             onChange={props.onChange}
@@ -180,23 +185,23 @@ export const Search = forwardRef<HTMLInputElement, SearchProps>(function Search(
           <div className="mf-search-trailing">{model.getTrailingItems().filter(item=>item.type==='icon').map((item, index) => <IconButton key={`${item.id}-${index}`} data-search-action="trailing" type="button" variant="ghost" size={size} disabled={disabled} label={item.ariaLabel ?? item.id} data-search-trailing-id={item.id} onClick={event => item.onClick?.(event.nativeEvent)}>{icon(item.content)}</IconButton>)}</div>
         </div>
         <div ref={resultsRoot} className="mf-search-results" hidden={!expanded} inert={!expanded} aria-hidden={!expanded || undefined}>
-          <Menu dir={(props.dir??providerDir)==='rtl'?'rtl':'ltr'} embedded listbox open={expanded} content={<>
+          <Menu dir={(props.dir??providerDir)==='rtl'?'rtl':'ltr'} menuAppearance={props.menuAppearance === "tonal" ? "surface" : props.menuAppearance === "filled" ? "neutral" : props.menuAppearance ?? "neutral"} embedded listbox open={expanded} content={<>
           <div ref={windowRoot} style={props.virtualized?{position:"relative",height:320,overflow:"auto"}:undefined} id={listId} role="listbox" aria-label={t("Search suggestions", "پیشنهادهای جستجو")} className="mf-search-suggestions">
             {props.virtualized&&<div role="presentation" aria-hidden="true" style={{height:windowing.total,pointerEvents:"none"}}/>}
             <SearchResultsPresence virtualized={props.virtualized}>
             {windowing.indices.map(index => { const item=items[index],match = searchMatch(item.text, model.getValue()),Wrapper=props.virtualized?Fragment:SearchResult; return <Wrapper key={resultKey(item)} {...(props.virtualized?{}:{animated:animateResults})}>
-              {breaks[index] && !props.virtualized && <div role="separator" aria-hidden="true" className="mf-search-group-divider" />}
-              <Button type="button" variant="ghost" data-mf-window-index={props.virtualized?index:undefined} style={props.virtualized?{...windowing.rowStyle(index),borderBlockStart:breaks[index]?"1px solid var(--mf-outline-variant)":undefined}:undefined} aria-posinset={props.virtualized?index+1:undefined} aria-setsize={props.virtualized?items.length:undefined} id={`${listId}-${resultKey(item)}`} role="option" aria-selected={model.activeIndex === index} className="mf-menu-item mf-select-item mf-search-option" onPointerDown={event => event.preventDefault()} onClick={event => model.selectSuggestion(index, event.nativeEvent)}>
+              {!props.virtualized && item.group && (index === 0 || breaks[index]) && <div className="mf-search-group-label">{item.group}</div>}
+              <Button type="button" variant="ghost" disabled={item.disabled} data-mf-window-index={props.virtualized?index:undefined} style={props.virtualized?{...windowing.rowStyle(index),borderBlockStart:breaks[index]?"1px solid var(--mf-outline-variant)":undefined}:undefined} aria-posinset={props.virtualized?index+1:undefined} aria-setsize={props.virtualized?items.length:undefined} id={`${listId}-${resultKey(item)}`} role="option" aria-selected={model.activeIndex === index} className="mf-menu-item mf-select-item mf-search-option" onPointerDown={event => event.preventDefault()} onClick={event => model.selectSuggestion(index, event.nativeEvent)}>
                 {item.icon && <span aria-hidden="true" className="mf-action-icon">{icon(item.icon)}</span>}
                 <span className="mf-search-suggestion-label"><span>{match.before}{match.match && <strong>{match.match}</strong>}{match.after}</span>{item.supportingText && <span className="mf-search-supporting mf-menu-supporting">{item.supportingText}</span>}</span>
               </Button>
             </Wrapper>; })}
             </SearchResultsPresence>
           </div>
-          {items.length === 0 && <div className="mf-search-empty">{model.getValue().trim() ? t("No results found", "نتیجه‌ای یافت نشد") : t("No items", "موردی وجود ندارد")}</div>}
+          {items.length === 0 && <div className="mf-search-empty">{belowMinimum ? minimumMessage : props.emptyContent ?? (model.getValue().trim() ? t("No results found", "نتیجه‌ای یافت نشد") : t("No items", "موردی وجود ندارد"))}</div>}
           </>} />
         </div>
-        <span className="mf-search-status" role="status" aria-live="polite">{expanded && items.length ? fa ? `${items.length.toLocaleString("fa-IR")} پیشنهاد` : `${items.length} suggestion${items.length === 1 ? "" : "s"}` : expanded ? (model.getValue().trim() ? t("No results found", "نتیجه‌ای یافت نشد") : t("No items", "موردی وجود ندارد")) : ""}</span>
+        <span className="mf-search-status" role="status" aria-live="polite">{expanded && belowMinimum ? minimumMessage : expanded && items.length ? fa ? `${items.length.toLocaleString("fa-IR")} پیشنهاد` : `${items.length} suggestion${items.length === 1 ? "" : "s"}` : expanded && props.emptyContent == null ? (model.getValue().trim() ? t("No results found", "نتیجه‌ای یافت نشد") : t("No items", "موردی وجود ندارد")) : ""}</span>
       </dialog>
     </div>
   </FormField>;

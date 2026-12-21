@@ -115,8 +115,9 @@ function createCalendarLibrary(calendar: CalendarSystem, locale: string) {
     return formats.get(key)!.format(kind === "month" ? math.newDate(math.getYear(new Date(2026,0,1)), index, 1) : new Date(2026, 0, 4 + index));
   };
   const intlLocale = new Intl.Locale(tag) as Intl.Locale & { getWeekInfo?: () => { firstDay: number }; weekInfo?: { firstDay: number } };
-  const first = (intlLocale.getWeekInfo?.() ?? intlLocale.weekInfo)?.firstDay;
-  const dateLocale = { ...base, code: tag, options: { ...base.options, weekStartsOn: (calendar === "persian" ? 6 : first === undefined ? base.options?.weekStartsOn ?? 0 : first % 7) as 0 | 1 | 2 | 3 | 4 | 5 | 6 }, localize: {
+  const weekOverride = /(?:^|-)fw-(mon|sun|sat)(?:-|$)/.exec(tag)?.[1];
+  const first = weekOverride === "mon" ? 1 : weekOverride === "sun" ? 7 : weekOverride === "sat" ? 6 : calendar === "persian" ? 6 : (intlLocale.getWeekInfo?.() ?? intlLocale.weekInfo)?.firstDay;
+  const dateLocale = { ...base, code: tag, options: { ...base.options, weekStartsOn: (first === undefined ? base.options?.weekStartsOn ?? 0 : first % 7) as 0 | 1 | 2 | 3 | 4 | 5 | 6 }, localize: {
     ...base.localize,
     month: (...args: Parameters<typeof base.localize.month>) => names("month", args[0], args[1]?.width),
     day: (...args: Parameters<typeof base.localize.day>) => names("weekday", args[0], args[1]?.width),
@@ -196,6 +197,7 @@ export interface CalendarProps
   hideNavigation?: boolean;
   hideWeekdays?: boolean;
   specialDates?: { date: DateOnly; highlight?: boolean; disabled?: boolean; tooltip?: string }[];
+  disabledRanges?: { from: DateOnly; to: DateOnly }[];
   onDaySelect?: (date: DateOnly, event: import("react").MouseEvent | import("react").KeyboardEvent) => void;
 }
 export type CalendarHandle = HTMLDivElement & {
@@ -204,41 +206,120 @@ export type CalendarHandle = HTMLDivElement & {
   showDayView(): void; showMonthView(): void; showYearView(): void;
   getCurrentView(): "day" | "month" | "year";
 };
-function CalendarYearList({ year, min, max, disabled, locale, onSelect }: { year: number; min: number; max: number; disabled?: boolean; locale: "en" | "fa"; onSelect: (year: number) => void }) {
+export function CalendarYearList({ year, min, max, disabled, locale, onSelect, onScrollSelect, label, formatValue }: { year: number; min: number; max: number; disabled?: boolean; locale: "en" | "fa"; onSelect: (year: number) => void; onScrollSelect?: (year:number)=>void; label?:string; formatValue?:(value:number)=>string }) {
   const rowHeight = 48, initial = Math.max(min, Math.min(max, year));
   const [center, setCenter] = useState(initial), root = useRef<HTMLDivElement>(null), id = useId();
-  const drag = useRef<{ y: number; top: number; moved: boolean } | null>(null);
+  const drag = useRef<{ y: number; top: number; moved: boolean; lastY: number; lastTime: number; velocity: number } | null>(null);
+  const userScroll = useRef(false);
+  const snapping = useRef(false);
+  const snapFrame = useRef<number | undefined>(undefined);
+  const wheelTarget = useRef<number | null>(null);
+  const wheelHandler = useRef<(event: WheelEvent) => void>(() => {});
   const snapTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined), suppressClick = useRef(false);
-  useEffect(() => () => clearTimeout(snapTimer.current), []);
-  useLayoutEffect(() => { if (root.current) root.current.scrollTop = (initial - min) * rowHeight; }, [initial, min]);
+  useEffect(() => () => { clearTimeout(snapTimer.current); if (snapFrame.current !== undefined) cancelAnimationFrame(snapFrame.current); }, []);
+  useLayoutEffect(() => { if (root.current) { root.current.scrollTop = (initial - min) * rowHeight; setCenter(initial); } }, [initial, min]);
   const move = (value: number) => {
     const next = Math.max(min, Math.min(max, value)); setCenter(next);
     if (root.current) root.current.scrollTop = (next - min) * rowHeight;
   };
+  const snap = (element: HTMLDivElement, momentum = 0, onSettled?: (value: number) => void) => {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const projected = element.scrollTop + (reducedMotion && !onSettled ? 0 : momentum);
+    const next = Math.max(min, Math.min(max, min + Math.round(projected / rowHeight)));
+    const top = (next - min) * rowHeight;
+    const notify = userScroll.current;
+    userScroll.current = false;
+    if (Math.abs(element.scrollTop - top) < 1 || reducedMotion) {
+      element.scrollTop = top;
+      wheelTarget.current = null;
+      if (onSettled) onSettled(next); else if (notify) onScrollSelect?.(next);
+      return;
+    }
+    snapping.current = true;
+    const start = element.scrollTop, started = performance.now(), duration = momentum ? Math.min(800, 360 + Math.abs(top - start) * 0.8) : 360;
+    const animate = (now: number) => {
+      const progress = Math.min(1, (now - started) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      element.scrollTop = start + (top - start) * eased;
+      if (progress < 1) snapFrame.current = requestAnimationFrame(animate);
+      else { snapFrame.current = undefined; snapping.current = false; wheelTarget.current = null; if (onSettled) onSettled(next); else if (notify) onScrollSelect?.(next); }
+    };
+    snapFrame.current = requestAnimationFrame(animate);
+  };
+  wheelHandler.current = event => {
+    event.preventDefault();
+    if (disabled || !event.deltaY || !root.current) return;
+    const alreadyMoving = snapping.current && wheelTarget.current !== null;
+    if (snapping.current && !alreadyMoving) { if (snapFrame.current !== undefined) cancelAnimationFrame(snapFrame.current); snapping.current = false; }
+    clearTimeout(snapTimer.current);
+    userScroll.current = true;
+    const element = root.current, current = wheelTarget.current ?? Math.max(min, Math.min(max, min + Math.round(element.scrollTop / rowHeight)));
+    const next = Math.max(min, Math.min(max, current + Math.sign(event.deltaY)));
+    wheelTarget.current = next;
+    if (alreadyMoving) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      element.scrollTop = (next - min) * rowHeight;
+      wheelTarget.current = null;
+      userScroll.current = false;
+      onScrollSelect?.(next);
+      return;
+    }
+    snapping.current = true;
+    let previous = performance.now(), position = element.scrollTop;
+    const animateWheel = (now: number) => {
+      const target = wheelTarget.current;
+      if (target === null) return;
+      const top = (target - min) * rowHeight;
+      const fraction = 1 - Math.exp(-Math.min(now - previous, 64) / 110);
+      previous = now;
+      position += (top - position) * fraction;
+      if (Math.abs(top - position) < 0.6) {
+        element.scrollTop = top;
+        snapFrame.current = undefined;
+        snapping.current = false;
+        wheelTarget.current = null;
+        userScroll.current = false;
+        onScrollSelect?.(target);
+      } else {
+        element.scrollTop = position;
+        snapFrame.current = requestAnimationFrame(animateWheel);
+      }
+    };
+    snapFrame.current = requestAnimationFrame(animateWheel);
+  };
+  useEffect(() => {
+    const element = root.current;
+    if (!element) return;
+    const handleWheel = (event: WheelEvent) => wheelHandler.current(event);
+    element.addEventListener("wheel", handleWheel, { passive: false });
+    return () => element.removeEventListener("wheel", handleWheel);
+  }, []);
   const start = Math.max(min, center - 4), end = Math.min(max, center + 4);
   return <div className="mf-calendar-year-wheel">
     <div className="mf-calendar-year-wheel-focus" aria-hidden="true" />
-    <div ref={root} className="mf-calendar-years" role="listbox" aria-label={locale === "fa" ? "انتخاب سال" : "Choose year"} aria-disabled={disabled || undefined} aria-activedescendant={`${id}-${center}`} tabIndex={disabled ? -1 : 0}
+    <div ref={root} className="mf-calendar-years" role="listbox" aria-label={label ?? (locale === "fa" ? "انتخاب سال" : "Choose year")} aria-disabled={disabled || undefined} aria-activedescendant={`${id}-${center}`} tabIndex={disabled ? -1 : 0}
       onScroll={event => {
         const element = event.currentTarget;
         setCenter(Math.max(min, Math.min(max, min + Math.round(element.scrollTop / rowHeight))));
+        if (snapping.current) return;
         clearTimeout(snapTimer.current);
-        snapTimer.current = setTimeout(() => { if (!drag.current || !drag.current.moved) element.scrollTop = Math.round(element.scrollTop / rowHeight) * rowHeight; }, 120);
+        snapTimer.current = setTimeout(() => { if (!drag.current || !drag.current.moved) snap(element); }, 120);
       }}
-      onPointerDown={event => { suppressClick.current = false; if (!disabled && event.pointerType === "mouse" && event.button === 0) drag.current = { y: event.clientY, top: event.currentTarget.scrollTop, moved: false }; }}
-      onPointerMove={event => { const state = drag.current; if (!state || event.buttons !== 1) return; if (Math.abs(event.clientY - state.y) > 4) { state.moved = true; event.currentTarget.setPointerCapture(event.pointerId); } if (state.moved) { event.preventDefault(); event.currentTarget.scrollTop = state.top + state.y - event.clientY; } }}
-      onPointerUp={event => { if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId); suppressClick.current = !!drag.current?.moved; if (drag.current?.moved) move(min + Math.round(event.currentTarget.scrollTop / rowHeight)); drag.current = null; }}
+      onPointerDown={event => { wheelTarget.current=null; if(snapping.current){if(snapFrame.current !== undefined) cancelAnimationFrame(snapFrame.current);snapping.current=false;} userScroll.current=true;suppressClick.current = false; if (!disabled && event.pointerType === "mouse" && event.button === 0) { event.preventDefault(); event.currentTarget.focus({preventScroll:true}); drag.current = { y: event.clientY, top: event.currentTarget.scrollTop, moved: false, lastY: event.clientY, lastTime: performance.now(), velocity: 0 }; } }}
+      onPointerMove={event => { const state = drag.current; if (!state || event.buttons !== 1) return; if (Math.abs(event.clientY - state.y) > 4) { state.moved = true; event.currentTarget.setPointerCapture(event.pointerId); } if (state.moved) { const now=performance.now(), elapsed=now-state.lastTime; if(elapsed>0){state.velocity=(state.lastY-event.clientY)/elapsed;state.lastY=event.clientY;state.lastTime=now;} event.preventDefault(); event.currentTarget.scrollTop = state.top + state.y - event.clientY; } }}
+      onPointerUp={event => { if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId); const state=drag.current; suppressClick.current = !!state?.moved; if (state?.moved) { clearTimeout(snapTimer.current); const velocity=performance.now()-state.lastTime<100 ? state.velocity : 0; snap(event.currentTarget,Math.max(-480,Math.min(480,velocity*180))); } drag.current = null; }}
       onPointerCancel={() => { drag.current = null; }}
       onClickCapture={event => { if (suppressClick.current) { event.preventDefault(); event.stopPropagation(); } suppressClick.current = false; }}
       onKeyDown={event => {
         if (disabled) return;
+        userScroll.current=true;
         if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onSelect(center); return; }
         const delta = { ArrowUp: -1, ArrowDown: 1, PageUp: -10, PageDown: 10 }[event.key];
         if (delta || event.key === "Home" || event.key === "End") { event.preventDefault(); move(event.key === "Home" ? min : event.key === "End" ? max : center + delta!); }
       }}>
       <div className="mf-calendar-year-wheel-track" style={{ height: (max - min + 1) * rowHeight + 192 }}>
-        {Array.from({ length: end - start + 1 }, (_, index) => { const value = start + index, distance = value - center; return <div key={value} className="mf-calendar-year-wheel-row" style={{ top: (value - min) * rowHeight + 96, opacity: Math.max(.86, 1 - Math.abs(distance) * .035), transform: `perspective(400px) rotateX(${-distance * 16}deg) scale(${1 - Math.min(4, Math.abs(distance)) * .06})` }}>
-          <button className={cx("mf-button mf-scale--sm", value === center ? "mf-button--filled mf-variant--primary" : "mf-variant--ghost")} id={`${id}-${value}`} role="option" type="button" disabled={disabled} aria-selected={value === center} aria-posinset={value - min + 1} aria-setsize={max - min + 1} tabIndex={-1} onClick={() => onSelect(value)}><span>{localizeDigits(String(value), locale)}</span></button>
+        {Array.from({ length: end - start + 1 }, (_, index) => { const value = start + index; return <div key={value} className="mf-calendar-year-wheel-row" style={{ top: (value - min) * rowHeight + 96 }}>
+          <button className={cx("mf-button mf-scale--sm", value === center ? "mf-button--filled mf-variant--primary" : "mf-variant--ghost")} id={`${id}-${value}`} role="option" type="button" disabled={disabled} aria-selected={value === center} aria-posinset={value - min + 1} aria-setsize={max - min + 1} tabIndex={-1} onClick={() => { const element=root.current; if (!element) return; clearTimeout(snapTimer.current); if(snapFrame.current !== undefined) cancelAnimationFrame(snapFrame.current); snapping.current=false; wheelTarget.current=null; userScroll.current=false; snap(element,(value-min)*rowHeight-element.scrollTop,onSelect); }}><span>{localizeDigits(formatValue ? formatValue(value) : String(value), locale)}</span></button>
         </div>; })}
       </div>
     </div>
@@ -259,7 +340,7 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
       max,
       disabled,
       showOutsideDays = true,
-      initialView = "day", initialMonth, hideNavigation = false, hideWeekdays = false, specialDates, onDaySelect,
+      initialView = "day", initialMonth, hideNavigation = false, hideWeekdays = false, specialDates, disabledRanges, onDaySelect,
       className,
       ...props
     } = useAppearanceProps({ ...rawProps, variant: "outline" });
@@ -391,6 +472,7 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
             ...(minimum ? [{ before: minimum }] : []),
             ...(maximum ? [{ after: maximum }] : []),
             ...(specialDates?.filter(item => item.disabled).map(item => parseDateOnly(item.date)).filter((date): date is Date => !!date) ?? []),
+            ...(disabledRanges?.flatMap(range => { const from=parseDateOnly(range.from),to=parseDateOnly(range.to); return from && to && from <= to ? [{from,to}] : []; }) ?? []),
           ],
       className: "mf-calendar",
       navLayout: "around" as const,
@@ -460,7 +542,7 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
   },
 );
 export { DatePicker, DateRangePicker, type DatePickerProps, type DateRangePickerProps, type DatePickerHandle, type DatePickerEvents } from "./datepicker";
-export type { DatePickerSpecialDate, DatePickerChange } from "./datepicker-state";
+export type { DatePickerSpecialDate, DatePickerDisabledRange, DatePickerChange } from "./datepicker-state";
 export type { DatePickerInput, DatePickerValue, DatePickerVariant, DatePickerSelectionMode, DatePickerView } from "./datepicker-values";
 export { TimePicker, type TimePickerProps, type TimePickerHandle, type TimePickerEvents } from "./timepicker";
 export type { TimeValue, TimePickerType, TimePickerFormat, TimePickerOrientation, TimePickerUnit } from "./timepicker-state";

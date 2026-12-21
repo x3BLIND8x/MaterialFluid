@@ -8,10 +8,10 @@ import { useControllable, cx } from "./utils";
 import { boundedMotionCurve, motionTransition } from "./bounded-motion";
 import "./tree.css";
 
-const collapseCurve = boundedMotionCurve("resize");
+const collapseCurve = boundedMotionCurve("spatial");
 const firstLanding = collapseCurve.points.find(([ , value]) => value >= 1)![0];
 // A zero-height panel cannot overshoot: keep it closed after its first landing.
-const collapseTransition = { ...motionTransition("resize"), ease: (progress: number) => progress >= firstLanding ? 1 : Math.min(1, collapseCurve.ease(progress)) };
+const collapseTransition = { ...motionTransition("spatial"), ease: (progress: number) => progress >= firstLanding ? 1 : Math.min(1, collapseCurve.ease(progress)) };
 
 export interface CheckboxGroupItem {
   id: string;
@@ -67,7 +67,7 @@ export const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(func
       {collapsible && <IconButton ref={disclosure} type="button" variant="ghost" size="sm"
         label={`${locale === "fa" ? open ? "بستن" : "باز کردن" : open ? "Collapse" : "Expand"} ${title}`}
         aria-expanded={open} aria-controls={id} onClick={changeExpanded}>
-        <motion.span aria-hidden="true" animate={{ rotate: open ? 90 : locale === "fa" ? 180 : 0 }} transition={mode === "expressive" && !reducedMotion ? motionTransition("resize") : { duration: 0 }}>
+        <motion.span aria-hidden="true" animate={{ rotate: open ? 90 : locale === "fa" ? 180 : 0 }} transition={mode === "expressive" && !reducedMotion ? motionTransition("spatial") : { duration: 0 }}>
           <AnimatedIcon name="chevron-right" animated={false} />
         </motion.span>
       </IconButton>}
@@ -77,7 +77,7 @@ export const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(func
     </div>
     <motion.div id={id} ref={children} className="mf-tree-group mf-checkbox-group-children" aria-hidden={!open || undefined} inert={!open}
       initial={false} animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }}
-      transition={mode === "expressive" && !reducedMotion ? open ? motionTransition("resize") : collapseTransition : { duration: 0 }}>
+      transition={mode === "expressive" && !reducedMotion ? open ? motionTransition("spatial") : collapseTransition : { duration: 0 }}>
       <div className="mf-checkbox-group-items">
         {items.map(item => <Checkbox key={item.id} label={item.label} size={size} labelPosition={labelPosition} name={name} value={item.id} form={form}
           disabled={disabled || item.disabled} required={item.required} checked={selected.includes(item.id)}

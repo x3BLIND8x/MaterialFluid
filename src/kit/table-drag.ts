@@ -1,6 +1,6 @@
 import {useLayoutEffect,useRef,type RefObject} from 'react';
 import {boundedMotionCurve} from './bounded-motion';
-const settle=boundedMotionCurve('resize');
+const settle=boundedMotionCurve('spatial');
 /** Chips' live-surface/FLIP interaction, constrained to a table's visible row slots. */
 export function useTableRowSorting(root:RefObject<HTMLDivElement|null>,enabled:boolean,animated:boolean,preview:(ids:string[])=>void,commit:(id:string,original:string[])=>void,allIds:()=>string[]){
  const latest=useRef({animated,preview,commit,allIds});latest.current={animated,preview,commit,allIds};

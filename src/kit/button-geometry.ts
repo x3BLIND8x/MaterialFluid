@@ -138,6 +138,8 @@ export function useButtonGeometry(
             : String(authored),
         );
     }
+    // Measure a numeric radius supplied by the caller independently of the live press transform.
+    const authoredRadius = typeof style?.borderRadius === 'number' ? style.borderRadius : undefined;
     probe.style.removeProperty("--mf-button-icon-size");
     for(const reveal of probe.querySelectorAll<HTMLElement>("[data-mf-reveal-open]"))reveal.style.width=reveal.dataset.mfRevealOpen==="true"?"max-content":"0px";
     const position = button.style.position;
@@ -167,7 +169,7 @@ export function useButtonGeometry(
       Object.keys(values).map((key) => [
         key,
         key === "radius"
-          ? Math.min(probe.classList.contains("mf-icon-button") ? Infinity : parseFloat(css.getPropertyValue("--mf-ui-radius")) || 24, parseFloat(css.width) / 2, parseFloat(css.height) / 2)
+          ? Math.min(authoredRadius ?? (probe.classList.contains("mf-icon-button") ? Infinity : parseFloat(css.getPropertyValue("--mf-ui-radius")) || 24), parseFloat(css.width) / 2, parseFloat(css.height) / 2)
           : key === "contentWidth"
           ? (content?.getBoundingClientRect().width ?? 0) + .5
           : key === "iconSize"
@@ -196,7 +198,7 @@ export function useButtonGeometry(
           shouldAnimate
             ? key === "fontSize" || key === "lineHeight" || key === "contentWidth" || key === "gap" || key === "iconSize"
               ? { type: "tween", duration: .24, ease: "easeOut" }
-              : { ...motionTransition("resize"), startTime: performance.now() }
+              : { ...motionTransition("spatial"), startTime: performance.now() }
             : { duration: 0 },
         );
       },

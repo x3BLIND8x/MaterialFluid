@@ -1,9 +1,8 @@
 import type { ReactNode } from "react";
 
 export type SliderColor = "primary" | "secondary" | "tertiary" | "error";
-/** Existing owner metrics remain authoritative; the source's geometry is not substituted. */
-export type SliderSize = "md" | "lg" | "xl";
-export const normalizeSliderSize=(size?:string):SliderSize=>size==='lg'||size==='xl'?size:'md';
+export type SliderSize = "xs" | "sm" | "md" | "lg" | "xl";
+export const normalizeSliderSize=(size?:string):SliderSize=>size==='xs'||size==='sm'||size==='lg'||size==='xl'?size:'md';
 export type SliderEventType = "input" | "change" | "focus" | "blur" | "start" | "end";
 export interface SliderEvent {
   slider: SliderApi;

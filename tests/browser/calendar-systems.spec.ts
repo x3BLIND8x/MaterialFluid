@@ -1,4 +1,15 @@
 import {test,expect} from '@playwright/test';
+test('date picker disables individual dates and inclusive ranges',async({page})=>{
+ await page.goto('/#/components/button');
+ await page.evaluate(async()=>{
+  const {mountDisabledDates}=await import(/* @vite-ignore */String('/tests/browser/date-disabled-fixture.tsx'));
+  const host=document.createElement('div');host.id='disabled-dates-fixture';document.body.append(host);
+  mountDisabledDates(host);
+ });
+ const host=page.locator('#disabled-dates-fixture');await host.getByRole('button',{name:'Choose date'}).click();
+ for(const day of [11,12,13,14])await expect(host.getByRole('button',{name:new RegExp(`September ${day}, 2026`)})).toBeDisabled();
+ await expect(host.getByRole('button',{name:/September 15, 2026/})).toBeEnabled();
+});
 for(const locale of ['en','fa'])test(`calendar systems and button-only entry ${locale}`,async({page})=>{
  test.setTimeout(120000);await page.setViewportSize({width:locale==='fa'?390:1100,height:1000});await page.goto('/#/components/button');
  await page.evaluate(async locale=>{

@@ -68,12 +68,6 @@
   height: 100%;
   object-fit: cover;
 }
-.mf-pattern-scroll {
-  overflow: auto;
-  max-height: 260px;
-  overscroll-behavior: contain;
-  scrollbar-gutter: stable;
-}
 .mf-pattern-item {
   display: flex;
   align-items: center;
@@ -452,9 +446,6 @@
 .mf-pattern-field[data-orientation="horizontal"] > small { grid-column:2; }
 .mf-pattern-field[data-orientation="responsive"] { grid-template-columns:1fr; }
 @media(min-width:700px){ .mf-pattern-field[data-orientation="responsive"] { grid-template-columns:minmax(100px, 1fr) minmax(0, 2fr);align-items:center; } .mf-pattern-field[data-orientation="responsive"] > small {grid-column:2;} }
-.mf-pattern-scroll[data-orientation="vertical"] { overflow-x:hidden;overflow-y:auto; }
-.mf-pattern-scroll[data-orientation="horizontal"] { overflow-x:auto;overflow-y:hidden;max-height:none;scrollbar-gutter:auto; }
-.mf-pattern-scroll[data-orientation="both"] { overflow:auto; }
 .mf-pattern-item[data-variant="muted"] { background:var(--mf-surface-high);color:var(--mf-on-surface);border-color:transparent; }
 .mf-pattern-item :is(strong,p) { overflow-wrap:anywhere; }
 .mf-pattern-code[data-wrap="true"] pre { white-space:pre-wrap;overflow-wrap:anywhere; }

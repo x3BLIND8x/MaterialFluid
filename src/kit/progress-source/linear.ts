@@ -3,8 +3,7 @@
 //
 // The linear indicator, after Compose ProgressIndicator.kt and
 // WavyProgressIndicator.kt: an active indicator from the leading edge, a
-// track after it with a gap between the two, a stop indicator at the trailing
-// end, and, when indeterminate, two bars running the track on keyframes.
+// track after it with a gap between the two, and two moving bars when indeterminate.
 // Everything is measured in fractions of the width, as Compose does, so the
 // port stays close to the source.
 
@@ -29,8 +28,8 @@ export interface LinearFrame {
   /** Right to left, in which case the indicator runs from the right */
   rtl: boolean;
   colors: ProgressColors;
-  /** Whether to mark the end of the track with a dot */
-  showStopIndicator: boolean;
+  /** @deprecated Retained for callers. Progress uses an unmarked track. */
+  showStopIndicator?: boolean;
 }
 
 /**
@@ -85,9 +84,10 @@ const drawBar = (
     const distance = wave.rtl ? right - x : x - left;
     const progress = Math.min(1, Math.max(0, distance / span));
     const smoothstep = (value: number): number => value * value * (3 - 2 * value);
-    const leadingRamp = smoothstep(progress);
+    const straightLead = Math.min(8, span / 4);
+    const leadingRamp = smoothstep(Math.min(1, Math.max(0, (distance - straightLead) / wave.wavelength)));
     // Taper the wave back to the centerline at the rounded trailing cap so
-    // its dot stays aligned while the wave remains visible immediately before it.
+    // its cap stays aligned while the wave remains visible immediately before it.
     const trailingRamp = smoothstep(Math.min(1, ((1 - progress) * span) / wave.wavelength));
     return centerY + wave.amplitude * leadingRamp * trailingRamp * Math.sin((2 * Math.PI * (distance + wave.phase)) / wave.wavelength);
   };
@@ -96,27 +96,6 @@ const drawBar = (
   for (let x = x0 + direction * step; direction > 0 ? x < x1 : x > x1; x += direction * step) ctx.lineTo(x, yAt(x));
   ctx.lineTo(x1, yAt(x1));
   ctx.stroke();
-};
-
-/**
- * The dot that marks the end of the track. It is required whenever the track
- * has less than 3:1 contrast with its surroundings, so it is drawn by
- * default (M3 progress indicator accessibility).
- */
-const drawStopIndicator = (
-  ctx: CanvasRenderingContext2D,
-  width: number,
-  height: number,
-  color: string,
-  rtl: boolean
-): void => {
-  const size = Math.min(PROGRESS_MEASUREMENTS.LINEAR.STOP_INDICATOR, height);
-  const offset = Math.min((height - size) / 2, PROGRESS_MEASUREMENTS.LINEAR.STOP_TRAILING_SPACE);
-  const x = rtl ? size / 2 + offset : width - size / 2 - offset;
-  ctx.fillStyle = color;
-  ctx.beginPath();
-  ctx.arc(x, height / 2, size / 2, 0, 2 * Math.PI);
-  ctx.fill();
 };
 
 /**
@@ -161,7 +140,7 @@ export const drawLinearProgress = (
 
     // Track ahead of line 1
     if (firstHead < 1-gap) {
-      const start=firstHead>0?firstHead+gap:0;
+      const start=firstHead+Math.min(firstHead,gap);
       bar(start,1,colors.track);
     }
     // Leading bar
@@ -170,7 +149,7 @@ export const drawLinearProgress = (
     }
     // Track between the two bars
     if (firstTail > gap) {
-      const start=secondHead>0?secondHead+gap:0,end=firstTail<1?firstTail-gap:1;
+      const start=secondHead+Math.min(secondHead,gap),end=firstTail<1?firstTail-gap:1;
       bar(start,end,colors.track);
     }
     // Trailing bar
@@ -203,7 +182,5 @@ export const drawLinearProgress = (
   // guidelines ask for at low percentages.
   bar(0, progress, colors.indicator, true);
 
-  if (frame.showStopIndicator) {
-    drawStopIndicator(ctx, width, height, colors.stop, rtl);
-  }
+
 };

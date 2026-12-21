@@ -10,26 +10,26 @@ for (const config of [
   test(`configuration and documentation are separate: ${config.locale} ${config.theme} ${config.width}`, async ({ page }) => {
     await page.setViewportSize({ width: config.width, height: 900 });
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.addInitScript(value => localStorage.setItem("materialfluid.preferences", JSON.stringify(value)), { ...config, motion: "expressive" });
+    await page.addInitScript(value => localStorage.setItem("materialfluid.showcase.display", JSON.stringify(value)), { ...config, motion: "expressive" });
     const errors: string[] = [];
     page.on("pageerror", error => errors.push(error.message));
     await page.goto("/#/components/button");
     const configuration = page.getByRole("tab", { name: config.locale === "fa" ? "پیکربندی" : "Configuration", exact: true });
     const documentation = page.getByRole("tab", { name: config.locale === "fa" ? "مستندات" : "Documentation", exact: true });
     await expect(configuration).toHaveAttribute("aria-selected", "true");
-    await expect(page.locator(".button-configuration")).toBeVisible();
+    await expect(page.locator(".options")).toBeVisible();
     await expect(page.locator(".documentation-section, .page-sections, .page-footer, .component-number")).toHaveCount(0);
     await page.screenshot({ path: `reports/component-views-2026-11-08/configuration-${config.locale}-${config.width}.png`, fullPage: true });
-    expect((await new AxeBuilder({ page }).include(".showcase-frame").withTags(["wcag2a", "wcag2aa"]).analyze()).violations).toEqual([]);
+    expect((await new AxeBuilder({ page }).include(".showcase").withTags(["wcag2a", "wcag2aa"]).analyze()).violations).toEqual([]);
     // The exported tabs support directional keyboard navigation in both directions.
     await configuration.focus();
     await page.keyboard.press(config.locale === "fa" ? "ArrowLeft" : "ArrowRight");
     await expect(documentation).toHaveAttribute("aria-selected", "true");
-    await expect(page.locator(".button-configuration, .live-stage")).toHaveCount(0);
-    await expect(page.locator(".usage-code")).toContainText("MaterialFluidProvider");
-    await expect(page.locator(".props-table")).toBeVisible();
+    await expect(page.locator(".options, .stage")).toHaveCount(0);
+    await expect(page.locator(".mf-code-block")).toContainText("MaterialFluidProvider");
+    await expect(page.locator(".docs")).toBeVisible();
     await page.screenshot({ path: `reports/component-views-2026-11-08/documentation-${config.locale}-${config.width}.png`, fullPage: true });
-    expect((await new AxeBuilder({ page }).include(".showcase-frame").withTags(["wcag2a", "wcag2aa"]).analyze()).violations).toEqual([]);
+    expect((await new AxeBuilder({ page }).include(".showcase").withTags(["wcag2a", "wcag2aa"]).analyze()).violations).toEqual([]);
     await documentation.focus();
     await page.keyboard.press(config.locale === "fa" ? "ArrowRight" : "ArrowLeft");
     await expect(configuration).toHaveAttribute("aria-selected", "true");
@@ -41,7 +41,7 @@ for (const config of [
 test("keyboard focus uses Active appearance on Button and IconButton and clears on blur", async ({ page }) => {
   for (const route of ["button", "icon-button"]) {
     await page.goto(`/#/components/${route}`);
-    const button = page.locator(".showcase-canvas button.mf-button").first();
+    const button = page.locator(".stage button").first();
     await expect(button).toBeVisible();
     // A real Tab transition selects the first action after the active tab panel.
     await page.getByRole("tab", { name: "Configuration", exact: true }).focus();
@@ -68,12 +68,12 @@ test("keyboard focus uses Active appearance on Button and IconButton and clears 
 
 test("nested component tabs stay independent of the catalogue view tabs", async ({ page }) => {
   await page.goto("/#/components/tabs");
-  const inner = page.getByRole("tablist", { name: "Project views", exact: true });
-  await inner.getByRole("tab", { name: "Projects", exact: true }).click();
-  await expect(inner.getByRole("tab", { name: "Projects", exact: true })).toHaveAttribute("aria-selected", "true");
+  const inner = page.getByRole("tablist", { name: "Project", exact: true });
+  await inner.getByRole("tab", { name: "Overview", exact: true }).click();
+  await expect(inner.getByRole("tab", { name: "Overview", exact: true })).toHaveAttribute("aria-selected", "true");
   await expect(page.getByRole("tab", { name: "Configuration", exact: true })).toHaveAttribute("aria-selected", "true");
-  await inner.getByRole("tab", { name: "Projects", exact: true }).focus();
+  await inner.getByRole("tab", { name: "Overview", exact: true }).focus();
   await page.keyboard.press("ArrowRight");
-  await expect(inner.getByRole("tab", { name: "Settings", exact: true })).toHaveAttribute("aria-selected", "true");
-  await expect(page.locator(".live-stage")).toBeVisible();
+  await expect(inner.getByRole("tab", { name: "Details", exact: true })).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator(".stage")).toBeVisible();
 });

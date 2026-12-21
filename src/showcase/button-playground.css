@@ -1,0 +1,151 @@
+.button-playground {
+  container-type: inline-size;
+}
+
+.button-playground-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--mf-space-400, 32px);
+}
+
+.button-playground-layout > .button-playground-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  min-block-size: 16rem;
+  min-inline-size: 0;
+  padding: var(--mf-space-600, 48px) var(--mf-space-200, 16px);
+  background: var(--mf-surface-container-low);
+}
+
+.button-playground-stage .button-playground-expand {
+  position: absolute;
+  inset-block-start: var(--mf-space-100, 8px);
+  inset-inline-end: var(--mf-space-100, 8px);
+}
+
+.button-playground-sample {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: var(--mf-space-200, 16px);
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.button-preview-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.button-playground-sample > p {
+  margin: 0;
+  color: var(--mf-on-surface-variant);
+  text-align: center;
+  font-size: var(--mf-type-body-small-size, .75rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.button-playground-expanded {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  min-block-size: min(54svh, 30rem);
+  padding: var(--mf-space-200, 16px);
+  background: var(--mf-surface-container-low);
+  border-radius: var(--mf-space-200, 16px);
+}
+
+.button-playground-controls {
+  display: grid;
+  gap: var(--mf-space-200, 16px);
+  min-inline-size: 0;
+}
+
+.button-playground-controls > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--mf-space-100, 8px);
+}
+
+.button-playground-controls h2 {
+  margin: 0;
+  font-size: var(--mf-type-title-large-size, 1.375rem);
+}
+
+.button-playground-choices {
+  display: grid;
+  gap: var(--mf-space-100, 8px);
+  min-inline-size: 0;
+}
+
+.button-playground-choices > span {
+  font-size: var(--mf-type-label-large-size, .875rem);
+  font-weight: 600;
+}
+
+.button-playground-choices .mf-button { min-block-size: 2.25rem; }
+
+.button-playground-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: var(--mf-space-200, 16px);
+  align-items: start;
+}
+
+.button-playground-fields > *, .button-playground-size > .mf-slider-field {
+  min-inline-size: 0;
+  inline-size: 100%;
+}
+
+.button-playground-size {
+  position: relative;
+  min-inline-size: 0;
+}
+
+.button-playground-size > span:first-child {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  color: var(--mf-on-surface-variant);
+  font-size: var(--mf-type-label-large-size, .875rem);
+}
+
+.button-playground-states {
+  align-items: center;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+}
+
+@container (min-width: 48rem) {
+  .button-playground-layout {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+
+  .button-playground-layout > .button-playground-stage {
+    min-block-size: 23rem;
+    position: sticky;
+    inset-block-start: var(--mf-space-300, 24px);
+  }
+}
+
+@media (pointer: coarse) {
+  .button-playground-choices .mf-button { min-block-size: 3rem; }
+}
+
+@media (max-width: 37.5em) {
+  .mf-root .button-showcase-tabs[data-hierarchy="cards"] > .mf-tab-list > .mf-tab {
+    flex-shrink: 1;
+    min-inline-size: 0;
+  }
+
+  .mf-root .button-showcase-tabs[data-hierarchy="cards"] .mf-tab-text {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}

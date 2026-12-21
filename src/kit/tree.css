@@ -31,3 +31,4 @@
 .mf-root .mf-tree .mf-tree-item--selected :is(.mf-tree-chevron, .mf-tree-count) { color: var(--mf-on-primary-fill, var(--mf-on-primary)); }
 
 .mf-tree-icon { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+.mf-root .mf-tree a.mf-tree-item { border-radius:calc(var(--mf-tree-row-height) / 2); }

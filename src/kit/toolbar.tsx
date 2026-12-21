@@ -43,7 +43,7 @@ function OwnedItem({item,size}:{item:ToolbarItem|ReactNode;size:"sm"|"md"}){
   const {variant,...props}=config;return <IconButton size={size} {...props} ariaLabel={props.ariaLabel??props.label??props['aria-label']??(typeof props.icon==='string'?props.icon:'Action')} variant={variant==='standard'?'ghost':variant??'ghost'}/>;
 }
 function childEntries(children:ReactNode,prefix='child'):Entry[]{return Children.toArray(children).flatMap((item,index)=>{const key=`${prefix}-${isValidElement(item)?item.key??index:index}`;return isValidElement<{children?:ReactNode}>(item)&&item.type===Fragment?childEntries(item.props.children,key):[{key,item}];});}
-const curve=boundedMotionCurve('resize');
+const curve=boundedMotionCurve('spatial');
 const nativeKeys=new WeakMap<HTMLElement,number>();let nextNativeKey=0;
 function itemKey(item:ToolbarItem,index:number){const native=existingElement(item);if(native){if(!nativeKeys.has(native))nativeKeys.set(native,++nextNativeKey);return `native-${nativeKeys.get(native)}`;}return !isValidElement(item)&&typeof item==='object'&&item&&'id'in item&&typeof item.id==='string'?item.id:index;}
 export const Toolbar=forwardRef<HTMLDivElement|ToolbarHandle,ToolbarProps>(function Toolbar(rawProps,ref){
@@ -83,7 +83,8 @@ export const Toolbar=forwardRef<HTMLDivElement|ToolbarHandle,ToolbarProps>(funct
   useLayoutEffect(()=>{mounted.current=true;return()=>{mounted.current=false;queueMicrotask(()=>{if(!mounted.current){dead.current=true;model.destroy();}});};},[model]);
   const body=<>{entries.map(entry=><span key={entry.key} ref={node=>{if(node)frames.current.set(entry.key,node);else frames.current.delete(entry.key);}} data-mf-toolbar-item="" style={{display:'contents'}}><OwnedItem item={entry.item} size={rawProps.size==='sm'?'sm':'md'}/></span>)}{overflow&&<IconButton ref={overflowButton} className="mf-toolbar-overflow" icon={overflowIcon??'more_vert'} ariaLabel={overflowLabel??(locale==='fa'?'گزینه‌های بیشتر':'More options')}/>}</>;
   const accessibleLabel=ariaLabel||label||props['aria-label']||(locale==='fa'?'نوار ابزار':'Toolbar');
-  const nativeFab=existingElement(fab),fabContent=nativeFab?<NativeItem element={nativeFab}/>:fab as ReactNode;
+  const floatingFab = settings.variant === 'floating' ? fab : undefined;
+  const nativeFab=existingElement(floatingFab),fabContent=nativeFab?<NativeItem element={nativeFab}/>:floatingFab as ReactNode;
   const motionStyle={'--mf-toolbar-duration':`${curve.duration}ms`,'--mf-toolbar-curve':curve.easing,...style} as CSSProperties;
   if(destroyed)return null;
   return <div {...props} onKeyDown={event=>{onKeyDown?.(event);if(!event.defaultPrevented)rovingKeyDown(event.nativeEvent);}} ref={root} className={cx('mf-toolbar',!legacy&&'mf-toolbar-modern',snapshot.collapsed&&'mf-toolbar-collapsed',className)} style={motionStyle} role={legacy?'toolbar':props.role} aria-label={legacy?accessibleLabel:props['aria-label']} aria-orientation={legacy?'horizontal':undefined} inert={!snapshot.visible||undefined} aria-hidden={!snapshot.visible||undefined} data-has-fab={!!fabContent||undefined} data-toolbar-variant={legacy?undefined:settings.variant} data-toolbar-color={snapshot.color} data-toolbar-orientation={settings.orientation} data-toolbar-placement={settings.placement} data-toolbar-arrangement={settings.arrangement} data-hidden={!snapshot.visible||undefined} data-collapsed={snapshot.collapsed||undefined} data-motion-off={motion!=='expressive'||reducedMotion||undefined}>

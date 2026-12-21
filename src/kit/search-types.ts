@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
 
 export type SearchState = "bar" | "view";
-export type SearchViewMode = "docked" | "fullscreen";
-export type SearchVariant = "contained";
-export interface SearchSuggestion { text: string; value?: string; icon?: ReactNode; supportingText?: string; group?: string; }
+export type SearchViewMode = "adaptive" | "docked" | "fullscreen";
+export type SearchVariant = "contained" | "divided";
+export type SearchFieldAppearance = "neutral" | "surface" | "filled" | "tonal" | "outlined";
+export interface SearchSuggestion { text: string; value?: string; icon?: ReactNode; supportingText?: string; group?: string; disabled?: boolean; }
 export type SearchSuggestionInput = string | SearchSuggestion;
 export interface SearchTrailingItem { id: string; type: "icon"; content: ReactNode; ariaLabel?: string; onClick?: (event: MouseEvent) => void; }
 export interface SearchEvent {
@@ -33,10 +34,16 @@ export interface SearchModelConfig {
   initialState?: SearchState;
   viewMode?: SearchViewMode;
   variant?: SearchVariant;
+  fieldAppearance?: SearchFieldAppearance;
+  menuAppearance?: "neutral" | "surface" | "filled" | "tonal";
+  behavior?: "suggestions" | "filter";
+  modal?: boolean;
   disabled?: boolean;
   leadingIcon?: ReactNode;
   trailingItems?: SearchTrailingItem[];
   suggestions?: SearchSuggestionInput[];
+  minCharacters?: number;
+  maxResults?: number;
   showClearButton?: boolean;
   expandOnFocus?: boolean;
   collapseOnBlur?: boolean;

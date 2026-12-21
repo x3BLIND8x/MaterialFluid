@@ -24,7 +24,7 @@ export interface TopAppBarProps extends Omit<HTMLAttributes<HTMLElement>,'title'
   onScroll?:(scrolled:boolean)=>void;tag?:'header'|'nav'|'div'|'section';headingLevel?:1|2|3|'div';
 }
 function slots(children:ReactNode){const leading:ReactNode[]=[],trailing:ReactNode[]=[],headline:ReactNode[]=[];const visit=(nodes:ReactNode)=>Children.forEach(nodes,node=>{if(isValidElement<{slot?:string;children?:ReactNode}>(node)&&node.type===Fragment){visit(node.props.children);return;}const slot=isValidElement<{slot?:string}>(node)?node.props.slot:undefined;(slot==='leading'?leading:slot==='trailing'?trailing:headline).push(node);});visit(children);return {leading,trailing,headline};}
-const curve=boundedMotionCurve('resize');
+const curve=boundedMotionCurve('spatial');
 const headlineElements={1:animation.h1,2:animation.h2,3:animation.h3,div:animation.div};
 export const TopAppBar=forwardRef<HTMLElement|TopAppBarHandle,TopAppBarProps>(function TopAppBar(rawProps,ref){
   const {title,headline,leading,actions,trailing,type,titleAlignment,scrollable=true,compressible=true,scrollThreshold=4,noScroll=false,noCompress=false,scrollTarget,onScroll,tag:Tag='header',headingLevel,children,className,style,...props}=useAppearanceProps(useSizePolicy('top-app-bar',{...rawProps,variant:'ghost'}));
@@ -38,7 +38,7 @@ export const TopAppBar=forwardRef<HTMLElement|TopAppBarHandle,TopAppBarProps>(fu
   useLayoutEffect(()=>{model.configure({type,scrollable:scrollable&&!noScroll,compressible:compressible&&!noCompress,scrollThreshold,onScroll:value=>latest.current?.(value)});},[model,type,scrollable,noScroll,compressible,noCompress,scrollThreshold]);
   useLayoutEffect(()=>{if(destroyed||noScroll||!scrollable)return;const document=root.current?.ownerDocument;if(!document)return;const win=document.defaultView!;
     const resolve=()=>typeof scrollTarget==='string'?document.getElementById(scrollTarget.replace(/^#/,'')):scrollTarget;
-    const sample=()=>{if(scrollTarget){const target=resolve();if(target)model.setScrollState(target.scrollTop>scrollThreshold);}else model.trackScroll(win.scrollY);};
+    const sample=()=>{if(scrollTarget){const target=resolve();if(target)model.trackScroll(target.scrollTop);}else model.trackScroll(win.scrollY);};
     const changed=(event:Event)=>{if(scrollTarget){if(event.composedPath().includes(resolve() as EventTarget))sample();}else if(event.target===document||event.target===win)sample();};
     sample();document.addEventListener('scroll',changed,{capture:true,passive:true});win.addEventListener('scroll',changed,{passive:true});
     return()=>{document.removeEventListener('scroll',changed,true);win.removeEventListener('scroll',changed);};
@@ -55,7 +55,7 @@ export const TopAppBar=forwardRef<HTMLElement|TopAppBarHandle,TopAppBarProps>(fu
   const motionStyle={'--mf-appbar-curve':curve.easing,'--mf-appbar-duration':`${curve.duration}ms`,...style} as CSSProperties;
   if(destroyed)return null;
   return <Tag {...props} ref={(node:HTMLElement|null)=>{root.current=node;}} role={props.role??(Tag==='nav'?'navigation':Tag==='section'?'region':'banner')} aria-label={props['aria-label']??(locale==='fa'?'نوار بالای برنامه':'Top app bar')} className={cx('mf-appbar',!legacy&&'mf-top-app-bar',className)} data-title-alignment={titleAlignment??(snapshot.type==='center'?'center':'start')} data-appbar-type={snapshot.type} data-scrolled={snapshot.scrolled||undefined} data-compressed={snapshot.compressed||undefined} data-motion-off={motion!=='expressive'||reducedMotion||undefined} style={motionStyle}>
-    <div className="mf-top-app-bar-main"><div ref={start} className="mf-top-app-bar-leading">{leading}{content.leading}<span ref={startDOM} className="mf-appbar-dom-slot"/></div><Heading ref={(node:HTMLElement|null)=>{heading.current=node;}} layout={!legacy&&motion==='expressive'&&!reducedMotion?'position':false} transition={motion==='expressive'&&!reducedMotion?motionTransition('resize'):{duration:0}} className="mf-appbar-title mf-top-app-bar-headline">{override??(content.headline.some(node=>node!==null&&node!==undefined&&typeof node!=='boolean'&&(typeof node!=='string'||node.trim()))?content.headline:headline??title)}</Heading></div>
+    <div className="mf-top-app-bar-main"><div ref={start} className="mf-top-app-bar-leading">{leading}{content.leading}<span ref={startDOM} className="mf-appbar-dom-slot"/></div><Heading ref={(node:HTMLElement|null)=>{heading.current=node;}} layout={!legacy&&motion==='expressive'&&!reducedMotion?'position':false} transition={motion==='expressive'&&!reducedMotion?motionTransition('spatial'):{duration:0}} className="mf-appbar-title mf-top-app-bar-headline">{override??(content.headline.some(node=>node!==null&&node!==undefined&&typeof node!=='boolean'&&(typeof node!=='string'||node.trim()))?content.headline:headline??title)}</Heading></div>
     <div ref={end} className="mf-top-app-bar-trailing">{trailing??actions}{content.trailing}<span ref={endDOM} className="mf-appbar-dom-slot"/></div>
   </Tag>;
 });

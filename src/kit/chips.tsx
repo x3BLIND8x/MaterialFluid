@@ -1,7 +1,7 @@
 import {
   Children, Fragment, forwardRef, isValidElement, useContext, useId,
   useImperativeHandle, useLayoutEffect, useReducer, useRef, useState,
-  useSyncExternalStore, type HTMLAttributes, type ReactNode,
+  useSyncExternalStore, type CSSProperties, type HTMLAttributes, type ReactNode,
 } from "react";
 import { InlineReveal } from "./inline-reveal";
 import { Button, type ChoiceOption } from "./controls";
@@ -11,6 +11,7 @@ import { useComponentAppearance, type AppearanceProps, type ComponentSize, type 
 import { ButtonCompositionContext } from "./internal-motion";
 import { useMaterialFluid } from "./provider";
 import { cx } from "./utils";
+import { miscColors } from "./misc-colors";
 import { ChipState, ChipsState, type ChipSetConfig } from "./chips-state";
 import { useChipSorting } from "./chips-drag";
 import type { ChipConfig, ChipHandle, ChipsHandle, ChipsValue } from "./chips-types";
@@ -34,7 +35,7 @@ function declarationLabel(children: ReactNode): string {
   return Children.toArray(children).map(child => typeof child === "string" || typeof child === "number"
     ? String(child) : isValidElement<{ children?: ReactNode }>(child) ? declarationLabel(child.props.children) : "").join("");
 }
-const chipConfigFields = new Set(["type", "label", "ariaLabel", "value", "selected", "disabled", "leadingIcon", "icon", "trailingIcon", "avatar", "removeLabel", "trailingLabel", "trailingMenu", "menuItems", "autoFlip", "layer", "draggable", "className", "onClick", "onChange", "onSelect", "onRemove", "onTrailingClick"]);
+const chipConfigFields = new Set(["type", "color", "label", "ariaLabel", "value", "selected", "disabled", "leadingIcon", "icon", "trailingIcon", "avatar", "removeLabel", "trailingLabel", "trailingMenu", "menuItems", "autoFlip", "layer", "menuAppearance", "draggable", "className", "onClick", "onChange", "onSelect", "onRemove", "onTrailingClick"]);
 function syncChip(chip: ChipState, config: ChipConfig) {
   const previous = chip.config;
   let changed = false;
@@ -44,7 +45,7 @@ function syncChip(chip: ChipState, config: ChipConfig) {
   if (config.disabled !== previous.disabled) { chip.disabled = !!config.disabled; changed = true; }
   if (config.leadingIcon !== previous.leadingIcon || config.icon !== previous.icon) { chip.leading = config.leadingIcon ?? config.icon; changed = true; }
   if (config.trailingIcon !== previous.trailingIcon) { chip.trailing = config.trailingIcon; changed = true; }
-  for (const key of ["type", "ariaLabel", "avatar", "removeLabel", "trailingLabel", "trailingMenu", "draggable", "className", "menuItems", "autoFlip", "layer"] as const) {
+  for (const key of ["type", "color", "ariaLabel", "avatar", "removeLabel", "trailingLabel", "trailingMenu", "draggable", "className", "menuItems", "autoFlip", "layer", "menuAppearance"] as const) {
     if (config[key] !== previous[key]) changed = true;
   }
   if (!!config.onTrailingClick !== !!previous.onTrailingClick) changed = true;
@@ -57,12 +58,19 @@ function syncChip(chip: ChipState, config: ChipConfig) {
 /** Shared Button surfaces keep the owner press, radius, color-fade and live ripple behavior. */
 function ChipView({ chip, size, variant, grid = false, legacy = false, content, ...dom }:
   { chip: ChipState; size?: ComponentSize; variant?: ComponentVariant; grid?: boolean; legacy?: boolean; content?: ReactNode } & Omit<HTMLAttributes<HTMLDivElement>, "content">) {
+  const color = miscColors.find(color => color === chip.config.color);
+  const colorStyle = color ? {
+    "--mf-chip-fill": `var(--mf-misc-${color})`,
+    "--mf-chip-ink": `var(--mf-on-misc-${color})`,
+    "--mf-chip-active": `var(--mf-on-misc-${color})`,
+    "--mf-chip-on-active": `var(--mf-misc-${color})`,
+  } as CSSProperties : undefined;
   const composition = useContext(ButtonCompositionContext);
   const { locale } = useMaterialFluid();
   const [dragged, setDragged] = useState(false);
   const disabled = chip.isDisabled(), compound = chip.compound;
   const cellFocus = grid && !compound;
-  const avatar = chip.getType() === "input" ? chip.config.avatar : undefined;
+  const avatar = chip.config.avatar;
   const leading = avatar || (chip.selected && chip.selectable && !legacy ? <AnimatedIcon name="check" /> : iconArt(chip.leading));
   const removeLabel = locale === "fa" ? `حذف ${chip.label}` : `Remove ${chip.label}`;
   const optionsLabel = locale === "fa" ? `گزینه‌های ${chip.label}` : `${chip.label} options`;
@@ -101,11 +109,11 @@ function ChipView({ chip, size, variant, grid = false, legacy = false, content, 
     aria-label={cellFocus ? chip.config.ariaLabel ?? chip.label : dom["aria-label"]}
     aria-selected={cellFocus && chip.selectable ? chip.selected : undefined}
     aria-disabled={cellFocus ? disabled : undefined}
-    data-chip-type={chip.getType()} data-size={size ?? "md"} data-selected={chip.selected ? "" : undefined}
+    data-chip-type={chip.getType()} data-chip-color={chip.config.color} data-size={size ?? "md"} data-selected={chip.selected ? "" : undefined}
     data-compound={compound || undefined}
     data-dragged={dragged ? "" : undefined} data-value={chip.getValue() ?? undefined}
     draggable={false}
-    style={{ ...dom.style, touchAction: chip.config.draggable && !disabled ? "none" : dom.style?.touchAction }}
+    style={{ ...colorStyle, ...dom.style, touchAction: chip.config.draggable && !disabled ? "none" : dom.style?.touchAction }}
     className={cx("mf-chip-control", chip.config.className, [...chip.classes].join(" "), dom.className)}
     onClick={event => {
       if (!event.currentTarget.contains(event.target as Node)) return;
@@ -130,7 +138,7 @@ function ChipView({ chip, size, variant, grid = false, legacy = false, content, 
     {compound ? <>
       <ButtonCompositionContext.Provider value={{ ...composition, corners: { first: true, last: false, vertical: false, inner: 0 } }}>{primary}</ButtonCompositionContext.Provider>
       <ButtonCompositionContext.Provider value={{ ...composition, corners: { first: false, last: true, vertical: false, inner: 0 } }}>
-        {menuItems ? <Menu autoFlip={chip.config.autoFlip} layer={chip.config.layer} trigger={secondary} items={menuItems} label={trailingLabel} /> : secondary}
+        {menuItems ? <Menu autoFlip={chip.config.autoFlip} layer={chip.config.layer} menuAppearance={chip.config.menuAppearance} trigger={secondary} items={menuItems} label={trailingLabel} /> : secondary}
       </ButtonCompositionContext.Provider>
     </> : primary}
   </div>;

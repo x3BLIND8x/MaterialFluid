@@ -1,3 +1,4 @@
+import type { MiscColor } from "./misc-colors";
 import type { ReactNode } from "react";
 import type { MenuItem } from "./overlays";
 import type { MenuPlacementProps } from "./menu";
@@ -23,7 +24,10 @@ export interface ChipEvents {
   remove: ChipHandle;
   trailing: ChipHandle;
 }
+export type ChipColor = "outline" | "neutral" | "surface" | "primary" | "tonal" | "error" | MiscColor;
+
 export interface ChipConfig extends MenuPlacementProps {
+  color?: ChipColor;
   type?: ChipType;
   label?: string;
   ariaLabel?: string;
@@ -34,7 +38,7 @@ export interface ChipConfig extends MenuPlacementProps {
   leadingIcon?: ReactNode;
   icon?: ReactNode;
   trailingIcon?: ReactNode;
-  /** Decorative input-chip content; the label supplies the accessible name. */
+  /** Decorative avatar content; the label supplies the accessible name. */
   avatar?: ReactNode;
   removeLabel?: string;
   trailingLabel?: string;

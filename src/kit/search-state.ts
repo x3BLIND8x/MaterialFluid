@@ -48,8 +48,8 @@ export class SearchModel {
   constructor(config: SearchModelConfig = {}) {
     this.config = { ...config };
     this.value = config.value ?? ""; this.placeholder = config.placeholder ?? "Search";
-    this.disabled = !!config.disabled; this.state = this.disabled ? "bar" : config.initialState ?? "bar";
-    this.viewMode = config.viewMode ?? "docked"; this.variant = "contained";
+    this.disabled = !!config.disabled; this.state = this.disabled || config.behavior === "filter" ? "bar" : config.initialState ?? "bar";
+    this.viewMode = config.viewMode ?? "docked"; this.variant = config.variant ?? "contained";
     this.suggestions = normalizeSearchSuggestions(config.suggestions ?? []);
     this.leadingIcon = config.leadingIcon ?? "search"; this.trailingItems = [...(config.trailingItems ?? [])];
     this.updateCallbacks(config);
@@ -99,7 +99,7 @@ export class SearchModel {
   getState() { return this.state; }
   isExpanded() { return this.state === "view"; }
   expand() {
-    if (this.destroyed || this.isDisabled() || this.isExpanded() || this.restoringFocus) return this;
+    if (this.destroyed || this.isDisabled() || this.isExpanded() || this.restoringFocus || this.config.behavior === "filter") return this;
     this.state = "view"; this.changed();
     if (this.component) this.emit("expand", { component: this.component, state: this.state, viewMode: this.viewMode });
     return this;
@@ -113,15 +113,19 @@ export class SearchModel {
   getViewMode() { return this.viewMode; }
   setViewMode(value: SearchViewMode) { if (!this.destroyed && this.viewMode !== value) { this.viewMode = value; this.changed(); } return this; }
   getVariant() { return this.variant; }
-  setVariant(_value: SearchVariant) { return this; }
+  setVariant(value: SearchVariant) { if (!this.destroyed && this.variant !== value) { this.variant = value; this.changed(); } return this; }
   getSuggestions() { return [...this.suggestions]; }
   getFilteredSuggestions() {
     const query = this.value.trim().toLocaleLowerCase();
     if (this.filteredCache?.source === this.suggestions && this.filteredCache.query === query) return this.filteredCache.items;
-    const items = query ? this.suggestions.filter(item => [item.text, item.value, item.supportingText].some(text => text?.toLocaleLowerCase().includes(query))) : this.suggestions;
+    const minimum = Math.max(0, Math.floor(this.config.minCharacters ?? 0));
+    const maximum = this.config.maxResults === undefined ? Infinity : Math.max(0, Math.floor(this.config.maxResults));
+    const matched = query.length < minimum ? [] : query ? this.suggestions.filter(item => [item.text, item.value, item.supportingText].some(text => text?.toLocaleLowerCase().includes(query))) : this.suggestions;
+    const items = matched.slice(0, maximum);
     this.filteredCache = { source:this.suggestions, query, items };
     return items;
   }
+  refreshResultLimits() { this.filteredCache = undefined; this.activeIndex = -1; this.changed(); }
   setSuggestions(items: SearchSuggestionInput[]) { if (!this.destroyed) { this.suggestions = normalizeSearchSuggestions(items); this.activeIndex = -1; this.changed(); } return this; }
   clearSuggestions() { return this.setSuggestions([]); }
   getLeadingIcon() { return this.leadingIcon; }
@@ -143,14 +147,20 @@ export class SearchModel {
   submit(originalEvent: Event | null = null) { if (!this.destroyed && !this.isDisabled() && this.value) this.event("submit", originalEvent); return this; }
   selectSuggestion(index: number, originalEvent: Event | null = null) {
     const suggestion = this.getFilteredSuggestions()[index];
-    if (!suggestion || this.destroyed || this.isDisabled()) return this;
+    if (!suggestion || suggestion.disabled || this.destroyed || this.isDisabled()) return this;
     this.setValue(suggestion.value ?? suggestion.text); this.event("suggestionSelect", originalEvent, suggestion); this.collapse(); return this;
   }
   navigate(direction: -1 | 1) {
     const items = this.getFilteredSuggestions();
     if (!this.isExpanded() || this.isDisabled() || this.destroyed || !items.length) return this;
-    const next = this.activeIndex + direction;
-    this.activeIndex = next < -1 ? items.length - 1 : next >= items.length ? -1 : next;
+    let next = this.activeIndex;
+    for (let count = 0; count <= items.length; count++) {
+      next += direction;
+      if (next < -1) next = items.length - 1;
+      if (next >= items.length) next = -1;
+      if (next === -1 || !items[next].disabled) break;
+    }
+    this.activeIndex = next;
     this.changed(); return this;
   }
   reportFocus(originalEvent: Event) {
@@ -191,7 +201,8 @@ export class SearchModel {
     this.syncBinding = () => {
       if (input.value !== this.value) input.value = this.value;
       input.placeholder = this.placeholder; input.disabled = this.disabled;
-      input.setAttribute("aria-label", this.getAccessibleName()); input.setAttribute("aria-expanded", String(this.isExpanded()));
+      input.setAttribute("aria-label", this.getAccessibleName());
+      if (this.config.behavior === "filter") input.removeAttribute("aria-expanded"); else input.setAttribute("aria-expanded", String(this.isExpanded()));
       if (this.config.name !== undefined) input.name = this.config.name;
       element.dataset.state = this.state; element.dataset.viewMode = this.viewMode; element.dataset.searchVariant = this.variant;
       onSync?.();

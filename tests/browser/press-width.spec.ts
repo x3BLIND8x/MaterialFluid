@@ -7,7 +7,7 @@ test('wide Search rows keep their content inside the pressed surface',async({pag
   const {default:{createRoot}}=await import(/* @vite-ignore */ String('/node_modules/.vite/deps/react-dom_client.js'));
   const {MaterialFluidProvider,Search,Button,useMaterialFluid}=await import(/* @vite-ignore */ String('/src/kit/index.ts'));
   const {boundedMotionCurve}=await import(/* @vite-ignore */ String('/src/kit/bounded-motion.ts'));
-  function OriginalDepth(){const {buttonMotion}=useMaterialFluid();return React.createElement('span',{'data-original-min':1-buttonMotion.pressDepth/100*Math.max(...boundedMotionCurve('press').points.map(([,value]:[number,number])=>value))});}
+  function OriginalDepth(){const {buttonMotion}=useMaterialFluid();return React.createElement('span',{'data-original-min':1-buttonMotion.pressDepth/100*Math.max(...boundedMotionCurve('feedback').points.map(([,value]:[number,number])=>value))});}
   const host=document.createElement('div');host.id='press-width-fixture';host.style.cssText='position:fixed;inset:20px auto auto 20px;width:900px;z-index:9999';document.body.append(host);
   createRoot(host).render(React.createElement(MaterialFluidProvider,{motion:'expressive'},React.createElement('div',null,
    React.createElement(Button,{style:{width:48},'data-compact':true},'Go'),

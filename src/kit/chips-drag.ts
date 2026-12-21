@@ -3,7 +3,7 @@ import { boundedMotionCurve } from "./bounded-motion";
 import type { ChipState, ChipsState } from "./chips-state";
 import type { ChipHandle } from "./chips-types";
 
-const settle = boundedMotionCurve("resize");
+const settle = boundedMotionCurve("spatial");
 
 /** Direct manipulation: move the actual chip, then animate the vacated slots. */
 export function useChipSorting(state: ChipsState, animated: boolean, onReorder?: (chips: ChipHandle[]) => void) {

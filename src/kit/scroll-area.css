@@ -1,0 +1,17 @@
+.mf-pattern-scroll {
+  overflow: auto;
+  max-height: 260px;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+.mf-pattern-scroll[data-orientation="vertical"] { overflow-x:hidden;overflow-y:auto; }
+.mf-pattern-scroll[data-orientation="horizontal"] { overflow-x:auto;overflow-y:hidden;max-height:none;scrollbar-gutter:auto; }
+.mf-pattern-scroll[data-orientation="both"] { overflow:auto; }
+
+/* An overlay keeps the full viewport available while retaining native scrolling. */
+.mf-pattern-scroll-overlay-shell { position:relative; min-width:0; }
+.mf-pattern-scroll[data-overlay-scrollbar] { scrollbar-width:none !important; }
+.mf-pattern-scroll[data-overlay-scrollbar]::-webkit-scrollbar { display:none !important; width:0 !important; height:0 !important; }
+.mf-pattern-scroll-overlay-rail { position:absolute; inset-inline:0; bottom:0; height:8px; z-index:3; touch-action:none; cursor:pointer; }
+.mf-pattern-scroll-overlay-thumb { position:absolute; bottom:2px; height:4px; min-width:16px; border-radius:999px; background:var(--mf-scrollbar-thumb,var(--mf-outline)); }
+.mf-pattern-scroll-overlay-rail:hover .mf-pattern-scroll-overlay-thumb { background:var(--mf-scrollbar-hover,var(--mf-outline)); }

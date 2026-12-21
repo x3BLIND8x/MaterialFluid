@@ -176,7 +176,8 @@ export const Switch = forwardRef<HTMLButtonElement, SwitchProps>(
       [destroyed, setDestroyed] = useState(false),
       [pressing, setPressing] = useState(false),
       [dragPosition, setDragPosition] = useState<number | null>(null);
-    const { dir, motion: mode, reducedMotion } = useMaterialFluid(),
+    const { dir: providerDir, motion: mode, reducedMotion } = useMaterialFluid(),
+      dir = configuration.dir ?? providerDir,
       animated = mode === "expressive" && !reducedMotion,
       travel = size === "sm" ? 16 : size === "lg" ? 22 : 20,
       glyphSize = size === "sm" ? 12 : size === "lg" ? 20 : 16;
@@ -307,7 +308,7 @@ export const Switch = forwardRef<HTMLButtonElement, SwitchProps>(
         0,
         Math.min(
           travel,
-          state.base + (state.last - state.start) * (dir === "rtl" ? -1 : 1),
+          state.base + (state.last - state.start),
         ),
       );
     const stop = (
@@ -390,6 +391,7 @@ export const Switch = forwardRef<HTMLButtonElement, SwitchProps>(
     return (
       <label
         ref={root}
+        dir={dir}
         className={cx("mf-choice", className)}
         data-switch=""
         data-label-position={labelPosition}
@@ -624,9 +626,9 @@ export const Switch = forwardRef<HTMLButtonElement, SwitchProps>(
                     (pressing ? (active ? -1 : 1) * travel * 0.18 : 0)
                   : dragPosition >= travel / 2
                     ? travel
-                    : 0) * (dir === "rtl" ? -1 : 1),
+                    : 0),
             }}
-            transition={animated ? motionTransition("press") : { duration: 0 }}
+            transition={animated ? motionTransition("feedback") : { duration: 0 }}
           >
             {special || icon === "wifi" || icon === "bluetooth" ? (
               content

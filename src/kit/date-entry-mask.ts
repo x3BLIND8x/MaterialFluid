@@ -18,18 +18,19 @@ export function editDateEntry(value:string,format:string,start:number,end:number
  else if(action==='insert')for(const digit of latinDigits(text).replace(/\D/g,'')){const next=slots.find(position=>position>=caret);if(next===undefined)break;chars[next]=digit;caret=slots.find(position=>position>next)??mask.length;}
  return {value:chars.join(''),caret};
 }
-const selectionGestures=new WeakMap<HTMLInputElement,{x:number;y:number;dragged:boolean}>();
+const selectionGestures=new WeakMap<HTMLInputElement,{x:number;y:number;dragged:boolean;firstEmptyFocus:boolean}>();
 export function dateEntryProps(value:string,format:string,onValue:(value:string)=>void,locale:string):Pick<InputHTMLAttributes<HTMLInputElement>,"inputMode"|"dir"|"placeholder"|"onFocus"|"onKeyDown"|"onClick"|"onPaste"|"onBeforeInput"|"onChange"|"onPointerDown"|"onPointerMove"|"onPointerCancel">{
  const pattern=dateEntryPattern(format);if(!pattern)return {onChange:event=>onValue(event.currentTarget.value)};
  const update=(input:HTMLInputElement,text:string,action='insert')=>{if(action==='insert'&&!/\d/.test(latinDigits(text)))return;const next=editDateEntry(input.value||pattern.mask,format,input.selectionStart??0,input.selectionEnd??0,text,action);const display=localizeDigits(next.value,locale.startsWith('fa')?'fa':'en');input.value=display;onValue(display);input.setSelectionRange(next.caret,next.caret);};
  return {inputMode:'numeric',dir:'ltr',placeholder:pattern.mask,
- onPointerDown:event=>{selectionGestures.set(event.currentTarget,{x:event.clientX,y:event.clientY,dragged:false});},
+ onPointerDown:event=>{selectionGestures.set(event.currentTarget,{x:event.clientX,y:event.clientY,dragged:false,firstEmptyFocus:document.activeElement!==event.currentTarget&&!/\d/.test(latinDigits(event.currentTarget.value))});},
  onPointerMove:event=>{const gesture=selectionGestures.get(event.currentTarget);if(gesture&&event.buttons&&Math.hypot(event.clientX-gesture.x,event.clientY-gesture.y)>4)gesture.dragged=true;},
  onPointerCancel:event=>{selectionGestures.delete(event.currentTarget);},
  onFocus:event=>{if(!event.currentTarget.readOnly&&!value){const input=event.currentTarget;input.value=pattern.mask;onValue(pattern.mask);input.setSelectionRange(0,0);}},
  onKeyDown:event=>{if(event.currentTarget.readOnly||event.ctrlKey||event.metaKey||event.altKey)return;if(event.key==='Backspace'||event.key==='Delete'){event.preventDefault();update(event.currentTarget,'',event.key==='Backspace'?'backspace':'delete');}else if(/^\d$/.test(latinDigits(event.key))){event.preventDefault();update(event.currentTarget,event.key);}else if(event.key.length===1)event.preventDefault();},
  onClick:event=>{
  const input=event.currentTarget,gesture=selectionGestures.get(input);selectionGestures.delete(input);if(input.readOnly||event.detail>1||event.shiftKey||gesture?.dragged)return;
+ if(gesture?.firstEmptyFocus){input.setSelectionRange(0,0);return;}
  const bounds=input.getBoundingClientRect(),css=getComputedStyle(input),mirror=input.ownerDocument.createElement('span');
  mirror.style.cssText='position:fixed;white-space:pre;visibility:hidden;pointer-events:none';
  for(const property of ['font-family','font-size','font-weight','font-style','font-stretch','font-variation-settings','font-feature-settings','font-variant-numeric','letter-spacing','direction'])mirror.style.setProperty(property,css.getPropertyValue(property));

@@ -1,5 +1,5 @@
 /** Loading indicator semantics adapted from floor/material (MIT). */
-import {boundedMotionCurve} from './bounded-motion';
+
 export interface LoadingIndicatorConfig {size?:number;contained?:boolean;value?:number|null;ariaLabel?:string;}
 export interface LoadingIndicatorSnapshot {size:number;contained:boolean;value:number|null;ariaLabel:string;running:boolean;}
 export const loadingSize=(size?:number)=>Math.max(24,Math.min(240,typeof size==='number'&&Number.isFinite(size)?size:48));
@@ -20,11 +20,13 @@ export class LoadingIndicatorModel {
  destroy(){this.snapshot={...this.snapshot,running:false};this.dead=true;this.subscribers.clear();}
 }
 export interface LoadingIndicatorFrame {index:number;progress:number;rotation:number;}
-const morphCurve=boundedMotionCurve('resize');
+const morphDuration = 280;
 /** Source cadence/rotation, with owner finite morph motion instead of source spring tails. */
 export function loadingLoopFrame(elapsed:number,shapeCount=7,reduced=false):LoadingIndicatorFrame {
  const time=Number.isFinite(elapsed)?Math.max(0,elapsed):0,count=Math.max(1,Math.floor(shapeCount)||1),cycle=Math.floor(time/650),index=cycle%count;
  if(reduced)return {index,progress:0,rotation:0};
- const progress=morphCurve.at(time-cycle*650);return {index,progress,rotation:(90*(cycle+1)+progress*90+(time%4666)/4666*360)%360};
+ const fraction = Math.min(1, (time - cycle * 650) / morphDuration);
+ const progress = fraction * fraction * (3 - 2 * fraction);
+ return {index,progress,rotation:(90*(cycle+1)+progress*90+(time%4666)/4666*360)%360};
 }
 export function loadingValueFrame(value:number):LoadingIndicatorFrame {const progress=loadingValue(value)??0;return {index:0,progress,rotation:-progress*180};}

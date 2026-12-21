@@ -70,7 +70,7 @@ export {BottomSheet} from './bottom-sheet';
 export type {BottomSheetProps,BottomSheetHandle} from './bottom-sheet';
 export type {BottomSheetState,BottomSheetVariant,BottomSheetEventMap,BottomSheetStateEvent} from './bottom-sheet-state';
 export {Menu,MenuItem,MenuCheckboxItem,MenuRadioItem,MenuRadioGroup,menuMotionDefaults} from "./menu";
-export type {MenuPlacementProps,MenuProps,MenuHandle,MenuItemProps,MenuRadioGroupProps,MenuContent,MenuItemConfig,MenuDivider,MenuGap,MenuPosition,MenuVariant,MenuColor,MenuEvent,MenuCloseEvent,MenuSelectEvent,MenuEvents,MenuMotionSettings,MenuOpener} from "./menu";
+export type {MenuPlacementProps,MenuSurfaceAppearance,MenuProps,MenuHandle,MenuItemProps,MenuRadioGroupProps,MenuContent,MenuItemConfig,MenuDivider,MenuGap,MenuPosition,MenuVariant,MenuColor,MenuEvent,MenuCloseEvent,MenuSelectEvent,MenuEvents,MenuMotionSettings,MenuOpener} from "./menu";
 export interface LegacyTooltipProps extends AppearanceProps {
   className?: string;
   children: ReactNode;

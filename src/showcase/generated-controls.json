@@ -780,7 +780,7 @@
     },
     {
       "name": "color",
-      "type": "primary | secondary | tertiary | primary-container | secondary-container | tertiary-container",
+      "type": "primary | secondary | primary-container | secondary-container",
       "description": [
         "Primary and Secondary paired fills, each with an explicit container treatment. Uses the active theme engine.",
         "رنگ‌های اصلی و ثانویه جفت‌شده از موتور رنگ فعال."
@@ -939,208 +939,6 @@
       ]
     }
   ],
-  "extended-fab": [
-    {
-      "name": "size",
-      "type": "medium | large | small",
-      "description": [
-        "Control size.",
-        "اندازه دکمه."
-      ]
-    },
-    {
-      "name": "variant",
-      "type": "primary | secondary | tertiary | primary-container | secondary-container | tertiary-container",
-      "description": [
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "color",
-      "type": "primary | secondary | tertiary | primary-container | secondary-container | tertiary-container",
-      "description": [
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "width",
-      "type": "fixed | fluid",
-      "description": [
-        "Width behavior.",
-        "رفتار عرض."
-      ]
-    },
-    {
-      "name": "placement",
-      "type": "none | top-start | top-end | bottom-start | bottom-end",
-      "description": [
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "position",
-      "type": "top-right | top-left | bottom-right | bottom-left",
-      "description": [
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "collapseOnScroll",
-      "type": "boolean",
-      "description": [
-        "Collapse while scrolling.",
-        "هنگام پیمایش جمع می‌شود."
-      ]
-    },
-    {
-      "name": "collapsed",
-      "type": "boolean",
-      "description": [
-        "Show the compact icon state.",
-        "حالت فشرده آیکون را نشان می‌دهد."
-      ]
-    },
-    {
-      "name": "defaultCollapsed",
-      "type": "boolean",
-      "description": [
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "labelPosition",
-      "type": "start | end | top | bottom | none",
-      "description": [
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "emphasize",
-      "type": "boolean",
-      "description": [
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "expandOnSelect",
-      "type": "boolean",
-      "description": [
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "iconPosition",
-      "type": "start | end",
-      "description": [
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "ariaLabel",
-      "type": "string",
-      "description": [
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "toggle",
-      "type": "boolean",
-      "description": [
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "selected",
-      "type": "boolean",
-      "description": [
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "defaultSelected",
-      "type": "boolean",
-      "description": [
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "toggleOnClick",
-      "type": "boolean",
-      "description": [
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "active",
-      "type": "boolean",
-      "description": [
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "showProgress",
-      "type": "boolean",
-      "description": [
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "indeterminate",
-      "type": "boolean",
-      "description": [
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "progressLabel",
-      "type": "string",
-      "description": [
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "loadingText",
-      "type": "string",
-      "description": [
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "loading",
-      "type": "boolean",
-      "description": [
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "success",
-      "type": "boolean",
-      "description": [
-        "",
-        ""
-      ]
-    }
-  ],
   "fab-menu": [
     {
       "name": "label",
@@ -1160,7 +958,7 @@
     },
     {
       "name": "color",
-      "type": "primary | secondary | tertiary",
+      "type": "primary | secondary",
       "description": [
         "",
         ""
@@ -1347,112 +1145,6 @@
     {
       "name": "scrollable",
       "type": "boolean",
-      "description": [
-        "",
-        ""
-      ]
-    }
-  ],
-  "chip": [
-    {
-      "name": "size",
-      "type": "sm | md | lg",
-      "description": [
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "type",
-      "type": "assist | filter | input | suggestion",
-      "description": [
-        "Chip behavior.",
-        "رفتار تراشه."
-      ]
-    },
-    {
-      "name": "label",
-      "type": "string",
-      "description": [
-        "Visible label.",
-        "برچسب نمایان."
-      ]
-    },
-    {
-      "name": "ariaLabel",
-      "type": "string",
-      "description": [
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "value",
-      "type": "string",
-      "description": [
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "selected",
-      "type": "boolean",
-      "description": [
-        "Selected state.",
-        "وضعیت انتخاب."
-      ]
-    },
-    {
-      "name": "disabled",
-      "type": "boolean",
-      "description": [
-        "Disable the chip.",
-        "تراشه را غیرفعال می‌کند."
-      ]
-    },
-    {
-      "name": "removeLabel",
-      "type": "string",
-      "description": [
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "trailingLabel",
-      "type": "string",
-      "description": [
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "trailingMenu",
-      "type": "boolean",
-      "description": [
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "draggable",
-      "type": "boolean",
-      "description": [
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "autoFlip",
-      "type": "boolean",
-      "description": [
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "layer",
-      "type": "top | default",
       "description": [
         "",
         ""
@@ -2135,128 +1827,6 @@
       ]
     }
   ],
-  "search-field": [
-    {
-      "name": "label",
-      "type": "string",
-      "description": [
-        "Visible field label.",
-        "برچسب قابل مشاهده."
-      ]
-    },
-    {
-      "name": "validate",
-      "type": "boolean",
-      "description": [
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "countrySelect",
-      "type": "boolean",
-      "description": [
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "prefixText",
-      "type": "string",
-      "description": [
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "suffixText",
-      "type": "string",
-      "description": [
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "trailingIconLabel",
-      "type": "string",
-      "description": [
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "density",
-      "type": "default | compact",
-      "description": [
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "ariaLabel",
-      "type": "string",
-      "description": [
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "readonly",
-      "type": "boolean",
-      "description": [
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "autocomplete",
-      "type": "string",
-      "description": [
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "noAsterisk",
-      "type": "boolean",
-      "description": [
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "showCount",
-      "type": "boolean",
-      "description": [
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "valueOverlayActive",
-      "type": "boolean",
-      "description": [
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "size",
-      "type": "sm | md | lg",
-      "description": [
-        "Small is compact; Medium is the default; Large adds room. Icons and spinners also accept pixel sizes.",
-        "کوچک فشرده، متوسط پیش‌فرض و بزرگ جادار است. آیکون و نشانگر چرخان اندازه پیکسلی هم می‌پذیرند."
-      ]
-    },
-    {
-      "name": "labelPosition",
-      "type": "start | top | none",
-      "description": [
-        "Visible label placement (default top); none hides the label while preserving its accessible name.",
-        "جای برچسب بالا یا ابتدا است؛ مقدار هدف همیشه برچسب بالا دارد."
-      ]
-    }
-  ],
   "search": [
     {
       "name": "virtualized",
@@ -2796,7 +2366,7 @@
     },
     {
       "name": "multiline",
-      "type": "boolean",
+      "type": "true",
       "description": [
         "",
         ""
@@ -6192,14 +5762,6 @@
     },
     {
       "name": "showLabel",
-      "type": "boolean",
-      "description": [
-        "",
-        ""
-      ]
-    },
-    {
-      "name": "showStopIndicator",
       "type": "boolean",
       "description": [
         "",

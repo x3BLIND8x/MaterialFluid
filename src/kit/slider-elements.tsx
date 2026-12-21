@@ -148,7 +148,7 @@ export class MaterialFluidSliderElement extends ElementBase {
   get ticks() { return flag(this, "ticks"); } set ticks(value: boolean) { this.toggleAttribute("ticks", value); }
   get showValue() { return flag(this, "show-value"); } set showValue(value: boolean) { this.toggleAttribute("show-value", value); }
   get color(): SliderColor { const color = this.getAttribute("color"); return color === "secondary" || color === "tertiary" || color === "error" ? color : "primary"; } set color(value: SliderColor) { this.setAttribute("color", value); }
-  get size(): SliderSize { const size = this.getAttribute("size"); return size === "xl" || size === "lg" ? size : "md"; } set size(value: SliderSize) { this.setAttribute("size", value); }
+  get size(): SliderSize { const size = this.getAttribute("size"); return size === "xs" || size === "sm" || size === "xl" || size === "lg" ? size : "md"; } set size(value: SliderSize) { this.setAttribute("size", value); }
   get orientation() { return this.getAttribute("orientation") === "vertical" ? "vertical" : "horizontal"; } set orientation(value: "vertical" | "horizontal") { this.setAttribute("orientation", value); }
   get topToBottom() { return flag(this, "top-to-bottom"); } set topToBottom(value: boolean) { this.toggleAttribute("top-to-bottom", value); }
   get label() { return this.getAttribute("label") ?? ""; } set label(value: string) { this.setAttribute("label", value); }

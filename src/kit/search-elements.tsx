@@ -1,6 +1,7 @@
 import { createRoot, type Root } from "react-dom/client";
 import { flushSync } from "react-dom";
 import { Search } from "./search";
+import { parseInputFieldAppearance, parseMenuAppearance } from "./input-appearance";
 import type { SearchEvent, SearchEvents, SearchHandle, SearchStateEvent, SearchSuggestion, SearchSuggestionInput, SearchTrailingItem, SearchVariant, SearchViewMode } from "./search-types";
 import { MaterialFluidProvider } from "./provider";
 
@@ -10,7 +11,7 @@ const aliases = { change: "submit", select: "suggestionSelect", open: "expand", 
 const eventName = (name: keyof SearchElementEvents): keyof SearchEvents => name in aliases ? aliases[name as keyof typeof aliases] : name as keyof SearchEvents;
 
 export class MaterialFluidSearchElement extends ElementBase {
-  static observedAttributes = ["value", "open", "placeholder", "aria-label", "label", "name", "form", "disabled", "required", "readonly", "autocomplete", "maxlength", "variant", "view-mode", "min-width", "max-width", "full-width", "no-clear-button", "no-expand-on-focus", "no-collapse-on-blur", "leading-icon", "trailing-icon", "trailing-label", "suggestions", "size", "theme", "locale", "motion", "accent-seed", "color-preset", "dir"];
+  static observedAttributes = ["field-appearance", "menu-appearance", "value", "open", "placeholder", "aria-label", "label", "name", "form", "disabled", "required", "readonly", "autocomplete", "maxlength", "variant", "view-mode", "min-width", "max-width", "full-width", "no-clear-button", "no-expand-on-focus", "no-collapse-on-blur", "leading-icon", "trailing-icon", "trailing-label", "suggestions", "size", "theme", "locale", "motion", "accent-seed", "color-preset", "dir"];
   private root?: Root;
   private mount?: HTMLDivElement;
   private handle: SearchHandle | null = null;
@@ -117,7 +118,7 @@ export class MaterialFluidSearchElement extends ElementBase {
             placeholder={this.getAttribute("placeholder") ?? undefined} suggestions={this.suggestions} trailingItems={trailing} leadingIcon={this.getAttribute("leading-icon") ?? undefined}
             name={this.getAttribute("name") ?? undefined} form={this.getAttribute("form") ?? undefined} disabled={this.disabled || this.formDisabled} required={this.flag("required")} readOnly={this.flag("readonly")} autoComplete={this.getAttribute("autocomplete") ?? "off"}
             maxLength={this.hasAttribute("maxlength") ? Number(this.getAttribute("maxlength")) : undefined} size={this.size} dir={this.getAttribute("dir") === "rtl" ? "rtl" : undefined}
-            variant={this.variant} viewMode={this.viewMode} fullWidth={this.flag("full-width")} showClearButton={!this.flag("no-clear-button")} expandOnFocus={!this.flag("no-expand-on-focus")} collapseOnBlur={!this.flag("no-collapse-on-blur")}
+            variant={this.variant} fieldAppearance={parseInputFieldAppearance(this.getAttribute("field-appearance"))} menuAppearance={parseMenuAppearance(this.getAttribute("menu-appearance"))} viewMode={this.viewMode} fullWidth={this.flag("full-width")} showClearButton={!this.flag("no-clear-button")} expandOnFocus={!this.flag("no-expand-on-focus")} collapseOnBlur={!this.flag("no-collapse-on-blur")}
             onInput={this.onInput} onSubmit={this.onSubmit} onSuggestionSelect={this.onSelect} onExpand={this.onExpand} onCollapse={this.onCollapse} />
         </MaterialFluidProvider>));
         if (this.handle) this.reflect(this.handle.isExpanded());
@@ -145,9 +146,9 @@ export class MaterialFluidSearchElement extends ElementBase {
   set open(value: boolean) { this.toggleAttribute("open", value); }
   get disabled() { return this.flag("disabled"); }
   set disabled(value: boolean) { this.toggleAttribute("disabled", value); }
-  get variant(): SearchVariant { return "contained"; }
+  get variant(): SearchVariant { return this.getAttribute("variant") === "divided" ? "divided" : "contained"; }
   set variant(value: SearchVariant) { this.setAttribute("variant", value); }
-  get viewMode(): SearchViewMode { return this.getAttribute("view-mode") === "fullscreen" ? "fullscreen" : "docked"; }
+  get viewMode(): SearchViewMode { const value = this.getAttribute("view-mode"); return value === "fullscreen" || value === "adaptive" ? value : "docked"; }
   set viewMode(value: SearchViewMode) { this.setAttribute("view-mode", value); }
   get size(): "sm" | "md" | "lg" { const value = this.getAttribute("size"); return value === "sm" || value === "lg" ? value : "md"; }
   set size(value: "sm" | "md" | "lg") { this.setAttribute("size", value); }

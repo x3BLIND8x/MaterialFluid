@@ -3,13 +3,14 @@ import {isCalendarSystem} from "./calendar-engine";
 import { createRoot, type Root } from "react-dom/client";
 import { flushSync } from "react-dom";
 import { DatePicker, type DatePickerEvents, type DatePickerHandle } from "./datepicker";
+import { parseInputFieldAppearance, parseMenuAppearance } from "./input-appearance";
 import { MaterialFluidProvider } from "./provider";
 import { normalizePickerValue, pickerIso, type DatePickerInput, type DatePickerSelectionMode, type DatePickerVariant, type DatePickerView } from "./datepicker-values";
 import type { DatePickerSpecialDate } from "./datepicker-state";
 const ElementBase = (typeof HTMLElement === "undefined" ? class {} : HTMLElement) as typeof HTMLElement;
 
 export class MaterialFluidDatePickerElement extends ElementBase {
-  static observedAttributes = ["value", "label", "aria-label", "placeholder", "variant", "selection-mode", "shortcuts", "initial-view", "no-input", "presentation", "open-on-field-click", "date-format", "locale", "calendar", "min", "max", "disabled", "readonly", "required", "supporting-text", "name", "form", "open", "close-on-select", "special-dates", "leading-icon", "trailing-icon", "size", "theme", "motion", "accent-seed", "color-preset", "dir"];
+  static observedAttributes = ["field-appearance", "menu-appearance", "value", "label", "aria-label", "placeholder", "variant", "selection-mode", "shortcuts", "initial-view", "date-view", "no-input", "presentation", "open-on-field-click", "date-format", "locale", "calendar", "min", "max", "disabled", "readonly", "required", "supporting-text", "name", "form", "open", "close-on-select", "special-dates", "leading-icon", "trailing-icon", "size", "theme", "motion", "accent-seed", "color-preset", "dir"];
   private root?: Root;
   private mount?: HTMLDivElement;
   private handle: DatePickerHandle | null = null;
@@ -97,9 +98,9 @@ export class MaterialFluidDatePickerElement extends ElementBase {
         const theme = this.getAttribute("theme") ?? outer?.dataset.theme ?? "light";
         flushSync(() => this.root!.render(<MaterialFluidProvider locale={locale.startsWith("fa") ? "fa" : "en"} theme={theme === "dark" ? "dark" : theme === "system" ? "system" : "light"}  accentSeed={this.getAttribute("accent-seed") ?? undefined} colorPreset={(this.getAttribute("color-preset") ?? outer?.dataset.colorPreset) === "standard" ? "standard" : "neutral"}>
           <DatePicker ref={this.attach} value={this.live} defaultValue={this.defaultValue} label={this.getAttribute("label") ?? undefined} ariaLabel={this.getAttribute("aria-label") ?? undefined} placeholder={this.getAttribute("placeholder") ?? undefined}
-            shortcuts={datePickerShortcutOptions.filter(option=>(this.getAttribute("shortcuts")??"").split(/[\s,]+/).includes(option.id)).map(option=>option.id)} presentation={this.getAttribute("presentation")==="button"?"button":"field"} openOnFieldClick={this.flag("open-on-field-click")} variant={this.variant} selectionMode={this.selectionMode} initialView={this.initialView} dateFormat={this.getAttribute("date-format") ?? undefined} locale={locale} calendar={isCalendarSystem(this.getAttribute("calendar")) ? this.getAttribute("calendar") as import("./calendar-engine").CalendarSystem : undefined} allowInput={!this.hasAttribute("no-input")}
+            shortcuts={datePickerShortcutOptions.filter(option=>(this.getAttribute("shortcuts")??"").split(/[\s,]+/).includes(option.id)).map(option=>option.id)} presentation={this.getAttribute("presentation")==="button"?"button":"field"} dateView={this.getAttribute("date-view")==="wheel"?"wheel":"calendar"} openOnFieldClick={this.flag("open-on-field-click")} variant={this.variant} selectionMode={this.selectionMode} initialView={this.initialView} dateFormat={this.getAttribute("date-format") ?? undefined} locale={locale} calendar={isCalendarSystem(this.getAttribute("calendar")) ? this.getAttribute("calendar") as import("./calendar-engine").CalendarSystem : undefined} allowInput={!this.hasAttribute("no-input")}
             name={this.getAttribute("name") ?? undefined} form={this.getAttribute("form") ?? undefined} min={this.getAttribute("min") ?? undefined} max={this.getAttribute("max") ?? undefined} specialDates={this.specialDates}
-            size={this.size} disabled={this.disabled || this.inheritedDisabled} readOnly={this.readOnly} required={this.required} closeOnSelect={this.flag("close-on-select")} supportingText={this.getAttribute("supporting-text") ?? undefined}
+            size={this.size} fieldAppearance={parseInputFieldAppearance(this.getAttribute("field-appearance"))} menuAppearance={parseMenuAppearance(this.getAttribute("menu-appearance"))} disabled={this.disabled || this.inheritedDisabled} readOnly={this.readOnly} required={this.required} closeOnSelect={this.flag("close-on-select")} supportingText={this.getAttribute("supporting-text") ?? undefined}
             leadingIcon={this.getAttribute("leading-icon") ?? undefined} trailingIcon={this.getAttribute("trailing-icon") ?? undefined}
             onValueChange={value => { this.live = value ?? ""; this.dirty = true; }} onChange={this.changed} onOpen={this.opened} onClose={this.closed} />
         </MaterialFluidProvider>));

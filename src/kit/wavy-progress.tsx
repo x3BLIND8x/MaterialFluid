@@ -29,8 +29,16 @@ function linearWave(
   incremental: boolean,
 ) {
   if (end <= start) return "";
-  const point = (x: number) =>
-    `${x.toFixed(2)},${(center + Math.sin((x / length - phase) * tau) * amplitude * (incremental ? (x - start) / (end - start) : 1)).toFixed(2)}`;
+  const span = end - start;
+  const straightLead = Math.min(8, span / 4);
+  const point = (x: number) => {
+    const distance = x - start;
+    const ramp = Math.max(0, Math.min(1, (distance - straightLead) / length));
+    const tail = Math.max(0, Math.min(1, (span - distance) / length));
+    const growth = (incremental ? distance / span : 1) * ramp * ramp * (3 - 2 * ramp) * tail * tail * (3 - 2 * tail);
+    const y = center + Math.sin((x / length - phase) * tau) * amplitude * growth;
+    return `${x.toFixed(2)},${y.toFixed(2)}`;
+  };
   let path = `M${point(start)}`;
   for (let x = start + 2; x < end; x += 2) path += `L${point(x)}`;
   return `${path}L${point(end)}`;

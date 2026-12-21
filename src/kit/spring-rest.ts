@@ -16,7 +16,7 @@ export function springRestForExtent(pixelsPerUnit: number) {
 
 /** Mixed transform/layout animations need separate tolerances for each unit. */
 export function settledSpring(options: Transition): Transition {
-  const base = { ...options, ...motionTransition("resize") };
+  const base = { ...options, ...motionTransition("spatial") };
   return {
     ...base,
     scale: { ...base, ...springRest.unit },

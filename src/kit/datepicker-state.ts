@@ -1,11 +1,12 @@
 import {calendarBounds} from "./calendar-engine";
 import {clonePickerValue,formatPickerDate,normalizePickerValue,parsePickerDate,parsePickerEntry,pickerIso,type DatePickerInput,type DatePickerValue,type DatePickerVariant,type DatePickerSelectionMode,type DatePickerView,type PickerCalendarSystem} from "./datepicker-values";
 export interface DatePickerSpecialDate {date:Date|string;highlight?:boolean;disabled?:boolean;tooltip?:string;}
+export interface DatePickerDisabledRange {from:Date|string;to:Date|string;}
 export interface DatePickerChange {value:DatePickerValue;rangeEndDate:Date|null;formattedValue:string;iso:string;}
 export interface DatePickerStateEvents {change:(event:DatePickerChange)=>void;open:(event:{value:DatePickerValue})=>void;close:(event:{value:DatePickerValue})=>void;}
 export interface DatePickerStateConfig {
  value?:DatePickerInput|null;selectionMode?:DatePickerSelectionMode;variant?:DatePickerVariant;calendar?:PickerCalendarSystem;locale?:string;dateFormat?:string;initialView?:DatePickerView;
- minDate?:Date|string;maxDate?:Date|string;specialDates?:DatePickerSpecialDate[];allowInput?:boolean;disabled?:boolean;readOnly?:boolean;required?:boolean;closeOnSelect?:boolean;
+ minDate?:Date|string;maxDate?:Date|string;specialDates?:DatePickerSpecialDate[];disabledRanges?:DatePickerDisabledRange[];allowInput?:boolean;disabled?:boolean;readOnly?:boolean;required?:boolean;closeOnSelect?:boolean;
 }
 /** Shared selection/commit boundary. Dialog drafts remain separate from submitted values. */
 export class DatePickerModel {
@@ -36,7 +37,7 @@ export class DatePickerModel {
   const text=Array.isArray(this.committed)?this.committed.map(format).join(this.mode==='multiple'?', ':' - '):this.committed?format(this.committed):'';
   this.formattedCache={value:this.committed,key,text};return text;
  }
- isAllowed(date:Date){const value=parsePickerDate(date),minimum=parsePickerDate(this.config.minDate),maximum=parsePickerDate(this.config.maxDate),bounds=calendarBounds(this.config.calendar??'gregorian');return !!value&&value>=bounds.min&&value<=bounds.max&&(!minimum||value>=minimum)&&(!maximum||value<=maximum)&&!this.config.specialDates?.some(item=>item.disabled&&parsePickerDate(item.date)?.getTime()===value.getTime());}
+ isAllowed(date:Date){const value=parsePickerDate(date),minimum=parsePickerDate(this.config.minDate),maximum=parsePickerDate(this.config.maxDate),bounds=calendarBounds(this.config.calendar??'gregorian');return !!value&&value>=bounds.min&&value<=bounds.max&&(!minimum||value>=minimum)&&(!maximum||value<=maximum)&&!this.config.specialDates?.some(item=>item.disabled&&parsePickerDate(item.date)?.getTime()===value.getTime())&&!this.config.disabledRanges?.some(range=>{const from=parsePickerDate(range.from),to=parsePickerDate(range.to);return !!from&&!!to&&from<=to&&value>=from&&value<=to;});}
  private resetDraft(){const value=this.getValue();this.draftDates=this.mode==='multiple'?(Array.isArray(value)?value:value?[value]:[]):[];this.draftStart=Array.isArray(value)?value[0]??null:value;this.draftEnd=this.mode==='range'&&Array.isArray(value)?value[1]??value[0]??null:null;this.entryErrors=[];}
  setValue(input:DatePickerInput|null){if(this.destroyed)return this;const value=normalizePickerValue(input,this.mode);if(input!=null&&input!==''&&!(Array.isArray(input)&&input.length===0)&&(!value||!(Array.isArray(value)?value:[value]).every(date=>this.isAllowed(date))))return this;this.committed=value;this.resetDraft();this.changed();return this;}
  clear(){return this.setValue(null);}isOpen(){return this.opened;}
@@ -65,6 +66,15 @@ export class DatePickerModel {
   else this.changed();
   if(valid&&accept)this.close();return this;
  }
+ /** Update one range wheel without applying calendar toggle semantics. */
+ setWheelRange(start:Date,end:Date){
+  if(this.destroyed||!this.opened||this.mode!=='range'||this.config.disabled||this.config.readOnly)return this;
+  const first=parsePickerDate(start),last=parsePickerDate(end);
+  if(!first||!last||last<first||!this.isAllowed(first)||!this.isAllowed(last))return this;
+  this.draftStart=first;this.draftEnd=last;this.entryErrors=[];
+  if((this.config.variant??'docked')==='docked')this.commit();else this.changed();
+  return this;
+ }
  applyDates(dates:Date[]){
   if(this.destroyed||!this.opened||this.config.disabled||this.config.readOnly||!dates.length||!dates.every(date=>this.isAllowed(date)))return this;
   const ordered=[...dates].sort((a,b)=>a.getTime()-b.getTime());
@@ -73,6 +83,7 @@ export class DatePickerModel {
   if((this.config.variant??'docked')==='docked'||this.config.closeOnSelect)this.commit();else this.changed();
   if(this.config.closeOnSelect)this.close();return this;
  }
+ clearEntryErrors(){this.entryErrors=[];this.changed();return this;}
  setEntries(start:string,end?:string){
   if(this.destroyed||this.config.disabled||this.config.readOnly)return this;
   const entries=this.mode==='multiple'?start.split(',').map(text=>text.trim()).filter(Boolean):this.mode==='range'?[start,end??'']:[start];

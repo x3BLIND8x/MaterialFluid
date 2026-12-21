@@ -1,6 +1,7 @@
 import { createRoot, type Root } from "react-dom/client";
 import { flushSync } from "react-dom";
 import { TextField } from "./forms";
+import { parseInputFieldAppearance, parseMenuAppearance } from "./input-appearance";
 import type { CountryCode } from "./field-validation";
 import type { TextFieldApi, TextFieldFocusPayload, TextFieldTrailingPayload, TextFieldValuePayload } from "./text-field-types";
 import { MaterialFluidProvider } from "./provider";
@@ -12,7 +13,7 @@ type FieldEvent = "input" | "change" | "focus" | "blur" | "trailing";
 
 /** Optional light-DOM adapter. The real native input owns forms and validation. */
 export class MaterialFluidTextFieldElement extends ElementBase {
-  static observedAttributes = ["validate", "country-select", "country", "default-country", "type", "value", "label", "placeholder", "name", "form", "required", "disabled", "readonly", "hidden", "maxlength", "minlength", "min", "max", "step", "pattern", "autocomplete", "inputmode", "enterkeyhint", "rows", "size", "density", "leading-icon", "trailing-icon", "trailing-icon-label", "prefix-text", "suffix-text", "supporting-text", "error", "no-asterisk", "show-count", "aria-label", "aria-describedby", "aria-labelledby", "theme", "locale", "motion", "accent-seed", "color-preset"];
+  static observedAttributes = ["field-appearance", "menu-appearance", "validate", "country-select", "country", "default-country", "type", "value", "label", "placeholder", "name", "form", "required", "disabled", "readonly", "hidden", "maxlength", "minlength", "min", "max", "step", "pattern", "autocomplete", "inputmode", "enterkeyhint", "rows", "size", "density", "leading-icon", "trailing-icon", "trailing-icon-label", "prefix-text", "suffix-text", "supporting-text", "error", "no-asterisk", "show-count", "aria-label", "aria-describedby", "aria-labelledby", "theme", "locale", "motion", "accent-seed", "color-preset"];
   private root?: Root;
   private mount?: HTMLDivElement;
   private handle: FieldHandle | null = null;
@@ -103,7 +104,7 @@ export class MaterialFluidTextFieldElement extends ElementBase {
       autoComplete: this.getAttribute("autocomplete") ?? undefined,
       inputMode: this.getAttribute("inputmode") as React.HTMLAttributes<HTMLElement>["inputMode"] ?? undefined,
       enterKeyHint: this.getAttribute("enterkeyhint") as React.HTMLAttributes<HTMLElement>["enterKeyHint"] ?? undefined,
-      size: this.size, density: this.density, error: this.error, noAsterisk: this.flag("no-asterisk"),
+      size: this.size, fieldAppearance:parseInputFieldAppearance(this.getAttribute("field-appearance")), menuAppearance:parseMenuAppearance(this.getAttribute("menu-appearance")), density: this.density, error: this.error, noAsterisk: this.flag("no-asterisk"),
       showCount: this.hasAttribute("show-count") ? this.flag("show-count") : undefined,
       supportingText: this.getAttribute("supporting-text") ?? undefined,
       prefixText: this.getAttribute("prefix-text") ?? undefined, suffixText: this.getAttribute("suffix-text") ?? undefined,

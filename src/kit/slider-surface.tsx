@@ -1,6 +1,6 @@
 import {sliderTickValues} from "./slider-ticks";
 // MaterialFluid authored split-track geometry and physical pointer engine.
-import { forwardRef, useState, useEffect, useRef, useCallback, useLayoutEffect, type ReactNode } from "react";
+import { forwardRef, useState, useEffect, useRef, useCallback, useLayoutEffect, useId, type ReactNode } from "react";
 import { animate, useMotionValueEvent } from "motion/react";
 import * as Slide from "@radix-ui/react-slider";
 import { useAppearanceProps, type AppearanceProps } from "./appearance";
@@ -9,6 +9,7 @@ import { cx, useControllable, setRef } from "./utils";
 import { useCurveValue } from "./curve-value";
 import { motionProfiles } from "./bounded-motion";
 import { RollingNumber } from "./rolling-number";
+import { SourceTooltip } from "./tooltip";
 import type { SliderColor, SliderSize } from "./slider-types";
 
 export interface SliderSurfaceProps
@@ -72,6 +73,7 @@ export const SliderSurface = forwardRef<HTMLSpanElement, SliderSurfaceProps>(
     // Consume the source direction option before forwarding native props.
     if (topToBottom && props.orientation === "vertical") props.inverted = true;
     const [current, set] = useControllable(value, defaultValue, onValueChange);
+    const [editingValue, setEditingValue] = useState<{index:number; text:string} | null>(null);
     const [positionReady, setPositionReady] = useState(false);
     useEffect(() => {
       let second = 0;
@@ -92,6 +94,7 @@ export const SliderSurface = forwardRef<HTMLSpanElement, SliderSurfaceProps>(
         ? (props.step ?? 1)
         : ((props.max ?? 100) - (props.min ?? 0)) / 10000;
     const sliderElement = useRef<HTMLSpanElement | null>(null);
+    const tooltipId = useId().replace(/\W/g, "");
     const attachSlider = useCallback(
       (node: HTMLSpanElement | null) => {
         sliderElement.current = node;
@@ -192,6 +195,18 @@ export const SliderSurface = forwardRef<HTMLSpanElement, SliderSurfaceProps>(
     const activeThumb = useRef(0);
     const minimum = props.min ?? 0;
     const maximum = props.max ?? 100;
+    const commitValue = () => {
+      if (!editingValue) return;
+      const parsed=Number(editingValue.text.trim());
+      if (editingValue.text.trim() && Number.isFinite(parsed)) {
+        const index=editingValue.index, gap=sliderMode === 'stepped' ? step*(props.minStepsBetweenThumbs ?? 0) : 0;
+        const low=index>0 ? current[index-1]+gap : minimum, high=index<current.length-1 ? current[index+1]-gap : maximum;
+        const snapped=sliderMode === 'stepped' && snapToSteps ? minimum+Math.round((parsed-minimum)/step)*step : parsed;
+        const next=[...current];next[index]=Math.max(low,Math.min(high,Number(snapped.toFixed(8))));
+        set(next);props.onValueCommit?.(next);
+      }
+      setEditingValue(null);
+    };
     // Values stay quantized for consumers; the held handle follows the pointer freely.
     const displayValues = current.map((value, index) =>
       pointerDisplay?.index === index ? pointerDisplay.value : value,
@@ -326,7 +341,7 @@ export const SliderSurface = forwardRef<HTMLSpanElement, SliderSurfaceProps>(
         // A moving target must retain velocity. Restarting the finite easing
         // at every pointer sample repeatedly restarts its near-zero slope.
         pointerFollow.current = animate(pointerSpring, target, {
-          type: "spring", ...motionProfiles.resize,
+          type: "spring", ...motionProfiles.spatial,
         });
       } else {
         pointerFollow.current = null;
@@ -454,7 +469,7 @@ export const SliderSurface = forwardRef<HTMLSpanElement, SliderSurfaceProps>(
           pointerSpringRange.current = { index, low, high, target: next };
           setPointerMotion(true);
           showPointer({ index, value: from });
-          pointerFollow.current = animate(pointerSpring, next, { type: "spring", ...motionProfiles.resize });
+          pointerFollow.current = animate(pointerSpring, next, { type: "spring", ...motionProfiles.spatial });
         } else clearPointerAnimation();
         clearTimeout(wheelMotionTimer.current);
         setWheelMotion(true);
@@ -483,7 +498,7 @@ export const SliderSurface = forwardRef<HTMLSpanElement, SliderSurfaceProps>(
               {current.map((value, index) => (
                 <span key={index}>
                   {index > 0 && " – "}
-                  {valueFormatter ? valueFormatter(value) : <RollingNumber value={Number(value.toFixed(2))} />}
+                  {editingValue?.index === index ? <input className="mf-slider-value-input" autoFocus type="number" aria-label={`${label} ${current.length > 1 ? index + 1 : ''}`} value={editingValue.text} onChange={event=>setEditingValue({index,text:event.target.value})} onBlur={commitValue} onKeyDown={event=>{if(event.key==='Enter'){event.preventDefault();event.currentTarget.blur();}else if(event.key==='Escape'){event.preventDefault();setEditingValue(null);}}}/> : <button type="button" className="mf-slider-value-edit" disabled={props.disabled} aria-label={`${label}: ${value}. Edit value`} onClick={()=>setEditingValue({index,text:String(value)})}>{valueFormatter ? valueFormatter(value) : <RollingNumber value={Math.round(value)} />}</button>}
                 </span>
               ))}
             </output>
@@ -736,20 +751,21 @@ export const SliderSurface = forwardRef<HTMLSpanElement, SliderSurfaceProps>(
               const at = tickPosition(tick);
               const insetVisible = insetIcon && current.length === 1 && !isCentered;
               const insetAtEnd = !!props.inverted;
-              const insetClearance = 8 + (className?.includes("mf-scale--xl") ? 24 : className?.includes("mf-scale--lg") ? 18 : 12) + 4;
+              const insetClearance = 8 + (className?.includes("mf-scale--xl") ? 32 : className?.includes("mf-scale--lg") || className?.includes("mf-scale--md") ? 24 : 12) + 4;
               const behindIcon = insetVisible && usableLength > 0 && (insetAtEnd ? 100 - at : at) * usableLength / 100 <= insetClearance;
               const covered = tick === minimum || tick === maximum || (isCentered && Math.abs(at - 50) < 1e-8) || behindIcon || (usableLength > 0 && positions.some(position => Math.abs(position - at) * usableLength / 100 < 10));
               return <span key={index} aria-hidden="true" className="mf-slider-tick" data-active={tickIsActive(tick) || undefined} data-covered={covered || undefined} style={vertical ? { bottom: `${at}%` } : { insetInlineStart: `${at}%` }}>
                 {text !== undefined && <span className="mf-slider-tick-label">{text}</span>}
               </span>;
             })}
-            {insetIcon && current.length === 1 && !isCentered && <span className="mf-slider-inset-icon" data-inactive={orderedPositions[0]*usableLength/100 < 8+(className?.includes('mf-scale--xl')?24:className?.includes('mf-scale--lg')?18:12) || undefined} data-inverted={props.inverted || undefined} aria-hidden="true">
+            {insetIcon && current.length === 1 && !isCentered && <span className="mf-slider-inset-icon" data-inactive={orderedPositions[0]*usableLength/100 < 8+(className?.includes('mf-scale--xl')?32:className?.includes('mf-scale--lg')||className?.includes('mf-scale--md')?24:12) || undefined} data-inverted={props.inverted || undefined} style={orderedPositions[0]*usableLength/100 < 8+(className?.includes('mf-scale--xl')?32:className?.includes('mf-scale--lg')||className?.includes('mf-scale--md')?24:12) ? vertical ? (props.inverted ? {top:`${orderedPositions[0]*usableLength/100+10}px`,bottom:'auto'} : {bottom:`${orderedPositions[0]*usableLength/100+10}px`}) : (props.inverted ? {insetInlineEnd:`${orderedPositions[0]*usableLength/100+10}px`,insetInlineStart:'auto'} : {insetInlineStart:`${orderedPositions[0]*usableLength/100+10}px`}) : undefined} aria-hidden="true">
               {current[0] === minimum && insetIconAtMin ? insetIconAtMin : insetIcon}
             </span>}
           </Slide.Track>
           {current.map((value, i) => (
             <Slide.Thumb
               key={i}
+              id={`${tooltipId}-thumb-${i}`}
               className="mf-slider-thumb"
               style={
                 pointerDisplay?.index === i && maximum !== minimum
@@ -783,6 +799,7 @@ export const SliderSurface = forwardRef<HTMLSpanElement, SliderSurfaceProps>(
             </Slide.Thumb>
           ))}
         </Slide.Root>
+        {showValue && !props.disabled && current.map((value,i)=><SourceTooltip key={i} for={`${tooltipId}-thumb-${i}`} text={valueFormatter ? valueFormatter(value) : String(Math.round(value))} position="top" showOnHover={false} showOnFocus={false}/>)}
         </div>
       </div>
     );

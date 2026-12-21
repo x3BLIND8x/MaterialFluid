@@ -345,7 +345,7 @@
   position: relative;
   width: 56px;
   height: 34px;
-  border: 2px solid var(--mf-outline);
+  border: 0;
   border-radius: 999px;
   background: var(--mf-surface-high);
   padding: 3px;
@@ -391,6 +391,8 @@
   font-variant-numeric: tabular-nums;
   color: var(--mf-primary-plain-ink, var(--mf-primary));
 }
+.mf-slider-value-edit { border:0; padding:0; background:transparent; color:inherit; font:inherit; cursor:text; }
+.mf-slider-value-input { width:6ch; max-width:100%; padding:0 2px; border:0; border-bottom:1px solid currentColor; background:transparent; color:inherit; font:inherit; text-align:end; }
 .mf-slider {
   --mf-slider-track-size: 16px;
   --mf-slider-handle-length: 44px;
@@ -422,7 +424,7 @@
   inset-block: 0;
   inset-inline: var(--mf-slider-start-gap, var(--mf-slider-gap)) var(--mf-slider-end-gap, var(--mf-slider-gap));
   border-radius: 2px;
-  background: color-mix(in srgb, var(--mf-slider-fill) 20%, var(--mf-outline-surface));
+  background: var(--mf-surface-container-highest);
   overflow: hidden;
 }
 .mf-slider-segment[data-edge-start] > .mf-slider-piece {

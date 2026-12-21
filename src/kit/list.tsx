@@ -4,6 +4,7 @@ import {flushSync} from 'react-dom';
 import {useAppearanceProps,type AppearanceProps,type ComponentVariant} from './appearance';
 import {useMaterialFluid} from './provider';
 import {AnimatedIcon} from './icons';
+import {Avatar} from './avatar';
 import type {IconName} from './icon-names';
 import {ButtonRipple} from './button-ripple';
 import {boundedMotionCurve} from './bounded-motion';
@@ -42,11 +43,12 @@ function Slot({value,position,labelId,descriptionId}:{value:ListSlot|ListNode;po
  let rendered:ReactNode;
  if(kind!=='text'&&typeof content==='string'&&content.trim().startsWith('<'))rendered=<span style={{display:'contents'}} dangerouslySetInnerHTML={{__html:content}}/>;
  else if(kind==='icon'&&typeof content==='string')rendered=<AnimatedIcon name={content as IconName}/>;
+ else if(kind==='avatar'&&typeof content==='string')rendered=<Avatar name={content} tooltip={false}/>;
  else if((kind==='image'||kind==='video')&&typeof content==='string')rendered=kind==='image'?<img src={cardMediaSource(content)} alt=""/>:<video src={cardMediaSource(content)} muted preload="metadata"/>;
  else rendered=artwork(content);
  return <div className={cx(`mf-list-${position}`,`mf-list-slot-${kind}`)} data-list-control={kind==='control'||kind==='custom'&&!!slot||undefined} aria-hidden={kind==='icon'||undefined}>{rendered}</div>;
 }
-const pressCurve=boundedMotionCurve('press');
+const pressCurve=boundedMotionCurve('feedback');
 function Row<T extends ListItemData>({item,id,index,selected,mode,custom,register,activate,follow,windowStyle,windowIndex,setSize,position}:{item:T;id:string;index:number;selected:boolean;mode:ListSelectionMode;custom?:ListNode;register:(id:string,node:HTMLLIElement|null)=>void;activate:(id:string,event:Event)=>void;follow:(id:string,control:HTMLElement)=>void;windowStyle?:CSSProperties;windowIndex?:number;setSize?:number;position?:number}){
  const uid=useId(),row=useRef<HTMLLIElement>(null),button=useRef<HTMLButtonElement>(null),[pressed,setPressed]=useState(false),[ripples,setRipples]=useState<{id:number;x:number;y:number;diameter:number;released:boolean}[]>([]),serial=useRef(0),pressedControl=useRef<HTMLElement|null>(null),{motion,reducedMotion}=useMaterialFluid();
  const label=listItemLabel(item),customLabel=listText(label)||listText(custom as ReactNode)||nativeElement(custom)?.textContent||'Select item',support=item.supportingText??item.description,lines=item.lines??(item.overline&&support?3:item.overline||support?2:1),action=mode!=='none'||!!item.onClick;

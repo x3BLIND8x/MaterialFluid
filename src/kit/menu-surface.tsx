@@ -24,8 +24,8 @@ export const MenuSurface=forwardRef<HTMLDivElement,HTMLAttributes<HTMLDivElement
    if(cancelled)return;
    if(!closing&&wrapper&&(!wrapper.style.transform||wrapper.style.transform.includes("-200%")))return;
    observer?.disconnect();
-   pop=node.animate(closing?[{transform:"scale(1)"},{transform:"scale(.96)"}]:[{transform:"scale(.96)"},{transform:"scale(1)"}],{duration:100,easing:"ease-out",fill:"both"});
-   fade=node.animate(closing?[{opacity:1},{opacity:0}]:[{opacity:0},{opacity:1}],{duration:100,easing:"ease-out",fill:"both"});
+   pop=node.animate(closing?[{transform:"translateY(0)"},{transform:"translateY(-8px)"}]:[{transform:"translateY(-8px)"},{transform:"translateY(0)"}],{duration:220,easing:"cubic-bezier(.2,0,0,1)",fill:"both"});
+   fade=node.animate(closing?[{opacity:1},{opacity:0}]:[{opacity:0},{opacity:1}],{duration:180,easing:"cubic-bezier(.2,0,0,1)",fill:"both"});
    pending?.cancel();
    void Promise.allSettled([pop.finished,fade.finished]).then(()=>{if(cancelled)return;if(closing)remove?.();else{pop?.cancel();fade?.cancel();}});
   };

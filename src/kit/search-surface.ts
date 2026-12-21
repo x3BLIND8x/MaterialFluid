@@ -4,7 +4,7 @@ import type { SearchModel } from "./search-state";
 export function createSearchSurface(model: SearchModel, anchor: HTMLElement, surface: HTMLDialogElement, input: HTMLInputElement, animated: () => boolean = () => false) {
   const document = surface.ownerDocument, window = document.defaultView!;
   surface.dataset.presentation = "bar";
-  let mode: "bar" | "docked" | "fullscreen" = "bar", focusFrame = 0;
+  let mode: "bar" | "docked" | "modal" | "fullscreen" = "bar", focusFrame = 0;
   let originalField: HTMLElement | null = null;
   let motionFrame = 0, animation: Animation | null = null, expandedBox: DOMRect | null = null;
   const cancelMotion = () => {
@@ -23,7 +23,7 @@ export function createSearchSurface(model: SearchModel, anchor: HTMLElement, sur
       animation = results.animate(closing
         ? [{ opacity:1, transform:"translateY(0)" }, { opacity:0, transform:"translateY(-8px)" }]
         : [{ opacity:0, transform:"translateY(-8px)" }, { opacity:1, transform:"translateY(0)" }],
-        { duration:100, easing:"ease-out", fill:"both" });
+        { duration:220, easing:"cubic-bezier(.2,0,0,1)", fill:"both" });
       animation.onfinish = () => { cancelMotion(); finish?.(); };
       return;
     }
@@ -46,8 +46,8 @@ export function createSearchSurface(model: SearchModel, anchor: HTMLElement, sur
     surface.removeAttribute("popover"); surface.removeAttribute("aria-modal"); surface.setAttribute("aria-label", model.getAccessibleName());
   });
   const sync = () => {
-    const next = model.isExpanded() && !model.destroyed ? (model.getViewMode() === "fullscreen" || compact.matches ? "fullscreen" : "docked") : "bar";
-    const shown = next === "docked" ? surface.matches(":popover-open") : next === "fullscreen" ? surface.matches(":modal") : true;
+    const next = model.isExpanded() && !model.destroyed ? (model.getViewMode() === "fullscreen" || model.getViewMode() === "adaptive" && compact.matches ? "fullscreen" : model.config.modal ? "modal" : "docked") : "bar";
+    const shown = next === "docked" ? surface.matches(":popover-open") : next === "fullscreen" || next === "modal" ? surface.matches(":modal") : true;
     if (next === mode && shown) {
       if (animation && !animated()) animation.finish();
       return;
@@ -60,7 +60,7 @@ export function createSearchSurface(model: SearchModel, anchor: HTMLElement, sur
       return;
     }
     closeNative();
-    if (next === "fullscreen") {
+    if (next === "fullscreen" || next === "modal") {
       const header = surface.querySelector<HTMLElement>(".mf-search-header");
       if (header) {
         originalField = header.cloneNode(true) as HTMLElement;
@@ -77,7 +77,7 @@ export function createSearchSurface(model: SearchModel, anchor: HTMLElement, sur
     surface.setAttribute("aria-label", model.getAccessibleName());
     if (next === "bar" || !surface.isConnected) return;
     model.withFocusRestore(() => {
-      if (next === "fullscreen") {
+      if (next === "fullscreen" || next === "modal") {
         surface.removeAttribute("role"); surface.setAttribute("aria-label", model.getAccessibleName()); surface.setAttribute("aria-modal", "true");
         input.setAttribute("autofocus", ""); surface.showModal(); input.removeAttribute("autofocus");
       } else { surface.setAttribute("popover", "manual"); surface.showPopover(); }
@@ -99,7 +99,7 @@ export function createSearchSurface(model: SearchModel, anchor: HTMLElement, sur
   const outside = (event: PointerEvent) => {
     if(model.config.collapseOnBlur===false)return;
     if (mode === "docked" && !event.composedPath().includes(surface)) model.collapse();
-    else if (mode === "fullscreen" && event.target === surface) {
+    else if ((mode === "fullscreen" || mode === "modal") && event.target === surface) {
       const box = surface.getBoundingClientRect();
       if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) model.collapse();
     }

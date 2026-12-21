@@ -1,17 +1,16 @@
 import { useTextFieldController } from "./text-field-controller";
 import { fieldValidationMessage, type CountryCode } from "./field-validation";
-import { formatNationalPhone, nationalPhoneValue, phoneNumberLengths, verifyNationalPhone } from "./phone-number";
-import { getCountryCallingCode, parsePhoneNumberFromString, isSupportedCountry } from "libphonenumber-js/max";
+import { formatNationalPhone, formatPhone, nationalPhoneValue, phoneNumberLengths, verifyNationalPhone } from "./phone-number";
+import { parsePhoneNumberFromString, isSupportedCountry, getCountryCallingCode } from "libphonenumber-js/max";
 import type { TextFieldTrailingPayload, TextFieldValuePayload } from "./text-field-types";
 export type * from "./text-field-types";
 import { settledSpring } from "./motion-engine";
 import { useSizePolicy } from "./appearance";
 import { Progress } from "./feedback";
+import { SourceTooltip } from "./tooltip";
 import { useAppearanceProps, useComponentAppearance, ComponentAppearanceProvider, type AppearanceProps } from "./appearance";
 import {
   forwardRef,
-  lazy,
-  Suspense,
   useId,
   useState,
   useRef,
@@ -36,10 +35,16 @@ import { AutoHeight } from "./auto-height";
 import { RollingNumber } from "./rolling-number";
 import { latinDigits, localizeDigits } from "./numerals";
 import { Menu, type MenuPlacementProps } from "./menu";
-const PhoneCountrySelect = lazy(() => import("./phone-countries").then(module => ({ default: module.PhoneCountrySelect })));
+import { Chip, type ChipColor } from "./chips";
+import { ScrollArea } from "./scroll-area";
+import { parseInputFieldAppearance, type InputFieldAppearance } from "./input-appearance";
+export type { InputFieldAppearance } from "./input-appearance";
+import { PhoneCountrySelect } from "./phone-countries";
+import { Search } from "./search";
 
 export type FieldAppearanceProps = Omit<AppearanceProps, "variant" | "labelPosition"> & {
   labelPosition?: "top" | "start" | "none";
+  fieldAppearance?: InputFieldAppearance;
 };
 export interface FormFieldProps
   extends HTMLAttributes<HTMLDivElement>, FieldAppearanceProps {
@@ -70,12 +75,23 @@ export const FormField = forwardRef<HTMLDivElement, FormFieldProps>(
       noAsterisk,
       children,
       className,
+      fieldAppearance,
       ...props
     } = useAppearanceProps({ ...rawProps, labelPosition: requestedPosition === "none" ? "none" : requestedPosition === "start" ? "start" : "top", variant: "outline" });
 
     const invalid = !!requestedInvalid || !!error;
     const element = useRef<HTMLDivElement | null>(null);
     const subtitle = useRef<HTMLDivElement | null>(null);
+    useLayoutEffect(() => {
+      const root = element.current;
+      const count = root?.querySelector<HTMLElement>(":scope > .mf-field-footer > .mf-character-count");
+      if (!root || !count || !className?.includes("mf-text-field-floating")) return;
+      const measure = () => root.style.setProperty("--mf-field-counter-width", `${count.offsetWidth}px`);
+      measure();
+      const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+      observer?.observe(count);
+      return () => { observer?.disconnect(); root.style.removeProperty("--mf-field-counter-width"); };
+    }, [counter, className]);
     const { motion: mode, reducedMotion } = useMaterialFluid();
     const wobble = () => {
       if (mode !== "expressive" || reducedMotion) return;
@@ -87,6 +103,7 @@ export const FormField = forwardRef<HTMLDivElement, FormFieldProps>(
       <div
         {...props}
         ref={node => { element.current = node; setRef(ref, node); }}
+        data-field-appearance={fieldAppearance ? parseInputFieldAppearance(fieldAppearance) : undefined}
         onBlurCapture={event => { props.onBlurCapture?.(event); if (!event.currentTarget.contains(event.relatedTarget)) { if (invalid) wobble(); } }}
         onInvalidCapture={event => { props.onInvalidCapture?.(event); wobble(); }}
         className={cx("mf-field", invalid && "mf-field--invalid", className)}
@@ -102,6 +119,7 @@ export const FormField = forwardRef<HTMLDivElement, FormFieldProps>(
             ref={subtitle}
             id={descriptionId}
             className="mf-field-hint"
+            data-field-error={!!error || undefined}
             role={invalid ? "alert" : undefined}
           >
             {error || hint}
@@ -135,9 +153,16 @@ function CharacterCounter({ count, limit, id }: { count: number; limit?: number;
 export interface TextFieldProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, "size">, FieldAppearanceProps {
   label?: string;
+  /** Float the label on the field edge; false places it above the field. */
+  floatingLabel?: boolean;
   /** Validate email, website or national/international phone entry with localized feedback. */
   validate?: boolean;
   countrySelect?: boolean;
+  /** Show the selected country calling code alongside a national phone number. */
+  countryPrefix?: boolean;
+  /** Limit the countries offered by the country selector. */
+  countries?: readonly CountryCode[];
+  menuAppearance?: MenuPlacementProps["menuAppearance"];
   country?: CountryCode;
   defaultCountry?: CountryCode;
   onCountryChange?: (country: CountryCode) => void;
@@ -152,7 +177,7 @@ export interface TextFieldProps
   onTrailingClick?: (payload: TextFieldTrailingPayload) => void;
   /** Native committed change; existing React onChange keeps its live input behavior. */
   onCommit?: (payload: TextFieldValuePayload) => void;
-  variant?: "outlined";
+  variant?: InputFieldAppearance;
   density?: "default" | "compact";
   ariaLabel?: string;
   readonly?: boolean;
@@ -160,6 +185,14 @@ export interface TextFieldProps
   noAsterisk?: boolean;
   /** Show a character counter; defaults to true when maxLength is provided. */
   showCount?: boolean;
+  /** Show increment and decrement buttons for numeric fields. */
+  showStepper?: boolean;
+  /** Show configured numeric bounds on the floating field edge. */
+  showBounds?: boolean;
+  /** Show a non-editable @ guide until an email separator is typed. */
+  emailGuide?: boolean;
+  /** Optional rules for password fields. */
+  passwordRules?: { minLength?: number; number?: boolean; special?: boolean; uppercase?: boolean; lowercase?: boolean };
   leading?: ReactNode;
   trailing?: ReactNode;
   /** @internal Reference to the visible control for anchored popovers. */
@@ -172,14 +205,24 @@ export interface TextFieldProps
   onVisualValueChange?: (value: string) => void;
   /** @internal Controls that remain alongside a caller's trailing adornment. */
   fieldControls?: ReactNode;
+  /** @internal Numeric bounds shown in the field edge. */
+  fieldCounter?: ReactNode;
 }
 const SingleLineTextField = forwardRef<HTMLInputElement, TextFieldProps>(
   function TextField(rawProps, ref) {
     const controller = useTextFieldController(rawProps, ref);
     const {
       label = "",
+      floatingLabel: _floatingLabel,
+      showStepper: _showStepper,
+      showBounds: _showBounds,
+      emailGuide = rawProps.type === "email",
+      passwordRules: _passwordRules,
       validate = false,
       countrySelect = false,
+      countryPrefix = false,
+      countries,
+      menuAppearance,
       country: controlledCountry,
       defaultCountry = "US",
       onCountryChange,
@@ -205,6 +248,7 @@ const SingleLineTextField = forwardRef<HTMLInputElement, TextFieldProps>(
       valueOverlayActive,
       onVisualValueChange,
       fieldControls,
+      fieldCounter,
       showCount,
       className,
       id: givenId,
@@ -218,20 +262,27 @@ const SingleLineTextField = forwardRef<HTMLInputElement, TextFieldProps>(
     const message = typeof error === "boolean" ? undefined : error;
     const art = (value: ReactNode) => typeof value === "string" ? value ? <AnimatedIcon name={value as IconName} /> : null : value;
     const { locale } = useMaterialFluid();
-    const splitPhone = countrySelect && props.type === "tel";
+    const phoneField = props.type === "tel";
+    const splitPhone = (countrySelect || countryPrefix) && phoneField;
     const initialPhone = String(props.value ?? props.defaultValue ?? "");
     const initialCountry = splitPhone && initialPhone.startsWith("+") ? parsePhoneNumberFromString(initialPhone)?.country : undefined;
     const [countryValue, setCountry] = useControllable(controlledCountry, initialCountry ?? defaultCountry, onCountryChange);
     const country = isSupportedCountry(countryValue) ? countryValue : "US";
-    const displayValue = props.value === undefined ? undefined : splitPhone ? formatNationalPhone(props.value, country) : props.value;
-    const displayDefault = splitPhone ? formatNationalPhone(props.defaultValue, country) : props.defaultValue;
+    const displayValue = props.value === undefined ? undefined : splitPhone ? formatNationalPhone(props.value, country) : phoneField ? formatPhone(props.value, country) : props.value;
+    const displayDefault = splitPhone ? formatNationalPhone(props.defaultValue, country) : phoneField ? formatPhone(props.defaultValue, country) : props.defaultValue;
     const { element, count, setCount } = useCharacterCount(displayValue, displayDefault);
+    const [emailState, setEmailState] = useState({ focused:false, value:String(displayValue ?? displayDefault ?? ""), caret:0 });
+    const emailPointerFocus = useRef(false);
+    const syncEmailGuide = (input: HTMLInputElement, focused = true) => setEmailState({ focused, value:input.value, caret:input.selectionStart ?? input.value.length });
+    const guideVisible = emailGuide && props.type === "email" && emailState.focused && emailState.value.length > 0 && !emailState.value.includes("@");
     const [validationError, setValidationError] = useState(""), touched = useRef(false), ownsValidation = useRef(false);
     const capturedInput = useRef<Event | null>(null);
-    const validation = useRef({ validate, splitPhone, country, fa: locale === "fa" }); validation.current = { validate, splitPhone, country, fa: locale === "fa" };
+    const validateField = validate || ["email", "url", "tel"].includes(props.type ?? "");
+    const validation = useRef({ validate: validateField, splitPhone, country, fa: locale === "fa", blurOnly: props.type === "url" || props.type === "tel" }); validation.current = { validate: validateField, splitPhone, country, fa: locale === "fa", blurOnly: props.type === "url" || props.type === "tel" };
     const updateValidation = useCallback((show = false) => {
       const input = element.current; if (!(input instanceof HTMLInputElement)) return;
       const config = validation.current;
+      if (config.blurOnly && !show && document.activeElement === input) { input.setCustomValidity(""); setValidationError(""); return; }
       if (config.splitPhone && input.value && !input.disabled && !input.readOnly) {
         ownsValidation.current = true;
         const problem = verifyNationalPhone(input.value, config.country);
@@ -263,10 +314,10 @@ const SingleLineTextField = forwardRef<HTMLInputElement, TextFieldProps>(
       ? <IconButton type="button" label={trailingIconLabel} variant="ghost" disabled={props.disabled}
           data-field-trailing-icon="" onClick={event => { const payload = { value: element.current?.value ?? "", event: event.nativeEvent }; controller.emit("trailing", payload); }}>{art(trailingIcon)}</IconButton>
       : <span className="mf-field-icon-slot" data-field-trailing-icon="" aria-hidden="true">{art(trailingIcon)}</span> : null;
-    const counted = !splitPhone && (showCount ?? (props.maxLength !== undefined && props.maxLength >= 0));
+    const counted = !phoneField && (showCount ?? (props.maxLength !== undefined && props.maxLength >= 0));
     controller.visualValue.current = value => {
-      const national = splitPhone ? formatNationalPhone(value, validation.current.country) : value;
-      if (splitPhone && element.current && national !== value) element.current.value = national;
+      const national = splitPhone ? formatNationalPhone(value, validation.current.country) : phoneField ? formatPhone(value, validation.current.country) : value;
+      if (phoneField && element.current && national !== value) element.current.value = national;
       if (props.value === undefined) setCount(national.length);
       onVisualValueChange?.(national);
     };
@@ -286,7 +337,7 @@ const SingleLineTextField = forwardRef<HTMLInputElement, TextFieldProps>(
     };
     const selectCountry = useCallback((next: CountryCode) => countryChange.current(next), []);
     if (controller.destroyed) return null;
-    return (
+    const field = (
       <FormField
         label={label}
         labelPosition={label ? undefined : "none"}
@@ -297,22 +348,31 @@ const SingleLineTextField = forwardRef<HTMLInputElement, TextFieldProps>(
         hint={hint}
         error={message ?? (validationError || undefined)}
         invalid={!!error || !!validationError}
-        counter={counted ? <CharacterCounter id={`${id}-count`} count={count} limit={props.maxLength} /> : undefined}
+        counter={fieldCounter ?? (counted ? <CharacterCounter id={`${id}-count`} count={count} limit={props.maxLength} /> : undefined)}
         descriptionId={`${id}-help`}
         className={className}
       >
         <div className="mf-input-wrap" ref={controlRef}>
+          {className?.includes("mf-text-field-floating") && <fieldset className="mf-field-notch" aria-hidden="true"><legend>{label}{props.required && !noAsterisk ? " *" : ""}</legend></fieldset>}
           <ComponentAppearanceProvider variant="ghost" size="sm">{leadingArt}</ComponentAppearanceProvider>
-          {countrySelect && props.type === "tel" && <Suspense fallback={<span aria-hidden="true">+{getCountryCallingCode(country)}</span>}><PhoneCountrySelect country={country} disabled={props.disabled || props.readOnly || readonly} size={rawProps.size} onChange={selectCountry} /></Suspense>}
-          {prefixText && <span className="mf-input-affix" data-field-prefix="">{prefixText}</span>}
+          {(splitPhone || prefixText) && <span className="mf-input-affix" data-field-prefix="">{splitPhone ? `+${getCountryCallingCode(country)}` : prefixText}</span>}
           <span className="mf-input-value-wrap" data-overlay-active={valueOverlayActive || undefined}>
             <input
               {...props}
+              type={emailGuide && props.type === "email" || props.type === "url" ? "text" : props.type}
+              pattern={emailGuide && props.type === "email" ? props.pattern ?? "[^@\\s]+@[^@\\s]+" : props.pattern}
+              data-email-guide={emailGuide && props.type === "email" || undefined}
+              data-domain-field={props.type === "url" || undefined}
+              onPointerDown={event => { if (emailGuide && document.activeElement !== event.currentTarget) emailPointerFocus.current = true; props.onPointerDown?.(event); }}
+              onPointerUp={event => { if (emailGuide && emailPointerFocus.current) { emailPointerFocus.current = false; syncEmailGuide(event.currentTarget); } props.onPointerUp?.(event); }}
+              onFocus={event => { if (emailGuide && !emailPointerFocus.current) syncEmailGuide(event.currentTarget); if (validation.current.blurOnly) { event.currentTarget.setCustomValidity(""); setValidationError(""); } props.onFocus?.(event); }}
+              onBlur={event => { if (emailGuide) syncEmailGuide(event.currentTarget,false); props.onBlur?.(event); }}
+              onSelect={event => { if (emailGuide && !emailPointerFocus.current) syncEmailGuide(event.currentTarget); props.onSelect?.(event); }}
               key={props.type === "hidden" ? "hidden" : "input"}
               value={props.type === "hidden" ? props.value ?? props.defaultValue ?? "" : displayValue}
               defaultValue={props.type === "hidden" || props.value !== undefined ? undefined : displayDefault}
-              maxLength={splitPhone ? undefined : props.maxLength}
-              inputMode={splitPhone ? "numeric" : props.inputMode}
+              maxLength={phoneField ? undefined : props.maxLength}
+              inputMode={splitPhone ? "numeric" : emailGuide && props.type === "email" ? "email" : props.type === "url" ? "url" : props.inputMode}
               dir={splitPhone ? "ltr" : props.dir}
               autoComplete={props.autoComplete ?? autocomplete ?? (splitPhone ? "tel-national" : undefined)}
               id={id}
@@ -320,20 +380,20 @@ const SingleLineTextField = forwardRef<HTMLInputElement, TextFieldProps>(
               readOnly={props.readOnly ?? readonly}
               ref={attachInput}
               onInputCapture={event => {
-                if (splitPhone) {
+                if (phoneField) {
                   const value = event.currentTarget.value;
-                  if (value.startsWith("+")) { const parsed = parsePhoneNumberFromString(value); if (parsed?.country) { setCountry(parsed.country); validation.current.country = parsed.country; } }
+                  if (splitPhone && value.startsWith("+")) { const parsed = parsePhoneNumberFromString(value); if (parsed?.country) { setCountry(parsed.country); validation.current.country = parsed.country; } }
                   const cursor = event.currentTarget.selectionStart ?? value.length;
-                  const digitsBeforeCursor = nationalPhoneValue(value.slice(0, cursor), validation.current.country).length;
-                  const national = formatNationalPhone(value, validation.current.country);
+                  const digitsBeforeCursor = splitPhone ? nationalPhoneValue(value.slice(0, cursor), validation.current.country).length : value.slice(0,cursor).replace(/\D/g, "").length;
+                  const national = splitPhone ? formatNationalPhone(value, validation.current.country) : formatPhone(value, validation.current.country);
                   Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(event.currentTarget, national);
-                  let position = 0, digits = 0;
+                  let position = !splitPhone && national.startsWith("+") && cursor > 0 ? 1 : 0, digits = 0;
                   while (position < national.length && digits < digitsBeforeCursor) { if (/\d/.test(national[position])) digits++; position++; }
                   event.currentTarget.setSelectionRange(position, position);
                   setCount(national.length);
                 }
                 props.onInputCapture?.(event);
-                if ((validate || splitPhone || props.type === "number") && !event.defaultPrevented) {
+                if ((validateField || splitPhone || props.type === "number") && !event.defaultPrevented) {
                   capturedInput.current = event.nativeEvent;
                   props.onChange?.({ ...event, type: "change", target: event.currentTarget, currentTarget: event.currentTarget,
                     preventDefault: () => event.preventDefault(), stopPropagation: () => event.stopPropagation(),
@@ -341,10 +401,10 @@ const SingleLineTextField = forwardRef<HTMLInputElement, TextFieldProps>(
                   } satisfies ChangeEvent<HTMLInputElement>);
                 }
               }}
-              onChange={event => { setCount(event.currentTarget.value.length); if (capturedInput.current !== event.nativeEvent) props.onChange?.(event); queueMicrotask(() => updateValidation()); }}
+              onChange={event => { if (emailGuide) syncEmailGuide(event.currentTarget); setCount(event.currentTarget.value.length); if (capturedInput.current !== event.nativeEvent) props.onChange?.(event); queueMicrotask(() => updateValidation()); }}
               onKeyDown={event => {
                 props.onKeyDown?.(event);
-                if (!splitPhone || event.defaultPrevented || props.readOnly || readonly || !["Backspace", "Delete"].includes(event.key)) return;
+                if (!phoneField || event.defaultPrevented || props.readOnly || readonly || !["Backspace", "Delete"].includes(event.key)) return;
                 const input = event.currentTarget, cursor = input.selectionStart;
                 if (cursor === null || cursor !== input.selectionEnd) return;
                 const backward = event.key === "Backspace", adjacent = backward ? cursor - 1 : cursor;
@@ -359,6 +419,7 @@ const SingleLineTextField = forwardRef<HTMLInputElement, TextFieldProps>(
               aria-invalid={!!error || !!validationError || props["aria-invalid"] || undefined}
               aria-describedby={controller.describe(props["aria-describedby"], (hint || error || validationError) ? `${id}-help` : undefined, counted && `${id}-count`)}
             />
+            {guideVisible && <span className="mf-email-guide" aria-hidden="true"><span className="mf-email-guide-measure">{emailState.value}</span>@</span>}
             {valueOverlay && <span className="mf-number-value" aria-hidden="true">{valueOverlay}</span>}
           </span>
           {suffixText && <span className="mf-input-affix" data-field-suffix="">{suffixText}</span>}
@@ -366,11 +427,17 @@ const SingleLineTextField = forwardRef<HTMLInputElement, TextFieldProps>(
         </div>
       </FormField>
     );
+    return splitPhone ? (
+      <div className="mf-phone-field-layout">
+        {countrySelect && <PhoneCountrySelect appearance={className?.includes("mf-text-field-appearance--outlined") ? "outlined" : className?.includes("mf-text-field-appearance--surface") ? "surface" : "neutral"} square={className?.includes("mf-text-field-square")} country={country} countries={countries} menuAppearance={menuAppearance} disabled={props.disabled || props.readOnly || readonly} size={rawProps.size} onChange={selectCountry} />}
+        {field}
+      </div>
+    ) : field;
   },
 );
 export interface TextareaProps
   extends TextareaHTMLAttributes<HTMLTextAreaElement>, FieldAppearanceProps,
-    Pick<TextFieldProps, "supportingText" | "prefixText" | "suffixText" | "leadingIcon" | "trailingIcon" | "trailingIconLabel" | "onTrailingClick" | "onCommit" | "density" | "ariaLabel" | "readonly" | "autocomplete" | "noAsterisk"> {
+    Pick<TextFieldProps, "variant" | "menuAppearance" | "supportingText" | "prefixText" | "suffixText" | "leadingIcon" | "trailingIcon" | "trailingIconLabel" | "onTrailingClick" | "onCommit" | "density" | "ariaLabel" | "readonly" | "autocomplete" | "noAsterisk"> {
   label: string;
   showCount?: boolean;
   hint?: ReactNode;
@@ -383,8 +450,8 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     const controller = useTextFieldController(rawProps, ref);
     const {
       label, hint: legacyHint, error, className, showCount, supportingText, prefixText, suffixText,
-      leadingIcon, trailingIcon, trailingIconLabel, onTrailingClick: _onTrailingClick, onCommit: _onCommit,
-      density: _density, ariaLabel, readonly, autocomplete, noAsterisk, leading, trailing,
+      leadingIcon: _leadingIcon, trailingIcon, trailingIconLabel, onTrailingClick: _onTrailingClick, onCommit: _onCommit,
+      density: _density, menuAppearance: _menuAppearance, ariaLabel, readonly, autocomplete, noAsterisk, leading: _leading, trailing,
       id: givenId, ...props
     } = useAppearanceProps({ ...controller.props, size: controller.props.size ?? (controller.props.density === "compact" ? "sm" : controller.props.density === "default" ? "md" : undefined), variant: "outline" });
     const generated = useId(), id = givenId ?? generated;
@@ -395,7 +462,6 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     controller.visualValue.current = value => { if (props.value === undefined) setCount(value.length); };
     const attach = useCallback((node: HTMLTextAreaElement | null) => { element.current = node; controller.attach(node); }, [element, controller.attach]);
     const art = (value: ReactNode) => typeof value === "string" ? value ? <AnimatedIcon name={value as IconName} /> : null : value;
-    const leadingArt = leadingIcon === undefined ? leading : leadingIcon ? <span className="mf-field-icon-slot" data-field-leading-icon="" aria-hidden="true">{art(leadingIcon)}</span> : null;
     const trailingArt = trailingIcon === undefined ? trailing : trailingIcon ? trailingIconLabel
       ? <IconButton type="button" label={trailingIconLabel} variant="ghost" disabled={props.disabled}
           data-field-trailing-icon="" onClick={event => { const payload = { value: element.current?.value ?? "", event: event.nativeEvent }; controller.emit("trailing", payload); }}>{art(trailingIcon)}</IconButton>
@@ -405,7 +471,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       counter={counted ? <CharacterCounter id={`${id}-count`} count={count} limit={props.maxLength} /> : undefined}
       required={props.required} noAsterisk={noAsterisk} descriptionId={`${id}-help`} className={className}>
       <div className="mf-input-wrap mf-textarea-wrap">
-        <ComponentAppearanceProvider variant="ghost" size="sm">{leadingArt}</ComponentAppearanceProvider>
+        {className?.includes("mf-text-field-floating") && <fieldset className="mf-field-notch" aria-hidden="true"><legend>{label}{props.required && !noAsterisk ? " *" : ""}</legend></fieldset>}
         {prefixText && <span className="mf-input-affix" data-field-prefix="">{prefixText}</span>}
         <textarea {...props} value={props.value} defaultValue={props.value === undefined ? props.defaultValue : undefined} rows={props.rows ?? 3} id={id} ref={attach} className="mf-input mf-textarea"
           aria-label={ariaLabel ?? props["aria-label"]} readOnly={props.readOnly ?? readonly} autoComplete={props.autoComplete ?? autocomplete}
@@ -419,9 +485,18 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     </FormField>;
   },
 );
-export type MultilineTextFieldProps = TextareaProps & ({ multiline: true; type?: never } | { type: "multiline"; multiline?: true });
+type TextFieldShape = { shape?: "round" | "square"; floatingLabel?: boolean };
+export type MultilineTextFieldProps = TextareaProps & TextFieldShape & ({ multiline: true; type?: never } | { type: "multiline"; multiline?: true });
 /** Multiline uses the same field controller and keeps the native textarea ref. */
-export const TextField = forwardRef<HTMLInputElement | HTMLTextAreaElement, TextFieldProps | MultilineTextFieldProps>(function TextField(props, ref) {
+export const TextField = forwardRef<HTMLInputElement | HTMLTextAreaElement, (TextFieldProps & TextFieldShape) | MultilineTextFieldProps>(function TextField(rawProps, ref) {
+  const { shape, floatingLabel = true, fieldAppearance, variant: requestedVariant, ...fieldProps } = rawProps;
+  const variant = parseInputFieldAppearance(requestedVariant ?? fieldAppearance ?? null);
+  const float = floatingLabel && !!fieldProps.label && fieldProps.type !== "hidden" && fieldProps.labelPosition !== "none" && fieldProps.labelPosition !== "start";
+  const props = { ...fieldProps,
+    className: cx(fieldProps.className, `mf-text-field-appearance--${variant}`, shape === "square" && "mf-text-field-square",
+      float && "mf-text-field-floating", float && !("multiline" in fieldProps && fieldProps.multiline) && "leadingIcon" in fieldProps && fieldProps.leadingIcon && "mf-text-field-leading"),
+    placeholder: float ? fieldProps.placeholder || " " : fieldProps.placeholder,
+  };
   if (props.type === "multiline" || ("multiline" in props && props.multiline)) {
     const { type: _type, multiline: _multiline, ...field } = props as MultilineTextFieldProps;
     return <Textarea {...field} ref={ref as Ref<HTMLTextAreaElement>} />;
@@ -429,16 +504,37 @@ export const TextField = forwardRef<HTMLInputElement | HTMLTextAreaElement, Text
   if (props.type === "number") return <NumberField {...props as TextFieldProps} ref={ref as Ref<HTMLInputElement>} />;
   if (props.type === "password") return <PasswordField {...props as TextFieldProps} ref={ref as Ref<HTMLInputElement>} />;
   return <SingleLineTextField {...props as TextFieldProps} ref={ref as Ref<HTMLInputElement>} />;
-}) as ((props: MultilineTextFieldProps & RefAttributes<HTMLTextAreaElement>) => ReactNode) & typeof SingleLineTextField;
+}) as ((props: MultilineTextFieldProps & RefAttributes<HTMLTextAreaElement>) => ReactNode) & ((props: TextFieldProps & TextFieldShape & RefAttributes<HTMLInputElement>) => ReactNode);
 
 export const PasswordField = forwardRef<HTMLInputElement, TextFieldProps>(
-  function PasswordField(props, ref) {
+  function PasswordField({ passwordRules = { minLength:8, number:true, special:true, uppercase:true }, ...props }, ref) {
     const [visible, set] = useState(false);
+    const [password, setPassword] = useState(String(props.value ?? props.defaultValue ?? ""));
+    const input = useRef<HTMLInputElement | null>(null);
     const { locale } = useMaterialFluid();
+    const value = props.value !== undefined ? String(props.value) : password;
+    const rules = [
+      passwordRules?.minLength ? { label: locale === "fa" ? `حداقل ${passwordRules.minLength} نویسه` : `At least ${passwordRules.minLength} characters`, met: value.length >= passwordRules.minLength } : null,
+      passwordRules?.number ? { label: locale === "fa" ? "یک عدد" : "A number", met: /\d/.test(value) } : null,
+      passwordRules?.special ? { label: locale === "fa" ? "یک نویسه ویژه" : "A special character", met: /[^\p{L}\p{N}\s]/u.test(value) } : null,
+      passwordRules?.uppercase ? { label: locale === "fa" ? "یک حرف بزرگ" : "An uppercase letter", met: /\p{Lu}/u.test(value) } : null,
+      passwordRules?.lowercase ? { label: locale === "fa" ? "یک حرف کوچک" : "A lowercase letter", met: /\p{Ll}/u.test(value) } : null,
+    ].filter(rule => rule !== null);
+    const missing = rules.filter(rule => !rule.met);
+    const message = value && missing.length && !props.disabled && !props.readOnly && !props.readonly ? (locale === "fa" ? `رمز باید شامل ${missing.map(rule => rule.label).join("، ")} باشد.` : `Password must include ${missing.map(rule => rule.label).join(", ")}.`) : "";
+    const checklist = message ? <ul className="mf-password-rules" aria-label={locale === "fa" ? "شرایط رمز عبور" : "Password requirements"}>
+      {rules.map(rule => <li key={rule.label} data-met={rule.met || undefined}>
+        <span className="mf-password-rule-icon" aria-hidden="true">{rule.met ? <AnimatedIcon name="check" size={14} /> : <span className="mf-password-rule-empty" />}</span>
+        <span>{rule.label}<span className="mf-sr">{rule.met ? (locale === "fa" ? "، رعایت شده" : ", met") : (locale === "fa" ? "، رعایت نشده" : ", not met")}</span></span>
+      </li>)}
+    </ul> : undefined;
+    useLayoutEffect(() => { input.current?.setCustomValidity(message); }, [message]);
     return (
       <SingleLineTextField
         {...props}
-        ref={ref}
+        error={props.error || checklist}
+        onChange={event => { setPassword(event.currentTarget.value); props.onChange?.(event); }}
+        ref={node => { input.current = node; setRef(ref,node); }}
         type={visible ? "text" : "password"}
         trailing={
           props.trailing ?? (props.trailingIcon ? undefined : <IconButton variant="ghost" size="sm"
@@ -469,7 +565,7 @@ export type NumberFieldProps = Omit<TextFieldProps, "labelPosition"> & {
   | { presentation: "goal"; labelPosition?: "top" | "none" }
 );
 export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(
-  function NumberField({ presentation = "standard", unit, ...props }, ref) {
+  function NumberField({ presentation = "standard", unit, showStepper = true, showBounds = false, ...props }, ref) {
     const defaults = useComponentAppearance();
     const labelPosition = props.labelPosition ?? defaults.labelPosition;
     const input = useRef<HTMLInputElement | null>(null);
@@ -477,12 +573,19 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(
     const { locale } = useMaterialFluid();
     const [current, setCurrent] = useState(String(props.value ?? props.defaultValue ?? ""));
     const [editing, setEditing] = useState(false);
-    const value = current;
+    const value = props.value !== undefined ? String(props.value) : current;
     const valid = value.trim() !== "" && Number.isFinite(Number(value));
+    const below = valid && props.min !== undefined && Number(value) < Number(props.min);
+    const above = valid && props.max !== undefined && Number(value) > Number(props.max);
+    const rangeError = !props.disabled && !props.readOnly && !props.readonly && (below || above)
+      ? below ? (locale === "fa" ? `مقدار باید حداقل ${props.min} باشد.` : `Value must be at least ${props.min}.`)
+        : (locale === "fa" ? `مقدار باید حداکثر ${props.max} باشد.` : `Value must be at most ${props.max}.`)
+      : undefined;
     const step = (direction: number) => {
       const element = input.current;
       if (!element || props.disabled || props.readOnly || props.readonly) return;
       const before = element.value;
+      if (before && Number.isFinite(Number(before)) && (props.min !== undefined && Number(before) < Number(props.min) || props.max !== undefined && Number(before) > Number(props.max))) return;
       if (props.step === "any") {
         const next = Math.max(Number(props.min ?? -Infinity), Math.min(Number(props.max ?? Infinity), (Number(element.value) || 0) + direction));
         Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(element, String(next));
@@ -544,15 +647,16 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(
       surface.addEventListener("wheel", wheel as EventListener, { passive: false });
       return () => surface.removeEventListener("wheel", wheel as EventListener);
     });
-    return <SingleLineTextField {...props} labelPosition={presentation === "goal" && labelPosition !== "none" ? "top" : props.labelPosition} className={cx(props.className, "mf-number-field", presentation === "goal" && "mf-number-field--goal")} ref={node => { input.current = node; setRef(ref, node); }} type="number" inputMode={props.inputMode ?? "decimal"}
+    return <SingleLineTextField {...props} error={props.error || rangeError} labelPosition={presentation === "goal" && labelPosition !== "none" ? "top" : props.labelPosition} className={cx(props.className, "mf-number-field", presentation === "goal" && "mf-number-field--goal")} ref={node => { input.current = node; setRef(ref, node); }} type="number" inputMode={props.inputMode ?? "decimal"}
       onVisualValueChange={setCurrent}
+      fieldCounter={showBounds && (props.min !== undefined || props.max !== undefined) ? <span className="mf-character-count mf-number-bounds" dir="ltr" aria-label={locale === "fa" ? `محدوده ${props.min ?? "−∞"} تا ${props.max ?? "∞"}` : `Range ${props.min ?? "−∞"} to ${props.max ?? "∞"}`}>{props.min !== undefined && props.max !== undefined ? `${props.min} – ${props.max}` : props.min !== undefined ? `≥ ${props.min}` : `≤ ${props.max}`}</span> : undefined}
       placeholder={props.placeholder === undefined ? undefined : localizeDigits(props.placeholder, locale)}
       valueOverlayActive={valid && (locale === "fa" || !editing)}
       valueOverlay={valid ? <span className="mf-number-value-content" dir="ltr" data-editing={editing || undefined}>{locale === "fa" && editing ? localizeDigits(value, locale) : <RollingNumber value={Number(value)} format={() => localizeDigits(value, locale)} />}</span> : null}
-      fieldControls={<>{unit && <span className="mf-number-unit">{unit}</span>}<ButtonGroup label={`${typeof props.label === "string" ? props.label : (locale === "fa" ? "مقدار" : "Value")}: ${locale === "fa" ? "تنظیم مقدار" : "Adjust value"}`} className="mf-number-stepper" variant="ghost">
-        <IconButton variant="ghost" size="sm" label={locale === "fa" ? "افزایش" : "Increase"} disabled={props.disabled || props.readOnly || props.readonly || (props.max !== undefined && valid && Number(value) >= Number(props.max))} {...holdButton(1)}><AnimatedIcon name="chevron-up" size={16} /></IconButton>
-        <IconButton variant="ghost" size="sm" label={locale === "fa" ? "کاهش" : "Decrease"} disabled={props.disabled || props.readOnly || props.readonly || (props.min !== undefined && valid && Number(value) <= Number(props.min))} {...holdButton(-1)}><AnimatedIcon name="chevron-down" size={16} /></IconButton>
-      </ButtonGroup></>}
+      fieldControls={<>{unit && <span className="mf-number-unit">{unit}</span>}{showStepper && <ButtonGroup label={`${typeof props.label === "string" ? props.label : (locale === "fa" ? "مقدار" : "Value")}: ${locale === "fa" ? "تنظیم مقدار" : "Adjust value"}`} className="mf-number-stepper" variant="ghost">
+        <IconButton variant="ghost" size="sm" label={locale === "fa" ? "افزایش" : "Increase"} disabled={props.disabled || props.readOnly || props.readonly || (props.max !== undefined && valid && Number(value) >= Number(props.max))} {...holdButton(1)}><AnimatedIcon name="plus" size={16} /></IconButton>
+        <IconButton variant="ghost" size="sm" label={locale === "fa" ? "کاهش" : "Decrease"} disabled={props.disabled || props.readOnly || props.readonly || (props.min !== undefined && valid && Number(value) <= Number(props.min))} {...holdButton(-1)}><AnimatedIcon name="minus" size={16} /></IconButton>
+      </ButtonGroup>}</>}
       onFocus={event => { setEditing(true); props.onFocus?.(event); }}
       onBlur={event => { setEditing(false); setCurrent(event.currentTarget.value); props.onBlur?.(event); }}
       onPointerDown={event => { setEditing(true); props.onPointerDown?.(event); }}
@@ -571,21 +675,9 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(
       }} />;
   },
 );
-export const SearchField = forwardRef<HTMLInputElement, TextFieldProps>(
-  function SearchField(props, ref) {
-    return (
-      <TextField
-        {...props}
-        ref={ref}
-        type="search"
-        leading={<AnimatedIcon name="search" />}
-      />
-    );
-  },
-);
 export { Select, SelectOption, type SelectOptionProps, type SelectProps, type SelectHandle, type SelectFieldHandle, type SelectOptionInput, type SelectEvents, type SelectEvent, type SelectChangeEvent } from "./select";
 export { Search, SearchSuggestion, type SearchProps, type SearchSuggestionProps } from "./search";
-export type { SearchApi, SearchHandle, SearchEvent, SearchStateEvent, SearchEvents, SearchModelConfig, SearchState, SearchViewMode, SearchVariant, SearchSuggestionInput, SearchTrailingItem } from "./search-types";
+export type { SearchApi, SearchHandle, SearchEvent, SearchStateEvent, SearchEvents, SearchModelConfig, SearchState, SearchViewMode, SearchVariant, SearchFieldAppearance, SearchSuggestionInput, SearchTrailingItem } from "./search-types";
 export interface ComboboxProps extends Omit<
   TextFieldProps,
   "value" | "defaultValue" | "onChange"
@@ -604,7 +696,8 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
       defaultValue = "",
       onValueChange,
       allowCustom = false,
-      autoFlip,layer,
+      fieldAppearance,
+      autoFlip,layer,menuAppearance,
       label,
       disabled,
       ...props
@@ -632,9 +725,6 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
     const enabledIndices = results.flatMap((option, index) => option.disabled ? [] : [index]);
     if (custom) enabledIndices.push(results.length);
     const activeIndex = enabledIndices.includes(index) ? index : (enabledIndices[0] ?? -1);
-    const customHelp = allowCustom
-      ? (locale === "fa" ? "از فهرست انتخاب کنید یا مقدار دلخواه خود را اضافه کنید." : "Choose an option or add your own value.")
-      : (locale === "fa" ? "فقط گزینه‌های فهرست قابل انتخاب هستند." : "Choose from the listed options only.");
     const chooseCustom = () => { if (!custom || disabled || props.readOnly) return; set(query.trim()); setQuery(""); setOpen(false); };
     useEffect(() => {
       if (open) document.getElementById(`${id}-${activeIndex}`)?.scrollIntoView?.({ block: "nearest" });
@@ -673,6 +763,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
           <div>
             <TextField
               {...props}
+              fieldAppearance={fieldAppearance}
               controlRef={anchor}
               className={cx("mf-choice-field", props.className)}
               ref={node => { input.current = node; setRef(ref, node); }}
@@ -680,7 +771,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
               name={undefined}
               maxLength={allowCustom ? props.maxLength : undefined}
               showCount={allowCustom && (open || !options.some(option => option.value === selected)) ? props.showCount : false}
-              hint={<>{props.hint && <>{props.hint}<br /></>}{customHelp}</>}
+              hint={props.hint}
               disabled={disabled}
               value={
                 open
@@ -715,7 +806,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
             />
           </div>
         {props.name && <input type="hidden" name={props.name} form={props.form} value={selected} disabled={disabled} />}
-        <Menu autoFlip={autoFlip} layer={layer} open={open} onOpenChange={setOpen} manualOpen listbox anchor={input.current} positionTarget={anchor.current} label={label} className={props.className} width="var(--radix-popper-anchor-width)" content={
+        <Menu autoFlip={autoFlip} layer={layer} menuAppearance={menuAppearance} open={open} onOpenChange={setOpen} manualOpen listbox anchor={input.current} positionTarget={anchor.current} label={label} className={props.className} width="var(--radix-popper-anchor-width)" content={
 <div id={`${id}-list`} role="listbox" aria-label={label} className="mf-options-list">
               {results.length ? (
                 results.map((o, i) => (
@@ -755,6 +846,11 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
   },
 );
 export interface MultiSelectProps extends FieldAppearanceProps,MenuPlacementProps {
+  floatingLabel?: boolean;
+  chipColor?: ChipColor;
+  chipOverflow?: "wrap" | "scroll";
+  /** Maximum height in pixels for wrapped chips; unset or zero allows natural height. */
+  chipMaxHeight?: number;
   label: string;
   options: ChoiceOption[];
   value?: string[];
@@ -768,7 +864,7 @@ export interface MultiSelectProps extends FieldAppearanceProps,MenuPlacementProp
 }
 export const MultiSelect = forwardRef<HTMLButtonElement, MultiSelectProps>(
   function MultiSelect(rawProps, ref) {
-    const { label, options, value, defaultValue = [], onValueChange, disabled, name, form, className, placeholder = "Select options",autoFlip,layer } = useAppearanceProps({ ...rawProps, variant: "outline" });
+    const { label, options, value, defaultValue = [], onValueChange, disabled, name, form, className, floatingLabel = true, fieldAppearance = "neutral", chipColor = "primary", chipOverflow = "scroll", chipMaxHeight, placeholder = "Select options",autoFlip,layer,menuAppearance } = useAppearanceProps({ ...rawProps, variant: "outline" });
     const [selected, set] = useControllable(value, defaultValue, onValueChange);
     const [open, setOpen] = useState(false);
     const [query, setQuery] = useState("");
@@ -787,32 +883,40 @@ export const MultiSelect = forwardRef<HTMLButtonElement, MultiSelectProps>(
     }, [set]);
     const { locale, motion: mode, reducedMotion } = useMaterialFluid();
     const expressive = mode === "expressive" && !reducedMotion;
+    const wrapLimit = chipOverflow === "wrap" && Number.isFinite(chipMaxHeight) && (chipMaxHeight ?? 0) > 0 ? Math.max(32, chipMaxHeight!) : undefined;
+    const ChipList = chipOverflow === "scroll" || wrapLimit ? ScrollArea : "div";
+    const chipDrag = useRef<{ x: number; scroll: number; moved: boolean } | null>(null);
+    const suppressChipClick = useRef(false);
     const transition = expressive ? settledSpring({ type: "spring" as const, stiffness: 420, damping: 28, mass: .8 }) : { duration: 0 };
-    return <FormField label={label} htmlFor={id} className={cx("mf-choice-field", className)}>
+    return <FormField label={label} htmlFor={id} fieldAppearance={fieldAppearance} className={cx("mf-choice-field", floatingLabel && "mf-input-floating-choice", className)} data-field-has-value={selected.length > 0 || open || undefined}>
       <div ref={anchor}>
           <AutoHeight className="mf-select-trigger mf-multi-select-trigger" data-disabled={disabled || undefined}
             onClick={event => { if (!disabled && !(event.target as Element).closest("button")) setOpen(current => !current); }}>
             <div className="mf-multi-select-content">
-              <div className="mf-multi-chips" role="list" aria-label={label}>
+              <ChipList className="mf-multi-chips" data-overflow={chipOverflow} style={wrapLimit ? { maxHeight: wrapLimit } : undefined} {...(chipOverflow === "scroll" ? { orientation: "horizontal" as const, overlayScrollbar: true } : wrapLimit ? { orientation: "vertical" as const } : {})} role="list" aria-label={label}
+                onPointerDown={event => { if (chipOverflow !== "scroll" || event.pointerType !== "mouse" || event.button !== 0) return; chipDrag.current = { x: event.clientX, scroll: event.currentTarget.scrollLeft, moved: false }; }}
+                onPointerMove={event => { const drag = chipDrag.current; if (!drag || !(event.buttons & 1)) return; const delta = event.clientX - drag.x; if (Math.abs(delta) > 4) { drag.moved = true; event.currentTarget.dataset.dragging = ""; event.currentTarget.scrollLeft = drag.scroll - delta; } }}
+                onPointerUp={event => { suppressChipClick.current = !!chipDrag.current?.moved; chipDrag.current = null; delete event.currentTarget.dataset.dragging; }}
+                onPointerLeave={event => { if (chipDrag.current?.moved) suppressChipClick.current = true; chipDrag.current = null; delete event.currentTarget.dataset.dragging; }}
+                onClickCapture={event => { if (suppressChipClick.current) { event.preventDefault(); event.stopPropagation(); suppressChipClick.current = false; } }}>
                 <AnimatePresence initial={false} mode="popLayout">
                   {selected.length ? options.filter(option => selected.includes(option.value)).map(option => <motion.span role="listitem" key={option.value} layout={expressive ? "position" : false} className="mf-multi-chip-wrap"
                     initial={expressive ? { opacity: 0, scale: .8 } : false} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .8 }} transition={transition}>
-                    <motion.button type="button" className="mf-button mf-button--filled mf-variant--primary mf-scale--sm mf-multi-chip" disabled={disabled || option.disabled}
-                      whileTap={expressive ? { scale: .96 } : undefined} transition={transition} aria-label={`${locale === "fa" ? "حذف" : "Remove"} ${typeof option.label === "string" ? option.label : option.value}`}
-                      onClick={() => { set(selected.filter(value => value !== option.value)); trigger.current?.focus(); }}>
-                      <span className="mf-multi-chip-label">{option.label}</span><AnimatedIcon name="close" size={14} />
-                    </motion.button>
-                  </motion.span>) : <motion.span key="placeholder" className="mf-multi-placeholder" onClick={() => !disabled && setOpen(true)}>{placeholder}</motion.span>}
+                    <Chip type="assist" color={chipColor} label={typeof option.label === "string" || typeof option.label === "number" ? String(option.label) : option.value} value={option.value} disabled={disabled || option.disabled}
+                      ariaLabel={`${locale === "fa" ? "حذف" : "Remove"} ${typeof option.label === "string" || typeof option.label === "number" ? option.label : option.value}`}
+                      onClick={() => { set(selected.filter(value => value !== option.value)); trigger.current?.focus(); }}>{option.label}</Chip>
+
+                  </motion.span>) : <motion.span key="placeholder" className="mf-multi-placeholder">{placeholder}</motion.span>}
                 </AnimatePresence>
-              </div>
+              </ChipList>
               <IconButton ref={node => { trigger.current = node; setRef(ref, node); }} id={id} form={form} onClick={()=>setOpen(current=>!current)} label={`${label}: ${locale === "fa" ? "انتخاب گزینه‌ها" : "Choose options"}`} variant="ghost" size="sm" disabled={disabled} aria-haspopup="listbox" aria-expanded={open} aria-controls={open ? `${id}-list` : undefined}><AnimatedIcon name="chevron-down" size={28} /></IconButton>
             </div>
           </AutoHeight>
         </div>
         {name && selected.map(item => <input key={item} type="hidden" name={name} form={form} value={item} disabled={disabled} />)}
-        <Menu autoFlip={autoFlip} layer={layer} open={open} onOpenChange={next=>{setOpen(next);if(!next)setQuery("");}} manualOpen listbox focusFirst anchor={trigger.current} positionTarget={anchor.current} label={label} className={className} width="var(--radix-popper-anchor-width)" content={<>
-<TextField className="mf-choice-field mf-multi-search" label={locale === "fa" ? "جستجوی گزینه‌ها" : "Search options"} placeholder={locale === "fa" ? "جستجو…" : "Search…"} value={query} disabled={disabled}
-              onChange={event => setQuery(event.currentTarget.value)}
+        <Menu autoFlip={autoFlip} layer={layer} menuAppearance={menuAppearance} open={open} onOpenChange={next=>{setOpen(next);if(!next)setQuery("");}} manualOpen listbox focusFirst anchor={trigger.current} positionTarget={anchor.current} label={label} className={className} width="var(--radix-popper-anchor-width)" content={<>
+<Search behavior="filter" size="sm" className="mf-multi-search" ariaLabel={locale === "fa" ? "جستجوی گزینه‌ها" : "Search options"} placeholder={locale === "fa" ? "جستجو…" : "Search…"} value={query} disabled={disabled}
+              onValueChange={setQuery}
               onKeyDown={event => { if (event.key === "ArrowDown" || event.key === "ArrowUp") { event.preventDefault(); const options = list.current?.querySelectorAll<HTMLButtonElement>("button:not(:disabled)"); if (options?.length) options[event.key === "ArrowDown" ? 0 : options.length - 1].focus(); } }} />
             <div ref={list} id={`${id}-list`} className="mf-options-list mf-multiselect-content" role="listbox" aria-multiselectable="true" aria-label={label} onKeyDown={event => {
               if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
@@ -864,6 +968,7 @@ export const OTPInput = forwardRef<HTMLDivElement, OTPInputProps>(
       form,
       required,
       className,
+      fieldAppearance = "neutral",
       ...props
     } = useAppearanceProps(useSizePolicy("otp-input", { ...rawProps, variant: "outline" }));
 
@@ -890,7 +995,7 @@ export const OTPInput = forwardRef<HTMLDivElement, OTPInputProps>(
       following?.select();
     };
     return (
-      <FormField label={label} hint={hint} error={error} descriptionId={helpId} className={className}>
+      <FormField label={label} hint={hint} error={error} descriptionId={helpId} fieldAppearance={fieldAppearance} className={cx("mf-otp-field", className)}>
         <div
           {...props}
           ref={ref}
@@ -964,8 +1069,11 @@ export interface FileUploadOptions {
   /** Report the actual upload percentage, from 0 to 100. */
   onProgress: (percentage: number) => void;
 }
-export type FileInputProps = Omit<TextFieldProps, "value" | "defaultValue" | "leading" | "trailing" | "valueOverlay" | "valueOverlayActive" | "controlRef" | "size"> & {
+export type FileInputProps = Omit<TextFieldProps, "value" | "defaultValue" | "leading" | "trailing" | "valueOverlay" | "valueOverlayActive" | "controlRef" | "size" | "variant"> & {
   size?: "sm" | "md" | "lg";
+  variant?: "normal" | "compact";
+  /** Maximum size of each file in bytes. */
+  maxFileSize?: number;
   /** Upload selected files. Resolve on success; reject on failure. Omit for native selection only. */
   onUpload?: (file: File, options: FileUploadOptions) => Promise<void>;
   /** Maximum selected files in multiple mode. Defaults to 5; single mode always allows 1. */
@@ -974,7 +1082,8 @@ export type FileInputProps = Omit<TextFieldProps, "value" | "defaultValue" | "le
 type FileUploadState = { status: "uploading" | "completed" | "error"; progress?: number };
 export const FileInput = forwardRef<HTMLInputElement, FileInputProps>(
   function FileInput(rawProps, ref) {
-    const { label, hint, error, className, id: givenId, size: fieldSize = "md", showCount: _showCount, onUpload, maxFiles = 5, ...props } = useAppearanceProps({ ...useSizePolicy("file-input", rawProps), variant: "outline" }, { preserveSize: true });
+    const { variant = "normal", maxFileSize, floatingLabel: _floatingLabel, ...appearanceProps } = rawProps;
+    const { label, hint, error, className, id: givenId, size: fieldSize = "md", showCount: _showCount, onUpload, maxFiles = 5, ...props } = useAppearanceProps({ ...useSizePolicy("file-input", appearanceProps), variant: "outline" }, { preserveSize: true });
     const generatedId = useId();
     const id = givenId ?? generatedId;
     const fileLimit = props.multiple ? Number.isFinite(maxFiles) ? Math.max(1, Math.floor(maxFiles)) : 5 : 1;
@@ -1048,13 +1157,15 @@ export const FileInput = forwardRef<HTMLInputElement, FileInputProps>(
       ? [...files, ...incoming].filter((file, index, all) => all.findIndex(other => other.name === file.name && other.size === file.size && other.lastModified === file.lastModified) === index)
       : incoming.slice(0, 1);
     const limitMessage = t(`Choose up to ${fileLimit} ${fileLimit === 1 ? "file" : "files"}.`, `حداکثر ${localizeDigits(String(fileLimit), locale)} فایل انتخاب کنید.`);
+    const sizeLimit = typeof maxFileSize === "number" && Number.isFinite(maxFileSize) && maxFileSize > 0 ? maxFileSize : undefined;
+    const sizeMessage = t(`Each file must be at most ${sizeLimit ? Number((sizeLimit / 1048576).toFixed(2)) : 0} MB.`, `حجم هر فایل باید حداکثر ${localizeDigits(String(sizeLimit ? Number((sizeLimit / 1048576).toFixed(2)) : 0), locale)} مگابایت باشد.`);
     const replace = (next: File[]) => {
       nativeFiles(next);
       replacing.current = true;
       input.current?.dispatchEvent(new Event("change", { bubbles: true }));
       replacing.current = false;
     };
-    return <div className="mf-file-drop" data-drop-state={drop}
+    return <div className="mf-file-drop" data-variant={variant} data-drop-state={drop}
       onDragEnter={event => { if (!props.disabled && event.dataTransfer.types.includes("Files")) { event.preventDefault(); depth.current++; setDrop("active"); } }}
       onDragOver={event => { if (event.dataTransfer.types.includes("Files")) { event.preventDefault(); event.dataTransfer.dropEffect = props.disabled ? "none" : "copy"; } }}
       onDragLeave={() => { depth.current = Math.max(0, depth.current - 1); if (!depth.current) setDrop("idle"); }}
@@ -1064,18 +1175,20 @@ export const FileInput = forwardRef<HTMLInputElement, FileInputProps>(
         const accepted = Array.from(event.dataTransfer.files).filter(accepts);
         if (!accepted.length) { setDrop("idle"); setDropError(t("Choose a supported file type.", "نوع فایل مجاز نیست.")); return; }
         const incoming = accepted.slice(0, props.multiple ? accepted.length : 1);
+        if (sizeLimit && incoming.some(file => file.size > sizeLimit)) { setDrop("idle"); setDropError(sizeMessage); return; }
         const next = mergeFiles(incoming);
         if (next.length > fileLimit) { setDrop("idle"); setDropError(limitMessage); return; }
         replace(next);
         setDropError(undefined); setDrop("accepted"); clearTimeout(timeout.current);
         timeout.current = setTimeout(() => setDrop("idle"), 420);
       }}>
-      <FormField label={label} htmlFor={id} hint={hint} error={error || dropError} descriptionId={`${id}-help`} required={props.required} className={cx(`mf-scale--${fieldSize}`, className)}>
+      <FormField label={label} htmlFor={id} hint={hint} error={error || dropError} descriptionId={`${id}-help`} required={props.required} className={cx(`mf-scale--${fieldSize}`, className)} data-field-has-value={files.length > 0 || undefined}>
         <input {...props} type="file" id={id} ref={node => { input.current = node; setRef(ref, node); }} className="mf-sr mf-file-native" tabIndex={-1}
           aria-invalid={!!(error || dropError) || undefined} aria-describedby={`${description}${dropError && !hint && !error ? ` ${id}-help` : ""}`}
           onChange={event => {
             let next = Array.from(event.currentTarget.files ?? []);
             if (!replacing.current) {
+              if (sizeLimit && next.some(file => file.size > sizeLimit)) { nativeFiles(files); setDropError(sizeMessage); return; }
               next = mergeFiles(next);
               if (next.length > fileLimit) { nativeFiles(files); setDropError(limitMessage); return; }
               if (props.multiple) nativeFiles(next);
@@ -1087,9 +1200,9 @@ export const FileInput = forwardRef<HTMLInputElement, FileInputProps>(
           aria-invalid={!!(error || dropError) || undefined} onClick={() => input.current?.click()}>
           <span className="mf-file-upload-icon" aria-hidden="true"><AnimatedIcon name="arrow_upward" size={fieldSize === "sm" ? 22 : fieldSize === "lg" ? 36 : 30} /></span>
           <span className="mf-file-copy">
-            <span className="mf-file-prompt">{drop === "active" ? t("Drop your files here", "فایل‌ها را اینجا رها کنید") : fieldSize === "sm" ? props.multiple ? t("Choose or drop files", "انتخاب یا رهاسازی فایل‌ها") : t("Choose or drop a file", "انتخاب یا رهاسازی فایل") : t("Choose a file or drag & drop it here", "فایل را انتخاب کنید یا اینجا بکشید و رها کنید")}</span>
+            <span className="mf-file-prompt">{drop === "active" ? t("Drop your files here", "فایل‌ها را اینجا رها کنید") : variant === "compact" ? props.multiple ? t("Choose or drop files", "انتخاب یا رهاسازی فایل‌ها") : t("Choose or drop a file", "انتخاب یا رهاسازی فایل") : t("Choose a file or drag & drop it here", "فایل را انتخاب کنید یا اینجا بکشید و رها کنید")}</span>
             <span className="mf-file-meta"><span className="mf-file-types">{props.accept ? localizeDigits(props.accept.split(",").map(type => type.trim()).join(" · "), locale) : t("All file types supported", "همهٔ انواع فایل پذیرفته می‌شوند")}</span>
-            <span className="mf-file-limit" id={`${id}-limits`}>{localizeDigits(files.length ? t(`${files.length} / ${fileLimit} files selected`, `${files.length} از ${fileLimit} فایل انتخاب شده`) : t(`Up to ${fileLimit} ${fileLimit === 1 ? "file" : "files"}`, `حداکثر ${fileLimit} فایل`), locale)}</span></span>
+            <span className="mf-file-limit" id={`${id}-limits`}>{localizeDigits(files.length ? t(`${files.length} / ${fileLimit} files selected`, `${files.length} از ${fileLimit} فایل انتخاب شده`) : t(`Up to ${fileLimit} ${fileLimit === 1 ? "file" : "files"}`, `حداکثر ${fileLimit} فایل`), locale)}{sizeLimit ? ` · ${sizeMessage}` : ""}</span></span>
           </span>
           <span className="mf-file-browse">{actionLabel}</span>
         </button>
@@ -1103,18 +1216,22 @@ export const FileInput = forwardRef<HTMLInputElement, FileInputProps>(
                 initial={expressive ? { opacity: 0, height: 0 } : false} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }}
                 transition={expressive ? settledSpring({ type: "spring", stiffness: 340, damping: 30 }) : { duration: 0 }}>
                 <div className="mf-file-row-content">
-                  <span className="mf-file-kind" aria-hidden="true">{file.name.includes(".") ? file.name.split(".").pop()!.slice(0, 5).toUpperCase() : "FILE"}</span>
+                  {variant === "compact" && <SourceTooltip text={file.name} position="top"><span className="mf-file-compact-name" tabIndex={0} dir="auto">{file.name.replace(/\.[^.]+$/, "") || file.name}</span></SourceTooltip>}
+                  <span className="mf-file-kind">{variant === "compact" && upload && status !== "error" && <Progress variant="circular" shape="wavy" size={60} thickness={4} className="mf-file-circular" label={`${t("Upload", "بارگذاری")} ${file.name}`} value={upload.progress} indeterminate={status === "uploading" && upload.progress === undefined} />}
+                    <span className="mf-file-extension" aria-label={status === "error" && variant === "compact" ? t("Upload failed", "بارگذاری ناموفق بود") : undefined}>{status === "error" && variant === "compact" ? "!" : file.name.includes(".") ? file.name.split(".").pop()!.slice(0, 5).toUpperCase() : "FILE"}</span></span>
                   <div className="mf-file-details">
                     <span className="mf-file-name" title={file.name} dir="auto">{file.name}</span>
                     <span className="mf-file-status"><bdi>{localizeDigits(size, locale)}</bdi><span className="mf-file-state" aria-live="polite">{status === "uploading" ? t("Uploading…", "در حال بارگذاری…") : status === "completed" ? t("Uploaded", "بارگذاری شد") : status === "error" ? t("Upload failed. Try again.", "بارگذاری ناموفق بود. دوباره تلاش کنید.") : t("Ready", "آماده")}</span>{status === "uploading" && upload?.progress !== undefined && <bdi className="mf-file-percent">{localizeDigits(`${Math.round(upload.progress)}%`, locale)}</bdi>}</span>
-                    {upload && <Progress className="mf-file-progress" label={`${t("Upload", "بارگذاری")} ${file.name}`} value={upload.progress === undefined && status === "error" ? 0 : upload.progress} />}
                   </div>
-                  {status === "completed" && <span className="mf-file-complete" aria-hidden="true"><AnimatedIcon name="check" size={20} /></span>}
-                  {status === "error" && <IconButton label={`${t("Retry", "تلاش مجدد")} ${file.name}`} size={fieldSize} disabled={props.disabled} onClick={() => { jobs.current.delete(file); setRetry(value => value + 1); }}><AnimatedIcon name="undo" /></IconButton>}
-                  <IconButton label={`${t("Remove", "حذف")} ${file.name}`} size={fieldSize} disabled={props.disabled} onClick={() => {
+                  <div className="mf-file-actions">
+                  {status === "error" && <IconButton label={`${t("Retry", "تلاش مجدد")} ${file.name}`} size="sm" variant="ghost" disabled={props.disabled} onClick={() => { jobs.current.delete(file); setRetry(value => value + 1); }}><AnimatedIcon name="undo" /></IconButton>}
+                  <IconButton label={`${t("Remove", "حذف")} ${file.name}`} size="sm" variant="ghost" disabled={props.disabled} onClick={() => {
                     jobs.current.get(file)?.abort(); jobs.current.delete(file);
                     replace(files.filter(item => item !== file));
-                  }}><AnimatedIcon name="close" /></IconButton>
+                  }}><AnimatedIcon name={status === "completed" ? "delete" : "close"} /></IconButton>
+                  </div>
+                  {variant === "compact" && status === "uploading" && upload?.progress !== undefined && <span className="mf-file-compact-percent">{localizeDigits(`${Math.round(upload.progress)}%`,locale)}</span>}
+                  {variant !== "compact" && upload && <Progress variant="linear" shape="wavy" className="mf-file-progress" label={`${t("Upload", "بارگذاری")} ${file.name}`} value={upload.progress === undefined && status === "error" ? 0 : upload.progress} indeterminate={status === "uploading" && upload.progress === undefined} />}
                 </div>
               </motion.div>;
             })}

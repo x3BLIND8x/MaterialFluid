@@ -2,7 +2,7 @@ import {boundedMotionCurve} from './bounded-motion';
 import {cloneElement,forwardRef,isValidElement,useCallback,useContext,useEffect,useId,useLayoutEffect,useRef,useState,useSyncExternalStore,type ReactElement,type ReactNode,type MouseEvent as ReactMouseEvent} from 'react';
 import {motion,isValidMotionProp} from 'motion/react';import {DialogModel,dialogSize,type DialogEventType} from './dialog-state';import type {DialogHandle,DialogProps} from './dialog';
 import {MotionPreviewContext} from './internal-motion';import {motionEngine} from './motion-engine';import {useMaterialFluid} from './provider';import {Portal} from './portal';import {Button,IconButton,type ButtonProps} from './controls';import {AnimatedIcon} from './icons';import {cx,setRef} from './utils';import {lockPickerModal} from './picker-modal';import {registerDialog,dialogTabStops,isTopDialog} from './dialog-dom';import {boundDialogContainer} from './dialog-container';import './dialog.css';import './navigation-modal-motion.css';
-const navigationCurve=boundedMotionCurve('dialog');
+const navigationCurve=boundedMotionCurve('state');
 interface DialogSourceOptions {navigationMotion?:boolean;slideEdge?:'left'|'right';escapeScope?:'surface'|'document';restoreFocus?:boolean;focusSurface?:boolean;boundContainer?:boolean;}
 const eventNames:DialogEventType[]=['beforeopen','open','afteropen','beforeclose','close','afterclose'];
 export const DialogSource=forwardRef<DialogHandle,DialogProps&DialogSourceOptions>(function DialogSource(raw,ref){

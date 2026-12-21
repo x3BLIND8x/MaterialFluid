@@ -61,7 +61,7 @@ export const Avatar = forwardRef<HTMLSpanElement|AvatarHandle, AvatarProps>(
         )}
       </span>
     );
-    return tooltip===false?avatar:tooltip==='profile'?<Tooltip variant="rich" title={name} text={tooltipText??''} avatar={{name,src}}>{avatar}</Tooltip>:typeof tooltip==='object'?<Tooltip {...tooltip} text={tooltip.text??name}>{avatar}</Tooltip>:<Tooltip content={name}>{avatar}</Tooltip>;
+    return tooltip===false?avatar:tooltip==='profile'?<Tooltip variant="rich" title={name} text={tooltipText??''} avatar={{name,src}}>{avatar}</Tooltip>:typeof tooltip==='object'?<Tooltip {...tooltip} text={tooltip.text??name}>{avatar}</Tooltip>:<Tooltip variant="plain" text={name}>{avatar}</Tooltip>;
   },
 );
 export interface AvatarGroupProps extends HTMLAttributes<HTMLDivElement>, AppearanceProps {

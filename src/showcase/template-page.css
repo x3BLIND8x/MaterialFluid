@@ -1,0 +1,14 @@
+.component-gallery { display:grid; gap:48px; padding:24px; }
+.component-gallery-intro p,.component-gallery-heading p { max-width:70ch; color:var(--mf-on-surface-variant); line-height:1.55; margin:0; }
+.component-gallery-group { display:grid; gap:20px; }
+.component-gallery-heading h2 { margin:0 0 6px; font-size:1.5rem; }
+.component-gallery-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.component-gallery-item { min-width:0; overflow:hidden; border:1px solid var(--mf-outline-variant); border-radius:12px; background:var(--mf-surface); }
+.component-gallery-item-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; padding:16px 20px; border-bottom:1px solid var(--mf-outline-variant); }
+.component-gallery-item-heading h3 { margin:0; font-size:1rem; }
+.component-gallery-item-heading a { color:var(--mf-primary); font-size:.875rem; text-decoration:none; }
+.component-gallery-item-heading a:hover { text-decoration:underline; }
+.component-gallery-item-heading a:focus-visible { outline:2px solid var(--mf-primary); outline-offset:3px; }
+.component-gallery-preview { min-height:160px; display:flex; align-items:center; justify-content:center; padding:24px; overflow:auto; }
+.component-gallery-preview > .mf-field,.component-gallery-preview > .mf-tabs,.component-gallery-preview > .mf-accordion,.component-gallery-preview > .mf-progress,.component-gallery-preview > .mf-alert { width:100%; }
+@media (max-width:750px) { .component-gallery-grid { grid-template-columns:1fr; } .component-gallery { padding:16px; gap:36px; } }

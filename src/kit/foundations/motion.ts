@@ -1,15 +1,13 @@
 import { animate } from "motion";
 import { buttonMotionDefaults } from "../provider";
 import { dialogMotionDefaults } from "../motion-engine";
-import { savedMotionPresets } from "../motion-presets";
 import type { Spring } from "./spring";
 import { boundedMotionCurve } from "../bounded-motion";
 
 export const foundationMotion = {
-  press: { stiffness: buttonMotionDefaults.stiffness, damping: buttonMotionDefaults.damping, mass: buttonMotionDefaults.mass },
-  resize: { stiffness: buttonMotionDefaults.stiffness, damping: buttonMotionDefaults.sizeDamping, mass: buttonMotionDefaults.mass },
-  dialog: { stiffness: dialogMotionDefaults.stiffness, damping: dialogMotionDefaults.damping, mass: dialogMotionDefaults.mass },
-  popup: { stiffness: savedMotionPresets.menu.values.stiffness, damping: savedMotionPresets.menu.values.damping, mass: savedMotionPresets.menu.values.mass },
+  feedback: { stiffness: buttonMotionDefaults.stiffness, damping: buttonMotionDefaults.damping, mass: buttonMotionDefaults.mass },
+  spatial: { stiffness: buttonMotionDefaults.stiffness, damping: buttonMotionDefaults.sizeDamping, mass: buttonMotionDefaults.mass },
+  state: { stiffness: dialogMotionDefaults.stiffness, damping: dialogMotionDefaults.damping, mass: dialogMotionDefaults.mass },
 } as const;
 export type MotionPurpose = keyof typeof foundationMotion;
 export const foundationEffects = { color: buttonMotionDefaults.colorDuration, text: 100, dialogFade: dialogMotionDefaults.fadeDuration * 1000 } as const;
@@ -32,7 +30,7 @@ function finish(element: HTMLElement | SVGElement, frames: FoundationKeyframes) 
 /** Adapter contract adapted from Expressive; authored curves and Motion stay fixed. */
 export const foundationMotionEngine = {
   name: "motion" as const,
-  animate(element: HTMLElement | SVGElement, frames: FoundationKeyframes, purpose: MotionPurpose = "resize", enabled = true): FoundationMotionControls {
+  animate(element: HTMLElement | SVGElement, frames: FoundationKeyframes, purpose: MotionPurpose = "state", enabled = true): FoundationMotionControls {
     running.get(element)?.cancel();
     const root = element.closest<HTMLElement>(".mf-root");
     const media = typeof matchMedia !== "undefined" ? matchMedia("(prefers-reduced-motion: reduce)") : undefined;
@@ -42,9 +40,9 @@ export const foundationMotionEngine = {
     }
     const curve = foundationMotionCurve(purpose);
     const controls = animate(element, frames, { type: "tween", duration: curve.duration / 1000, ease: curve.ease,
-      opacity: { duration: foundationEffects.dialogFade / 1000, ease: "easeOut" },
-      backgroundColor: { duration: foundationEffects.color / 1000, ease: "easeOut" },
-      color: { duration: foundationEffects.color / 1000, ease: "easeOut" },
+      opacity: { duration: boundedMotionCurve("state").duration / 1000, ease: boundedMotionCurve("state").ease },
+      backgroundColor: { duration: boundedMotionCurve("state").duration / 1000, ease: boundedMotionCurve("state").ease },
+      color: { duration: boundedMotionCurve("state").duration / 1000, ease: boundedMotionCurve("state").ease },
     });
     let resolve: () => void;
     let done = false;

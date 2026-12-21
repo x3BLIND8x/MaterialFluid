@@ -1,6 +1,7 @@
 import {
   forwardRef,
   useEffect,
+  useLayoutEffect,
   useId,
   useRef,
   useState,
@@ -147,7 +148,7 @@ export const Toast = forwardRef<HTMLLIElement, ToastProps>(
       setVisible,
       ref: attach,
     };
-    useEffect(() => {
+    useLayoutEffect(() => {
       if (visible) {
         const current = latest.current;
         publish({

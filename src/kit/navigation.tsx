@@ -27,6 +27,8 @@ import { AnimatePresence, motion, useMotionValue, useTransform, type MotionValue
 import { useMaterialFluid } from "./provider";
 import { useControllable, cx } from "./utils";
 import { GhostLink } from "./ghost-link";
+import { Menu } from "./menu";
+import { IconButton } from "./controls";
 import { useButtonPressAnimation } from "./button-press";
 import { AnimatedIcon,type IconName } from "./icons";
 function NavigationSelection({ id, className, keepPill = false, pressScale,tabIndicator }: { id: string; className?: string; keepPill?: boolean; pressScale?: MotionValue<number>;tabIndicator?:{line:boolean;config:TabsIndicatorConfig;visible:boolean;color?:string;instant:boolean;revision:number} }) {
@@ -114,7 +116,7 @@ export interface NavigationProps
   selectionId?: string;
 }
 export interface TabsProps extends Omit<NavigationProps, "items"|"label"|"value"|"defaultValue"|"variant">,TabsControllerProps {
-  variant?:"cards"|"ghost"|"primary";
+  variant?:"cards"|"pills"|"ghost"|"primary";
   label?:string;ariaLabel?:string;autoActivate?:boolean;scrollable?:boolean;
   orientation?:"horizontal"|"vertical";
 }
@@ -123,7 +125,7 @@ export const Tabs = forwardRef<HTMLDivElement|TabsHandle, TabsProps>(
     const controller=useTabsController(rawProps,ref);
     const {
       items:_items,tabs:_tabs,children:_children,groupId:_groupId,on:_on,onChange:_change,indicator:_indicator,responsive:_responsive,
-      ariaLabel,autoActivate,scrollable=true,
+      ariaLabel,autoActivate,scrollable,
       selectionId,
       orientation="horizontal",
       label,
@@ -136,8 +138,9 @@ export const Tabs = forwardRef<HTMLDivElement|TabsHandle, TabsProps>(
 
     const items=controller.tabs.map(tab=>{const config=tab.getConfig();return {...config,tab,value:tab.getValue(),label:config.text,disabled:tab.isDisabled()};});
     const selected=controller.selected,set=controller.select;
-    const variant = rawProps.variant === "primary" || rawProps.variant === "ghost" ? rawProps.variant : "cards";
-    const cardTabs = variant !== "primary";
+    const variant = rawProps.variant === "primary" || rawProps.variant === "pills" ? "pills" : "cards";
+    const cardTabs = variant === "cards";
+    const effectiveScrollable = cardTabs || (scrollable ?? false);
     const { dir, locale, motion: mode, reducedMotion, buttonMotion } = useMaterialFluid();
     const pressScale = useMotionValue(1);
     const [previewValue, setPreviewValue] = useState<string | null>(null);
@@ -215,7 +218,7 @@ export const Tabs = forwardRef<HTMLDivElement|TabsHandle, TabsProps>(
         data-hierarchy={cardTabs?"cards":"primary"}
         data-variant={variant}
         data-modern={!controller.legacy||undefined}
-        data-scrollable={scrollable}
+        data-scrollable={effectiveScrollable}
         data-indicator-line={!cardTabs&&controller.indicator.line||undefined}
         onPointerDownCapture={event => {
           props.onPointerDownCapture?.(event);
@@ -267,7 +270,7 @@ export const Tabs = forwardRef<HTMLDivElement|TabsHandle, TabsProps>(
               aria-controls={item.content!==undefined?ids(item).panel:undefined}
               onFocus={event=>{
                 const tab=event.currentTarget, list=tab.closest<HTMLElement>('[role="tablist"]');
-                if (!list || !scrollable) return;
+                if (!list || !effectiveScrollable) return;
                 const itemRect=tab.getBoundingClientRect(), listRect=list.getBoundingClientRect();
                 const left=itemRect.left<listRect.left ? itemRect.left-listRect.left : itemRect.right>listRect.right ? itemRect.right-listRect.right : 0;
                 const top=itemRect.top<listRect.top ? itemRect.top-listRect.top : itemRect.bottom>listRect.bottom ? itemRect.bottom-listRect.bottom : 0;
@@ -308,6 +311,8 @@ export interface BreadcrumbsProps
   label?: string;
   /** Give ancestors a pill surface; the current page stays plain. */
   pill?: boolean;
+  /** Collapse ancestor links into a menu. */
+  collapseParents?: boolean;
 }
 export const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(
   function Breadcrumbs(rawProps, ref) {
@@ -315,11 +320,15 @@ export const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(
       items,
       label = "Breadcrumb",
       pill = false,
+      collapseParents = false,
       className,
       ...props
     } = useAppearanceProps(useSizePolicy("breadcrumbs", { ...rawProps, variant: "ghost" }));
 
     const pillVariant = rawProps.variant ?? "tonal";
+    const { locale } = useMaterialFluid();
+    const collapsed = collapseParents && items.length > 2;
+    const visibleItems = collapsed ? items.slice(2) : items;
 
     return (
       <nav
@@ -329,13 +338,14 @@ export const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(
         className={cx("mf-breadcrumbs", className)}
       >
         <ol>
-          {items.map((item, i) => (
+          {collapsed && <li><Menu label={locale === "fa" ? "صفحات والد" : "Parent pages"} trigger={<IconButton variant="ghost" size="sm" label={locale === "fa" ? "نمایش صفحات والد" : "Show parent pages"} icon="more_horiz"/>} content={<div className="mf-options-list">{items.slice(0,2).map((item,index) => item.href ? <GhostLink key={index} className="mf-menu-item" variant="ghost" href={item.href}>{item.label}</GhostLink> : <span key={index} className="mf-menu-item">{item.label}</span>)}</div>}/></li>}
+          {visibleItems.map((item, i) => (
             <li key={i}>
-              {i > 0 && <AnimatedIcon name="chevron-right" size={12} />}{" "}
+              {(i > 0 || collapsed) && <AnimatedIcon name="chevron-right" size={12} />}{" "}
               {item.href ? (
-                <GhostLink className={pill && i < items.length - 1 ? "mf-breadcrumb-pill" : undefined} variant={pill && i < items.length - 1 ? pillVariant : "ghost"} href={item.href} aria-current={i === items.length - 1 ? "page" : undefined}>{item.label}</GhostLink>
+                <GhostLink className={pill && i < visibleItems.length - 1 ? "mf-breadcrumb-pill" : undefined} variant={pill && i < visibleItems.length - 1 ? pillVariant : "ghost"} href={item.href} aria-current={i === visibleItems.length - 1 ? "page" : undefined}>{item.label}</GhostLink>
               ) : (
-                <span className={cx("mf-breadcrumb-current", pill && i < items.length - 1 && `mf-breadcrumb-pill mf-variant--${pillVariant}`)} aria-current={i === items.length - 1 ? "page" : undefined}>{item.label}</span>
+                <span className={cx("mf-breadcrumb-current", pill && i < visibleItems.length - 1 && `mf-breadcrumb-pill mf-variant--${pillVariant}`)} aria-current={i === visibleItems.length - 1 ? "page" : undefined}>{item.label}</span>
               )}
             </li>
           ))}
@@ -464,7 +474,7 @@ export const Stepper = forwardRef<HTMLOListElement, StepperProps>(
       >
         {items.map((item, i) => (
           <li key={item.value}>
-            {i < items.length - 1 && <span className="mf-step-connector" aria-hidden="true"><Progress variant="linear" shape="wavy" thickness={3} max={1} indeterminate={i === index} value={i < index ? 1 : 0} showStopIndicator={false} /></span>}
+            {i < items.length - 1 && <span className="mf-step-connector" aria-hidden="true"><Progress variant="linear" shape="wavy" thickness={5} max={1} value={i < index ? 1 : i === index ? 0.5 : 0} showStopIndicator={false} /></span>}
             <motion.button
               type="button"
               disabled={!allowNavigation || item.disabled}

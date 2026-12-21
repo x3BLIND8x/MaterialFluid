@@ -1,6 +1,6 @@
 import type {ReactNode} from 'react';
 import type {ButtonProps} from './controls';
-export type CardVariant='filled'|'outlined';
+export type CardVariant='surface'|'filled'|'outlined';
 export type CardPosition='top'|'bottom';
 export type CardActionsAlign='start'|'center'|'end'|'space-between';
 export type CardNode=ReactNode|HTMLElement;

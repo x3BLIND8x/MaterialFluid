@@ -30,7 +30,7 @@ test('configuration changes the demonstrated component and reset restores defaul
   await choose(page, 'variant', 'tonal');
   await expect(button).toHaveClass(/mf-button--tonal/);
   await page.getByRole('tab', { name:'Documentation', exact:true }).click();
-  await expect(page.locator('.mf-code-block')).toContainText('"variant":"tonal"');
+  await expect(page.locator('.mf-code-block')).toContainText('variant="tonal"');
   await page.getByRole('tab', { name:'Configuration', exact:true }).click();
   await page.getByRole('button', { name:'Reset', exact:true }).click();
   await expect(button).toHaveClass(/mf-button--filled/);
@@ -116,7 +116,7 @@ test('choice options validate and update the preview and recipe', async ({page})
   await page.keyboard.press('Escape');
   await page.getByRole('tab', {name:'Documentation'}).click();
   await expect(page.locator('.mf-code-block')).toContainText('"value":"design"');
-  await expect(page.locator('.mf-code-block')).toContainText('"defaultValue":"design"');
+  await expect(page.locator('.mf-code-block')).toContainText('defaultValue="design"');
   await page.getByRole('tab', {name:'Configuration'}).click();
   await page.getByRole('button', {name:'Reset', exact:true}).click();
   await expect(editor).toHaveValue('');
@@ -155,7 +155,7 @@ test('multiple selection controls retain valid defaults in preview and recipe', 
     if (id === 'accordion') await expect(page.locator('.stage').getByRole('button', {name:'Details'})).toHaveAttribute('aria-expanded', 'true');
     else await expect(page.locator('.stage').getByRole('checkbox', {name:'Design'})).toBeChecked();
     await page.getByRole('tab', {name:'Documentation'}).click();
-    await expect(page.locator('.mf-code-block')).toContainText('"defaultValue":[');
+    await expect(page.locator('.mf-code-block')).toContainText('defaultValue={[');
   }
 });
 test('Accordion items can be edited with matching initial selection', async ({page}) => {
@@ -168,7 +168,7 @@ test('Accordion items can be edited with matching initial selection', async ({pa
   await choose(page, 'type', 'multiple');
   await expect(page.locator('.stage').getByRole('button', {name:'First'})).toHaveAttribute('aria-expanded','true');
   await page.getByRole('tab', {name:'Documentation'}).click();
-  await expect(page.locator('.mf-code-block')).toContainText('"defaultValue":["first"]');
+  await expect(page.locator('.mf-code-block')).toContainText('defaultValue={["first"]}');
 });
 test('Accordion item editor rejects incomplete and duplicate entries', async ({page}) => {
   await page.goto('/#/components/accordion');
@@ -193,7 +193,7 @@ test('navigation destinations update compatible previews', async ({page}) => {
     await expect(page.locator('.stage')).toContainText('Beta');
     await expect(page.locator('.stage').getByRole('alert')).toHaveCount(0);
     await page.getByRole('tab', {name:'Documentation'}).click();
-    await expect(page.locator('.mf-code-block')).toContainText('"defaultValue":"alpha"');
+    await expect(page.locator('.mf-code-block')).toContainText('defaultValue="alpha"');
   }
 });
 test('tab items update the preview and example', async ({page}) => {
@@ -205,7 +205,7 @@ test('tab items update the preview and example', async ({page}) => {
   await stage.getByRole('tab', {name:'Beta'}).click();
   await expect(stage).toContainText('Second content');
   await page.getByRole('tab', {name:'Documentation', exact:true}).click();
-  await expect(page.locator('.mf-code-block')).toContainText('"defaultValue":"alpha"');
+  await expect(page.locator('.mf-code-block')).toContainText('defaultValue="alpha"');
 });
 test('table rows update the preview and example', async ({page}) => {
   await page.goto('/#/components/table');

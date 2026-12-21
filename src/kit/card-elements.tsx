@@ -25,7 +25,7 @@ export class MaterialFluidCardElement extends ElementBase {
  </Card></MaterialFluidProvider>));
  }resolve();}));}
  get element(){return this.handle?.element??null;}
- get variant():CardVariant{return this.getAttribute('variant')==='filled'?'filled':'outlined';}set variant(value:CardVariant){this.setAttribute('variant',value);}
+ get variant():CardVariant{const value=this.getAttribute('variant');return value==='surface'||value==='filled'?value:'outlined';}set variant(value:CardVariant){this.setAttribute('variant',value);}
  get headline(){return this.getAttribute('headline')??'';}set headline(value:string){this.setAttribute('headline',value);}
  get subhead(){return this.getAttribute('subhead')??'';}set subhead(value:string){this.setAttribute('subhead',value);}
  get actionsAlign():CardActionsAlign{return (['start','center','space-between'].includes(this.getAttribute('actions-align')??'')?this.getAttribute('actions-align'):'end') as CardActionsAlign;}set actionsAlign(value:CardActionsAlign){this.setAttribute('actions-align',value);}

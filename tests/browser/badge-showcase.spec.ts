@@ -11,7 +11,7 @@ test('Badge showcase configures the example and produces a React recipe', async 
   await page.getByRole('option', { name: 'small', exact: true }).click();
   await expect(badge).toHaveAttribute('data-badge-variant', 'small');
   await page.getByRole('tab', { name: 'Documentation', exact: true }).click();
-  await expect(page.locator('.mf-code-block')).toContainText('"variant":"small"');
+  await expect(page.locator('.mf-code-block')).toContainText('variant="small"');
   expect(errors).toEqual([]);
 });
 
@@ -22,8 +22,7 @@ for (const config of [{locale:'en',theme:'light',width:1440},{locale:'fa',theme:
     await page.evaluate(async ({ locale, theme }) => {
       const {default: React} = await import(/* @vite-ignore */ String('/node_modules/.vite/deps/react.js'));
       const {default: {createRoot}} = await import(/* @vite-ignore */ String('/node_modules/.vite/deps/react-dom_client.js'));
-      const {Badge} = await import(/* @vite-ignore */ String('/src/kit/badge.tsx'));
-      const {MaterialFluidProvider} = await import(/* @vite-ignore */ String('/src/kit/provider.tsx'));
+      const {Badge, MaterialFluidProvider} = await import(/* @vite-ignore */ String('/src/kit/index.ts'));
       const stage = document.querySelector('.stage')!;
       stage.replaceChildren();
       const ref = React.createRef();
@@ -37,6 +36,8 @@ for (const config of [{locale:'en',theme:'light',width:1440},{locale:'fa',theme:
     const badge = stage.locator('.mf-badge-source');
     const target = stage.locator('#badge-target');
     await expect(badge).toBeVisible();
+    await expect(badge).toHaveAttribute('data-positioned', 'true');
+    await expect(stage.locator('.mf-badge-wrapper #badge-target')).toBeVisible();
     const box = (await badge.boundingBox())!, anchor = (await target.boundingBox())!;
     expect(Math.abs(box.y - (anchor.y + 4))).toBeLessThan(1);
     expect(Math.abs(config.locale === 'fa' ? box.x - (anchor.x + 4) : box.x + box.width - (anchor.x + anchor.width - 4))).toBeLessThan(1);

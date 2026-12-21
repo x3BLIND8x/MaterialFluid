@@ -1,6 +1,6 @@
 // Source contracts: floor/material, MIT; see licenses/provenance/tabs-source.json.
 import {isValidElement,type ReactNode} from 'react';
-export type TabsVariant='cards'|'ghost'|'primary';
+export type TabsVariant='cards'|'pills'|'ghost'|'primary';
 export type TabState='active'|'inactive'|'disabled';
 export interface TabBadgeConfig {variant?:string;color?:string;size?:string;position?:string;max?:number;}
 export const tabBadgeIsDot=(config?:TabBadgeConfig)=>config?.variant==='small'||config?.size==='small';

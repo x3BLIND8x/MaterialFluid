@@ -70,20 +70,7 @@ export const AspectRatio = forwardRef<
     />
   );
 });
-export const ScrollArea = forwardRef<
-  HTMLDivElement,
-  HTMLAttributes<HTMLDivElement> & {orientation?:"vertical"|"horizontal"|"both"}
->(function ScrollArea({ className, orientation="vertical", tabIndex = 0, ...props }, ref) {
-  return (
-    <div
-      {...props}
-      ref={ref}
-      tabIndex={tabIndex}
-      data-orientation={orientation}
-      className={cx("mf-pattern-scroll", className)}
-    />
-  );
-});
+export { ScrollArea } from "../scroll-area";
 export const Item = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement> & { variant?: "outline" | "plain" | "muted" }>(
   function Item({ className, variant = "outline", ...props }, ref) {
     return (

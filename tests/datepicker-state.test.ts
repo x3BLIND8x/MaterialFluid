@@ -46,6 +46,13 @@ describe("Date Picker value and entry contract", () => {
 });
 
 describe("Date Picker commit boundary", () => {
+  it("rejects individual disabled dates and inclusive disabled ranges", () => {
+    const model = new DatePickerModel({ specialDates:[{date:'2026-09-10',disabled:true}], disabledRanges:[{from:'2026-09-12',to:'2026-09-14'}, {from:'2026-09-20',to:'2026-09-19'}] });
+    for (const value of ['2026-09-10','2026-09-12','2026-09-13','2026-09-14']) expect(model.isAllowed(date(value))).toBe(false);
+    for (const value of ['2026-09-11','2026-09-15','2026-09-19']) expect(model.isAllowed(date(value))).toBe(true);
+    expect(model.commitEntry('2026/09/13')).toBe(false);
+    model.open().select(date('2026-09-12')); expect(model.getValue()).toBeNull();
+  });
   it("setters and clear are quiet, reject disallowed input, and return detached values", () => {
     const model = new DatePickerModel({ selectionMode: "range", minDate: start, maxDate: end });
     const events: DatePickerChange[] = []; model.on("change", event => events.push(event));

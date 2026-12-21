@@ -16,6 +16,7 @@ export type SelectOption = SelectOptionData;
 export type { SelectHandle, SelectFieldHandle, SelectEvents, SelectEvent, SelectChangeEvent } from "./select-api";
 
 export interface SelectProps extends Omit<SelectPrimitive.SelectProps, "children">, FieldAppearanceProps,MenuPlacementProps {
+  floatingLabel?: boolean;
   virtualized?: boolean;
   label?: string;
   options?: SelectOptionInput[];
@@ -159,14 +160,14 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
     className="mf-select-trigger mf-single-select-trigger">
     {renderIcon(leadingIcon)}<span className="mf-select-value" data-placeholder={!controller.selected || undefined}>{props.renderValue ? props.renderValue(controller.selected?.option ?? null) : controller.selected?.label ?? placeholder}</span><FieldTriggerIcon />
   </button>;
-  return <FormField label={label} htmlFor={id} required={required} error={error ? helper : undefined} invalid={!!error} hint={!error ? supportingText : undefined} descriptionId={`${id}-help`} className={cx("mf-choice-field", className)} dir={dir}
+  return <FormField label={label} htmlFor={id} fieldAppearance={props.fieldAppearance === "tonal" ? "surface" : props.fieldAppearance === "filled" ? "neutral" : props.fieldAppearance ?? "neutral"} required={required} error={error ? helper : undefined} invalid={!!error} hint={!error ? supportingText : undefined} descriptionId={`${id}-help`} className={cx("mf-choice-field", props.floatingLabel !== false && "mf-input-floating-choice", className)} data-field-has-value={!!controller.value || controller.open || undefined} dir={dir}
     onClickCapture={event => { lastInteraction.current = event.nativeEvent; }} onKeyDownCapture={event => { lastInteraction.current = event.nativeEvent; }}>
     <select ref={native} tabIndex={-1} aria-hidden="true" className="mf-select-native" name={name} form={form} autoComplete={props.autoComplete} required={required} disabled={disabled} value={controller.value}
       onChange={event => choose(event.target.value, event.nativeEvent)} onInvalid={() => controller.root.current?.focus()}>
       <option value="" />
       {controller.entries.flatMap(function flatten(entry): ReactNode[] { return entry.option.hasSubmenu ? entry.children.flatMap(flatten) : [<option key={entry.option.id} value={entry.option.id} disabled={entry.option.disabled}>{entry.option.text}</option>]; })}
     </select>
-    <Menu dir={dir} trigger={trigger} items={nested?menuItems:undefined} content={nested?undefined:(
+    <Menu dir={dir} menuAppearance={props.menuAppearance} trigger={trigger} items={nested?menuItems:undefined} content={nested?undefined:(
 <div ref={windowRoot} role="listbox" id={listId} aria-label={label} dir={dir} className="mf-select-viewport mf-options-list" style={{ position:props.virtualized?"relative":undefined,height:props.virtualized?320:undefined,maxHeight: `calc(min(${menu?.maxHeight??'280px'}, var(--radix-popper-available-height, 100dvh)) - 10px)`, overflowY: "auto" }}>
             {!controller.entries.length && <p className="mf-options-empty" role="status">{locale === "fa" ? "گزینه‌ای در دسترس نیست" : "No options available"}</p>}
             {props.virtualized&&<div aria-hidden="true" style={{height:windowing.total,pointerEvents:"none"}}/>}

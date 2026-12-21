@@ -42,13 +42,75 @@
 .mf-root .mf-tabs[data-hierarchy="cards"][data-orientation="vertical"]:dir(rtl) > .mf-tab-list > .mf-tab,
 .mf-root .mf-tabs[data-hierarchy="cards"][data-orientation="vertical"]:dir(rtl) > .mf-tab-list > .mf-tab .mf-selection { border-radius:0 14px 14px 0 !important; }
 .mf-tabs[data-hierarchy="cards"][data-orientation="vertical"]:dir(rtl) > .mf-tab-content { border-radius:18px 0 0 18px; }
-.mf-root .mf-tabs[data-hierarchy="cards"] .mf-selection::before,
-.mf-root .mf-tabs[data-hierarchy="cards"] .mf-selection::after { content:""; position:absolute; width:12px; height:12px; bottom:0; pointer-events:none; }
-.mf-root .mf-tabs[data-hierarchy="cards"] .mf-selection::before { left:-12px; background:radial-gradient(circle at top left,transparent 12px,var(--mf-outline-surface) 12.5px); }
-.mf-root .mf-tabs[data-hierarchy="cards"] .mf-selection::after { right:-12px; background:radial-gradient(circle at top right,transparent 12px,var(--mf-outline-surface) 12.5px); }
-.mf-root .mf-tabs[data-hierarchy="cards"][data-orientation="vertical"] .mf-selection::before { left:auto; right:0; top:-12px; bottom:auto; }
-.mf-root .mf-tabs[data-hierarchy="cards"][data-orientation="vertical"] .mf-selection::after { right:0; bottom:-12px; background:radial-gradient(circle at bottom left,transparent 12px,var(--mf-outline-surface) 12.5px); }
-.mf-root .mf-tabs[data-hierarchy="cards"][data-orientation="vertical"]:dir(rtl) .mf-selection::before { left:0; right:auto; background:radial-gradient(circle at top right,transparent 12px,var(--mf-outline-surface) 12.5px); }
-.mf-root .mf-tabs[data-hierarchy="cards"][data-orientation="vertical"]:dir(rtl) .mf-selection::after { left:0; right:auto; background:radial-gradient(circle at bottom right,transparent 12px,var(--mf-outline-surface) 12.5px); }
+.mf-root .mf-tabs[data-hierarchy="cards"] > .mf-tab-list > .mf-tab .mf-selection::before,
+.mf-root .mf-tabs[data-hierarchy="cards"] > .mf-tab-list > .mf-tab .mf-selection::after { content:""; position:absolute; width:12px; height:12px; bottom:0; pointer-events:none; }
+.mf-root .mf-tabs[data-hierarchy="cards"] > .mf-tab-list > .mf-tab .mf-selection::before { left:-12px; background:radial-gradient(circle at top left,transparent 12px,var(--mf-outline-surface) 12.5px); }
+.mf-root .mf-tabs[data-hierarchy="cards"] > .mf-tab-list > .mf-tab .mf-selection::after { right:-12px; background:radial-gradient(circle at top right,transparent 12px,var(--mf-outline-surface) 12.5px); }
+.mf-root .mf-tabs[data-hierarchy="cards"][data-orientation="vertical"] > .mf-tab-list > .mf-tab .mf-selection::before { left:auto; right:0; top:-12px; bottom:auto; }
+.mf-root .mf-tabs[data-hierarchy="cards"][data-orientation="vertical"] > .mf-tab-list > .mf-tab .mf-selection::after { right:0; bottom:-12px; background:radial-gradient(circle at bottom left,transparent 12px,var(--mf-outline-surface) 12.5px); }
+.mf-root .mf-tabs[data-hierarchy="cards"][data-orientation="vertical"]:dir(rtl) > .mf-tab-list > .mf-tab .mf-selection::before { left:0; right:auto; background:radial-gradient(circle at top right,transparent 12px,var(--mf-outline-surface) 12.5px); }
+.mf-root .mf-tabs[data-hierarchy="cards"][data-orientation="vertical"]:dir(rtl) > .mf-tab-list > .mf-tab .mf-selection::after { left:0; right:auto; background:radial-gradient(circle at bottom right,transparent 12px,var(--mf-outline-surface) 12.5px); }
 
 .mf-root .mf-tabs[data-hierarchy="cards"][data-variant="ghost"] > .mf-tab-list { background:transparent; }
+/* Cards sit on a single divider; their lower corners join it smoothly. */
+.mf-root .mf-tabs[data-hierarchy="cards"] > .mf-tab-list {
+  border:0;
+  border-bottom:1px solid var(--mf-outline-variant);
+  border-radius:0;
+  background:transparent;
+  overflow:visible;
+}
+.mf-root .mf-tabs[data-hierarchy="cards"] > .mf-tab-list > .mf-tab .mf-selection {
+  bottom:-1px;
+  border-bottom:0;
+  z-index:1;
+}
+.mf-root .mf-tabs[data-hierarchy="cards"] > .mf-tab-list > .mf-tab > span:not(.mf-selection) { z-index:2; }
+.mf-tabs[data-hierarchy="cards"] > .mf-tab-content { border:0; border-radius:0; }
+.mf-root .mf-tabs[data-hierarchy="cards"] > .mf-tab-list > .mf-tab .mf-selection::before {
+  background:radial-gradient(circle at top left, transparent 11px, var(--mf-outline-variant) 11px, var(--mf-outline-variant) 12px, var(--mf-outline-surface) 12px);
+}
+.mf-root .mf-tabs[data-hierarchy="cards"] > .mf-tab-list > .mf-tab .mf-selection::after {
+  background:radial-gradient(circle at top right, transparent 11px, var(--mf-outline-variant) 11px, var(--mf-outline-variant) 12px, var(--mf-outline-surface) 12px);
+}
+.mf-root .mf-tabs[data-hierarchy="cards"][data-orientation="vertical"] > .mf-tab-list {
+  border:0;
+  border-inline-end:1px solid var(--mf-outline-variant);
+  border-radius:0;
+  background:transparent;
+}
+.mf-root .mf-tabs[data-hierarchy="cards"][data-orientation="vertical"] > .mf-tab-list > .mf-tab .mf-selection {
+  bottom:0;
+  inset-inline-end:-1px;
+  border:1px solid var(--mf-outline-variant);
+  border-inline-end:0;
+}
+.mf-root .mf-tabs[data-hierarchy="cards"][data-orientation="vertical"] > .mf-tab-list > .mf-tab .mf-selection::before {
+  background:radial-gradient(circle at top left, transparent 11px, var(--mf-outline-variant) 11px, var(--mf-outline-variant) 12px, var(--mf-outline-surface) 12px);
+}
+.mf-root .mf-tabs[data-hierarchy="cards"][data-orientation="vertical"] > .mf-tab-list > .mf-tab .mf-selection::after {
+  background:radial-gradient(circle at bottom left, transparent 11px, var(--mf-outline-variant) 11px, var(--mf-outline-variant) 12px, var(--mf-outline-surface) 12px);
+}
+.mf-root .mf-tabs[data-hierarchy="cards"][data-orientation="vertical"]:dir(rtl) > .mf-tab-list > .mf-tab .mf-selection::before {
+  background:radial-gradient(circle at top right, transparent 11px, var(--mf-outline-variant) 11px, var(--mf-outline-variant) 12px, var(--mf-outline-surface) 12px);
+}
+.mf-root .mf-tabs[data-hierarchy="cards"][data-orientation="vertical"]:dir(rtl) > .mf-tab-list > .mf-tab .mf-selection::after {
+  background:radial-gradient(circle at bottom right, transparent 11px, var(--mf-outline-variant) 11px, var(--mf-outline-variant) 12px, var(--mf-outline-surface) 12px);
+}
+.mf-root .mf-tabs[data-hierarchy="cards"][data-variant="cards"] > .mf-tab-list { background:var(--mf-surface-high); }
+/* Cards are borderless and scroll as one row; pills may wrap. */
+.mf-root .mf-tabs[data-hierarchy="cards"] > .mf-tab-list { flex-wrap:nowrap; overflow-x:auto; border:0; }
+.mf-root .mf-tabs[data-hierarchy="cards"] > .mf-tab-list > .mf-tab .mf-selection { border:0; }
+.mf-root .mf-tabs[data-hierarchy="cards"] > .mf-tab-list > .mf-tab .mf-selection::before { background:radial-gradient(circle at top left,transparent 12px,var(--mf-outline-surface) 12.5px); }
+.mf-root .mf-tabs[data-hierarchy="cards"] > .mf-tab-list > .mf-tab .mf-selection::after { background:radial-gradient(circle at top right,transparent 12px,var(--mf-outline-surface) 12.5px); }
+.mf-root .mf-tabs[data-variant="pills"] > .mf-tab-list { gap:4px; background:var(--mf-surface-container); border:0; border-radius:999px; padding:4px; }
+.mf-root .mf-tabs[data-variant="pills"] > .mf-tab-list > .mf-tab { border:0; background:transparent; border-radius:999px; }
+.mf-root .mf-tabs[data-variant="pills"] > .mf-tab-list > .mf-tab .mf-selection { background:var(--mf-primary-fill); border:0; border-radius:999px; }
+.mf-root .mf-tabs[data-hierarchy="cards"][data-orientation="vertical"] > .mf-tab-list { border:0; }
+.mf-root .mf-tabs[data-hierarchy="cards"][data-orientation="vertical"] > .mf-tab-list > .mf-tab .mf-selection { border:0; }
+.mf-root .mf-tabs[data-hierarchy="cards"][data-variant="cards"] > .mf-tab-list { background:transparent; }
+.mf-root .mf-tabs[data-hierarchy="primary"][data-variant="pills"] > .mf-tab-list > .mf-tab[data-indicator-active="true"] { color:var(--mf-on-primary-fill); }
+/* Keep the active card visible when the surrounding page uses the same surface. */
+.mf-root .mf-tabs[data-hierarchy="cards"] > .mf-tab-list > .mf-tab .mf-selection { background:var(--mf-surface-container-high) !important; }
+.mf-root .mf-tabs[data-hierarchy="cards"] > .mf-tab-list > .mf-tab .mf-selection::before { background:radial-gradient(circle at top left,transparent 12px,var(--mf-surface-container-high) 12.5px); }
+.mf-root .mf-tabs[data-hierarchy="cards"] > .mf-tab-list > .mf-tab .mf-selection::after { background:radial-gradient(circle at top right,transparent 12px,var(--mf-surface-container-high) 12.5px); }

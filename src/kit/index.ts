@@ -87,6 +87,7 @@ export type {
   ToggleGroupEvents,
   ToggleGroupHandle,
   ToggleGroupProps,
+  ToggleGroupVariant,
 } from "./controls";
 export * from "./checkbox-group";
 export {
@@ -95,7 +96,6 @@ export {
   MultiSelect,
   OTPInput,
   Search,
-  SearchField,
   SearchSuggestion,
   Select,
   SelectOption,
@@ -104,6 +104,7 @@ export {
 export type {
   ComboboxProps,
   FieldAppearanceProps,
+  InputFieldAppearance,
   FileInputProps,
   FileUploadOptions,
   MultiSelectProps,
@@ -113,6 +114,7 @@ export type {
   SearchApi,
   SearchEvent,
   SearchEvents,
+  SearchFieldAppearance,
   SearchHandle,
   SearchModelConfig,
   SearchProps,
@@ -157,6 +159,7 @@ export type {
   DatePickerSelectionMode,
   DatePickerShortcut,
   DatePickerSpecialDate,
+  DatePickerDisabledRange,
   DatePickerValue,
   DatePickerVariant,
   DatePickerView,
@@ -327,3 +330,5 @@ export {
 } from "./loading-indicator";
 
 export { SidebarLayout, SidebarPanel, type SidebarLayoutProps, type SidebarPanelProps, type SidebarVariant } from "./sidebar-layout";
+
+export { ColorPicker, type ColorPickerProps } from "./color-picker";

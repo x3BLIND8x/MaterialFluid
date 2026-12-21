@@ -38,7 +38,7 @@ export function morphFoundationShape(path: SVGPathElement, target: MaterialShape
     if (running.get(path) === result) running.delete(path);
     resolve();
   };
-  const curve = foundationMotionCurve("resize");
+  const curve = foundationMotionCurve("spatial");
   const controls = animate(0, 1, { type: "tween", duration: curve.duration / 1000, ease: curve.ease,
     onUpdate: progress => {
       const points = lerpPoints(from, to, progress), d = smoothPath(points);

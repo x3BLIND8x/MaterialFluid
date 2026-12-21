@@ -20,3 +20,7 @@
 .mf-dialog-overlay-source[data-bounded="true"]{position:absolute;}
 
 :is(.mf-dialog-overlay-source,.mf-dialog-layer):has(>.mf-dialog-source[data-dialog-size="fullscreen"]){padding:0;}
+.mf-root .mf-dialog-source { background:var(--mf-outline-surface); color:var(--mf-on-outline-surface); }
+.mf-root .mf-dialog-source.mf-notification-center { box-sizing:border-box; width:min(440px,100vw); height:100dvh; max-height:100dvh; margin:0; align-self:stretch; border-radius:var(--mf-ui-radius) 0 0 var(--mf-ui-radius); background:var(--mf-outline-surface); color:var(--mf-on-outline-surface); }
+.mf-root[dir="rtl"] .mf-dialog-source.mf-notification-center { border-radius:0 var(--mf-ui-radius) var(--mf-ui-radius) 0; }
+.mf-dialog-overlay-source:has(> .mf-notification-center) { place-items:stretch end; padding:0; }

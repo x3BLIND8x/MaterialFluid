@@ -34,7 +34,7 @@ import {
 import { cx } from "./utils";
 import { useMaterialFluid } from "./provider";
 import { Button, Checkbox } from "./controls";
-import { SearchField, Select } from "./forms";
+import { Search, Select } from "./forms";
 import { AnimatedIcon } from "./icons";
 import { EmptyState,Progress } from "./feedback";
 import {flushSync} from "react-dom";
@@ -185,11 +185,11 @@ function TableComponent<T>(rawProps: TableProps<T>,ref:Ref<HTMLDivElement|TableH
     <div ref={container} className={cx("mf-data-table", className)} data-stripe={stripe ?? localStripe} data-presentation={presentation} aria-busy={loading}>
       <div className="mf-table-toolbar">
         {searchable&&
-        <SearchField
+        <Search expandOnFocus={false}
           label={fa ? "جستجو در جدول" : "Filter rows"}
           placeholder={fa ? "نام، نقش…" : "Name, role…"}
           value={filter}
-          onChange={(e) => {setFilter(e.target.value);table.setPageIndex(0);}}
+          onValueChange={(value) => {setFilter(value);table.setPageIndex(0);}}
         />}
         {(draggable||sortOptions?.length)&&<Select size={rawProps.size==="sm"?"sm":"md"} label={fa?"مرتب‌سازی":"Sort order"} value={sorting.length?`${sorting[0].id}:${sorting[0].desc?'desc':'asc'}`:'manual'} onValueChange={value=>{const split=value.lastIndexOf(':');updateSorting(value==='manual'?[]:[{id:value.slice(0,split),desc:value.slice(split+1)==='desc'}],true);}} options={[{value:'manual',label:fa?'ترتیب دستی':'Manual order'},...table.getAllLeafColumns().filter(column=>column.getCanSort()).flatMap(column=>[{value:`${column.id}:asc`,label:`${String(column.columnDef.header??column.id)} ↑`},{value:`${column.id}:desc`,label:`${String(column.columnDef.header??column.id)} ↓`}]),...(sortOptions??[]).flatMap(option=>[{value:`${option.id}:asc`,label:option.label},{value:`${option.id}:desc`,label:`${option.label} (${fa?'معکوس':'reversed'})`}])]} />}
         <Select size={rawProps.size==="sm"?"sm":"md"} label={fa?"رنگ‌بندی جدول":"Striping"} value={stripe??localStripe} onValueChange={value=>setLocalStripe(value as "none"|"rows"|"columns")} options={[{value:"none",label:fa?"بدون رنگ‌بندی":"None"},{value:"rows",label:fa?"ردیف‌های فرد":"Odd rows"},{value:"columns",label:fa?"ستون‌های فرد":"Odd columns"}]}/>

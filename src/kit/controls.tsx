@@ -7,6 +7,7 @@ import { ButtonCompositionContext } from "./internal-motion";
 import {
   isButtonToggleVariant,
   normalizeButtonSize,
+  type ButtonSize,
   type ButtonSizeInput,
   type IconButtonWidth,
 } from "./component-policy";
@@ -154,6 +155,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       indeterminate,
       progressLabel,
       loadingText,
+      color,
       className,
       ...props
     } = useAppearanceProps(
@@ -170,14 +172,15 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 
     const toggle =
       toggleRequested &&
-      (composition.selection || isButtonToggleVariant(variant, emphasize));
+      (composition.selection || isButtonToggleVariant(variant, emphasize) || Boolean(className?.includes("mf-icon-button") && ["filled", "primary"].includes(variant)));
     const {
       motion: mode,
       reducedMotion,
       buttonMotion,
       locale,
-      dir,
+      dir: providerDir,
     } = useMaterialFluid();
+    const dir = props.dir === 'ltr' || props.dir === 'rtl' ? props.dir : providerDir;
     const [selected, setSelected] = useControllable(
       controlledSelected,
       defaultSelected,
@@ -270,6 +273,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       size,
     });
     const restRadius = useMotionValue(999);
+    const explicitRadius = typeof props.style?.borderRadius === 'number' ? props.style.borderRadius : undefined;
     const [radiusMeasured, setRadiusMeasured] = useState(false);
     const pressScale = useMotionValue(1);
     const { press: startPressMotion, release: releasePressMotion, targetScale } =
@@ -422,9 +426,9 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       const button = node.current;
       if (!button) return;
       const measure = () => {
-        const authoredRadius = button.classList.contains("mf-icon-button")
+        const authoredRadius = explicitRadius ?? (button.classList.contains("mf-icon-button")
           ? Number.POSITIVE_INFINITY
-          : parseFloat(getComputedStyle(button).getPropertyValue("--mf-ui-radius")) || 24;
+          : parseFloat(getComputedStyle(button).getPropertyValue("--mf-ui-radius")) || 24);
         restRadius.set(
           Math.min(
             authoredRadius,
@@ -434,7 +438,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         );
       };
       measure();
-      linkedRadius.set(`${restRadius.get()}px`);
+      const authoredRadius = typeof composition.radius === "number" ? composition.radius : composition.radius?.get();
+      linkedRadius.set(`${authoredRadius ?? restRadius.get()}px`);
       setRadiusMeasured(true);
       if (typeof ResizeObserver === "undefined") {
         window.addEventListener("resize", measure);
@@ -443,7 +448,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       const observer = new ResizeObserver(measure);
       observer.observe(button);
       return () => observer.disconnect();
-    }, [restRadius, linkedRadius]);
+    }, [restRadius, linkedRadius, explicitRadius, composition.radius]);
     const release = () => {
       releasePressMotion();
       setRipples((current) =>
@@ -464,6 +469,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     return (
       <ButtonSurface
         {...props}
+        data-action-color={!toggleRequested && color === "neutral" ? "neutral" : undefined}
         ref={(element) => {
           node.current = element;
           setRef(ref, element);
@@ -667,7 +673,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
     ref,
   ) {
     const defaults = useComponentAppearance();
-    const effectiveVariant = variant ?? defaults.variant ?? "ghost";
+    const effectiveVariant = variant ?? defaults.variant ?? "filled";
     const [selected, setSelected] = useControllable(
       controlledSelected,
       defaultSelected,
@@ -675,7 +681,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
     );
     const toggled =
       props.toggle &&
-      isButtonToggleVariant(effectiveVariant, props.emphasize) &&
+      (isButtonToggleVariant(effectiveVariant, props.emphasize) || ["filled", "primary"].includes(effectiveVariant)) &&
       selected;
     const showSelectedIcon =
       toggled && selectedIcon != null && selectedIcon !== "";
@@ -772,17 +778,20 @@ export interface ChoiceOption {
   disabled?: boolean;
   icon?: ReactNode;
 }
-export interface ToggleGroupProps extends Omit<AppearanceProps, "variant"> {
+export type ToggleGroupVariant = "filled" | "tonal" | "elevated" | "outlined" | "ghost";
+export interface ToggleGroupProps extends Omit<AppearanceProps, "variant" | "size"> {
+  variant?: ToggleGroupVariant;
+  size?: ButtonSize;
   iconOnly?: boolean;
   options: ChoiceOption[];
   value?: string;
-  /** Initial selection and the destination when the active option is activated again. */
+  /** Initial selection and native form reset value. */
   defaultValue?: string;
   onValueChange?: (value: string) => void;
   label: string;
   className?: string;
   disabled?: boolean;
-  /** Require selection; an enabled defaultValue can still receive repeat activation. Defaults to true. */
+  /** Keep the selection when the active option is activated again. Defaults to true. */
   required?: boolean;
   orientation?: "horizontal" | "vertical";
   equalWidth?: boolean;
@@ -795,6 +804,7 @@ export interface ToggleGroupProps extends Omit<AppearanceProps, "variant"> {
 export const ToggleGroup = forwardRef<HTMLDivElement, ToggleGroupProps>(
   function ToggleGroup(rawProps, ref) {
     const controller = useToggleGroupApi(rawProps, ref);
+    const variant = controller.props.variant ?? "filled";
     const {
       iconOnly = false,
       options,
@@ -868,16 +878,7 @@ export const ToggleGroup = forwardRef<HTMLDivElement, ToggleGroupProps>(
     } | null>(null);
     useLayoutEffect(() => {
       if (pillBounds) {
-        const radius = groupElement.current
-          ? parseFloat(
-              getComputedStyle(groupElement.current).getPropertyValue(
-                "--mf-ui-radius",
-              ),
-            )
-          : 24;
-        pillRadius.set(
-          Math.min(radius || 24, pillBounds.width / 2, pillBounds.height / 2),
-        );
+        pillRadius.set(Math.min(pillBounds.width, pillBounds.height) / 2);
       }
     }, [pillBounds, pillRadius]);
     useLayoutEffect(() => {
@@ -955,6 +956,7 @@ export const ToggleGroup = forwardRef<HTMLDivElement, ToggleGroupProps>(
         aria-label={label}
         aria-disabled={disabled || undefined}
         data-orientation={orientation}
+        data-toggle-group-variant={variant}
         data-equal-width={equalWidth || undefined}
         data-required={required || undefined}
         data-previewing={preview !== null || undefined}
@@ -1037,7 +1039,7 @@ export const ToggleGroup = forwardRef<HTMLDivElement, ToggleGroupProps>(
           />
         )}</AnimatePresence>
         <ButtonCompositionContext.Provider
-          value={{ size: orientation !== "vertical" && !equalWidth, color: false, press: false, ripple: false }}
+          value={{ size: false, color: false, press: false, ripple: false }}
         >
           {options.map((option) => (
             <Button
@@ -1095,7 +1097,7 @@ export const ToggleGroup = forwardRef<HTMLDivElement, ToggleGroupProps>(
   },
 );
 /** Selection fill blends selected state and physical press depth, like Toggle. */
-function ChoiceFill({
+export function ChoiceFill({
   active,
   partial = false,
   radio = false,
@@ -1143,7 +1145,7 @@ function ChoiceFill({
     const animation = animate(
       radioEmphasis,
       fluid && radioPreview === "outgoing" ? 0.9 : 1,
-      fluid ? motionTransition("resize") : { duration: 0 },
+      fluid ? motionTransition("spatial") : { duration: 0 },
     );
     return () => animation.stop();
   }, [radioPreview, fluid, radioEmphasis]);
@@ -1155,7 +1157,7 @@ function ChoiceFill({
     const animation = animate(
       outerScale,
       fluid && radioPreview === "outgoing" ? 0.96 : 1,
-      fluid ? motionTransition("press") : { duration: 0 },
+      fluid ? motionTransition("feedback") : { duration: 0 },
     );
     return () => animation.stop();
   }, [radioPreview, radio, fluid, outerScale, buttonMotion]);
@@ -1189,14 +1191,15 @@ function ChoiceFill({
     const animation = animate(
       selected,
       active ? 1 : 0,
-      fluid && !partial ? motionTransition("resize") : { duration: 0 },
+      fluid && !partial ? motionTransition("spatial") : { duration: 0 },
     );
     return () => animation.stop();
   }, [active, fluid, partial, selected, pressed, radius, onReadyChange, radio, revealMark]);
   useEffect(() => {
-    const button = element.current?.closest<HTMLButtonElement>("button");
+    const button = element.current?.closest<HTMLElement>("button, .mf-card-choice");
     if (!button) return;
     const pressTarget = button;
+    const visualTarget = button.matches(".mf-card-choice") ? element.current?.closest<HTMLElement>(".mf-card-choice-mark") ?? button : button;
     let animation: ReturnType<typeof animate> | undefined;
     let outerAnimation: ReturnType<typeof animate> | undefined;
     let sequence = 0;
@@ -1204,17 +1207,17 @@ function ChoiceFill({
     let releaseTimer: ReturnType<typeof setTimeout> | undefined;
     let holding = false;
     let pointerHeld = false;
-    const originalTransform = button.style.transform;
-    const spring = motionTransition("press");
+    const originalTransform = visualTarget.style.transform;
+    const spring = motionTransition("feedback");
     outerScale.set(1);
     const unsubscribeOuter = outerScale.on("change", (value) => {
-      button.style.transform =
+      visualTarget.style.transform =
         `${originalTransform} scale(${radio ? Math.min(1, value) : value})`.trim();
     });
     const depth = Math.min(0.18, buttonMotion.pressDepth / 50);
     pressed.set(0);
     const down = (event: Event) => {
-      if (!fluid || button.disabled) return;
+      if (!fluid || button.matches(":disabled, [data-disabled]") || button.closest("fieldset:disabled")) return;
       if (
         event instanceof KeyboardEvent &&
         (event.repeat || ![" ", "Enter"].includes(event.key))
@@ -1249,7 +1252,7 @@ function ChoiceFill({
               times: [0, 0.25, 1],
               ease: "easeOut",
             })
-          : animate(pressed, 1, motionTransition("resize"));
+          : animate(pressed, 1, motionTransition("spatial"));
     };
     const up = (event: Event) => {
       // Clicking label text can blur its button while the pointer is still held.
@@ -1268,7 +1271,7 @@ function ChoiceFill({
         outerAnimation = animate(outerScale, 1, spring);
         if (!partialRef.current) {
           animation?.stop();
-          animation = animate(pressed, 0, motionTransition("resize"));
+          animation = animate(pressed, 0, motionTransition("spatial"));
         } else revealMark();
       };
       if (elapsed < QUICK_PRESS_THRESHOLD_MS) {
@@ -1294,7 +1297,7 @@ function ChoiceFill({
       sequence++;
       unsubscribeOuter();
       outerScale.set(1);
-      button.style.transform = originalTransform;
+      visualTarget.style.transform = originalTransform;
       button.removeEventListener("mf-control-press", delegatedPress);
       pressTarget.removeEventListener("pointerdown", down);
       button.removeEventListener("keydown", down);
@@ -1549,8 +1552,10 @@ export const Checkbox = forwardRef<
       data-label-position={labelPosition}
       data-error={error && !selected || undefined}
       onClick={event => {
-        // Keep the label as an accessible name without forwarding text clicks.
-        if (!event.defaultPrevented && !(event.target as Element).closest("button,input,a,select,textarea")) event.preventDefault();
+        if (!event.defaultPrevented && !(event.target as Element).closest("button,input,a,select,textarea")) {
+          event.preventDefault();
+          if (!disabled && event.target === event.currentTarget) activate(event.nativeEvent);
+        }
       }}
     >
       <CheckboxSurface
@@ -2254,7 +2259,7 @@ const RadioGroupImpl = forwardRef<
               )
             ) {
               event.preventDefault();
-
+              if (event.target === event.currentTarget && !disabled && !option.disabled && !inputs.current.get(option.value)?.matches(":disabled")) activate(option.value);
             }
           }}
           onPointerDown={(event) => {

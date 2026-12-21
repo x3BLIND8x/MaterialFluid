@@ -11,3 +11,4 @@
 .mf-root .mf-snackbar--action-below .mf-snackbar-action { margin-inline-start:auto; }
 @media(max-width:480px) { .mf-root .mf-snackbar { width:calc(100vw - 32px); min-width:0; } .mf-root .mf-snackbar[data-position] { inset-inline-start:16px; inset-inline-end:16px; left:16px; translate:none; } }
 @media print { .mf-root .mf-snackbar { display:none!important; } }
+.mf-root .mf-snackbar[data-color="surface"] { background:var(--mf-surface-container-high); color:var(--mf-on-surface); border-color:transparent; }

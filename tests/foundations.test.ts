@@ -11,13 +11,13 @@ import { typeRoles } from "../src/kit/foundations/typography";
 
 describe("reference architecture with owner foundation defaults", () => {
   it("settles after exactly two target crossings, or three for Press, with a monotone fast tail", () => {
-    for(const purpose of ["press","resize","dialog","popup"] as const){
+    for(const purpose of ["feedback","spatial","state"] as const){
       const curve=foundationMotionCurve(purpose);let previous=-1,crossings=0;
       for(let i=1;i<10000;i++){
         const side=Math.sign(curve.at(i/10000*curve.duration)-1);
         if(side&&side!==previous){crossings++;previous=side;}
       }
-      expect(crossings,purpose).toBe(purpose==="press"?3:2);
+      expect(crossings,purpose).toBe(purpose==="feedback"?3:2);
       let distance=Math.abs(curve.at(curve.settleAt)-1);
       for(let ms=curve.settleAt;ms<=curve.duration;ms+=1){const next=Math.abs(curve.at(ms)-1);expect(next).toBeLessThanOrEqual(distance+1e-12);distance=next;}
       expect(curve.at(curve.duration)).toBe(1);expect(curve.at(curve.duration+100)).toBe(1);
@@ -53,12 +53,12 @@ describe("reference architecture with owner foundation defaults", () => {
     expect(generateScheme({seed:"#eedd96",contrast:NaN}).contrast).toBe(0);
   });
   it("keeps authored curves, mass, radii, flat depth and all semantic type roles", () => {
-    expect(foundationMotion.press).toEqual({stiffness:700,damping:20,mass:1.5});
-    expect(foundationMotion.resize).toEqual({stiffness:700,damping:30,mass:1.5});
-    const normalized=foundationSpring("press");
+    expect(foundationMotion.feedback).toEqual({stiffness:700,damping:20,mass:1.5});
+    expect(foundationMotion.spatial).toEqual({stiffness:700,damping:30,mass:1.5});
+    const normalized=foundationSpring("feedback");
     expect(normalized.stiffness).toBeCloseTo(700/1.5);
     expect(normalized.dampingRatio).toBeCloseTo(20/(2*Math.sqrt(700*1.5)));
-    expect(foundationMotionCurve("press").points.at(-1)![1]).toBeCloseTo(1,2);
+    expect(foundationMotionCurve("feedback").points.at(-1)![1]).toBeCloseTo(1,2);
     expect(foundationCorners).toMatchObject({sm:14,md:24,lg:29});expect(foundationDepth.shadow).toBe("none");
     expect(typeRoles).toHaveLength(15);expect(Object.keys(foundationTypeScale)).toHaveLength(30);
     expect(foundationTypeScale["body-large"]).toMatchObject({size:16,lineHeight:24});

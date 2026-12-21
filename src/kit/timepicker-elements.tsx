@@ -1,12 +1,13 @@
 import { createRoot, type Root } from "react-dom/client";
 import { flushSync } from "react-dom";
 import { TimePicker, type TimePickerHandle, type TimePickerEvents } from "./timepicker";
+import { parseInputFieldAppearance, parseMenuAppearance } from "./input-appearance";
 import { parsePickerTime, type TimePickerFormat, type TimePickerOrientation, type TimePickerType } from "./timepicker-state";
 import { MaterialFluidProvider } from "./provider";
 const ElementBase=(typeof HTMLElement === "undefined" ? class {} : HTMLElement) as typeof HTMLElement;
 /** Optional light-DOM adapter; the native value input is the sole form owner. */
 export class MaterialFluidTimePickerElement extends ElementBase {
-  static observedAttributes=["value","presentation","field-label","leading-icon","trailing-icon","type","format","orientation","label","aria-label","min","max","step","minute-step","second-step","show-seconds","name","form","required","disabled","readonly","open","cancel-text","confirm-text","clock-icon","keyboard-icon","size","theme","locale","motion","accent-seed","color-preset","dir"];
+  static observedAttributes=["field-appearance","menu-appearance","value","presentation","field-label","leading-icon","trailing-icon","type","format","orientation","label","aria-label","min","max","step","minute-step","second-step","show-seconds","name","form","required","disabled","readonly","open","cancel-text","confirm-text","clock-icon","keyboard-icon","size","theme","locale","motion","accent-seed","color-preset","dir"];
   private root?:Root; private mount?:HTMLDivElement; private handle:TimePickerHandle|null=null;
   private live=""; private dirty=false; private queued=false; private reflecting=false; private quiet=false; private dead=false; private inheritedDisabled=false;
   private completion:Promise<void>=Promise.resolve(); private fieldsets?:MutationObserver; private owner:HTMLFormElement|null=null;
@@ -49,7 +50,7 @@ export class MaterialFluidTimePickerElement extends ElementBase {
           <TimePicker ref={this.attach} presentation={this.getAttribute("presentation")==="field"?"field":"dialog"} label={this.getAttribute("field-label")??undefined} leadingIcon={this.getAttribute("leading-icon")??undefined} trailingIcon={this.getAttribute("trailing-icon")??undefined} value={this.live} defaultValue={this.defaultValue} title={this.getAttribute("label")??undefined} ariaLabel={this.getAttribute("aria-label")??undefined}
             type={this.pickerType} format={this.format} orientation={this.orientation} showSeconds={this.flag("show-seconds")||this.step>0&&this.step<60}
             minuteStep={this.hasAttribute("minute-step")?Number(this.getAttribute("minute-step")):this.step>=60?Math.max(1,Math.round(this.step/60)):1} secondStep={this.hasAttribute("second-step")?Number(this.getAttribute("second-step")):this.step>0&&this.step<60?Math.max(1,Math.round(this.step)):1}
-            minTime={this.getAttribute("min")??undefined} maxTime={this.getAttribute("max")??undefined} name={this.name||undefined} form={this.getAttribute("form")??undefined} required={this.required} readOnly={this.readOnly} disabled={this.disabled||this.inheritedDisabled} size={this.size}
+            minTime={this.getAttribute("min")??undefined} maxTime={this.getAttribute("max")??undefined} name={this.name||undefined} form={this.getAttribute("form")??undefined} required={this.required} readOnly={this.readOnly} disabled={this.disabled||this.inheritedDisabled} size={this.size} fieldAppearance={parseInputFieldAppearance(this.getAttribute("field-appearance"))} menuAppearance={parseMenuAppearance(this.getAttribute("menu-appearance"))}
             cancelText={this.getAttribute("cancel-text")??undefined} confirmText={this.getAttribute("confirm-text")??undefined} clockIcon={this.getAttribute("clock-icon")??undefined} keyboardIcon={this.getAttribute("keyboard-icon")??undefined}
             onValueChange={value=>{this.live=value;this.dirty=true;}} on={{input:this.draft,change:this.changed,confirm:this.confirmed,cancel:()=>this.emit("cancel")}} onOpen={this.opened} onClose={this.closed}/>
         </MaterialFluidProvider>));
@@ -69,7 +70,7 @@ export class MaterialFluidTimePickerElement extends ElementBase {
   get showSeconds(){return this.flag("show-seconds")||this.step>0&&this.step<60;}set showSeconds(value:boolean){this.toggleAttribute("show-seconds",!!value);}
   get min(){return this.getAttribute("min")??"";}set min(value:string){this.setAttribute("min",value);}
   get max(){return this.getAttribute("max")??"";}set max(value:string){this.setAttribute("max",value);}
-  get pickerType():TimePickerType{return this.getAttribute("type")==="input"?"input":"dial";}set pickerType(value:TimePickerType){this.setAttribute("type",value);}
+  get pickerType():TimePickerType{return this.getAttribute("type")==="input"?"input":this.getAttribute("type")==="wheel"?"wheel":"dial";}set pickerType(value:TimePickerType){this.setAttribute("type",value);}
   get format():TimePickerFormat{return this.getAttribute("format")==="24h"?"24h":"12h";}set format(value:TimePickerFormat){this.setAttribute("format",value);}
   get orientation():TimePickerOrientation{return this.getAttribute("orientation")==="horizontal"?"horizontal":"vertical";}set orientation(value:TimePickerOrientation){this.setAttribute("orientation",value);}
   get size():"sm"|"md"|"lg"{const value=this.getAttribute("size");return value==="sm"||value==="lg"?value:"md";}set size(value:"sm"|"md"|"lg"){this.setAttribute("size",value);}
